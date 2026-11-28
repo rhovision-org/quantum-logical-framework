@@ -168,12 +168,23 @@ Measurement independence is a fourth input, as in the operator layer: settings a
 ### 1.6 Depth aggregation
 
 `corr` depends on a setting only through its action vector (`corr_of_act`), and multiplying every
-multiplicity by `k > 0` changes nothing (`corr_scale`, `mu_scale`). So an aggregation over depths
-is cutoff independent exactly when the per-depth action vectors stay parallel. This is a theorem
-about aggregation, not a choice of depth weights: why the substrate gives a setting's ways the
-multiplicities it does, and whether the first-closure census keeps them parallel, is not derived.
-The cutoff drift seen in the contextual census ([`Open_Problems.md`](Open_Problems.md),
-contextual-census section) is, in this language, a failure of parallelism.
+multiplicity by `k > 0` changes nothing (`corr_scale`, `mu_scale`). Together they give a
+**sufficient** condition for an aggregation over depths to be cutoff independent: the cumulative
+action vectors at every cutoff are positive integer multiples of one fixed nonzero vector (they
+stay on one positive ray). The condition is not necessary. Against a fixed Bob setting `z`, Alice's
+cumulative vectors `x` and `x + y` are not parallel, yet both have correlation `0` with `z`, so all
+four probabilities are unchanged. Nor is unsigned parallelism enough, because a cumulative vector
+that reverses sign flips the correlation and one that cancels to zero sets it to `0`. A necessary
+condition would have to quantify over a separating family of counterpart settings, and none is
+proved here. So the "exactly when" clause of prediction R5 in §0.3 was stronger than what the
+theorems give; the theorems are the sufficient condition above.
+
+This is a theorem about aggregation, not a choice of depth weights: why the substrate gives a
+setting's ways the multiplicities it does, and whether the first-closure census keeps the
+cumulative vectors on one ray, is not derived. If the contextual census's depth aggregation is
+modelled as cumulative settings of this kind, its cutoff drift
+([`Open_Problems.md`](Open_Problems.md), contextual-census section) is consistent with the
+cumulative vectors leaving one ray. That reading is conditional on the model and is not a result.
 
 ## 2. Status and what is open
 
