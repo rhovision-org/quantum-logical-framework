@@ -332,6 +332,14 @@ expanded perspective is **accessibility**, not permission. “Forgotten here” 
 therefore different claims; only the third category above is permanent local loss. The task is to
 derive the record map and the admissible continuation domain, not to postulate a selector.
 
+**Redundancy has no reward; another way always does** (Jim, 2026-11-28: *"redundancy has no reward
+but other ways always does."*). Proved: a second record recovers some distinction the first forgot iff
+it is not a function of the first (`recovers_iff_independent`; `redundant_record_adds_nothing`,
+`independent_record_recovers`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)). Repeating a
+belief, however often, recovers nothing; every record grounded in another way recovers at least one
+distinction. "Reward" here means recovered distinctions, which is what the theorem counts; a
+quantitative gain in `L_B` for each independent record is the next target (issue #349, row 12).
+
 **Why conservation is what we see** (a reading; Jim, 2026-11-28: *"conservation is not a surprise.
 we might expect loss, but anything lost is gone a long time ago."*). Loss is one-way: a later record
 computed from an earlier one cannot recover what the earlier lost (`forgotten_stays_forgotten`,

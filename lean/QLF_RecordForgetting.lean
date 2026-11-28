@@ -19,6 +19,9 @@ the standard facts the synthesis rests on, so the documents can cite theorems in
   every continuation that perspective can run agrees on it.
 * `joint_record_separates_iff` / `perspective_expansion_recovers` — joining a second record recovers
   exactly the distinctions that some component separates.
+* `independent_record_recovers` / `recovers_iff_independent` — a second record recovers some
+  forgotten distinction iff it is not a function of the first: redundancy has no reward, another
+  way always does.
 * `forgotten_stays_forgotten` / `later_forgets_of_earlier` — a later record computed from an earlier
   one cannot recover what the earlier lost, so loss is one-way and already past.
 * `redundant_record_adds_nothing` — a record that is a function of the first (a repetition of the
@@ -121,6 +124,34 @@ theorem redundant_record_adds_nothing (R : α → β) (f : β → δ) (x y : α)
     exact congrArg Prod.fst h
   · intro h
     rw [h]
+
+/-- **Another way always recovers something.** If a second record is *not* a function of the
+first (it is grounded in another way, not a repetition), then it separates some pair of histories
+the first record identifies. With `redundant_record_adds_nothing`: redundancy recovers nothing, and
+every independent record recovers at least one forgotten distinction. -/
+theorem independent_record_recovers [Nonempty α] (R : α → β) (S : α → δ)
+    (hind : ¬ ∃ f : β → δ, ∀ a, S a = f (R a)) :
+    ∃ x y, Forgets R x y ∧ S x ≠ S y := by
+  classical
+  by_contra hno
+  push Not at hno
+  apply hind
+  obtain ⟨a₀⟩ := ‹Nonempty α›
+  refine ⟨fun b => if h : ∃ a, R a = b then S h.choose else S a₀, fun a => ?_⟩
+  have hex : ∃ a', R a' = R a := ⟨a, rfl⟩
+  simp only [dif_pos hex]
+  by_cases heq : hex.choose = a
+  · rw [heq]
+  · exact (hno hex.choose a ⟨heq, hex.choose_spec⟩).symm
+
+/-- **Redundant or independent, exactly.** A second record recovers some forgotten distinction iff
+it is not a function of the first. -/
+theorem recovers_iff_independent [Nonempty α] (R : α → β) (S : α → δ) :
+    (∃ x y, Forgets R x y ∧ S x ≠ S y) ↔ ¬ ∃ f : β → δ, ∀ a, S a = f (R a) := by
+  constructor
+  · rintro ⟨x, y, ⟨_, hR⟩, hS⟩ ⟨f, hf⟩
+    exact hS (by rw [hf x, hf y, hR])
+  · exact independent_record_recovers R S
 
 /-- **What is forgotten stays forgotten.** A later record computed from an earlier one
 (`R' = g ∘ R`, every step after the forgetting) identifies everything the earlier record identified.

@@ -3368,6 +3368,11 @@
     "propext"
   ],
   "QLF.RecordForgetting.forgotten_stays_forgotten": [],
+  "QLF.RecordForgetting.independent_record_recovers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.RecordForgetting.irrecoverable_iff_no_future_distinguishes": [
     "Classical.choice",
     "Quot.sound",
@@ -3386,6 +3391,11 @@
     "propext"
   ],
   "QLF.RecordForgetting.recoverable_iff_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RecordForgetting.recovers_iff_independent": [
     "Classical.choice",
     "Quot.sound",
     "propext"
