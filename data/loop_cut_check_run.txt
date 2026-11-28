@@ -1,0 +1,16 @@
+calibration (continuum, Pauli-Villars): vector 7.31e-07  scalar 5.21e-07
+stability (half): 2.45e-07
+stability (raw): 2.45e-07
+half kappa 0.08: vector 1.593e-01  scalar 1.302e+00  blind 1.115e+01
+half kappa 0.04: vector 1.650e-01  scalar 1.285e+00  blind 1.264e+01
+half kappa 0.02: vector 1.667e-01  scalar 1.279e+00  blind 1.317e+01
+half kappa 0.01: vector 1.672e-01  scalar 1.277e+00  blind 1.333e+01
+half kappa 0.005: vector 1.673e-01  scalar 1.276e+00  blind 1.338e+01
+raw kappa 0.08: vector 1.640e-01
+raw kappa 0.04: vector 1.662e-01
+raw kappa 0.02: vector 1.670e-01
+raw kappa 0.01: vector 1.673e-01
+raw kappa 0.005: vector 1.674e-01
+graded vector: slope -0.016 -> FAIL
+graded scalar: slope 0.007 -> FAIL
+controls: blind fails True, raw fails True (raw slope -0.007)

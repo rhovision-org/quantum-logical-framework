@@ -251,11 +251,50 @@ def run(log=print, pmap=map):
     return res
 
 
+# ---- post hoc, ungraded (added after the graded run was read) ----
+
+class NoStraddle(CutModel):
+    """The cut integrand with every pair on opposite sides of the cut removed."""
+
+    def terms(self, p, E, P, scale=1.0):
+        (xp, p1, p2), (xa, a1, a2) = super().terms(p, E, P, scale)
+        w1 = self.bands(p, scale * self.mA)[0]
+        w2 = self.bands(P[None] - p, scale * self.mB)[0]
+        same = ((w1 < np.pi / 2) == (w2 < np.pi / 2))[:, None, None]
+        return (xp, np.where(same, p1, 0), p2), (xa, np.where(same, a1, 0), a2)
+
+
+def diagnose(log=print):
+    """Vector defect, first sample, axis 0, with and without straddling pairs."""
+    d, d2 = lbc.samples()[0]
+    bandfn = lambda k, m: bsc.band(bsc.walk(k, m, "half"))
+    for kappa in (0.04, 0.01):
+        lg, mA, mB = lbc.legs(kappa, d, d2)
+        f1 = [(bandfn(k, m)[1], k, m) for k, m in lg]
+        E1 = f1[0][0] + f1[1][0]
+        f2 = [(lambda Eb, kb: (Eb, kb, m))(*bsc.boost(E, k, 0, lbc.ETA)) for E, k, m in f1]
+        E2, P2 = f2[0][0] + f2[1][0], np.add(f2[0][1], f2[1][1])
+        ext1 = [(E, bandfn(k, m)[0]) for E, k, m in f1]
+        ext2 = [(E, bandfn(k, m)[0]) for E, k, m in f2]
+        for cls in (CutModel, NoStraddle):
+            M = cls(lbc.walk_bands("half"), mA, mB)
+            Lt = loop(M, E1, np.zeros(3), SETTINGS)
+            L2 = loop(M, E2, P2, SETTINGS)
+            w1 = lbc.W2(ext1, lbc.gam2(GAMMA["vector"], Lt, Lt))
+            w2 = lbc.W2(ext2, lbc.gam2(GAMMA["vector"], L2, Lt))
+            log(f"kappa {kappa} {cls.__name__}: vector defect {abs(w2 - w1) / w1:.4e}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=None)
     ap.add_argument("--jobs", type=int, default=1)
+    ap.add_argument("--diagnose", action="store_true",
+                    help="post hoc, ungraded: the defect without straddling pairs")
     a = ap.parse_args()
+    if a.diagnose:
+        diagnose()
+        return
     try:
         if a.jobs > 1:
             from concurrent.futures import ProcessPoolExecutor
