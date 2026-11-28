@@ -19,6 +19,8 @@ the standard facts the synthesis rests on, so the documents can cite theorems in
   every continuation that perspective can run agrees on it.
 * `joint_record_separates_iff` / `perspective_expansion_recovers` — joining a second record recovers
   exactly the distinctions that some component separates.
+* `forgotten_stays_forgotten` / `later_forgets_of_earlier` — a later record computed from an earlier
+  one cannot recover what the earlier lost, so loss is one-way and already past.
 * `redundant_record_adds_nothing` — a record that is a function of the first (a repetition of the
   same belief) recovers nothing: only an independently grounded record can.
 * `record_partition` — under the uniform measure, `log |α| = H(R) + L(R)`, where `H(R)` is the record
@@ -119,6 +121,19 @@ theorem redundant_record_adds_nothing (R : α → β) (f : β → δ) (x y : α)
     exact congrArg Prod.fst h
   · intro h
     rw [h]
+
+/-- **What is forgotten stays forgotten.** A later record computed from an earlier one
+(`R' = g ∘ R`, every step after the forgetting) identifies everything the earlier record identified.
+So loss is one-way: whatever a record has lost was lost at or before it, and what a present
+record still carries is what survived every step since. -/
+theorem forgotten_stays_forgotten (R : α → β) (g : β → δ) {x y : α} (h : R x = R y) :
+    g (R x) = g (R y) := by
+  rw [h]
+
+/-- A later record never separates more than the earlier one it is computed from. -/
+theorem later_forgets_of_earlier (R : α → β) (g : β → δ) {x y : α} (h : Forgets R x y) :
+    Forgets (g ∘ R) x y :=
+  ⟨h.1, forgotten_stays_forgotten R g h.2⟩
 
 /-! ## 4. The record partition under the uniform measure -/
 

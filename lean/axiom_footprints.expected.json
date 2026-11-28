@@ -3367,11 +3367,13 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RecordForgetting.forgotten_stays_forgotten": [],
   "QLF.RecordForgetting.irrecoverable_iff_no_future_distinguishes": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
+  "QLF.RecordForgetting.later_forgets_of_earlier": [],
   "QLF.RecordForgetting.perspective_expansion_recovers": [],
   "QLF.RecordForgetting.record_entropy_eq_total_of_injective": [
     "Classical.choice",

@@ -332,6 +332,16 @@ expanded perspective is **accessibility**, not permission. “Forgotten here” 
 therefore different claims; only the third category above is permanent local loss. The task is to
 derive the record map and the admissible continuation domain, not to postulate a selector.
 
+**Why conservation is what we see** (a reading; Jim, 2026-11-28: *"conservation is not a surprise.
+we might expect loss, but anything lost is gone a long time ago."*). Loss is one-way: a later record
+computed from an earlier one cannot recover what the earlier lost (`forgotten_stays_forgotten`,
+`later_forgets_of_earlier`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)). So whatever a
+present record carries has survived every step since it was formed, and whatever was lost was lost at
+or before that step. A present observation therefore meets the conserved part, and finding
+conservation is the expected result, not a coincidence. The proved part is the one-way direction. That
+the surviving part is *exactly* the conserved ledger, and not merely a subset of what persists, is the
+open half (umbrella issue #349, row 2).
+
 Thermodynamic entropy increase likewise does not imply entropy increase in every local subsystem.
 Life, intelligence, error correction and cooperative organization may build persistent local order
 while exporting entropy. Their existence is an existence proof that such organization is possible; it

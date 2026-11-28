@@ -133,6 +133,12 @@ exactly when a distinction is forgotten (`forgotten_pos_iff_not_injective`). Pri
 registry statement: closure conserves the ledger and erases the route. Conservation of one function of
 the history never implies that the history is recoverable.
 
+This is also why conservation is what observation finds. Loss is one-way
+(`forgotten_stays_forgotten`): a later record cannot recover what an earlier one lost, so anything lost
+was lost long ago, and what a present record carries is what survived. That conservation is observed
+is then expected, not surprising ([`Entropy.md`](Entropy.md) §7, a reading whose one-way half is
+proved).
+
 For black holes this separates two claims. That the horizon books `log 2` per atom is the ledger
 statement, with its normalization residual measured in [`Holography_Audit.md`](Holography_Audit.md).
 That Hawking radiation returns the infallen *route* is a recovery statement, and it is open: it needs a
