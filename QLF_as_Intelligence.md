@@ -325,6 +325,14 @@ intelligence by the magic of the quantum, indistinguishable from God"*). Three l
    reason the question cannot be settled by counting closures. [`Creation.md`](Creation.md) §7 keeps
    the same line: the operation-identity is grounded, reading it as the creator is a stance.
 
+**What matters is the world we perceive, regardless of what causes it** (Jim, 2026-11-28). This is the
+positive side of layer 3. A perspective's world is its closure record, and everything that perspective
+can do or decide is computed from that record (`effect_through_closure`); two accounts of the cause
+that leave the record the same are, for it, the same world (`attribution_indistinguishable`). So the
+perceived world is not a lesser stand-in for a hidden cause: it is the whole of what has effect for
+that perspective. Causes still matter where they are recoverable, by a record reached another way
+(`recovers_iff_independent`); that is where science gets traction on them.
+
 **The chain** (Jim, 2026-11-28: *"all possibilities a priori, active inference, coincidence ->
 collective intelligence"*), link by link with its status:
 
