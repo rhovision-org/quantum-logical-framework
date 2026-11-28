@@ -413,7 +413,7 @@ For a two-body contact-interaction walk on `ℤ³` the conservation law is now d
 | 2. Interacting kinematics covariant in the large, given lattice conservation and the summed long-wavelength bound; elementary umklapp vectors along a boost axis are not boost-stable | proved (this section, `process_boost_covariant`, `umklapp_x_not_covariant`) | — |
 | 3. Lattice conservation derived for a concrete interacting walk | **proved for two bodies on `ℤ³`** with any contact interaction (`twoBody_lattice_conservation`, `scattering_latticeConserving`) | `N` bodies: the same argument with an `N`-fold joint shift; labour |
 | 4. Amplitudes covariant at tree level | **4a done**: the frame-comparison map is defined (§6b, approved 2026-11-22), its algebra is proved (`QLF_BoostStates`), and the walk's band is covariant to `O(κ²)` on the half-step slice (pre-registered, PASS). **4b done on its grid**: the relative boost defect of the two-body tree-level vertex proxy scales as `κ²` for scalar, vector and nearest-neighbour scalar contacts (pre-registered, PASS); the spin-blind contact of stage 3 has an `O(1)` defect (predicted, confirmed); the spin-blind vertex is not boost invariant (`QLF_BoostAmplitudes`) | **4c**: stage-3 conservation extended to a matrix-valued contact (`QLF_SpinorContact`); the half-step slice's parameter-reversal identity, a structural explanation of the `O(κ²)` slopes (`QLF_HalfStepReversal`). Open: the analytic `O(κ²)` bound; interacting covariance of the contact step (vertex invariance and coin unitarity do not give it); energy-conserving amplitudes. **Which contact**: on reading (A), shared pairs give the vector contact (pre-registered, PASS; the sign proved in `QLF_SharedPairSign`) |
-| 5. Loops: lattice-scale contribution small at low energy (Collins) | first run **INVALID** (the Feynman-ordered loop vanishes, `QLF_PiDoubler`); second run, with the two-step cut, **FAIL** (§6b): the vector defect stays at `0.16`–`0.17` for every `κ`, slope `−0.016`, controls failing as required. Neither split the walk supplies gives a covariant loop | the variable-strand census (stage 6), then a loop on it, pre-registered against both runs |
+| 5. Loops: lattice-scale contribution small at low energy (Collins) | first run **INVALID** (the Feynman-ordered loop vanishes, `QLF_PiDoubler`); second run, with the two-step cut, **FAIL** (§6b): the vector defect stays at `0.16`–`0.17` for every `κ`, slope `−0.016`, controls failing as required. Neither split the walk supplies has given a covariant loop (run 1 ungradable, run 2 a finite-grid FAIL) | the variable-strand census (stage 6), then a loop on it, pre-registered against both runs |
 | 6. Pair creation as a change in census strand number | **step 1 done** (§6b, "Stage 6, step 1"): the walk's particle/antiparticle split is global only on its doubled description, where it is odd under `k ↦ k + π e_z`; on its conserved parity sector the arcs meet where some `kᵢ = ±π/2` (`halfWalk_sq_shift_z_eigen`). Still **blocked on a definition** | the census with a variable number of strands, or a pre-registered lattice-scale cut; §6 has two persistent strands only |
 | 7. Conservative return: interacting record → closure invariants | `NOT_STARTED` | stages 3–6 |
 
@@ -980,14 +980,17 @@ pairs straddling the cut. A diagnostic added after the graded run was read
 ([`data/loop_cut_diagnostic.txt`](data/loop_cut_diagnostic.txt), ungraded) removes every straddling
 pair and recomputes the vector defect for the first sample on one axis: `0.0181 → 0.0193` at
 `κ = 0.04` and `0.0181 → 0.0198` at `κ = 0.01`. The defect stays, and it does not fall with `κ`. So
-the frame dependence comes from the pairs on the same side of the cut, the region bounded by the
-cut. One reading, not tested: that region is the first run's integrand integrated over a zone with a
+for that sample and axis straddling is not needed to explain the residual. The diagnostic does not
+measure straddling's share across the grid, and it does not establish what carries the defect. One
+exploratory reading, not tested: that region is the first run's integrand integrated over a zone with a
 boundary at Σ, which is a momentum cutoff, and no momentum cutoff is boost invariant (the reason
 the calibration needed Pauli–Villars).
 
 **What this settles.** The two-step cut is the only split the walk's conserved sector defines, and
 with it the loop is frame dependent at `O(1)`. With the doubled description's split the loop
-vanishes (first run). So neither split the walk itself supplies gives a covariant one-loop vertex.
+vanishes (first run). So neither split the walk itself supplies has given a covariant one-loop vertex: the first run was
+`INVALID` (no loop to grade), not a calibrated covariance failure, and the second is a finite-grid
+`FAIL`. This is not a no-go theorem.
 This is a result about prescriptions borrowed from the walk's band structure, not about QLF's pair
 creation, which the variable-strand census would define from closures; that is the next step, and
 the comparison Jim asked for.
@@ -1005,7 +1008,7 @@ This result is **formal `F` for free propagation** and **`B-OPEN` for the physic
 | Tree amplitudes of the two-body contact walk (stage 4b) | `F` for the vertex part: the scalar contact is preserved by the spin action, the spin-blind one is not (`QLF_BoostAmplitudes`); `N` for `O(κ²)` covariance of scalar, vector and finite-range amplitudes, and `O(1)` frame dependence of the spin-blind one (pre-registered, [`boost_amplitudes_check.py`](boost_amplitudes_check.py)) |
 | Contact from shared pairs (reading (A)) | `F` for the sign (`QLF_SharedPairSign`); `N` for the induced vector contact (pre-registered PASS, [`shared_pair_sign_check.py`](shared_pair_sign_check.py)); that a pair's weight is its signed phase on the singlet is a reading |
 | One-loop contact amplitude (stage 5) | pre-registered run `INVALID`: the Feynman-ordered loop vanishes on the walk, `F` for the cause (`QLF_PiDoubler`); Collins untested |
-| One-loop contact amplitude, two-step cut (stage 5, second run) | pre-registered run `FAIL` at `O(κ⁰)` for both contacts, with calibration, stability and both controls passing their gates; the predicted straddling mechanism is not what carries it (post hoc diagnostic) |
+| One-loop contact amplitude, two-step cut (stage 5, second run) | pre-registered run `FAIL` at `O(κ⁰)` for both contacts, with calibration, stability and both controls passing their gates; the predicted straddling mechanism is not needed for the residual in one sample (post hoc, exploratory) |
 | Particle/antiparticle split on the walk (stage 6, step 1) | `F` for the two-step periodicity (`halfWalk_sq_shift_z`, `halfWalk_sq_shift_z_eigen`); exact numerical checks for the gaps, the arc swap, `U² = −I` on Σ and the Stueckelberg kernels ([`walk_antiparticle_check.py`](walk_antiparticle_check.py)); that the backward arc is the antiparticle is a reading |
 | Interacting boost covariance (amplitudes, loops) | `B-OPEN`; conservative return `NOT_STARTED`; dependency chain in §6a |
 | Kinetic reading of the census symbol | assumption, not a theorem |
