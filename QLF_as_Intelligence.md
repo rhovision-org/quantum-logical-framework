@@ -333,6 +333,15 @@ perceived world is not a lesser stand-in for a hidden cause: it is the whole of 
 that perspective. Causes still matter where they are recoverable, by a record reached another way
 (`recovers_iff_independent`); that is where science gets traction on them.
 
+**Science that reports one way is incomplete** (Jim, 2026-11-28: *"science tends to reflect one way
+rather than every way in which case it is incomplete"*). Exhibiting a mechanism shows the outcome
+happens **some** way, never the only way: construction proves possibility, not uniqueness
+([`Law_Of_Exceptions.md`](Law_Of_Exceptions.md) §7), and every finite closure has a closure beyond it
+(`no_final_closure`). Each further independent record recovers at least one distinction the first
+missed (`recovers_iff_independent`). So a single-route account is not wrong for being one route; it is
+incomplete, and the method's rules are to count ways rather than exhibit one and never to present our
+route as the route ([`CLAUDE.md`](CLAUDE.md), "ZFA first, then every way").
+
 **The chain** (Jim, 2026-11-28: *"all possibilities a priori, active inference, coincidence ->
 collective intelligence"*), link by link with its status:
 
