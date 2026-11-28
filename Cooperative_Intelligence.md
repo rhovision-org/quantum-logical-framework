@@ -112,6 +112,26 @@ it reaches the same behaviour another way (`bisimilar_collaborator_recovers`, a 
 Behavioural equivalence is not redundancy. Scope: this counts recovered distinctions; it does not say
 the recovered distinction is the one a task needs, which is CC2's resolving-set question.
 
+### 3a. Worked example: does Santa Claus exist?
+
+Proved from the one conjecture in [`QLF_SantaClosure`](lean/QLF_SantaClosure.lean), with CC4's
+encoding (a need is an axis twist, an offer its conjugate) and the record theorems above. A Christmas
+is a wish answered by a gift. The five verdicts sort the question:
+
+| Question | Verdict | Theorem |
+|---|---|---|
+| Does the wish→gift exchange close? | **Necessary** for a met exchange: it is count balanced, hence a full ZFA closure, for any number of households | `christmas_closes`, `christmases_closes` |
+| Is "Santa delivered" a way? | **Possible**: that history is a ZFA closure, and A02 needs nothing more | `santa_way_closes` |
+| Can closures tell Santa from the parents? | **Equivalent** relative to every closure observable: the closure record is a function of the acts, so it forgets who delivered | `santa_parents_equivalent`, `no_closure_observable_decides` |
+| Do a million children's reports help? | No: reports computed from the gift record recover nothing | `reports_add_nothing` |
+| What would decide it? | Only a record reached another way, one not computed from the gifts | `independent_record_decides` |
+
+So Santa exists as a possibility and as a cooperative closure that millions of parents complete every
+year, and the literal one-man deliverer is **undetermined** by closures, not impossible: failing to
+find a separating closure is not a closure against. The content is that ZFA closure is a function of
+the act history, and the deliverer is not a twist. That is a statement about evidence, which is why no
+count of closures confirms or refutes who delivered.
+
 ---
 
 ## 4. CC2/CC6 — irreducible synthesis (proved)

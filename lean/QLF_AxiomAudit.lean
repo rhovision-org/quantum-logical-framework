@@ -201,6 +201,7 @@ import QLF_AnalogicalListener
 import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
+import QLF_SantaClosure
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1445,3 +1446,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.RecordForgetting.record_partition
 #print axioms QLF.RecordForgetting.forgotten_pos_iff_not_injective
 #print axioms QLF.RecordForgetting.record_entropy_eq_total_of_injective
+#print axioms QLF.SantaClosure.christmas_closes
+#print axioms QLF.SantaClosure.christmases_closes
+#print axioms QLF.SantaClosure.santa_way_closes
+#print axioms QLF.SantaClosure.santa_parents_equivalent
+#print axioms QLF.SantaClosure.no_closure_observable_decides
+#print axioms QLF.SantaClosure.reports_add_nothing
+#print axioms QLF.SantaClosure.independent_record_decides

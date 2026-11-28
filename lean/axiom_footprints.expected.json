@@ -3537,6 +3537,37 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SantaClosure.christmas_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SantaClosure.christmases_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SantaClosure.independent_record_decides": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SantaClosure.no_closure_observable_decides": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SantaClosure.reports_add_nothing": [
+    "propext"
+  ],
+  "QLF.SantaClosure.santa_parents_equivalent": [
+    "propext"
+  ],
+  "QLF.SantaClosure.santa_way_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SharedClosure.bonding_above": [
     "Classical.choice",
     "Quot.sound",
