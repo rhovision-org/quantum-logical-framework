@@ -176,8 +176,10 @@ choices the identity leaves open:
 2. **Which futures can recover the distinction?** A distinction is only permanently lost if no
    admissible continuation of the original perspective distinguishes it.
 
-The finite version is checked in `entropy_synthesis.py`; a general Lean formalization of conditional
-entropy and the fiber identity is a proof target, not a claim of this PR. The listener quotient
+The finite version is checked in [`entropy_synthesis.py`](entropy_synthesis.py), and the uniform-measure
+identity is proved in Lean (`record_partition`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)),
+with `L_B > 0` exactly when the record forgets a distinction (`forgotten_pos_iff_not_injective`).
+Non-uniform measures remain a target. The listener quotient
 ([`Listener_Equivalence_QLF.md`](Listener_Equivalence_QLF.md)) is the disciplined case: it discards
 exactly the distinctions that no declared continuation can recover, and remains lossless for those
 continuations.
@@ -345,20 +347,20 @@ because they are already proved.
 
 | Target | Current status |
 |---|---|
-| `closure_information_partition` — `H(H)=H(R_B)+L_B` | standard identity; finite census checks the uniform case; general Lean target |
+| `closure_information_partition` — `H(H)=H(R_B)+L_B` | **proved for a deterministic record under the uniform measure** (`record_partition`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); non-uniform measures open |
 | `pair_local_entropy_log_two` — singlet `S(A)=log 2` | **proved** (`singlet_reduced`, `entropy_half_half`, `cutEntropy_eq_vonNeumann`) |
 | `closure_growth_local_compression` — census growth with bounded forward record | **partly proved**: `W_n = C(2n,n)` and `closure_renewal`; actualized-information growth open |
 | `manifestation_from_accessibility` — when an admissible synthesis becomes an actual closure for a perspective | open; the central target of §0a |
-| `forgetting_iff_noninjective` — a record loses a distinction iff it is noninjective | standard; Lean target |
-| `irrecoverable_iff_no_future_distinguishes` | open |
-| `perspective_expansion_recovers_information` | open |
+| `forgetting_iff_noninjective` — a record loses a distinction iff it is noninjective | **proved** (`forgets_iff_not_injective`, `recoverable_iff_injective`, `forgotten_pos_iff_not_injective`) |
+| `irrecoverable_iff_no_future_distinguishes` | **proved for observables that read the record** (`irrecoverable_iff_no_future_distinguishes`); permanence over every admissible continuation of the census open |
+| `perspective_expansion_recovers_information` | **proved for joined records** (`perspective_expansion_recovers`); which physical perspectives can be joined open |
 | `local_conservation_with_boundary_flux` | ledger P08 and boundary-flux anchors exist; physical energy current open |
 | `closure_landauer_bridge` | dimensionless `log 2` proved; joule-scale thermodynamic bridge open |
 | `entropy_from_emergent_geometry` | open |
 | `forgetfulness_preserves_capability` | finite listener-quotient shadow; general theorem open |
 | `adaptive_closure_resists_entropy` | C20/C21, open |
 
-The first two rows and the finite census are enough to state the new framing honestly. The rest are
+The proved rows and the finite census are enough to state the new framing honestly. The rest are
 research obligations, not hidden axioms.
 
 ---

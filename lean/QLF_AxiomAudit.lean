@@ -200,6 +200,7 @@ import QLF_CooperativeClosure
 import QLF_AnalogicalListener
 import QLF_CooperativeBridge
 import QLF_CooperativeLimits
+import QLF_RecordForgetting
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1430,3 +1431,11 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CooperativeLimits.budget_failure_undetermined
 #print axioms QLF.CooperativeLimits.pooled_capacity
 #print axioms QLF.CooperativeLimits.group_of_listeners_misses
+#print axioms QLF.RecordForgetting.forgets_iff_not_injective
+#print axioms QLF.RecordForgetting.recoverable_iff_injective
+#print axioms QLF.RecordForgetting.irrecoverable_iff_no_future_distinguishes
+#print axioms QLF.RecordForgetting.perspective_expansion_recovers
+#print axioms QLF.RecordForgetting.redundant_record_adds_nothing
+#print axioms QLF.RecordForgetting.record_partition
+#print axioms QLF.RecordForgetting.forgotten_pos_iff_not_injective
+#print axioms QLF.RecordForgetting.record_entropy_eq_total_of_injective

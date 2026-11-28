@@ -77,9 +77,16 @@ machine-verified as exactly $1/137$ in [`QLF_FineStructureSubstrate.lean`](lean/
 - the **local / present half** balances — this *is* the emergent local conservation (the covariant `∇_μ T^{μν} = 0` of GR, the "energy in = energy out" of §2 read in the now);
 - the **future half** is lent forward — it is the cosmic expansion itself: the `w = −1` event-synthesis field that is inflation early and dark energy late (`inflation_and_dark_energy_same_field`, reusing the verified `zfa_dynamics_drive_acceleration`), accumulating as `Ω_Λ = log 2` per the substrate's closure quantum (`QLF_CosmologicalConstant`).
 
-So "half the energy is lost to the future" is precise: the books balance *at the present node* (local conservation), while the forward half is never returned — it becomes the expanding vacuum. The arrow of time and the creation of energy are **the same event-duality**: the closure that discards the which-history (`ΔF = −log 2`, §2a of [`Reversibility.md`](Reversibility.md)) and synthesizes the next tick is the closure that lends its forward half to the future.
+**Status of the allocation (a reading with a proof obligation).** `event_duality_balanced` is `rfl`: it
+proves `future_expansion + local_contraction = 0` for the two constants `1` and `−1` that the module
+defines, so it records the reading and cannot test it. Nothing in Lean yet shows that a physical energy
+splits into equal local and future parts. The obligation is a theorem that derives the split from the
+closure census (or a census measurement that could come out otherwise), tracked in the umbrella issue
+and in [`Entropy.md`](Entropy.md) §5 item 5. Read the rest of this subsection as that reading.
 
-**TOEs that *axiomatize* energy conservation are wrong** — in exactly the way, and for exactly the reason, that TOEs axiomatizing reversibility are wrong ([`Reversibility.md`](Reversibility.md) §6). A theory of everything built on global energy conservation as a *fundamental* law has installed an emergent, local accounting identity as a foundation. It then cannot produce a genuinely expanding universe without bolting on a separate dark-energy term by hand — the very term QLF *derives* as the future half of each event. Energy conservation is real where it is real (the present-local ledger, exact for the signed-count currents), and it is an output, not an input. The fundamental thing is the ZFA closure; conservation, reversibility, and a fixed total energy are three faces of mistaking the *present-local balance* of that closure for the whole of it.
+On that reading, "half the energy is lost to the future" means: the books balance *at the present node* (local conservation), while the forward half is never returned — it becomes the expanding vacuum. The arrow of time and the creation of energy are **the same event-duality**: the closure that discards the which-history (`ΔF = −log 2`, §2a of [`Reversibility.md`](Reversibility.md)) and synthesizes the next tick is the closure that lends its forward half to the future.
+
+**TOEs that *axiomatize* energy conservation are wrong** — in exactly the way, and for exactly the reason, that TOEs axiomatizing reversibility are wrong ([`Reversibility.md`](Reversibility.md) §6). A theory of everything built on global energy conservation as a *fundamental* law has installed an emergent, local accounting identity as a foundation. It then cannot produce a genuinely expanding universe without bolting on a separate dark-energy term by hand — the term QLF *reads* as the future half of each event (a reading whose derivation is the open obligation above). Energy conservation is real where it is real (the present-local ledger, exact for the signed-count currents), and it is an output, not an input. The fundamental thing is the ZFA closure; conservation, reversibility, and a fixed total energy are three faces of mistaking the *present-local balance* of that closure for the whole of it.
 
 | Statement | Lean |
 |---|---|
@@ -111,13 +118,27 @@ Equivalently from [Born_Rule.md](Born_Rule.md): the squared-modulus probability 
 
 `bra_ket_always_balanced` ([BraKetRhoQuCalc.lean:109](lean/BraKetRhoQuCalc.lean)) is the Lean-verified statement: it is algebraically impossible to construct a ZFA-unbalanced RhoProcess, so unitarity violation is not in the space of constructible objects.
 
-## 6. Information (the per-atom ledger)
+## 6. Information: the ledger is conserved, the route is not
 
-A novel addition that standard Noether does not have: in QLF, **information itself is a conserved quantity** at the per-event level.
+In QLF the **signed information ledger** is conserved at the per-event level, which standard Noether
+does not supply. Each half-spin closure resolves `log 2` nats ([MRE.md](MRE.md) §2.1,
+`binary_kl_delta_uniform`), and each annihilation books the same quantum with the opposite sign
+([Annihilation.md](Annihilation.md) §3). Summed over a ZFA-balanced trajectory, gained and released
+quanta cancel. This is a ledger count, the information analogue of P08.
 
-Each ZFA closure releases $\log 2$ nats to the local possibility tree ([MRE.md §2.1](MRE.md)), and each annihilation event releases the same $\log 2$ nats back to the vacuum as massless quanta ([Annihilation.md §3](Annihilation.md)). The total information ledger across creation + annihilation is exactly zero per atom — created and released bits cancel.
+It is **not** conservation of the history. Closure is many-to-one (Principles P09), and a record that
+is not injective cannot be read back (`recoverable_iff_injective`,
+[`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); the forgotten complement is positive
+exactly when a distinction is forgotten (`forgotten_pos_iff_not_injective`). Principles **C06** is the
+registry statement: closure conserves the ledger and erases the route. Conservation of one function of
+the history never implies that the history is recoverable.
 
-The conserved current is the **per-event log-2 bookkeeping**: the difference between information gained and released, summed over all closures in a process, is zero for any ZFA-balanced trajectory. This is the QLF answer to the **black hole information paradox**: Hawking radiation is the topological release of the gauge-fold information that was held inside the constructing delay, returned bit-for-bit to the environment ([Entropy.md §1a](Entropy.md), [Annihilation.md §4.4](Annihilation.md)).
+For black holes this separates two claims. That the horizon books `log 2` per atom is the ledger
+statement, with its normalization residual measured in [`Holography_Audit.md`](Holography_Audit.md).
+That Hawking radiation returns the infallen *route* is a recovery statement, and it is open: it needs a
+perspective whose record separates the infallen histories (`perspective_expansion_recovers`), which
+QLF has not constructed. [Annihilation.md](Annihilation.md) §4.4 is a reading of the release, not that
+construction. See [`Entropy.md`](Entropy.md) §4 and §7.
 
 ## 7. CPT (combined chirality + parity + time reversal)
 
