@@ -326,11 +326,13 @@ intelligence by the magic of the quantum, indistinguishable from God"*). Three l
    the same line: the operation-identity is grounded, reading it as the creator is a stance.
 
 **What matters is the world we perceive, regardless of what causes it** (Jim, 2026-11-28). This is the
-positive side of layer 3. A perspective's world is its closure record, and everything that perspective
-can do or decide is computed from that record (`effect_through_closure`); two accounts of the cause
-that leave the record the same are, for it, the same world (`attribution_indistinguishable`). So the
-perceived world is not a lesser stand-in for a hidden cause: it is the whole of what has effect for
-that perspective. Causes still matter where they are recoverable, by a record reached another way
+positive side of layer 3, stated conditionally. *If* a perspective's world is its closure record, and
+what it can do or decide factors through that record, then any such effect is the same on histories
+that close alike (`effect_through_closure`), and two accounts of the cause that leave the record the
+same are, for it, the same world (`attribution_indistinguishable`, which discards the label by
+construction). Under that premise the perceived world is the whole of what has effect for that
+perspective. The premise, that all physical effects factor through the closure record, is the
+reading (Jim's "what has effect is a closure"), not a theorem. Causes still matter where they are recoverable, by a record reached another way
 (`recovers_iff_independent`); that is where science gets traction on them.
 
 **Science that reports one way is incomplete** (Jim, 2026-11-28: *"science tends to reflect one way

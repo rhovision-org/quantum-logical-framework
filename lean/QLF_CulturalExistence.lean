@@ -14,12 +14,12 @@ wish is a need (an axis twist) and a gift is an offer (its conjugate). Write-up:
 
 | Gate | Statement | Theorem |
 |---|---|---|
-| Effect | An effect read off the closure record cannot tell apart histories that close the same way | `effect_through_closure` |
+| Effect | *Given* an effect that factors through the closure record (the premise), it cannot tell apart histories that close the same way | `effect_through_closure` |
 | CE0 | A thought's closure does not settle its content | `thought_exists_content_open` |
 | CE1 | A Christmas is irreducible: neither the wish nor the gift closes alone | `christmas_irreducible` |
 | CE3 | Gifts computed from the letters (each wish read and answered) close | `answering_closes` |
-| CE4/CE6 | Every year closes whoever takes part, through complete turnover | `tradition_survives_turnover` |
-| CE2 | Once every record loses the tradition, no later record computed from it revives it | `lost_tradition_stays_lost` |
+| CE4/CE6 | With equal household counts and fulfilment supplied by the encoding, every year closes whoever takes part | `tradition_survives_turnover` |
+| CE2 | A later verdict computed from a record that identifies two worlds is the same in both (non-recovery, not impossibility of a new realization) | `lost_tradition_stays_lost` |
 | CE5 | Belief is not delivery: wishes with no gift never close | `no_gift_no_closure` |
 
 Two things this does **not** prove, both stated in the write-up. CC4 is order-blind
@@ -99,8 +99,10 @@ structure Tradition where
   who : ℕ → Deliverer
   households : ℕ → ℕ
 
-/-- **CE4 / CE6.** Every year of the tradition closes, and its closure record depends only on how
-many households take part, not on who they are. So the tradition persists through any substitution
+/-- **CE4 / CE6.** For two traditions with equal household counts, and with fulfilment supplied by the
+encoding (each household's wish answered by a gift), every year closes, and its closure record depends
+only on how many households take part, not on who they are. At zero households the record is
+balanced but nothing manifests (`manifests_iff`). So the tradition persists through any substitution
 of participants, including the turnover of every original participant. -/
 theorem tradition_survives_turnover (T T' : Tradition) (hsame : ∀ y, T.households y = T'.households y)
     (y : ℕ) :
@@ -124,12 +126,12 @@ theorem count_offer_christmases (n : ℕ) : (christmases n).count (Act.offer 0) 
 theorem manifests_iff (n : ℕ) : Manifests n ↔ 0 < n := by
   unfold Manifests; rw [count_offer_christmases]
 
-/-- **CE2, the exception.** Suppose a later year's households are computed from an earlier year's
-record (the culture remembers through its records). If at some year the record identifies the
-world where the tradition lives with a world where it never existed, every later record computed
-from it does too, so the tradition manifests later in the first world only if it does in the
-second. A tradition lost from every record is not revived by records computed from it; reviving it
-needs a record reached another way (`recovers_iff_independent`). -/
+/-- **CE2, non-recovery.** Suppose a later year's households are computed from an earlier year's
+record. If that record identifies two worlds, the later manifestation verdicts are equal in both:
+the lost distinction is not recovered by records computed from it (recovering the route needs a record
+reached another way, `recovers_iff_independent`). This is *not* impossibility of manifestation: with
+`record := fun _ => ()` and `next := fun _ => 1`, both worlds manifest later, so a new realization can
+arise without recovering the old route. -/
 theorem lost_tradition_stays_lost {ρ : Type*} (record : ℕ → ρ) (next : ρ → ℕ) {n m : ℕ}
     (hlost : record n = record m) :
     Manifests (next (record n)) ↔ Manifests (next (record m)) := by
