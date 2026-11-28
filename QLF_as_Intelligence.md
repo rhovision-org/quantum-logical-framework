@@ -325,6 +325,21 @@ intelligence by the magic of the quantum, indistinguishable from God"*). Three l
    reason the question cannot be settled by counting closures. [`Creation.md`](Creation.md) §7 keeps
    the same line: the operation-identity is grounded, reading it as the creator is a stance.
 
+**The chain** (Jim, 2026-11-28: *"all possibilities a priori, active inference, coincidence ->
+collective intelligence"*), link by link with its status:
+
+| Link | What it says | Status and anchor |
+|---|---|---|
+| All possibilities a priori | Every admissible synthesis exists as a way; nothing but A01 filters | Absence of a second filter (A02, [`Principles.md`](Principles.md)) |
+| Active inference | Closure is the resolution of free action; each half-spin closure resolves `log 2` | Proved (`zfa_closure_minimizes_free_energy`); Nash = closure for potential games (`nash_iff_closure`); beyond potential games open (C18) |
+| Co-incidence | A closure completed jointly by contributions from distinct origins: what none closes alone, together they do | Proved for parity (`parity_resolves_iff`) and shared events (`shared_iff_overlap`); typed provenance in [`Coincidence_QLF.md`](Coincidence_QLF.md) |
+| Collective intelligence | Every closure joins a contribution with its complement, and with C16 every act of intelligence does | Proved (`closure_is_cooperative`); C16 a conjecture |
+
+One gap is named rather than closed: `closure_is_cooperative` shows every closure has two
+*complementary* sides, not that the sides come from distinct *origins*. That every event is a
+co-incidence in the provenance sense is not claimed ([`Coincidence_QLF.md`](Coincidence_QLF.md), issue
+#283).
+
 ### Where the LLM case is strongest (honest acknowledgment)
 
 This argument is structural, about *the operation of intelligence*. It is not a claim that LLMs are useless or that QLF replaces them. LLMs win at:
