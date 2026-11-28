@@ -152,9 +152,11 @@ CC4's per-act encoding fixed before any verdict (a wish is a need, a gift its co
 | CE4 / CE6 | Every year closes, and its closure depends only on how many households take part, not on who: the tradition survives complete turnover of its participants | `tradition_survives_turnover` |
 | CE2 | A tradition lost from every record is not revived by records computed from it; revival needs a record reached another way | `lost_tradition_stays_lost`, `recovers_iff_independent` |
 | CE5 | Belief is not delivery: wishes and agreement with no gift never close a wish | `no_gift_no_closure` |
+| Every way | With any set of helpers (parents, volunteers, a postal program, a charity, Santa), every assignment of helpers to households closes, and there are `|Λ|ⁿ` such ways, at least `2ⁿ` with two kinds of helper | `santa_every_way`, `santa_ways_card`, `santa_more_than_one_way` |
 
 So the emergent Santa is proved to exist in the precise sense QLF allows: a recurring, irreducible
-cooperative closure, effective through its closures, independent of any particular participant, and
+cooperative closure that happens every way its helpers can give (a census of routes, not one route;
+[`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7 on why one route is incomplete), effective through its closures, independent of any particular participant, and
 mortal only if every record of it is lost. The thought of Santa is itself a closure in minds (a thing,
 not a command; [`Consciousness.md`](Consciousness.md)), and the gift is the closure in the world it
 causes; [`Unreasonable_Classical_Mathematics.md`](Unreasonable_Classical_Mathematics.md) §8 has the

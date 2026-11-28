@@ -1544,6 +1544,21 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CulturalExistence.santa_every_way": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.santa_more_than_one_way": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.santa_ways_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CulturalExistence.solo_cannot_close": [
     "Quot.sound",
     "propext"

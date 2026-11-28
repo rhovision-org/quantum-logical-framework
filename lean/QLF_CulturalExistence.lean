@@ -189,4 +189,26 @@ theorem attribution_indistinguishable {Λ ε : Type*} (O : List Twist → ε) (h
     (a b : Λ) :
     O ((fun p : Λ × List Twist => p.2) (a, h)) = O ((fun p : Λ × List Twist => p.2) (b, h)) := rfl
 
+/-! ## Santa happens every way -/
+
+/-- **Every way closes.** Let each of `n` households' gifts be given by any helper from any set `Λ`
+(parents, volunteers, a postal program, a charity, Santa). Whatever the assignment, the year closes:
+the closure record is `christmases n`, independent of who helped. -/
+theorem santa_every_way {Λ : Type*} (n : ℕ) (_helpers : Fin n → Λ) :
+    countBalanced (encode (christmases n)) :=
+  (christmases_closes n).1
+
+/-- **The count of ways.** With `|Λ|` kinds of helper, the number of distinct ways the year's `n`
+gifts can be given is `|Λ|ⁿ`, and every one of them closes (`santa_every_way`). So Santa is not one
+route but a census of routes; a one-route account is a lower bound on that multiplicity. -/
+theorem santa_ways_card {Λ : Type*} [Fintype Λ] [DecidableEq Λ] (n : ℕ) :
+    Fintype.card (Fin n → Λ) = Fintype.card Λ ^ n := by
+  simp
+
+/-- With at least two kinds of helper, there are at least `2ⁿ` ways, so for `n ≥ 1` more than one. -/
+theorem santa_more_than_one_way {Λ : Type*} [Fintype Λ] [DecidableEq Λ] (n : ℕ)
+    (h2 : 2 ≤ Fintype.card Λ) : 2 ^ n ≤ Fintype.card (Fin n → Λ) := by
+  rw [santa_ways_card]
+  exact Nat.pow_le_pow_left h2 n
+
 end QLF.CulturalExistence

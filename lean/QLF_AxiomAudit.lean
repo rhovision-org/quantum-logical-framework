@@ -1466,3 +1466,6 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.solo_cannot_close
 #print axioms QLF.CulturalExistence.closure_is_cooperative
 #print axioms QLF.CulturalExistence.attribution_indistinguishable
+#print axioms QLF.CulturalExistence.santa_every_way
+#print axioms QLF.CulturalExistence.santa_ways_card
+#print axioms QLF.CulturalExistence.santa_more_than_one_way
