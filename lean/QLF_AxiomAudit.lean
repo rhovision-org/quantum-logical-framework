@@ -202,6 +202,7 @@ import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
 import QLF_SantaClosure
+import QLF_CulturalExistence
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1453,3 +1454,11 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SantaClosure.no_closure_observable_decides
 #print axioms QLF.SantaClosure.reports_add_nothing
 #print axioms QLF.SantaClosure.independent_record_decides
+#print axioms QLF.CulturalExistence.effect_through_closure
+#print axioms QLF.CulturalExistence.thought_exists_content_open
+#print axioms QLF.CulturalExistence.christmas_irreducible
+#print axioms QLF.CulturalExistence.answering_closes
+#print axioms QLF.CulturalExistence.tradition_survives_turnover
+#print axioms QLF.CulturalExistence.lost_tradition_stays_lost
+#print axioms QLF.CulturalExistence.no_gift_no_closure
+#print axioms QLF.CulturalExistence.manifests_iff

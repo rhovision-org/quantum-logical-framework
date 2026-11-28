@@ -1516,6 +1516,35 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CulturalExistence.answering_closes": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.christmas_irreducible": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.effect_through_closure": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.lost_tradition_stays_lost": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.manifests_iff": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.no_gift_no_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.thought_exists_content_open": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.tradition_survives_turnover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.DiracWalk.beta_handed_beta": [
     "Classical.choice",
     "Quot.sound",

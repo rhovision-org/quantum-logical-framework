@@ -132,6 +132,40 @@ find a separating closure is not a closure against. The content is that ZFA clos
 the act history, and the deliverer is not a twist. That is a statement about evidence, which is why no
 count of closures confirms or refutes who delivered.
 
+### 3b. Santa as an emergent being: what has effect is a closure
+
+Jim, 2026-11-28: *"what has effect is a closure"*, and *"thoughts are things."* Santa Claus is the
+worked example of an **emergent being**: an entity no individual embodies, which exists because many
+participants complete one closure together, and whose thought causes the acts attributed to it. The
+gates below are proved in [`QLF_CulturalExistence`](lean/QLF_CulturalExistence.lean) from ZFA, with
+CC4's per-act encoding fixed before any verdict (a wish is a need, a gift its conjugate offer).
+
+| Gate | Proved statement | Theorem |
+|---|---|---|
+| Effect | Any effect computed from the closure record is the same on histories that close alike: what has effect, has it through a closure | `effect_through_closure` |
+| CE0 | The thought "Santa brings the gifts" closes in the world where Santa delivers and in the world where the parents do; a thought's closure does not settle its content | `thought_exists_content_open` |
+| CE1 | Irreducible: a wish alone does not close, a gift alone does not close, the two together do | `christmas_irreducible` |
+| CE3 | When gifts are computed from the letters (each wish read and answered with its kind), the year closes, whatever the letters say | `answering_closes` |
+| CE4 / CE6 | Every year closes, and its closure depends only on how many households take part, not on who: the tradition survives complete turnover of its participants | `tradition_survives_turnover` |
+| CE2 | A tradition lost from every record is not revived by records computed from it; revival needs a record reached another way | `lost_tradition_stays_lost`, `recovers_iff_independent` |
+| CE5 | Belief is not delivery: wishes and agreement with no gift never close a wish | `no_gift_no_closure` |
+
+So the emergent Santa is proved to exist in the precise sense QLF allows: a recurring, irreducible
+cooperative closure, effective through its closures, independent of any particular participant, and
+mortal only if every record of it is lost. The thought of Santa is itself a closure in minds (a thing,
+not a command; [`Consciousness.md`](Consciousness.md)), and the gift is the closure in the world it
+causes; [`Unreasonable_Classical_Mathematics.md`](Unreasonable_Classical_Mathematics.md) §8 has the
+social-reality reading and Searle's (1995) institutional facts as the classical precedent.
+
+**Not proved.** (1) Order: CC4 is order-blind (`order_blind`), so a gift before the wish closes too,
+and order-sensitive constructive fulfilment is open. (2) CE7, that a real program instantiates the
+encoding, is an empirical bridge. The obvious witness is the US Postal Service's letters-to-Santa
+program, in which the public answers letters addressed to Santa; USPS dates it to 1912
+([USPS history](https://about.usps.com/who/profile/history/santa-letters.htm);
+[Postal Bulletin, 2012](https://about.usps.com/postal-bulletin/2012/pb22349/html/cover_013.htm)). That
+its letters and gifts are a faithful CC4 instance is a matter of record, not of proof. (3) The
+one-man deliverer stays undetermined (§3a).
+
 ---
 
 ## 4. CC2/CC6 — irreducible synthesis (proved)
