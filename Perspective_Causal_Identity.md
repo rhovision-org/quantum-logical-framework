@@ -68,3 +68,5 @@ than invalidating it. Physical Markov-blanket access and the correspondence
 between terminal word IDs and physical faces remain B-OPEN. The next gate
 is a specified event quotient (or retained identity) and a causal access
 map whose compatibility with prefix order can be falsified.
+
+Follow-up: the [event quotient accessibility audit](Perspective_Event_Quotient.md) tests which terminal-word identifications preserve bounded prefix/mask reachability.
