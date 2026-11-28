@@ -3779,6 +3779,126 @@
     "propext"
   ],
   "QLF.StrangeLoop.return_forward": [],
+  "QLF.SubstrateMeasure.act_replicate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.alphabet_chsh_int": [
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.alphabet_chsh_le_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.census_eq_dot": [
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.census_sq_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.census_trace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_abs_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_bridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_is_expectation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_of_act": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_rec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.corr_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.marginal_setting_independent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.mu_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.mu_scale": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.mu_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.no_signalling_substrate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.p6_repaired": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.pairSign_trace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.probT_bridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.probT_eq_mu": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.selfCensus_eq_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.settingMatrix_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.two_way_chsh": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SubstrateMeasure.two_way_exceeds_classical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.TensorConservativeReturn.F_injective": [
     "Classical.choice",
     "Quot.sound",

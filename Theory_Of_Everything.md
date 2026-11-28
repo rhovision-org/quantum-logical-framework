@@ -14,7 +14,7 @@ with its anchors and status) are registered in [Principles.md](Principles.md).
 lattice-Einstein representational result ([Einstein_Equations.md](Einstein_Equations.md) §6d–§6e);
 PR #226 adds [Manifestation.md](Manifestation.md) (orientation, isolation-is-closure,
 unbounded closures, `distance_eq_delay`, and the proton as the simplest isolated
-imbalance). Both are formal `F` results in the reviewed **375-anchor** baseline.
+imbalance). Both are formal `F` results in the reviewed exact-footprint baseline ([`lean/axiom_footprints.expected.json`](lean/axiom_footprints.expected.json)).
 Their physical readings remain `B-OPEN`; the map is still not evidence.
 
 **The thesis** (Jim Whitescarver, 2026-11-11):
@@ -123,6 +123,7 @@ promote any of them.
 | The relativity principle: what the census proves and what it does not yet | [Relativity_Principle.md](Relativity_Principle.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
 | A registered prediction (issue #11): the walk's light speed is exact on its axes and quadratically slower off them, `E_QG,2 = 3 E_P`; RC0, identical perspective records with different closure clocks | [Planck_Dispersion_Prediction.md](Planck_Dispersion_Prediction.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
 | Locality: local statistics depend only on local information; closures are timelike; Bell's outcome independence fails, no-signalling holds | [Locality.md](Locality.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
+| Substrate measure (issue #318): a census measure on free pairs that does not signal, reaches `2√2` and equals the operator layer's probabilities; single-twist settings are classical; normalization and pair birth are inputs | [Substrate_Measure.md](Substrate_Measure.md) | [Methods and evidence](FlowChart.md#methods-and-evidence-paper-i-v03) |
 | Magnetism from orientation | [Magnetism_Spatial_Dynamics.md](Magnetism_Spatial_Dynamics.md), [Collective_Electrodynamics.md](Collective_Electrodynamics.md) (orientation proofs: [`QLF_MeadTransaction`](lean/QLF_MeadTransaction.lean), [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean)) | [3 Forces](FlowChart.md#3-forces) |
 | Gravity from balance; distance equals delay | [Gravity_From_Delay.md](Gravity_From_Delay.md), [Gravity.md](Gravity.md), [Quantum_Gravity.md](Quantum_Gravity.md) | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
 | Everything is relative: what a perspective sees is relative, what closes is shared; the preferred step frame is the open limit | [Everything_Is_Relative.md](Everything_Is_Relative.md), [UniversalRelativity.md](UniversalRelativity.md) | [5 Gravity](FlowChart.md#5-gravity-and-gr) |

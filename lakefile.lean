@@ -381,6 +381,7 @@ lean_lib QLF where
     `QLF_TimeDoubleSlit,
     `QLF_LocalityDefinitions,
     `QLF_PerspectiveLocality,
+    `QLF_SubstrateMeasure,
     `QLF_ControlledUnitary,
     `QLF_TwoLevelUnitary,
     `QLF_Barenco,

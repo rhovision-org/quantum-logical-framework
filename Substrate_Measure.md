@@ -83,3 +83,124 @@ The only operations that are not integer counting are the square root of the sel
 
 `M1` survives only if R1, R3 and R4 hold, and K3 is answered by the audit. R2 is predicted to be a
 partial firing of K2 (single-twist settings), which would be reported as a no-go, not hidden.
+
+## 1. Results
+
+All five predictions held. Every result below is a theorem in
+[`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean), with no axioms; the footprints are in
+[`QLF_AxiomAudit`](lean/QLF_AxiomAudit.lean) and
+[`axiom_footprints.expected.json`](lean/axiom_footprints.expected.json).
+
+| Prediction | Verdict | Theorem |
+|---|---|---|
+| R1 no-signalling on `F` | **Pass** (structural) | `no_signalling_substrate`, `marginal_setting_independent`, `p6_repaired` |
+| R2 single-twist settings classical | **Pass, a no-go** | `alphabet_chsh_int`, `alphabet_chsh_le_two` |
+| R3 two-way settings reach `2√2` | **Pass** | `two_way_chsh`, `two_way_exceeds_classical` |
+| R4 bridge to `probT` | **Pass** | `census_eq_dot`, `pairSign_trace`, `census_trace`, `corr_bridge`, `probT_bridge`, `probT_eq_mu` |
+| R5 proportional deepening | **Pass** | `corr_of_act`, `act_replicate`, `corr_scale`, `mu_scale` |
+
+The weights are genuine probabilities: `mu_nonneg` (by Cauchy–Schwarz on the census,
+`census_sq_le`) and `mu_sum`.
+
+### 1.1 What the census is
+
+`census_eq_dot`: the joint census of two records is the Euclidean inner product of their signed
+action vectors on `ℤ⁴`, the same vector whose vanishing is count balance. So the self-census of a
+setting is the squared length of its net action, and it is zero exactly when the setting's ways
+are already count-balanced among themselves (`selfCensus_eq_zero_iff`). Such a setting is no
+setting: it closes on its own and carries no direction.
+
+### 1.2 Why the P6 counterexample does not apply
+
+`census_postselection_signals` counts only the joint closures, unsigned, and conditions on them.
+That is post-selection on a joint fact, and it shifts Alice's marginal. `M1` counts every pair of
+ways, closing or not, with its signed closure value, on top of a uniform baseline. On the P6
+configuration itself (`p6_repaired`) the four weights are `(0, 1/2, 1/2, 0)` under Bob's `z` and
+`1/4` each under his `x`, and Alice's marginal is `1/2` under both.
+
+The no-signalling theorem is structural. Any table of the form `(1 + αβE)/4` has uniform marginals
+whatever `E` is, so kill condition K1 could not fire on `M1` once the moment form was chosen. The
+content of R1 is the absence of the P6 mechanism, not the identity.
+
+### 1.3 The alphabet alone is classical
+
+With every setting a single twist, the correlations take values in `{−1, 0, 1}`, and all `8⁴`
+CHSH configurations satisfy `|CHSH| ≤ 2` (`alphabet_chsh_le_two`, decided case by case). This is a
+partial firing of K2, and it is the measure-level form of a known fact: Pauli measurements on a
+stabilizer state are classically simulable (Gottesman 1998). Tsirelson's bound needs a setting
+whose ways span two axes. `two_way_chsh` gives `CHSH = −2√2` with Bob's settings `{/, >}` and
+`{/, <}`; the only irrational number is `√2`, the square root of their self-census `2`.
+
+### 1.4 The bridge
+
+The atom is `pairSign_trace`: twice the signed joint-closure value of two ways is the trace of
+their two-twist fold. `census_trace` extends it bilinearly to setting matrices (sums of the ways'
+Pauli matrices). For spatial settings, `corr_bridge` shows `corr` is the singlet's normalized
+operator correlation `singletCorr` of the normalized setting matrices, and `probT_bridge` shows the
+operator layer's singlet probability is `2 · mu`, the `2` being the singlet's squared norm
+(`singlet_norm`). `settingDichotomic` shows the bridge is not vacuous: every spatial setting with
+nonzero self-census is a dichotomic observable (`settingMatrix_sq`, `settingMatrix_herm`), so
+`probT_eq_mu` holds unconditionally on those settings.
+
+### 1.5 Kill condition K3: is it the Born weight in disguise?
+
+The definition passes the audit: §1 of the module mentions only twist lists, integer sums, one
+square root and one rational constant. No matrix, trace, state vector or projector appears, and
+the bridge is a separate theorem that needs the trace computation of `pairSign_trace` and the
+Cauchy–Schwarz bound.
+
+The audit does not make the measure assumption-free. Three inputs carry the quantum structure, and
+they are named here rather than hidden:
+
+1. **The square-root normalization.** `corr` divides the joint census by `√(N(A) N(B))`. This is
+   the only step that is not counting. It is what turns a two-way setting into the `45°`
+   observable; a different normalization would not give `2√2`.
+2. **The moment form.** `μ = (1 + αβ E)/4` is the unique distribution on `{±1}²` with uniform
+   marginals and correlation `E`; choosing uniform marginals is the input.
+3. **Pair relativity.** Bob's record enters through its conjugate, because a shared pair's halves
+   are a word and its conjugate (`pair_shared_closure`), and the state every shared pair fixes is
+   the singlet (`closed_iff_singlet`; `splitPair_singlet_sign` in
+   [`QLF_SharedPairSign`](lean/QLF_SharedPairSign.lean)). That pairs are born this way is the
+   shared-pair birth posit (PR #219), now used rather than derived.
+
+Measurement independence is a fourth input, as in the operator layer: settings are free variables.
+
+### 1.6 Depth aggregation
+
+`corr` depends on a setting only through its action vector (`corr_of_act`), and multiplying every
+multiplicity by `k > 0` changes nothing (`corr_scale`, `mu_scale`). So an aggregation over depths
+is cutoff independent exactly when the per-depth action vectors stay parallel. This is a theorem
+about aggregation, not a choice of depth weights: why the substrate gives a setting's ways the
+multiplicities it does, and whether the first-closure census keeps them parallel, is not derived.
+The cutoff drift seen in the contextual census ([`Open_Problems.md`](Open_Problems.md),
+contextual-census section) is, in this language, a failure of parallelism.
+
+## 2. Status and what is open
+
+`μ_QLF` remains **B-OPEN**. `M1` meets the issue's four targets on **free pairs with spatial
+settings**: no-signalling (target 1), the singlet correlations and `2√2` (target 2), marginals
+computable from one body's record (target 3, trivially: they are `1/2`), and a theorem equating it
+with `probT` (target 4). The joint correlation is still not available to either body alone
+(`zfa_not_from_one_body`); it needs both records.
+
+Open:
+
+* **Derive the inputs.** The square-root normalization, the uniform moment form and the pair
+  birth. A derivation of the normalization from closure counting would be the strongest next
+  result; the MRE quantum (`binary_kl_delta_uniform` in
+  [`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)) maximizes per-event information at the uniform
+  marginal, which is a candidate reason for input 2, not a proof of it.
+* **Multi-twist ways.** Ways here are single twists. A way that is a longer word folds to a phase
+  times an axis matrix, and its contribution needs the phase rule
+  ([`QLF_PhaseRule`](lean/QLF_PhaseRule.lean)).
+* **Interacting histories.** After birth the pair is free. With local evolution the operator layer
+  is covered by `perspective_locality`; the census side is not.
+* **Gauge ways, more than two bodies, the first-closure weights of §1.6.**
+
+## 3. Overclaims to avoid
+
+* "The closure census derives the Born rule." `M1` reproduces it on free pairs with three named
+  inputs, one of which (the square-root normalization) is the Born structure's own shape.
+* "No-signalling is derived from closure counting." It is structural in the moment form.
+* "The twist alphabet violates Bell's inequality." Single-twist settings are classical
+  (`alphabet_chsh_le_two`); the violation needs settings that superpose ways on two axes.

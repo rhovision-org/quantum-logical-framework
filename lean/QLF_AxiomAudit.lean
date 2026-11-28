@@ -148,6 +148,7 @@ import QLF_ConformalComparison
 import QLF_DiversityNovelOutcome
 import QLF_LocalityDefinitions
 import QLF_PerspectiveLocality
+import QLF_SubstrateMeasure
 import QLF_ControlledUnitary
 import QLF_TwoLevelUnitary
 import QLF_Barenco
@@ -1129,6 +1130,33 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.PerspectiveLocality.no_signalling_typed
 #print axioms QLF.PerspectiveLocality.chsh_factorizable_le
 #print axioms QLF.PerspectiveLocality.no_factorizable_model
+
+-- QLF_SubstrateMeasure: a closure-census measure with local quantum statistics (issue #318)
+#print axioms QLF.SubstrateMeasure.census_eq_dot
+#print axioms QLF.SubstrateMeasure.selfCensus_eq_zero_iff
+#print axioms QLF.SubstrateMeasure.census_sq_le
+#print axioms QLF.SubstrateMeasure.corr_rec
+#print axioms QLF.SubstrateMeasure.corr_abs_le
+#print axioms QLF.SubstrateMeasure.mu_nonneg
+#print axioms QLF.SubstrateMeasure.mu_sum
+#print axioms QLF.SubstrateMeasure.no_signalling_substrate
+#print axioms QLF.SubstrateMeasure.marginal_setting_independent
+#print axioms QLF.SubstrateMeasure.corr_is_expectation
+#print axioms QLF.SubstrateMeasure.p6_repaired
+#print axioms QLF.SubstrateMeasure.alphabet_chsh_int
+#print axioms QLF.SubstrateMeasure.alphabet_chsh_le_two
+#print axioms QLF.SubstrateMeasure.two_way_chsh
+#print axioms QLF.SubstrateMeasure.two_way_exceeds_classical
+#print axioms QLF.SubstrateMeasure.corr_of_act
+#print axioms QLF.SubstrateMeasure.act_replicate
+#print axioms QLF.SubstrateMeasure.corr_scale
+#print axioms QLF.SubstrateMeasure.mu_scale
+#print axioms QLF.SubstrateMeasure.pairSign_trace
+#print axioms QLF.SubstrateMeasure.census_trace
+#print axioms QLF.SubstrateMeasure.corr_bridge
+#print axioms QLF.SubstrateMeasure.probT_bridge
+#print axioms QLF.SubstrateMeasure.settingMatrix_sq
+#print axioms QLF.SubstrateMeasure.probT_eq_mu
 
 -- QLF_TimeReversalPerspective: the time-reversed universe exists by perspective
 #print axioms QLF.TimeReversalPerspective.timeReverse_interval
