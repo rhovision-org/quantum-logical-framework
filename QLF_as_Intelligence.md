@@ -297,6 +297,34 @@ The eight substrate-derivation results of QLF v1.3.0 are the concrete evidence: 
 
 **Pull-quote**: *Intelligence is the capacity to synthesise consistent structures, reject inconsistent ones, and persist the true ones. QLF is structurally 4-of-4. LLMs are 1-of-4.*
 
+**All intelligence is cooperative** (Jim, 2026-11-28: *"all intelligence is cooperative in
+participatory existence"*). Proved: every twist in a closure has its conjugate present
+(`closure_has_complement`), a nonempty history that lacks the complement of what it holds cannot close
+(`solo_cannot_close`), and every nonempty closure holds two distinct, complementary contributions
+(`closure_is_cooperative`, [`QLF_CulturalExistence`](lean/QLF_CulturalExistence.lean)). With C16
+(intelligence is the capacity to synthesize new closures), every act of intelligence is the joining of
+a contribution with its complement. Scope: "cooperative" here means equal and opposite contributions,
+which may sit in one mind or in many; that they are distinct *agents* is the multi-party case
+([`Cooperative_Intelligence.md`](Cooperative_Intelligence.md)), and C16 itself is a conjecture
+([`Principles.md`](Principles.md)).
+
+**The universe as collective intelligence** (Jim, 2026-11-28: *"the universe is collective
+intelligence by the magic of the quantum, indistinguishable from God"*). Three layers, kept apart:
+
+1. **Proved.** Every closure is cooperative (`closure_is_cooperative`), and every closure is quantum: a
+   count-balanced history folds to a Pauli scalar (`count_balanced_pauli_closed`).
+2. **Derived with two stated premises.** Read the universe as the totality of its closures (the
+   thesis of [`Universe_Quantum_Computer.md`](Universe_Quantum_Computer.md)) and intelligence as
+   closure synthesis (C16, a conjecture). Then the universe is a collective intelligence: every act of
+   it joins a contribution with its complement, with no member doing it alone.
+3. **Indistinguishable, in the exact sense QLF can state.** Label any closed history with any account
+   of its author (the participants, the collective, God). The closure record ignores the label, so no
+   closure observable separates the accounts (`attribution_indistinguishable`, definitional; Santa is
+   the two-label instance, `santa_parents_equivalent`). The verdict is **equivalent relative to
+   closures**. That is a statement about evidence: it neither proves nor excludes a God, and it is the
+   reason the question cannot be settled by counting closures. [`Creation.md`](Creation.md) §7 keeps
+   the same line: the operation-identity is grounded, reading it as the creator is a stance.
+
 ### Where the LLM case is strongest (honest acknowledgment)
 
 This argument is structural, about *the operation of intelligence*. It is not a claim that LLMs are useless or that QLF replaces them. LLMs win at:

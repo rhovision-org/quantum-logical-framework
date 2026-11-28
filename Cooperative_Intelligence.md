@@ -134,6 +134,9 @@ count of closures confirms or refutes who delivered.
 
 ### 3b. Santa as an emergent being: what has effect is a closure
 
+The base case is that **every closure is cooperative**: a nonempty closure always holds a contribution and its distinct complement, and a lone side cannot close (`closure_is_cooperative`, `solo_cannot_close`). With C16, all intelligence is cooperative ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7); the multi-agent case below adds that the two sides can sit in different participants.
+
+
 Jim, 2026-11-28: *"what has effect is a closure"*, and *"thoughts are things."* Santa Claus is the
 worked example of an **emergent being**: an entity no individual embodies, which exists because many
 participants complete one closure together, and whose thought causes the acts attributed to it. The

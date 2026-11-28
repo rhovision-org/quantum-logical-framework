@@ -1462,3 +1462,7 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.lost_tradition_stays_lost
 #print axioms QLF.CulturalExistence.no_gift_no_closure
 #print axioms QLF.CulturalExistence.manifests_iff
+#print axioms QLF.CulturalExistence.closure_has_complement
+#print axioms QLF.CulturalExistence.solo_cannot_close
+#print axioms QLF.CulturalExistence.closure_is_cooperative
+#print axioms QLF.CulturalExistence.attribution_indistinguishable

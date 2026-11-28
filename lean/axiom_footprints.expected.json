@@ -1519,7 +1519,16 @@
   "QLF.CulturalExistence.answering_closes": [
     "propext"
   ],
+  "QLF.CulturalExistence.attribution_indistinguishable": [],
   "QLF.CulturalExistence.christmas_irreducible": [
+    "propext"
+  ],
+  "QLF.CulturalExistence.closure_has_complement": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.closure_is_cooperative": [
+    "Quot.sound",
     "propext"
   ],
   "QLF.CulturalExistence.effect_through_closure": [
@@ -1532,6 +1541,10 @@
     "propext"
   ],
   "QLF.CulturalExistence.no_gift_no_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CulturalExistence.solo_cannot_close": [
     "Quot.sound",
     "propext"
   ],

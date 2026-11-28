@@ -177,7 +177,11 @@ is the grounded, partly Lean-anchored claim (`zfa_closure_minimizes_free_energy`
 Reading that operation as "the creator" and "intelligence itself" is the ontological identification — a
 stance in the panpsychist / process lineage, **not** a proof of a personal or theistic God, and the hard
 problem of qualia stays bracketed ([`Consciousness.md`](Consciousness.md) §6). What is shown is that the
-creative and the inferential principle are numerically one process.*
+creative and the inferential principle are numerically one process. Two results added since sharpen
+this: every closure is cooperative (`closure_is_cooperative`), so the creative operation is collective,
+and no closure observable separates one attribution of a closed history from another
+(`attribution_indistinguishable`), so "the universe" and "God" are equivalent relative to closures,
+which is an evidential statement, not a theological proof ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7).*
 
 ## 8. The magic of creation
 

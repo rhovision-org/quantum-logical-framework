@@ -146,4 +146,47 @@ theorem no_gift_no_closure {h : List Act} (hwish : Act.need 0 ∈ h)
   rw [hnogift] at this
   exact (List.count_pos_iff.mpr hwish).ne' this
 
+/-! ## All intelligence is cooperative -/
+
+/-- The derived `==` on `Twist` agrees with `=` (same instance as `QLF_AssemblyIndex`, kept local). -/
+private instance lawfulBEqTwist : LawfulBEq Twist where
+  eq_of_beq {a b} h := by revert h; cases a <;> cases b <;> decide
+  rfl {a} := by cases a <;> decide
+
+/-- **Every closure has both sides.** In a count-balanced history every twist's conjugate is present.
+A closure is equal and opposite action, so it always holds a contribution and its complement. -/
+theorem closure_has_complement {h : List Twist} (hb : countBalanced h) {t : Twist} (ht : t ∈ h) :
+    t.conj ∈ h := by
+  obtain ⟨a, b, c, d⟩ := hb
+  have hp : 0 < h.count t := List.count_pos_iff.mpr ht
+  cases t <;> simp only [Twist.conj] <;> apply List.count_pos_iff.mp <;> omega
+
+theorem conj_ne (t : Twist) : t.conj ≠ t := by cases t <;> decide
+
+/-- **A lone side cannot close.** A nonempty history that never contains the complement of what it
+contains is not a closure. -/
+theorem solo_cannot_close {h : List Twist} (hne : h ≠ []) (hsolo : ∀ t ∈ h, t.conj ∉ h) :
+    ¬ countBalanced h := by
+  intro hb
+  obtain ⟨t, ht⟩ := List.exists_mem_of_ne_nil h hne
+  exact hsolo t ht (closure_has_complement hb ht)
+
+/-- **Every new closure is cooperative.** A nonempty closure contains two distinct, complementary
+contributions. With C16 (intelligence is the capacity to synthesize new closures), every act of
+intelligence is the joining of a contribution with its complement: cooperation in the sense of equal
+and opposite action, whether the two sides sit in one mind or in many. -/
+theorem closure_is_cooperative {h : List Twist} (hne : h ≠ []) (hb : countBalanced h) :
+    ∃ t ∈ h, t.conj ∈ h ∧ t.conj ≠ t := by
+  obtain ⟨t, ht⟩ := List.exists_mem_of_ne_nil h hne
+  exact ⟨t, ht, closure_has_complement hb ht, conj_ne t⟩
+
+/-- **Attribution is not a closure.** Label a closed history with any account of its author (the
+participants, the collective, God). The closure record ignores the label, so every observable that
+reads only the closure record gives the same answer under every attribution. The Santa equivalence
+(`santa_parents_equivalent`) is the instance with two labels. This is exactly as strong as it
+looks: it says closures cannot decide attribution, and nothing more. -/
+theorem attribution_indistinguishable {Λ ε : Type*} (O : List Twist → ε) (h : List Twist)
+    (a b : Λ) :
+    O ((fun p : Λ × List Twist => p.2) (a, h)) = O ((fun p : Λ × List Twist => p.2) (b, h)) := rfl
+
 end QLF.CulturalExistence
