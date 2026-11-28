@@ -183,10 +183,15 @@ happens"*). Three proved results carry most of it:
   contributes only if its record does not factor through theirs (`recovers_iff_independent`).
 
 So "nothing happens" is proved in the sense **nothing becomes a shared fact between two perspectives
-without a third that differs from both**. The stronger reading, that no closure happens at all without
-a third perspective, is not claimed: a closure within one body still closes for that body
-(`relay_closes_at_B`). Which reading the physics needs is a question for the shared-reality program
-([`Holography_Audit.md`](Holography_Audit.md) §5).
+without a third that differs from both**. **Internal closure is ambiguous; only external closure is manifest** (Jim, 2026-11-28: *"internal
+closure is ambiguous, only external closure is manifest externally in some perspective"*). A closure
+within one body still closes for that body (`relay_closes_at_B`), but it is not a fact for anyone
+outside: whether `A` closes cannot be reconstructed from the `BC` perspective (`zfa_A_not_from_BC`),
+and three-body closure is a fact for neither pair perspective (`global_zfa_not_from_pair`). What is
+manifest to a perspective is what it shares through an overlap (`shared_iff_overlap`). So an internal
+closure is undetermined from outside, and becomes manifest only as an external closure in some
+perspective. Which perspectives a physical closure reaches is the shared-reality program's open
+question ([`Holography_Audit.md`](Holography_Audit.md) §5).
 
 
 ---
