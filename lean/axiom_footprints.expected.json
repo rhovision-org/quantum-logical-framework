@@ -3357,6 +3357,7 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RecordForgetting.bisimilar_collaborator_recovers": [],
   "QLF.RecordForgetting.forgets_iff_not_injective": [
     "Classical.choice",
     "Quot.sound",
@@ -3368,6 +3369,7 @@
     "propext"
   ],
   "QLF.RecordForgetting.forgotten_stays_forgotten": [],
+  "QLF.RecordForgetting.identical_collaborator_useless": [],
   "QLF.RecordForgetting.independent_record_recovers": [
     "Classical.choice",
     "Quot.sound",

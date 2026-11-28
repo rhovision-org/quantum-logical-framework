@@ -103,6 +103,15 @@ Memetic repetition counts copies of one way. The provenance measure above is the
 apart. (Per [MostWays_First.md](MostWays_First.md), multiplicity does not decide priority either; the
 first closure does.)
 
+**Identical collaborators are useless; bisimilar ones work** (Jim, 2026-11-28). The record-level form
+is proved in [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean): a collaborator's record recovers
+some distinction ours forgot iff it is not a function of ours (`recovers_iff_independent`). An identical
+collaborator recovers nothing (`identical_collaborator_useless`, `redundant_record_adds_nothing`). A
+collaborator can agree with us on every declared observable and still recover what we forgot, because
+it reaches the same behaviour another way (`bisimilar_collaborator_recovers`, a two-bit witness).
+Behavioural equivalence is not redundancy. Scope: this counts recovered distinctions; it does not say
+the recovered distinction is the one a task needs, which is CC2's resolving-set question.
+
 ---
 
 ## 4. CC2/CC6 — irreducible synthesis (proved)

@@ -340,6 +340,11 @@ belief, however often, recovers nothing; every record grounded in another way re
 distinction. "Reward" here means recovered distinctions, which is what the theorem counts; a
 quantitative gain in `L_B` for each independent record is the next target (issue #349, row 12).
 
+That is why identical collaborators are useless and bisimilar ones work (Jim, 2026-11-28): a
+collaborator that agrees with us on every declared observable but reaches it another way can recover
+what we forgot (`bisimilar_collaborator_recovers`), while an identical one cannot
+(`identical_collaborator_useless`); see [`Cooperative_Intelligence.md`](Cooperative_Intelligence.md) §3.
+
 **Why conservation is what we see** (a reading; Jim, 2026-11-28: *"conservation is not a surprise.
 we might expect loss, but anything lost is gone a long time ago."*). Loss is one-way: a later record
 computed from an earlier one cannot recover what the earlier lost (`forgotten_stays_forgotten`,

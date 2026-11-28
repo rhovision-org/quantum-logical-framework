@@ -22,6 +22,9 @@ the standard facts the synthesis rests on, so the documents can cite theorems in
 * `independent_record_recovers` / `recovers_iff_independent` — a second record recovers some
   forgotten distinction iff it is not a function of the first: redundancy has no reward, another
   way always does.
+* `identical_collaborator_useless` / `bisimilar_collaborator_recovers` — a collaborator with our
+  record recovers nothing; one that agrees on every declared observable but reaches it another way
+  can recover what we forgot.
 * `forgotten_stays_forgotten` / `later_forgets_of_earlier` — a later record computed from an earlier
   one cannot recover what the earlier lost, so loss is one-way and already past.
 * `redundant_record_adds_nothing` — a record that is a function of the first (a repetition of the
@@ -152,6 +155,24 @@ theorem recovers_iff_independent [Nonempty α] (R : α → β) (S : α → δ) :
   · rintro ⟨x, y, ⟨_, hR⟩, hS⟩ ⟨f, hf⟩
     exact hS (by rw [hf x, hf y, hR])
   · exact independent_record_recovers R S
+
+/-- **Identical collaborators are useless.** A collaborator whose record is the same as ours
+recovers nothing. -/
+theorem identical_collaborator_useless (R : α → β) (x y : α) :
+    ¬ (Forgets R x y ∧ R x ≠ R y) := by
+  rintro ⟨⟨_, h⟩, hne⟩
+  exact hne h
+
+/-- **Bisimilar collaborators work.** Two collaborators can agree on every declared observable
+(here: the first bit of a two-bit history, so they are indistinguishable by what is declared) and
+still have different records, one carrying the second bit. The second recovers a distinction the
+first forgot. Agreement in behaviour is not redundancy; a different way to the same behaviour is
+what recovers. -/
+theorem bisimilar_collaborator_recovers :
+    let R : Bool × Bool → Bool := Prod.fst
+    let S : Bool × Bool → Bool × Bool := id
+    (∀ h, (S h).1 = R h) ∧ ∃ x y, Forgets R x y ∧ S x ≠ S y := by
+  refine ⟨fun _ => rfl, (false, false), (false, true), ⟨by decide, rfl⟩, by decide⟩
 
 /-- **What is forgotten stays forgotten.** A later record computed from an earlier one
 (`R' = g ∘ R`, every step after the forgetting) identifies everything the earlier record identified.
