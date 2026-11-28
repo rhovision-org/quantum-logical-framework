@@ -169,6 +169,26 @@ program, in which the public answers letters addressed to Santa; USPS dates it t
 its letters and gifts are a faithful CC4 instance is a matter of record, not of proof. (3) The
 one-man deliverer stays undetermined (§3a).
 
+**The third, distorted perspective** (Jim, 2026-11-28: *"without a 3rd distorted perspective nothing
+happens"*). Three proved results carry most of it:
+
+- **Two perspectives with nothing between them share only constants.** In a three-body chain, any
+  observable reconstructible both from `A`'s record and from `C`'s record is constant
+  (`endpoints_share_only_constants`, [`QLF_SharedReality`](lean/QLF_SharedReality.lean)).
+- **A third perspective in between carries what they share.** What `AB` and `BC` both reconstruct is
+  exactly what `B` carries (`shared_iff_overlap`), and a relay at `B` carries `A`'s ledger and ordered
+  phase to `C` (`relay_ledger_transfer`, `relay_phase_transfer`).
+- **The third must be distorted, not a copy.** A perspective whose record is a function of either
+  side's adds nothing (`redundant_record_adds_nothing`, `identical_collaborator_useless`); it
+  contributes only if its record does not factor through theirs (`recovers_iff_independent`).
+
+So "nothing happens" is proved in the sense **nothing becomes a shared fact between two perspectives
+without a third that differs from both**. The stronger reading, that no closure happens at all without
+a third perspective, is not claimed: a closure within one body still closes for that body
+(`relay_closes_at_B`). Which reading the physics needs is a question for the shared-reality program
+([`Holography_Audit.md`](Holography_Audit.md) §5).
+
+
 ---
 
 ## 4. CC2/CC6 — irreducible synthesis (proved)
