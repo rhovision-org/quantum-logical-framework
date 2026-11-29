@@ -132,6 +132,8 @@ captured into the deep, doubly-magic ⁴He closure (muonic helium, [`Magic_numbe
 — a blanket-capture into a *deeper attractor*. The very depth that makes the muon a good catalyst is
 what lets ⁴He swallow it.
 
+**Why not an antimuon.** A `μ⁺` has the nuclei's sign of charge, so it is repelled by them and binds an electron instead (muonium, electron-sized). In the twist algebra every closure is neutral, so positive nuclei and a positive catalyst never close among themselves (`no_dd_antimuon_closure`, [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean); [`Chemical_Fusion.md`](Chemical_Fusion.md) §11).
+
 **Why the muon and not a tau — the generation depth/lifetime trade-off.**
 
 | lepton | mass | lifetime | molecule shrink | catalysis |

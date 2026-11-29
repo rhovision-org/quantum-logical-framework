@@ -319,3 +319,42 @@ closure can contain the antimuon and positively charged nuclei with nothing nega
 action vector, so every joint closure has total charge zero. Positive participants can never close
 among themselves. This would be a no-go for antimuon catalysis in this algebra, consistent with the
 known fact that `μ⁺` is repelled by nuclei and binds to electrons, forming muonium.
+
+## 11. Results of the §10 tests
+
+Computed with [`chemical_closure_census.py`](chemical_closure_census.py) and, where stated, proved
+in [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean) (no axioms).
+
+| Test | Result | Verdict |
+|---|---|---|
+| O1, first-closure order | All 24 proton orderings tie on peak excursion (4), and all 60 neutron orderings tie (5). Across the tied orderings the electron's weight still runs from `−6` to `30` (proton) and from `−20` to `86` (neutron) | **Fails** as registered: only the arbitrary tie-break would choose |
+| O2, colour-cycle order | Electron weights on the proton orbit `> ^ / +`, `^ / > +`, `/ > ^ +` are `14, 16, 16` (`colour_cycle_weights_differ`); on the neutron orbit, `26, 12, 14` | **Fails**: the coupling is not colour-blind |
+| O3, multiplicity weighting | Completion counts are the same for every ordering (`completions_order_blind`), so the rule is uniform weighting, and the uniform sum of the proton core cancels (`proton_core_order_channel_cancels`) | **Fails** as registered |
+| Antimuon | `3Q = 2·(spatial action) − 3·(gauge action)` (`charge3W_eq_act`), so every closure is neutral (`closure_neutral`), and positive participants never close among themselves (`positive_never_close`). Two deuterons and any positive catalyst admit no joint closure (`no_dd_antimuon_closure`), and a closure containing them must take the opposite charge from something else (`positive_catalyst_needs_negative`) | **No-go**, as registered |
+
+**What O2's failure says.** Electromagnetism is colour-blind, so a consistent pair of representations
+must give the electron the same weight on every colour assignment of a nucleon. These do not. The
+reason is visible in the words: the electron's cycle `^ < v >` uses only the `y` and `x` axes, so it
+is not invariant under the colour cycle, and its anticommutation pattern with a quark depends on which
+axis the quark sits on. So the failure lies in the *pair* of representations, possibly in the electron
+word rather than in the nucleon ordering. Averaging the electron over its colour-cycle images would
+make the weight colour-blind by construction. That is a repair chosen after seeing the failure, so it
+is recorded here and not adopted.
+
+**A second gap, found while setting up the antimuon test.** The §30 proton and the charged electron do
+not form a closure in any order (`hydrogen_words_not_closed`): their signed actions are
+`(1, 1, 1, 1)` and `(0, 0, 0, 1)`. So the hydrogen atom, and with it the muonic molecule that
+muon catalysis needs, is not yet representable with these words. Until it is, no catalysis rate,
+muon or antimuon, can be computed here.
+
+**The antimuon, in plain terms.** In this algebra a positive catalyst can never be the partner that
+closes positive nuclei; the closure has to draw its negative charge from somewhere else. That
+matches established physics. A `μ⁺` is repelled by nuclei and binds an electron instead, forming
+muonium, whose size is set by the electron (its reduced mass is close to the electron's). So it
+brings the nuclei no closer than ordinary hydrogen does. The no-go is about charge only. It does not
+explain why `μ⁻` catalysis works (the `ddμ` molecular ion is itself charged, so it is not a closure
+on its own either); that needs the binding scale, which the twist algebra does not carry.
+
+**Where this leaves CH3.** Three ordering rules fail, and the electron–nucleon pair fails the
+colour-blindness check. The next real step is a pair of representations that (a) closes as hydrogen
+and (b) gives a colour-blind electron coupling, derived rather than repaired.

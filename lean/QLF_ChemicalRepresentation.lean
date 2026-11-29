@@ -1,5 +1,6 @@
 import QLF_CrossCoupling
 import QLF_ElectronClosure
+import QLF_QuarkSignature
 
 /-!
 # QLF_ChemicalRepresentation — nucleons and electrons as strands (gate CH3, partial)
@@ -205,5 +206,96 @@ theorem proton_core_order_channel_cancels :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [fold, twistMatrixFold, Twist.toMatrix, σx, σy, σz]
+
+/-! ## Charge from signed action, and the antimuon -/
+
+open QLF.QuarkSignature in
+/-- **`3Q` is a linear function of the signed action vector.** In §30's charge
+    `Q = (2/3)N − n_g`, `3Q = 2·(spatial action) − 3·(gauge action)`. -/
+theorem charge3W_eq_act (ts : List Twist) :
+    QLF.QuarkSignature.charge3W ts = 2 * (act ts 0 + act ts 1 + act ts 2) - 3 * act ts 3 := by
+  induction ts with
+  | nil => simp [QLF.QuarkSignature.charge3W, act_nil]
+  | cons t rest ih =>
+    simp only [QLF.QuarkSignature.charge3W, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih, act_cons]
+    cases t <;> simp [QLF.QuarkSignature.charge3, axisVal] <;> ring
+
+/-- **Every closure is neutral** in §30's charge. -/
+theorem closure_neutral {ts : List Twist} (h : countBalanced ts) :
+    QLF.QuarkSignature.charge3W ts = 0 := by
+  rw [charge3W_eq_act, (countBalanced_iff_act_zero ts).mp h]
+  simp
+
+private lemma charge3W_append (u v : List Twist) :
+    QLF.QuarkSignature.charge3W (u ++ v) =
+      QLF.QuarkSignature.charge3W u + QLF.QuarkSignature.charge3W v := by
+  simp [QLF.QuarkSignature.charge3W]
+
+private lemma charge3W_perm {u v : List Twist} (h : u.Perm v) :
+    QLF.QuarkSignature.charge3W u = QLF.QuarkSignature.charge3W v := by
+  unfold QLF.QuarkSignature.charge3W
+  exact (h.map _).sum_eq
+
+/-- **Positive participants never close among themselves.** If the nuclei and the catalyst both
+    carry positive charge, no joint history of them (in any order) is a closure. This holds for
+    any word with positive charge, so it does not depend on how a generation is represented. -/
+theorem positive_never_close (nuclei catalyst h : List Twist)
+    (hn : 0 < QLF.QuarkSignature.charge3W nuclei) (hc : 0 < QLF.QuarkSignature.charge3W catalyst)
+    (hp : h.Perm (nuclei ++ catalyst)) : ¬ countBalanced h := by
+  intro hb
+  have := closure_neutral hb
+  rw [charge3W_perm hp, charge3W_append] at this
+  omega
+
+/-- **An antimuon closure needs negative charge from somewhere else.** If a closure contains the
+    nuclei, a positive catalyst and the rest, the rest carries the opposite of their total charge. -/
+theorem positive_catalyst_needs_negative (nuclei catalyst rest h : List Twist)
+    (hp : h.Perm (nuclei ++ catalyst ++ rest)) (hb : countBalanced h) :
+    QLF.QuarkSignature.charge3W rest =
+      -(QLF.QuarkSignature.charge3W nuclei + QLF.QuarkSignature.charge3W catalyst) := by
+  have := closure_neutral hb
+  rw [charge3W_perm hp, charge3W_append, charge3W_append] at this
+  omega
+
+/-- The antimuon carries the positron's charge (generation-blind): `3Q = +3`. -/
+theorem positron_charge : QLF.QuarkSignature.charge3W positronW = 3 := by
+  simp [positronW, QLF.positronCharged, QLF.positronCycle, QLF.QuarkSignature.charge3W,
+    QLF.QuarkSignature.charge3]
+
+/-- **No D–D–μ⁺ closure.** Two deuterons (`p n p n`) and a positive catalyst admit no joint
+    closure. -/
+theorem no_dd_antimuon_closure (catalyst h : List Twist)
+    (hc : 0 < QLF.QuarkSignature.charge3W catalyst)
+    (hp : h.Perm ((protonW ++ neutronW ++ protonW ++ neutronW) ++ catalyst)) :
+    ¬ countBalanced h :=
+  positive_never_close _ catalyst h (by decide) hc hp
+
+/-- **The hydrogen words do not close.** The §30 proton and the charged electron, in any order,
+    are not a closure: their signed actions do not cancel. So the catalysis molecule itself is not
+    yet representable with these words. -/
+theorem hydrogen_words_not_closed (h : List Twist) (hp : h.Perm (protonW ++ electronW)) :
+    ¬ countBalanced h := by
+  rw [joint_closure_iff_exchange protonW electronW h hp]
+  intro e
+  have := congrFun e 0
+  revert this
+  decide
+
+/-! ## The ordering candidates -/
+
+/-- **O3 is order-blind.** Completion counts are the same for every ordering of a word. -/
+theorem completions_order_blind (S : Finset (List Twist)) {u u' : List Twist} (h : u.Perm u') :
+    completions S u = completions S u' :=
+  coupling_count_depends_only_on_charge S u u' (act_perm h)
+
+/-- **O2 is not colour-blind.** The electron's weights on the proton word's colour-cycle orbit
+    `> ^ / +`, `^ / > +`, `/ > ^ +` are `14, 16, 16`. -/
+theorem colour_cycle_weights_differ :
+    weight protonW electronW = 14 ∧
+      weight [Twist.up, Twist.slash, Twist.right, Twist.plus] electronW = 16 ∧
+      weight [Twist.slash, Twist.right, Twist.up, Twist.plus] electronW = 16 := by
+  simp [weight, sshuf, crossW, eps, anti, axisOf, electronW, protonW, QLF.electronCharged,
+    QLF.electronCycle]
 
 end QLF.ChemicalRepresentation

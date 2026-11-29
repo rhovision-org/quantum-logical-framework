@@ -680,6 +680,11 @@ import QLF_CulturalExistence
 #print axioms QLF.ChemicalRepresentation.electron_weight_order_sensitive
 #print axioms QLF.ChemicalRepresentation.neutron_ordering_decouples
 #print axioms QLF.ChemicalRepresentation.proton_core_order_channel_cancels
+#print axioms QLF.ChemicalRepresentation.closure_neutral
+#print axioms QLF.ChemicalRepresentation.positive_never_close
+#print axioms QLF.ChemicalRepresentation.no_dd_antimuon_closure
+#print axioms QLF.ChemicalRepresentation.hydrogen_words_not_closed
+#print axioms QLF.ChemicalRepresentation.colour_cycle_weights_differ
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

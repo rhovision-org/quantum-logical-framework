@@ -599,12 +599,27 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalRepresentation.closure_neutral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.colour_cycle_weights_differ": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ChemicalRepresentation.electron_exchanges_only_gauge": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "QLF.ChemicalRepresentation.electron_weight_order_sensitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.hydrogen_words_not_closed": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -619,7 +634,17 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalRepresentation.no_dd_antimuon_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ChemicalRepresentation.pep_conserves_action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.positive_never_close": [
     "Classical.choice",
     "Quot.sound",
     "propext"
