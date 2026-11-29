@@ -287,3 +287,35 @@ action, so it can open only channels whose nuclear side differs by charge. Its d
 ordering is a pure number times the sequential factor, so it changes how much each ordering counts,
 never the matrix structure of a nuclear history. Both statements are about reweighting, which is
 where §8 said CH6 should look.
+
+## 10. Ordering candidates and the antimuon, registered before running (2026-11-29)
+
+§9 left the electron's coupling to a nucleon as one number per ordering of the nucleon word. Three
+candidate rules for fixing the order are tested here, each with a pass condition stated before the
+computation. A rule **passes** only if it gives the electron one weight per nucleon and that weight
+does not depend on a choice the rule leaves open.
+
+- **O1, first-closure order.** Order the nucleon's twists by `/solve`'s cascade: least peak `ℓ¹`
+  excursion of the walk, then the remaining tie-breaks. *Expected:* degenerate. When no two twists of a
+  word are opposite (the proton), every ordering's walk moves away from the origin at every step, so
+  all orderings tie on excursion; only the arbitrary lexicographic tie-break would select one.
+- **O2, colour-cycle order.** Order the quarks along the colour cycle `x → y → z` of
+  [`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean) `cycTwist`. The §30 proton word
+  `> ^ / +` already has this order, with the down quark on `z`. Which axis carries the down quark is
+  left open, so the rule gives the cycle orbit `> ^ / +`, `^ / > +`, `/ > ^ +`. Electromagnetism is
+  colour-blind (an established fact), so the electron's weight must be the same on all three. *Pass
+  condition:* equal weights on the orbit, for the proton and for the neutron. The proton word's own
+  weight, `14`, is already known from §9; the other two are not computed yet.
+- **O3, multiplicity weighting.** Weight each ordering by the number of ways it completes to a
+  closure. *Expected:* fails. Completion counts depend only on signed action, which is the same for
+  every ordering, so the rule is the uniform weighting, and the uniform sum of the proton core's
+  orderings cancels.
+
+**The antimuon, as a catalyst.** The repository has no muon twist word: a generation is a phase of a
+closure (`QLF_Generations`), not a different word. So the test uses only what does not depend on the
+generation: the antimuon carries the positron's charge. The registered question is whether any joint
+closure can contain the antimuon and positively charged nuclei with nothing negative present.
+*Expected:* none. In §30's charge `Q = (2/3)N − n_g`, `3Q` is a fixed linear function of the signed
+action vector, so every joint closure has total charge zero. Positive participants can never close
+among themselves. This would be a no-go for antimuon catalysis in this algebra, consistent with the
+known fact that `μ⁺` is repelled by nuclei and binds to electrons, forming muonium.
