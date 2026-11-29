@@ -202,6 +202,7 @@ import QLF_AnalogicalListener
 import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
+import QLF_Abstraction
 import QLF_SantaClosure
 import QLF_CulturalExistence
 
@@ -1475,6 +1476,23 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.RecordForgetting.record_partition
 #print axioms QLF.RecordForgetting.forgotten_pos_iff_not_injective
 #print axioms QLF.RecordForgetting.record_entropy_eq_total_of_injective
+#print axioms QLF.Abstraction.abstraction_iff
+#print axioms QLF.Abstraction.abstractionEquivRange
+#print axioms QLF.Abstraction.loss_leaves_abstraction
+#print axioms QLF.Abstraction.nontrivial_class_iff_forgets
+#print axioms QLF.Abstraction.invariant_descends_iff
+#print axioms QLF.Abstraction.descended_unique
+#print axioms QLF.Abstraction.abstraction_refines
+#print axioms QLF.Abstraction.coarsen_surjective
+#print axioms QLF.Abstraction.coarsen_injective_iff
+#print axioms QLF.Abstraction.chain_rule
+#print axioms QLF.Abstraction.abstraction_entropy_le
+#print axioms QLF.Abstraction.closed_iff_vacuum_class
+#print axioms QLF.Abstraction.closure_forgets_route
+#print axioms QLF.Abstraction.ledger_survives_closure
+#print axioms QLF.Abstraction.closureSetoid_is_abstraction
+#print axioms QLF.Abstraction.binary_abstraction_forgets_colour
+#print axioms QLF.Abstraction.octoid_balance_iff_zfa
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
