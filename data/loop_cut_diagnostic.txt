@@ -1,0 +1,5 @@
+post hoc, ungraded (python3 loop_cut_check.py --diagnose; added after the graded run was read)
+kappa 0.04 CutModel: vector defect 1.8101e-02
+kappa 0.04 NoStraddle: vector defect 1.9328e-02
+kappa 0.01 CutModel: vector defect 1.8090e-02
+kappa 0.01 NoStraddle: vector defect 1.9767e-02
