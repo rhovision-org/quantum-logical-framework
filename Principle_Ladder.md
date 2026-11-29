@@ -21,15 +21,16 @@ throughout the doc"*). A rung is a family; each row is one principle in it, with
 | **Principle** | The registry ID and a short name |
 | **Stated on closures** | The principle as a statement about histories and closures |
 | **What is proved** | The Lean theorems, or the exact computation, that establish it |
-| **Proved exception or limit** | Where it stops, as a theorem or counterexample. An exception is a result too |
+| **Domain and known exceptions** | Where it stops, as a theorem or counterexample; `unknown` when none has been found. An exception restricts the domain, it does not refute the principle |
 | **Status** | Proved, exact computational, paper proof, conjecture, reading, or bookkeeping |
 
 Four rules keep the taxonomy honest:
 
 1. **One row per principle, every rung in the same schema.** A new principle joins a rung as a
    row; a new family becomes a rung.
-2. **No row without its exception column.** If no exception is known, the cell says *none known*,
-   which is a claim that can be broken.
+2. **No row without its exception column.** If no exception has been found, the cell says
+   `unknown`: the boundary is open, not absent. Progress is finding exceptions (P12), and each one
+   carves the domain ([#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)).
 3. **Prove what we can; the verdict stays a judgement.** Rows are proved or not on their own. Whether
    a rung's breadth earns its name (*intelligent*, *physical*, *alive*) is a verdict relative to
    stated conditions ([`Framing.md`](Framing.md) §4), not a theorem.
@@ -46,7 +47,7 @@ appear elsewhere in the repository. This page reads it as the **eight-twist fram
 each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors are `±e_a` in `ℤ⁴`
 ([`Closure_Walk.md`](Closure_Walk.md)), the eight vertices of the four-dimensional cross-polytope.
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | A01 Equal and opposite on the octoid | On every axis, as much action one way as the other | It is count balance: `zfa_iff_handedness_balanced` ([`QLF_Handedness`](lean/QLF_Handedness.lean)) | The binary pos/neg ZFA of [`QLF_Axioms`](lean/QLF_Axioms.lean) is weaker: `>\` is unbalanced but its projection closes (`binary_projection_blind`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)). The principle belongs on the eight twists | The one well-supported conjecture |
 | ZFA follows equivalently | Octoid balance ⟺ count balance ∧ Pauli closure | `octoid_balance_iff_zfa` ([`QLF_Abstraction`](lean/QLF_Abstraction.lean)), from `count_balanced_pauli_closed` ([`QLF_TwistAlphabet`](lean/QLF_TwistAlphabet.lean)) | Pauli closure alone is not ZFA: unbalanced histories fold to `±iI` (`unbalanced_can_be_imaginary`, [`QLF_BalancedPhaseReal`](lean/QLF_BalancedPhaseReal.lean)) | Proved, given the Pauli representation |
@@ -55,7 +56,7 @@ each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors ar
 
 ## 1. Signed distinctions
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P01 Conjugate balance | Each twist has one conjugate; balance is one integer per axis | `toSignedAxis_conj`, `countBalanced` | Six twists are impossible | Definition plus proved constraint |
 | P04 A priori orientation | Every finite history has a completion; what it must supply is fixed | `mirror_closes`, `completion_net_determined` | How it is supplied is not fixed (`completion_not_unique`) | Proved |
@@ -63,13 +64,13 @@ each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors ar
 
 ## 2. The closure algebra
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P02 Pauli closure | Balanced histories fold to `±I` | `count_balanced_pauli_closed`, `balanced_phase_is_real` | Converse fails (`unbalanced_can_be_imaginary`); self-adjoint does not imply balance (`hermitian_not_implies_zfa`) | Proved |
 | P05 Isolation is closure | A part is invisible to the balance exactly when closed | `isolated_iff_closed`, `closed_insertion_is_phase` | Not a derivation of laboratory decoherence | Proved |
-| P06 Forced sharing | A joint closure with an unclosed part is shared | `forced_sharing` | None known | Proved |
+| P06 Forced sharing | A joint closure with an unclosed part is shared | `forced_sharing` | `unknown` | Proved |
 | P07 Composability | Closed histories compose | `countBalanced_append_iff`, `closedLoop_append` | Multiplicities do not factorize (the folding-rate prediction failed) | Proved |
-| P18 First-return decomposition | Unique factorization into prime closures | `prime_prefix_unique`, `card_balanced_eq_sum_prime` | None known | Proved |
+| P18 First-return decomposition | Unique factorization into prime closures | `prime_prefix_unique`, `card_balanced_eq_sum_prime` | `unknown` | Proved |
 | P23 Colour singlets | Every closure has zero `F₃²` colour | `closure_is_colour_singlet` | Converse fails (`colour_singlet_not_closure`); SU(3) identification conditional | Proved |
 | P24 Organization carries phase | Same inventory, opposite fold | `same_inventory_opposite_phase` | "`−I` iff handed" holds at length 4 only | Proved |
 
@@ -79,10 +80,10 @@ A01 says which histories become events. The wider implications of selection are 
 [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358) (Jim, 2026-11-29:
 *"history selection may fit in but has other implications"*); this rung keeps the proved core.
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | A07 A closure is an event | Along a history the first closure is the event | First closures are prefix-free, mass `≤ 1` (`twist_kraft`) | Cylinder measure = probability is the bridge B09 | Proved (measure) |
-| P13 Closure is irrevocable | Closed at `R` ⟹ closed at every larger `R` | `closedAtHorizon_mono` | None known | Proved |
+| P13 Closure is irrevocable | Closed at `R` ⟹ closed at every larger `R` | `closedAtHorizon_mono` | `unknown` | Proved |
 | P19 One closure decides | One closing context decides observational equivalence | `one_closure_decides`, `first_closure_decides` | Two bodies only; that phase is the only observable is open | Proved (two bodies) |
 | P20 Selection without purpose | Same niches iff same net | `same_niches_iff_sameNet` | Not a biological mechanism | Proved |
 | P22 Most possibility never closes | At least a quarter never closes | `polya_transience`, `at_least_quarter_never_closes` | A two-axis alphabet would be recurrent and select nothing of measure | Proved (bound); 80.7 % exact computational |
@@ -97,7 +98,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean) and generalizes
 `invariant_iff_class_function` from [`QLF_ClosureEquivalence`](lean/QLF_ClosureEquivalence.lean).
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P26a The abstraction is the image | `H/∼_D ≃ im D` for any record `D` | `abstractionEquivRange`, `loss_leaves_abstraction`, `nontrivial_class_iff_forgets` | An injective record forgets nothing (`abstract_injective_iff`) | Proved, elementary |
 | P26b Only invariants survive | A property descends iff it is invariant under what is lost | `invariant_descends_iff`, `descended_unique` | Colour does not descend to the binary projection (`binary_abstraction_forgets_colour`); baryon winding does not descend to closure classes (`baryonNumber_not_class_function`) | Proved |
@@ -111,18 +112,18 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 
 ## 5. Capacity and time
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P12 Law of Exceptions | Every finite capacity has an exception at a larger one | `law_of_exceptions` | "Every law has an exception" as a set statement is a tautology | Proved |
 | P15 Depth is latency | Passes to closure = maximum excursion | `closureDepth_eq_maxExcursion`, `firstPassageAt_iff_maxExcursion` | Needs balance and no gauge twist (`no_first_passage_gauge`) | Proved |
 | P16 / C03 Time is not event count | Same inventory, different latency | `same_census_different_latency`, `latency_spectrum_exact` | Pass count is not proper time | Proved |
-| P17 Listening | A horizon `R` hears exactly excursion `≤ R` | `closedAtHorizon_iff_maxExcursion_le` | None known | Proved |
+| P17 Listening | A horizon `R` hears exactly excursion `≤ R` | `closedAtHorizon_iff_maxExcursion_le` | `unknown` | Proved |
 | P25 Dependency clock | Depth belongs to dependencies, not serialization | `rc0_record_does_not_determine_clock`, `dependency_increases_capacity` | General partial order not formalized | Proved in stated cases |
 | C15 History carries memory | Latency does not descend to the inventory (P26b again) | `census_cannot_determine_first_passage` | Readings for memory or consciousness are conjecture | Proved (projection) |
 
 ## 6. Perspective and shared reality
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P21 Perspective locality | Remote local operations do not change local statistics | `no_signalling`, `chsh_factorizable_le` | A naive census record does signal (`record_signals`) | Proved (two bodies) |
 | C11 Interaction is shared closure | Shared events are not reconstructible from the bodies' words | `shared_event_not_from_bodies`, `bind_iff_opposite` | "First" not formalized | Partial |
@@ -131,7 +132,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 
 ## 7. Computation
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P10 Encoding | Every terminating NAND-delay graph has a ZFA encoding | `qlf_universality`, `encode_is_zfa` | The encoding is ZFA for any edge list | Proved, **bookkeeping** |
 | Classical execution | Substrate gates evaluate every Boolean function | `fredkin_complete`, `substrate_computes` | Reversible core is free; the bill is the garbage kept | Proved |
@@ -141,7 +142,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 
 ## 8. Cooperation
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | Every closure is cooperative | Every nonempty closure holds two complementary contributions | `closure_is_cooperative` ([`QLF_CulturalExistence`](lean/QLF_CulturalExistence.lean)) | Complementary sides, not distinct *origins* (issue #283) | Proved |
 | CC2/CC6 Irreducible synthesis | A coalition resolves parity iff it is everyone | `parity_resolves_iff` ([`QLF_CooperativeClosure`](lean/QLF_CooperativeClosure.lean)) | Echo chamber blind (`echo_chamber_blind`); a missing variable blinds all | Proved |
@@ -157,7 +158,7 @@ perfect memory, abstraction, problem solving, pattern recognition etc. we prove 
 verdict will always be subjective."* Each facet is proved or not on its own; breadth is how many a
 system has; whether a breadth deserves the word *intelligent* is the judgement of rule 3.
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | Memory | A record that persists and is not undone | `closedAtHorizon_mono` (P13); ledger conserved (P08); C15 | Closure forgets the route (`closure_forgets_route`) and later records cannot recover it (`later_forgets_of_earlier`): perfect memory is of the ledger only | Proved, with that limit |
 | Abstraction | Keeping what is invariant under the distinctions lost | P26 (`invariant_descends_iff`, `chain_rule`, `ledger_survives_closure`) | Colour does not survive the binary projection | Proved |
@@ -169,12 +170,12 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Cooperation | Closing what no part closes alone | `closure_is_cooperative`, `parity_resolves_iff` | Echo chamber; consensus without observation | Proved |
 | Creativity | Composing a closure neither part makes alone | `complementary_composition_creates_novel_closure` (C07) | The most diverse completions cancel (`diverse_completions_cancel`) | Proved (witnesses) |
 | Self-knowledge | A conservative return of a system to itself | Toy forms (`conservative_return`) | Self-knowledge as bisimulation not started | Conjecture (C22) |
-| Agency | Changing the multiplicity of accessible closures | None | None known | Conjecture (C17) |
+| Agency | Changing the multiplicity of accessible closures | None | `unknown` | Conjecture (C17) |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
 
 ## 10. The universe is intelligence
 
-| Principle | Stated on closures | What is proved | Proved exception or limit | Status |
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | Every closure is cooperative, quantum and an abstraction | Rungs 2, 4, 8 | `closure_is_cooperative`, `count_balanced_pauli_closed`, `closed_iff_vacuum_class` | Complementary sides need not be distinct origins | Proved |
 | The universe has the proved facets | The facets of rung 9 marked proved hold of the substrate | As in rung 9 | As in rung 9 | Proved, facet by facet |
