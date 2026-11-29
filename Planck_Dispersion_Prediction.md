@@ -128,6 +128,59 @@ is the same for every flavour.
 **Conditional consequence.** *If* photons followed the walk, the effect would scale as the square of
 the step, and the LHAASO limit would require the step to be shorter than about `5×10⁷` Planck times.
 
+### 2.6 A second comparator: photon decay (registered 2026-11-29)
+
+Time of flight measures one particle's speed against `c`, so a quadratic term competes with `E²`.
+A threshold reaction measures the **difference** between two particles' dispersion, and the term
+competes with `m_e²` instead, which is why threshold bounds on Lorentz violation are far stronger
+than timing bounds. The relevant reaction here is photon decay, `γ → e⁺e⁻`, forbidden in special
+relativity and opened if electrons are slower at high energy than photons of the same momentum.
+
+In Planck units, with `η = (1 − P₄)/6` the walk's quartic coefficient (§2.2), take
+
+```
+electron (bridge 2):   E² = p² + m_e² − η p⁴
+photon (per reading):  ω² = k² + α k⁴
+```
+
+For a photon of momentum `k` splitting into pairs carrying fractions `f` and `1 − f`, expanding to
+leading order, decay is kinematically open when
+
+```
+(α + η (1 − 3f + 3f²)) k⁴ ≥ m_e² / (f (1 − f))     for some f in (0, 1).
+```
+
+The threshold is the minimum over `f`. It is **not** always the symmetric split: with `α = 0` the
+electron term is concave at threshold and the minimum sits at `f = (3 − √3)/6`, where
+`f(1 − f) = 1/6` and `1 − 3f + 3f² = 1/2`, so `k⁴ ≥ 12 m_e²/η` exactly (the symmetric split would
+give 16). Per photon reading, with the electron on the walk:
+
+| Photon law | `α` | Decay | `k_th`, body diagonal | face diagonal | direction average |
+|---|---|---|---|---|---|
+| Walk (the electron's own law) | `−η` | never: `α + η(1 − 3f + 3f²) < 0` | — | — | — |
+| Undispersed (special-relativistic photon) | `0` | `k⁴ ≥ 12 m_e²/η` | **255 PeV** | 274 PeV | **289 PeV** |
+| Census symbol (`Relativity_Principle.md` §5) | `2η` | `k⁴ ≥ 16 m_e²/(9η)`, symmetric split | **158 PeV** | 170 PeV | **179 PeV** |
+
+On a lattice axis `η = 0` and the threshold is infinite.
+
+**Prediction P-γ (conditional on bridges 1–3 and on a photon law other than the walk's).** No photon
+above `k_th` reaches us from an astrophysical source: above threshold it decays. Special relativity has
+no such cutoff. Under Hypothesis R (bridge 3) only the direction average is observable, so the
+registered numbers are `289 PeV` (undispersed photon) and `179 PeV` (census photon). Under
+Hypothesis P the threshold depends on the source's direction relative to the lattice and diverges on
+the axes, so a kill needs photons above the body-diagonal threshold from many directions.
+
+**What this test measures.** It measures the photon law against the fermion law, which is exactly
+bridge 4. If photons follow the walk too, there is no decay at any energy and this test says nothing.
+So a detection of photons well above `300 PeV` would not refute the walk; it would refute the
+combination "electrons on the walk, photons not", and both QLF photon readings other than the walk's.
+
+**Not applicable.** Vacuum Cherenkov radiation (`e → eγ`), the electron-decay bound of
+[He & Ma (2022)](https://arxiv.org/abs/2210.14817) and neutrino pair emission (`ν → ν e⁺e⁻`) all need a
+particle **faster** than the photon. The walk is never faster than `c`
+(`walk_group_velocity_le_one`), so those bounds do not constrain bridge 2. Neutrino time-of-flight
+limits do apply and are not yet compiled.
+
 ## 3. Kill conditions (stated before any new comparison)
 
 Ledger entry `planck_dispersion` in [`claim_records/kill_conditions.json`](claim_records/kill_conditions.json).
@@ -149,6 +202,13 @@ Photons (only under an adopted photon law):
 - **K2γ.** `|ξ₂| > 1/3` (`E_QG,2 < 2.1 E_P`) under the census reading, `> 1/6` under the walk reading.
 - **K3γ.** Under the walk reading only, a superluminal energy-dependent photon speed.
 
+Photon decay (§2.6; conditional on bridges 1–3 and on the photon law named):
+
+- **K4γ.** A confirmed photon from an astrophysical source above `289 PeV` (undispersed photon) or
+  above `179 PeV` (census photon), under Hypothesis R. Under Hypothesis P, confirmed photons above
+  the body-diagonal threshold (`255 PeV`, `158 PeV`) from directions spread over the sky. A kill under
+  either photon reading leaves the walk-photon reading, which predicts no decay, untouched.
+
 What does **not** kill it: a null result at any foreseeable sensitivity. A null is what special
 relativity also predicts, so it confirms nothing distinctive either. The prediction becomes a
 discriminating test only within about a factor of 3 of `E_P` in `E_QG,2`.
@@ -162,6 +222,7 @@ discriminating test only within about a factor of 3 of `E_P` in `E_QG,2`.
 | Step = Planck time; fermions follow the walk; frame prescription | `B` (declared bridges) |
 | Fermion comparator data | not compiled (photon limits only) |
 | Photon sign | open (two QLF readings disagree) |
+| Photon-decay thresholds (§2.6) | `N` (leading-order kinematics, checked against the unexpanded dispersion); conditional on bridges 1–3 and a non-walk photon law |
 | Agreement with the linear-LIV exclusions | retrospective consistency, not evidence |
 | Discrimination from special relativity | in principle only; about `5×10⁷` in `E_QG,2` beyond current reach |
 
