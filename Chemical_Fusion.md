@@ -410,3 +410,20 @@ colour-blind on all nuclear words refutes it.
 cannot close with any lepton, and the closed proton's electron coupling is not colour-blind. The
 next step is to try to prove the converse (colour-blind ⟹ gauge-only) for all lengths. If it holds,
 it settles the program's central question in the negative.
+
+## 14. Registered before proving (2026-11-29): colour-blind if and only if gauge-only
+
+**Claim C (to prove for every length).** For any chemical word `v`, the electron-style weight is
+colour-blind on every nuclear word (`weight (cyc u) v = weight u v` for all `u`) if and only if
+every twist of `v` is a gauge twist.
+
+**Plan of proof.** For the nuclear words `+^r t` (`r` gauge twists, then one spatial twist `t`), the
+weight is `Σ_k C(k+r, r)·s_t(k)`, where `s_t(k)` is the sign `t` picks up passing the first `k`
+twists of `v`. Colour-blindness for every `r` gives a linear system with the Pascal matrix
+`C(k+r, r)`, which is invertible, so `s_x = s_y = s_z` at every `k`. A spatial twist on axis `b`
+flips the sign of exactly the two axes other than `b`, so the three signs can stay equal only if `v`
+has no spatial twist.
+
+**Kill condition.** If the proof fails because the claim is false, the counterexample is a word
+with a spatial twist that is colour-blind on every nuclear word, and the conjecture of §13 is
+refuted.
