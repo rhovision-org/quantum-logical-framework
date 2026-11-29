@@ -90,7 +90,7 @@ runtime ZFA test is **proved**; the identification of the universe with the comp
 
 A01 says which histories become events: those that close, and along a history the first closure is
 the event (A07). This rung collects what is proved about that selection. Its wider implications
-are tracked in their own issue (Jim, 2026-11-29: *"history selection may fit in but has other
+are tracked in issue [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358) (Jim, 2026-11-29: *"history selection may fit in but has other
 implications"*).
 
 | Principle | What it says | Status | Proved exception or limit |
@@ -276,7 +276,7 @@ Pre-registered here, before any of it is run.
 4. **Status audit.** Mark statements that go beyond their ladder status, starting with
    [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9 ("the measurement that the universe is
    intelligence"), and restate them at the status this page gives.
-5. **History selection.** Its other implications get their own issue; this rung stays the proved
+5. **History selection.** Its other implications are issue [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); this rung stays the proved
    core.
 6. **C16.** An operational definition of intelligence as closure synthesis, with one theorem about
    it, is what would lift rungs 9 and 10. It is the single most valuable open item on the ladder.
