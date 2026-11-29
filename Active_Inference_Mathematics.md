@@ -50,7 +50,7 @@ The closure event carries information `D_KL(q ‖ p) ≤ log 2`, saturated only 
 - Reduces the agent's free energy by exactly `−log 2` nats (the per-event quantum derived in [Hierarchical_Control.md §3](Hierarchical_Control.md))
 - Selects one of two equally-weighted possibility-tree branches (the [Born_Rule.md](Born_Rule.md) probability assignment)
 - Folds to `−I` in the Pauli group, contributing the −1 phase of a fermion 360° rotation (the spin-statistics origin per [Spin_Statistics.md](Spin_Statistics.md))
-- Conserves information bit-for-bit across creation and annihilation ([MRE.md](MRE.md) ↔ [Annihilation.md](Annihilation.md), [Conservation.md §6](Conservation.md))
+- Conserves the signed information ledger across creation and annihilation, while the closure's record forgets the route ([MRE.md](MRE.md) ↔ [Annihilation.md](Annihilation.md), [Conservation.md](Conservation.md) §6; Principles C06)
 
 **Numerical anchor:** the `−log 2` per-closure decrement is verified numerically in `active_inference_vfe_demo.py`: all 4 Hermitian-conjugate pair types produce ZFA closure in both orderings (all 8 sequences fold to `−I` in the Pauli group), the binary partition saturates `D_KL(q ‖ p) = log 2 ≈ 0.6931` nats per closure event, and the brute-force enumeration of all 4-twist sequences shows 168 of 4096 candidates achieve ZFA closure with cumulative `ΔF = −2 log 2` per atom.
 

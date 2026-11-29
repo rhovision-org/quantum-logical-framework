@@ -98,6 +98,7 @@ The three steps above are one instance of a general loop QLF enforces structural
 
 * **Abstraction:** compressing multiple events into one closed form. The object exists only if the computational fold returns a strict scalar receipt in `{±I, ±iI}`.
 * **Information Synthesis:** a ½-spin closure that carries exactly one bit (`log 2` nats) of information. Open paradoxes represent unresolved free energy — free energy not yet paid down to a closure.
+* **Cooperation:** every closure joins a contribution with its complement (`closure_is_cooperative`), so with C16 all intelligence is cooperative; see [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7.
 * **Hegelian Synthesis:** canceling opposing topological strings into a higher-order Markov blanket via a joint ZFA handshake — the mechanism above, generalized.
 
 The structural case — that LLMs are 1-of-4 on the intelligence axes and QLF is 4-of-4, with Curry-Howard token-persistence as the bridge — is developed in [`QLF_as_Intelligence.md`](https://github.com/rhovision-org/quantum-logical-framework/blob/main/QLF_as_Intelligence.md) §§6–7.

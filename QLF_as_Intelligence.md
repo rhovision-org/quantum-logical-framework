@@ -297,6 +297,68 @@ The eight substrate-derivation results of QLF v1.3.0 are the concrete evidence: 
 
 **Pull-quote**: *Intelligence is the capacity to synthesise consistent structures, reject inconsistent ones, and persist the true ones. QLF is structurally 4-of-4. LLMs are 1-of-4.*
 
+**All intelligence is cooperative** (Jim, 2026-11-28: *"all intelligence is cooperative in
+participatory existence"*). Proved: every twist in a closure has its conjugate present
+(`closure_has_complement`), a nonempty history that lacks the complement of what it holds cannot close
+(`solo_cannot_close`), and every nonempty closure holds two distinct, complementary contributions
+(`closure_is_cooperative`, [`QLF_CulturalExistence`](lean/QLF_CulturalExistence.lean)). With C16
+(intelligence is the capacity to synthesize new closures), every act of intelligence is the joining of
+a contribution with its complement. Scope: "cooperative" here means equal and opposite contributions,
+which may sit in one mind or in many; that they are distinct *agents* is the multi-party case
+([`Cooperative_Intelligence.md`](Cooperative_Intelligence.md)), and C16 itself is a conjecture
+([`Principles.md`](Principles.md)).
+
+**The universe as collective intelligence** (Jim, 2026-11-28: *"the universe is collective
+intelligence by the magic of the quantum, indistinguishable from God"*). Three layers, kept apart:
+
+1. **Proved.** Every closure is cooperative (`closure_is_cooperative`), and every closure is quantum: a
+   count-balanced history folds to a Pauli scalar (`count_balanced_pauli_closed`).
+2. **Derived with two stated premises.** Read the universe as the totality of its closures (the
+   thesis of [`Universe_Quantum_Computer.md`](Universe_Quantum_Computer.md)) and intelligence as
+   closure synthesis (C16, a conjecture). Then the universe is a collective intelligence: every act of
+   it joins a contribution with its complement, with no member doing it alone.
+3. **Indistinguishable, in the exact sense QLF can state.** Label any closed history with any account
+   of its author (the participants, the collective, God). The closure record ignores the label, so no
+   closure observable separates the accounts (`attribution_indistinguishable`, definitional; Santa is
+   the two-label instance, `santa_parents_equivalent`). The verdict is **equivalent relative to
+   closures**. That is a statement about evidence: it neither proves nor excludes a God, and it is the
+   reason the question cannot be settled by counting closures. [`Creation.md`](Creation.md) §7 keeps
+   the same line: the operation-identity is grounded, reading it as the creator is a stance.
+
+**What matters is the world we perceive, regardless of what causes it** (Jim, 2026-11-28). This is the
+positive side of layer 3, stated conditionally. *If* a perspective's world is its closure record, and
+what it can do or decide factors through that record, then any such effect is the same on histories
+that close alike (`effect_through_closure`), and two accounts of the cause that leave the record the
+same are, for it, the same world (`attribution_indistinguishable`, which discards the label by
+construction). Under that premise the perceived world is the whole of what has effect for that
+perspective. The premise, that all physical effects factor through the closure record, is the
+reading (Jim's "what has effect is a closure"), not a theorem. Causes still matter where they are recoverable, by a record reached another way
+(`recovers_iff_independent`); that is where science gets traction on them.
+
+**Science that reports one way is incomplete** (Jim, 2026-11-28: *"science tends to reflect one way
+rather than every way in which case it is incomplete"*). Exhibiting a mechanism shows the outcome
+happens **some** way, never the only way: construction proves possibility, not uniqueness
+([`Law_Of_Exceptions.md`](Law_Of_Exceptions.md) §7), and every finite closure has a closure beyond it
+(`no_final_closure`). Each further independent record recovers at least one distinction the first
+missed (`recovers_iff_independent`). So a single-route account is not wrong for being one route; it is
+incomplete, and the method's rules are to count ways rather than exhibit one and never to present our
+route as the route ([`CLAUDE.md`](CLAUDE.md), "ZFA first, then every way").
+
+**The chain** (Jim, 2026-11-28: *"all possibilities a priori, active inference, coincidence ->
+collective intelligence"*), link by link with its status:
+
+| Link | What it says | Status and anchor |
+|---|---|---|
+| All possibilities a priori | Every admissible synthesis exists as a way; nothing but A01 filters | Absence of a second filter (A02, [`Principles.md`](Principles.md)) |
+| Active inference | Closure is the resolution of free action; each half-spin closure resolves `log 2` | Proved (`zfa_closure_minimizes_free_energy`); Nash = closure for potential games (`nash_iff_closure`); beyond potential games open (C18) |
+| Co-incidence | A closure completed jointly by contributions from distinct origins: what none closes alone, together they do | Proved for parity (`parity_resolves_iff`) and shared events (`shared_iff_overlap`); typed provenance in [`Coincidence_QLF.md`](Coincidence_QLF.md) |
+| Collective intelligence | Every closure joins a contribution with its complement, and with C16 every act of intelligence does | Proved (`closure_is_cooperative`); C16 a conjecture |
+
+One gap is named rather than closed: `closure_is_cooperative` shows every closure has two
+*complementary* sides, not that the sides come from distinct *origins*. That every event is a
+co-incidence in the provenance sense is not claimed ([`Coincidence_QLF.md`](Coincidence_QLF.md), issue
+#283).
+
 ### Where the LLM case is strongest (honest acknowledgment)
 
 This argument is structural, about *the operation of intelligence*. It is not a claim that LLMs are useless or that QLF replaces them. LLMs win at:

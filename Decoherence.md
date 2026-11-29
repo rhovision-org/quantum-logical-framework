@@ -1,6 +1,6 @@
 # Decoherence in QLF
 
-**There is no decoherence in QLF.** What an observer calls "decoherence" is the Markov-blanket cutoff that filters fast micro-events incompatible with the observer's macro state. The underlying universe is fully ZFA-coherent at every closure; the appearance of classical behavior is a top-down constraint from the observer's blanket, not a physical process that destroys quantum information.
+**There is no decoherence in QLF.** What an observer calls "decoherence" is the Markov-blanket cutoff that filters fast micro-events incompatible with the observer's macro state. The underlying universe is fully ZFA-coherent at every closure; the appearance of classical behavior is a top-down constraint from the observer's blanket, not a separate physical collapse process. The signed ledger is conserved at every closure; what a finite record loses is the route (§4).
 
 This document collects the threads scattered across [Measurement_Problem.md](Measurement_Problem.md) §4a, [Hierarchical_Control.md](Hierarchical_Control.md) §5, [Lagrangian_Formulation.md](Lagrangian_Formulation.md) (the Lean-verified `decoherence_impossibility`), [MRE.md](MRE.md), and [Annihilation.md](Annihilation.md) into a single statement about what decoherence is and is not.
 
@@ -32,22 +32,44 @@ This is the QLF reading of **environment-induced superselection** (the standard 
 From [Hierarchical_Control.md](Hierarchical_Control.md) §5: "Decoherence from the top-down side — the Markov-blanket boundary's slow priors filter out fast micro-events incompatible with the macro state, producing classical-looking measurement outcomes."
 
 In the bottom-up/top-down architecture:
-- **Bottom-up (fast)**: every ZFA closure is fully coherent. The 1/2-spin atom of [MRE.md](MRE.md) carries $\log 2$ nats of information at the vacuum frequency; nothing is lost.
+- **Bottom-up (fast)**: every ZFA closure is fully coherent. The 1/2-spin atom of [MRE.md](MRE.md) resolves $\log 2$ nats at the vacuum frequency; the signed ledger is conserved, while which history closed is not kept by the closure (Principles C06).
 - **Top-down (slow)**: the Markov-blanket boundary integrates many fast events into a slowly-evolving classical-looking macro state. The "classical limit" is the limit in which the blanket's coarse-graining is much slower than the micro-event rate.
 
-Decoherence is the **observer's-side appearance** of this hierarchical coarse-graining. It is real as an *epistemic* phenomenon (the observer's description loses coherence) and unreal as a *physical* phenomenon (no operation in the universal algebra destroys coherence).
+Decoherence is the **observer's-side appearance** of this hierarchical coarse-graining. It is real as a *record* phenomenon (the observer's record no longer carries the phase relations) and it is not a separate physical collapse process. That is a statement about where the distinction went, not a claim that every record keeps it: §4 separates the two.
 
-## 4. Per-event bookkeeping: no information lost
+## 4. Per-event bookkeeping: the ledger is conserved, the route is not
 
-From [MRE.md §2.1](MRE.md) (creation): each ZFA closure builds $\log 2$ nats of information at the binary-partition optimum.
+Two different things are at stake, and only one of them is conserved.
 
-From [Annihilation.md §3](Annihilation.md) (release): each unwinding releases the same $\log 2$ nats back to the vacuum as massless quanta.
+- **The signed ledger is conserved.** Count balance is exact at every closure (Principles P08). Each
+  half-spin closure resolves `log 2` nats (`binary_kl_delta_uniform`,
+  [`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)); creation ([MRE.md](MRE.md) §2.1) and release
+  ([Annihilation.md](Annihilation.md) §3) book the same quantum with opposite signs.
+- **The route is not conserved by the record.** Closure is many-to-one (Principles P09,
+  `time_reverse_involutive_but_closure_degenerate`), and a record that is not injective has no
+  decoder that reads the history back (`recoverable_iff_injective`,
+  [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)). Under the uniform measure the forgotten
+  complement is strictly positive exactly when the record forgets a distinction
+  (`forgotten_pos_iff_not_injective`), and the total splits as record plus forgotten
+  (`record_partition`; [`Entropy.md`](Entropy.md) §3).
 
-From [Conservation.md §6](Conservation.md) (ledger): the total information across creation + release is exactly zero per atom; **information is conserved at the per-event level**.
+So the precise statement is Principles **C06**: closure conserves the ledger and erases the route.
+Conservation of a quantity is a fact about one function of the history; recovery is a fact about
+injectivity, and the two are independent. A conserved ledger does not imply recoverable history.
 
-Standard decoherence theory faces the **information paradox** of how a unitary universe can produce apparently irreversible classical outcomes. QLF resolves this: information is never destroyed. What appears irreversible is the blanket's coarse-grained record; the underlying coherent state is fully reversible and information-preserving at the algebra level. The classical record is a low-resolution projection of a coherent global state.
+What possibilism adds is the existence side, not the record side. Every admissible way exists a
+priori (Principles A02), so no possibility is destroyed by a closure; what a closure fails to keep is
+the *record* of which way it took. Whether a forgotten distinction is lost for good is relative to a
+perspective: it is lost to a perspective exactly when no observable that perspective can run on its
+record separates the two histories (`irrecoverable_iff_no_future_distinguishes`), and a wider
+perspective whose record separates them recovers it (`perspective_expansion_recovers`). Which
+distinctions are *permanently* inaccessible to every admissible continuation is open
+([`Entropy.md`](Entropy.md) §7–§8).
 
-This is the same answer QLF gives for **black-hole information**: Hawking radiation carries the gauge-fold information bit-for-bit ([Entropy.md §4a](Entropy.md), [Annihilation.md §4.4](Annihilation.md)). The "information paradox" of black holes and the "decoherence paradox" of measurement are two faces of the same algebraic fact.
+The black-hole version is open in the same way. QLF's horizon count and its `4 log 2` residual are in
+[`Holography_Audit.md`](Holography_Audit.md); that Hawking radiation carries the infallen route out is
+not proved here, and a counted `log 2` per horizon atom is a ledger statement, not a recovery
+statement ([Annihilation.md](Annihilation.md) §4.4 is a reading).
 
 ## 4a. A measured coherence length: the blanket's capacity sets how long a preparation stays readable
 
