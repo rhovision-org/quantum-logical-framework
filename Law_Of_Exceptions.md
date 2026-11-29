@@ -285,7 +285,8 @@ Same scale in each case, to an `O(1)` factor (`T_c/Λ_QCD ≈ 0.8`, `T_EW/v ≈ 
 derived here, only the pattern. And the pattern explains the third rung: **the exceptionless invariant is
 the one whose carrier is massless.** In QLF that is close to a tautology in the right units, which is the
 point — **mass *is* constructing delay *is* fold depth *is* capacity** (`m = 1/R`; a massless excitation
-has no gauge fold, hence zero depth and zero entropy, [`Entropy.md`](Entropy.md) §2). A zero-depth carrier
+has no gauge fold, hence zero depth; its entropy is record-relative rather than an intrinsic zero,
+[`Information_Physics.md`](Information_Physics.md), [`Entropy.md`](Entropy.md) §0). A zero-depth carrier
 is a zero-capacity one, so there is no budget to exceed and no threshold to place. Standard physics says
 the same thing from the other side: exact `U(1)` ⟺ unbroken gauge symmetry ⟺ massless photon, while the
 broken electroweak sector has massive carriers and, exactly there, the violable invariant.
@@ -330,7 +331,7 @@ atom" is the photon's **existence condition**. The absorber is not what ends it;
 what it is.
 
 **And the reason light must end this way follows from the rung it sits on.** Its capacity is zero — no
-gauge fold, no constructing delay, no depth ([`Entropy.md`](Entropy.md) §2) — so there is nothing internal
+gauge fold, no constructing delay, no depth ([`Information_Physics.md`](Information_Physics.md)) — so there is nothing internal
 to exhaust:
 
 > **A zero-capacity carrier can only be terminated by a match, never by exhaustion.**
@@ -416,7 +417,7 @@ Applied honestly to this repository's own results, that means:
   route; the causal-set order→metric program is another, and their agreement is *multiplicity*, which is
   what makes the result dominant.
 * **`log 2`** arises by four independent routes and thirteen re-exports
-  ([`Entropy.md`](Entropy.md) §1b) — the inventory exists precisely so the re-exports are not
+  ([`Entropy.md`](Entropy.md) §4a) — the inventory exists precisely so the re-exports are not
   miscounted as confirmations.
 * Every **bridge axiom** in the [axiom inventory](Open_Problems.md) marks a capacity boundary of the
   present formalization, not a fact about reality.

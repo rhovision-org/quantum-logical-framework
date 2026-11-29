@@ -103,6 +103,102 @@ Memetic repetition counts copies of one way. The provenance measure above is the
 apart. (Per [MostWays_First.md](MostWays_First.md), multiplicity does not decide priority either; the
 first closure does.)
 
+**Identical collaborators are useless; bisimilar ones work** (Jim, 2026-11-28). The record-level form
+is proved in [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean): a collaborator's record recovers
+some distinction ours forgot iff it is not a function of ours (`recovers_iff_independent`). An identical
+collaborator recovers nothing (`identical_collaborator_useless`, `redundant_record_adds_nothing`). A
+collaborator can agree with us on every declared observable and still recover what we forgot, because
+it reaches the same behaviour another way (`bisimilar_collaborator_recovers`, a two-bit witness).
+Behavioural equivalence is not redundancy. Scope: this counts recovered distinctions; it does not say
+the recovered distinction is the one a task needs, which is CC2's resolving-set question.
+
+### 3a. Worked example: does Santa Claus exist?
+
+Proved from the one conjecture in [`QLF_SantaClosure`](lean/QLF_SantaClosure.lean), with CC4's
+encoding (a need is an axis twist, an offer its conjugate) and the record theorems above. A Christmas
+is a wish answered by a gift. The five verdicts sort the question:
+
+| Question | Verdict | Theorem |
+|---|---|---|
+| Does the wish→gift exchange close? | **Necessary** for a met exchange: it is count balanced, hence a full ZFA closure, for any number of households | `christmas_closes`, `christmases_closes` |
+| Is "Santa delivered" a way? | **Possible**: that history is a ZFA closure, and A02 needs nothing more | `santa_way_closes` |
+| Can closures tell Santa from the parents? | **Equivalent** relative to every closure observable: the closure record is a function of the acts, so it forgets who delivered | `santa_parents_equivalent`, `no_closure_observable_decides` |
+| Do a million children's reports help? | No: reports computed from the gift record recover nothing | `reports_add_nothing` |
+| What would decide it? | Only a record reached another way, one not computed from the gifts | `independent_record_decides` |
+
+So Santa exists as a possibility and as a cooperative closure that millions of parents complete every
+year, and the literal one-man deliverer is **undetermined** by closures, not impossible: failing to
+find a separating closure is not a closure against. The content is that ZFA closure is a function of
+the act history, and the deliverer is not a twist. That is a statement about evidence, which is why no
+count of closures confirms or refutes who delivered.
+
+### 3b. Santa as an emergent being: what has effect is a closure
+
+The base case is that **every closure is cooperative**: a nonempty closure always holds a contribution and its distinct complement, and a lone side cannot close (`closure_is_cooperative`, `solo_cannot_close`). With C16, all intelligence is cooperative ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7); the multi-agent case below adds that the two sides can sit in different participants.
+
+
+Jim, 2026-11-28: *"what has effect is a closure"*, and *"thoughts are things."* Santa Claus is the
+worked example of an **emergent being**: an entity no individual embodies, which exists because many
+participants complete one closure together, and whose thought is read as the cause of the acts attributed
+to it (a reading: the theorems below do not prove that a thought causes a gift). The
+gates below are proved in [`QLF_CulturalExistence`](lean/QLF_CulturalExistence.lean) from ZFA, with
+CC4's per-act encoding fixed before any verdict (a wish is a need, a gift its conjugate offer).
+
+| Gate | Proved statement | Theorem |
+|---|---|---|
+| Effect | *Given* an effect that factors through the closure record, it is the same on histories that close alike. That all physical effects factor through that record is the premise (Jim's "what has effect is a closure"), not a result | `effect_through_closure` |
+| CE0 | The thought "Santa brings the gifts" closes in the world where Santa delivers and in the world where the parents do; a thought's closure does not settle its content | `thought_exists_content_open` |
+| CE1 | Irreducible: a wish alone does not close, a gift alone does not close, the two together do | `christmas_irreducible` |
+| CE3 | When the response is the encoding's answer map (each wish answered by a gift of its kind), the year closes, whatever the letters say. The matching offer is constructed by `answer`, not inferred as an effect of a thought | `answering_closes` |
+| CE4 / CE6 | For traditions with equal household counts and fulfilment supplied by the encoding, every year closes and its closure record does not depend on who takes part, so it survives complete turnover. At zero households the record is balanced but nothing manifests (`manifests_iff`) | `tradition_survives_turnover` |
+| CE2 | If a later year is computed from a record that identifies two worlds, the later manifestation verdicts are equal in both worlds. That is non-recovery of the lost distinction, not impossibility: a new realization can still arise (a record that forgets everything can be followed by a year with gifts). Recovering the historical route needs a record reached another way | `lost_tradition_stays_lost`, `recovers_iff_independent` |
+| CE5 | Belief is not delivery: wishes and agreement with no gift never close a wish | `no_gift_no_closure` |
+| Every way | With any set of helpers (parents, volunteers, a postal program, a charity, Santa), every assignment of helpers to households closes, and there are `|Λ|ⁿ` such ways, at least `2ⁿ` with two kinds of helper | `santa_every_way`, `santa_ways_card`, `santa_more_than_one_way` |
+
+So the emergent Santa is proved to exist in the precise sense QLF allows: a recurring, irreducible
+cooperative closure that happens every way its helpers can give (a census of routes, not one route;
+[`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7 on why one route is incomplete), independent of any particular participant under the stated conditions, and whose lost history is not
+recovered by records computed from it. Persistence needs renewal: retaining a record does not by itself
+force another gift, and a new realization does not recover the old route. The reading, not proved here,
+is that the thought of Santa is a closure in minds (a thing, not a command;
+[`Consciousness.md`](Consciousness.md)) and the gift is a closure in the world it causes; [`Unreasonable_Classical_Mathematics.md`](Unreasonable_Classical_Mathematics.md) §8 has the
+social-reality reading and Searle's (1995) institutional facts as the classical precedent.
+
+**Not proved.** (1) Order: CC4 is order-blind (`order_blind`), so a gift before the wish closes too,
+and order-sensitive constructive fulfilment is open. (2) CE7, that a real program instantiates the
+encoding, is an empirical bridge. The obvious witness is the US Postal Service's letters-to-Santa
+program, in which the public answers letters addressed to Santa; USPS dates it to 1912
+([USPS history](https://about.usps.com/who/profile/history/santa-letters.htm);
+[Postal Bulletin, 2012](https://about.usps.com/postal-bulletin/2012/pb22349/html/cover_013.htm)). That
+its letters and gifts are a faithful CC4 instance is a matter of record, not of proof. (3) The
+one-man deliverer stays undetermined (§3a).
+
+**The third, distorted perspective** (Jim, 2026-11-28: *"without a 3rd distorted perspective nothing
+happens"*). This is a **conjecture beyond the model**. What is proved is narrower, for the stated
+three-body tagged-word model of [`QLF_SharedReality`](lean/QLF_SharedReality.lean):
+
+- **In that model, the two endpoints alone share only constants** (`endpoints_share_only_constants`).
+  This is on the full domain with freely variable endpoint projections. It is not a theorem about all
+  two-perspective systems: on a restricted domain such as `{(0,0),(1,1)}` the two coordinate records
+  already reconstruct the same nonconstant bit with no third record.
+- **In that model, what `AB` and `BC` both reconstruct is exactly what `B` carries**
+  (`shared_iff_overlap`), and a relay at `B` carries `A`'s ledger and ordered phase to `C`
+  (`relay_ledger_transfer`, `relay_phase_transfer`).
+- **A copy adds nothing.** A record that is a function of another's adds no distinction
+  (`redundant_record_adds_nothing`, `identical_collaborator_useless`); a record contributes a
+  distinction only if it does not factor through the other (`recovers_iff_independent`).
+
+**Internal closure is ambiguous; only external closure is manifest** (Jim, 2026-11-28: *"internal
+closure is ambiguous, only external closure is manifest externally in some perspective"*), also a
+conjecture beyond the model. Proved in the same model: a closure within one body closes for that body
+(`relay_closes_at_B`); whether `A` closes is not reconstructible from the `BC` record
+(`zfa_A_not_from_BC`); three-body closure is not reconstructible from either pair record
+(`global_zfa_not_from_pair`). These are non-reconstructibility results for those records on that
+domain, not theorems that every internal closure is unobservable from every outside perspective: on
+the relay domain, `relay_domain_reconstructs_zfa` shows the answer depends on the domain. Which
+perspectives a physical closure reaches is the shared-reality program's open question
+([`Holography_Audit.md`](Holography_Audit.md) §5).
+
 ---
 
 ## 4. CC2/CC6 — irreducible synthesis (proved)

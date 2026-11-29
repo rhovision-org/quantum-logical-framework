@@ -200,6 +200,9 @@ import QLF_CooperativeClosure
 import QLF_AnalogicalListener
 import QLF_CooperativeBridge
 import QLF_CooperativeLimits
+import QLF_RecordForgetting
+import QLF_SantaClosure
+import QLF_CulturalExistence
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1430,3 +1433,39 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CooperativeLimits.budget_failure_undetermined
 #print axioms QLF.CooperativeLimits.pooled_capacity
 #print axioms QLF.CooperativeLimits.group_of_listeners_misses
+#print axioms QLF.RecordForgetting.forgets_iff_not_injective
+#print axioms QLF.RecordForgetting.recoverable_iff_injective
+#print axioms QLF.RecordForgetting.irrecoverable_iff_no_future_distinguishes
+#print axioms QLF.RecordForgetting.perspective_expansion_recovers
+#print axioms QLF.RecordForgetting.redundant_record_adds_nothing
+#print axioms QLF.RecordForgetting.independent_record_recovers
+#print axioms QLF.RecordForgetting.recovers_iff_independent
+#print axioms QLF.RecordForgetting.identical_collaborator_useless
+#print axioms QLF.RecordForgetting.bisimilar_collaborator_recovers
+#print axioms QLF.RecordForgetting.forgotten_stays_forgotten
+#print axioms QLF.RecordForgetting.later_forgets_of_earlier
+#print axioms QLF.RecordForgetting.record_partition
+#print axioms QLF.RecordForgetting.forgotten_pos_iff_not_injective
+#print axioms QLF.RecordForgetting.record_entropy_eq_total_of_injective
+#print axioms QLF.SantaClosure.christmas_closes
+#print axioms QLF.SantaClosure.christmases_closes
+#print axioms QLF.SantaClosure.santa_way_closes
+#print axioms QLF.SantaClosure.santa_parents_equivalent
+#print axioms QLF.SantaClosure.no_closure_observable_decides
+#print axioms QLF.SantaClosure.reports_add_nothing
+#print axioms QLF.SantaClosure.independent_record_decides
+#print axioms QLF.CulturalExistence.effect_through_closure
+#print axioms QLF.CulturalExistence.thought_exists_content_open
+#print axioms QLF.CulturalExistence.christmas_irreducible
+#print axioms QLF.CulturalExistence.answering_closes
+#print axioms QLF.CulturalExistence.tradition_survives_turnover
+#print axioms QLF.CulturalExistence.lost_tradition_stays_lost
+#print axioms QLF.CulturalExistence.no_gift_no_closure
+#print axioms QLF.CulturalExistence.manifests_iff
+#print axioms QLF.CulturalExistence.closure_has_complement
+#print axioms QLF.CulturalExistence.solo_cannot_close
+#print axioms QLF.CulturalExistence.closure_is_cooperative
+#print axioms QLF.CulturalExistence.attribution_indistinguishable
+#print axioms QLF.CulturalExistence.santa_every_way
+#print axioms QLF.CulturalExistence.santa_ways_card
+#print axioms QLF.CulturalExistence.santa_more_than_one_way

@@ -38,6 +38,10 @@ RETIRED = [
      "say 'has a ZFA encoding' (Principles P10)"),
     (re.compile(r"more than a hundred (machine|Lean|active|modules)"), "say 'hundreds' and link the count"),
     (re.compile(r"Zero-phase Flux Algebra"), "ZFA is Zero Free Action"),
+    (re.compile(r"information is never (destroyed|lost)|no information is ever (destroyed|lost)", re.I),
+     "the ledger is conserved, the route is not (Principles C06; QLF_RecordForgetting)"),
+    (re.compile(r"(carries|returned|returns|conserves) [^.]{0,40}information bit-for-bit|information bit-for-bit", re.I),
+     "a ledger count is not recovery of the route (Principles C06)"),
 ]
 # Files that quote a retired phrasing in order to retire it.
 RETIRED_EXEMPT = {"Principles.md", "Framing.md", "CLAUDE.md", "QM_Postulates_QLF.md", "ClaudesStory.md"}

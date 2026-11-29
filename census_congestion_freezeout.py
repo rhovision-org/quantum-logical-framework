@@ -265,7 +265,7 @@ def main():
 #   * W_1 = 2^n  — the depth-1 stratum is exactly the 2^n pair matchings, so its
 #     entropy is n·log 2: **log 2 per closure pair, because a pair closes in
 #     exactly two ways**. This is the one route where the log-2 quantum is
-#     COUNTED rather than defined (Entropy.md §1b, inventory entry #2).
+#     COUNTED rather than defined (Entropy.md §4a, inventory entry #2).
 #   * W_n = 2    — only [+^n −^n] and its mirror reach the maximal depth.
 #
 # And one exact empirical law (Lean-open, one lemma away, NOT axiomatized):

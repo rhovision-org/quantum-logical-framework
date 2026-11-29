@@ -54,7 +54,7 @@ At the foundation of mathematics lie the integers — discrete, indivisible unit
 
 **Hofstadter**: Douglas Hofstadter explored strange loops and self-reference. QLF has a controlled two-phase loop (metalanguage ↔ substrate) and a no-time-loop theorem for realized histories; the bridge discipline is in [`Strange_Loops.md`](Strange_Loops.md).
 
-**Hawking**: Stephen Hawking grappled with the black hole information paradox. The quantum logical framework resolves this by ensuring information is never lost through fully deterministic evolution.
+**Hawking**: Stephen Hawking grappled with the black hole information paradox. QLF separates the conserved ledger from the forgotten route: the signed ledger is conserved at every closure, closure is many-to-one, and whether the route escapes is an open recovery question ([Conservation.md](Conservation.md) §6).
 
 **Susskind**: Leonard Susskind proposed ER = EPR, linking entanglement with spacetime geometry. The quantum logical framework **independently derives** ER = EPR: entanglement is shared ZFA-closure structure, and the Einstein–Rosen bridge is the synthesized geometry of that shared closure — the same equivalence between gravity and quantum logical entanglement, reached from the ZFA premise alone (ER_EPR_QLF.md).
 
