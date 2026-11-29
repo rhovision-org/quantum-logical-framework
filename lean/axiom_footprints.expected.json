@@ -599,6 +599,12 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalRepresentation.closed_hydrogen_closes": [],
+  "QLF.ChemicalRepresentation.closed_proton_colour_weights": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ChemicalRepresentation.closure_neutral": [
     "Classical.choice",
     "Quot.sound",
@@ -619,6 +625,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalRepresentation.gauge_coupling_colour_blind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ChemicalRepresentation.hydrogen_words_not_closed": [
     "Classical.choice",
     "Quot.sound",
@@ -635,6 +646,11 @@
     "propext"
   ],
   "QLF.ChemicalRepresentation.no_dd_antimuon_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.no_lepton_closes_proton": [
     "Classical.choice",
     "Quot.sound",
     "propext"

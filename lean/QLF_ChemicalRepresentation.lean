@@ -1,6 +1,7 @@
 import QLF_CrossCoupling
 import QLF_ElectronClosure
 import QLF_QuarkSignature
+import QLF_DiversityEmergence
 
 /-!
 # QLF_ChemicalRepresentation — nucleons and electrons as strands (gate CH3, partial)
@@ -297,5 +298,103 @@ theorem colour_cycle_weights_differ :
       weight [Twist.slash, Twist.right, Twist.up, Twist.plus] electronW = 16 := by
   simp [weight, sshuf, crossW, eps, anti, axisOf, electronW, protonW, QLF.electronCharged,
     QLF.electronCycle]
+
+/-! ## No lepton closes the §30 proton; the closed-word candidate -/
+
+/-- The net spatial count `N` of §30 is the spatial part of the signed action. -/
+theorem nW_eq_act (ts : List Twist) :
+    QLF.QuarkSignature.nW ts = act ts 0 + act ts 1 + act ts 2 := by
+  induction ts with
+  | nil => simp [QLF.QuarkSignature.nW, act_nil]
+  | cons t rest ih =>
+    simp only [QLF.QuarkSignature.nW, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih, act_cons]
+    cases t <;> simp [QLF.QuarkSignature.nSign, axisVal] <;> ring
+
+/-- **Every closure has `N = 0`.** -/
+theorem closure_spatial_zero {ts : List Twist} (h : countBalanced ts) :
+    QLF.QuarkSignature.nW ts = 0 := by
+  rw [nW_eq_act, (countBalanced_iff_act_zero ts).mp h]
+  simp
+
+/-- **N1: no lepton closes the §30 proton.** Any word with `N = 0`, joined to the proton word in
+    any order, is not a closure. So hydrogen is never a closure of the §30 proton and a lepton. -/
+theorem no_lepton_closes_proton (l h : List Twist) (hl : QLF.QuarkSignature.nW l = 0)
+    (hp : h.Perm (protonW ++ l)) : ¬ countBalanced h := by
+  intro hb
+  have h0 := closure_spatial_zero hb
+  have hperm : QLF.QuarkSignature.nW h = QLF.QuarkSignature.nW (protonW ++ l) := by
+    unfold QLF.QuarkSignature.nW
+    exact (hp.map _).sum_eq
+  rw [hperm] at h0
+  simp [QLF.QuarkSignature.nW, protonW, QLF.QuarkSignature.nSign] at h0
+  simp [QLF.QuarkSignature.nW] at hl
+  omega
+
+/-- **H1 (structural).** The closed proton word and the electron's closed cycle close together. -/
+theorem closed_hydrogen_closes :
+    countBalanced (QLF.DiversityEmergence.protonWord ++ QLF.electronCycle) := by
+  unfold countBalanced QLF.DiversityEmergence.protonWord QLF.electronCycle
+  decide
+
+set_option maxRecDepth 20000 in
+/-- **H2 fails.** The electron cycle's weights on the colour-cycle images of the closed proton word
+    are `4, 2, 4`: not colour-blind. -/
+theorem closed_proton_colour_weights :
+    weight [Twist.right, Twist.up, Twist.slash, Twist.left, Twist.backslash, Twist.down]
+        QLF.electronCycle = 4 ∧
+      weight [Twist.up, Twist.slash, Twist.right, Twist.down, Twist.left, Twist.backslash]
+        QLF.electronCycle = 2 ∧
+      weight [Twist.slash, Twist.right, Twist.up, Twist.backslash, Twist.down, Twist.left]
+        QLF.electronCycle = 4 := by
+  simp [weight, sshuf, crossW, eps, anti, axisOf, QLF.electronCycle]
+
+/-! ## Gauge-only coupling is colour-blind -/
+
+private lemma crossW_gauge (b : Twist) (hb : axisOf b = 3) (w : List Twist) : crossW b w = 1 := by
+  induction w with
+  | nil => rfl
+  | cons s w ih => simp [crossW, ih, eps, anti, hb]
+
+private lemma sshuf_signs_gauge (u v : List Twist) (hv : ∀ t ∈ v, axisOf t = 3) :
+    ∀ p ∈ sshuf u v, p.2 = 1 := by
+  induction u generalizing v with
+  | nil => intro p hp; simp [sshuf] at hp; subst hp; rfl
+  | cons a u ihu =>
+    induction v with
+    | nil => intro p hp; simp [sshuf_nil_right] at hp; subst hp; rfl
+    | cons b v ihv =>
+      intro p hp
+      simp only [sshuf, List.mem_append, List.mem_map] at hp
+      rcases hp with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
+      · exact ihu (b :: v) hv q hq
+      · simp only
+        rw [crossW_gauge b (hv b (by simp)), ihv (fun t ht => hv t (by simp [ht])) q hq]
+        rfl
+
+/-- **A gauge-only chemical word has weight `C(n+m, n)` on every nuclear word.** -/
+theorem gauge_weight_eq_choose (u v : List Twist) (hv : ∀ t ∈ v, axisOf t = 3) :
+    weight u v = Nat.choose (u.length + v.length) u.length := by
+  have hs := sshuf_signs_gauge u v hv
+  have hlen : (sshuf u v).length = Nat.choose (u.length + v.length) u.length := by
+    rw [← length_shuffles, ← sshuf_fst, List.length_map]
+  have key : ∀ L : List (List Twist × ℤ), (∀ p ∈ L, p.2 = 1) →
+      (L.map Prod.snd).sum = (L.length : ℤ) := by
+    intro L hL
+    induction L with
+    | nil => rfl
+    | cons x L ih =>
+      simp only [List.map_cons, List.sum_cons, List.length_cons]
+      rw [hL x (by simp), ih (fun p hp => hL p (by simp [hp]))]
+      push_cast
+      ring
+  unfold weight
+  rw [key _ hs, hlen]
+
+/-- **Gauge-only coupling is colour-blind.** Relabelling the nuclear word's axes by the colour cycle
+    does not change a gauge-only word's weight. -/
+theorem gauge_coupling_colour_blind (u v : List Twist) (hv : ∀ t ∈ v, axisOf t = 3) :
+    weight (u.map QLF.BaryonWinding.cycTwist) v = weight u v := by
+  rw [gauge_weight_eq_choose _ v hv, gauge_weight_eq_choose u v hv, List.length_map]
 
 end QLF.ChemicalRepresentation

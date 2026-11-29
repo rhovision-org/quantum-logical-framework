@@ -377,3 +377,36 @@ it is a candidate for CH3.
   spatial count `N`, so no word with `N = 0` (any lepton) closes with the §30 proton, in any order.
   If this holds, hydrogen can never be a closure of a §30 proton and a lepton, whatever the lepton's
   word, and §11's gap is a no-go rather than a missing word.
+
+## 13. Results of the §12 tests
+
+Proved in [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean) (no axioms).
+
+| Test | Result | Verdict |
+|---|---|---|
+| N1 | The §30 count `N` is the spatial part of the signed action (`nW_eq_act`), so every closure has `N = 0` (`closure_spatial_zero`), and no word with `N = 0` closes the §30 proton in any order (`no_lepton_closes_proton`) | **Holds**: hydrogen is never a closure of the §30 proton and a lepton, whatever the lepton's word. §11's gap is a no-go |
+| H1 | `> ^ / < \ v` and `^ < v >` close together (`closed_hydrogen_closes`) | Passes, by construction (both are closures already) |
+| H2 | The electron cycle's weights on the colour-cycle images of the closed proton are `4, 2, 4` (`closed_proton_colour_weights`); the charged electron's are `16, 8, 14` (computed) | **Fails**: not colour-blind |
+
+**Found after the registration, labelled as such.** Among all closed words of length 2, 4 and 6 (8,
+168 and 5120 of them), the only ones whose weight is colour-blind on every nuclear word of length up
+to 3 are the purely gauge words (`+−`, `++−−`, …; 2, 6 and 20 of them). One direction is a theorem:
+a gauge-only chemical word has weight `C(n+m, n)` on every nuclear word (`gauge_weight_eq_choose`),
+so it is colour-blind (`gauge_coupling_colour_blind`). The converse is computed only, at these
+lengths.
+
+**What this means.** Electromagnetism is colour-blind, which is established. In this algebra the
+interleaving couplings that respect that are, at the lengths checked, exactly the gauge-only ones. And
+gauge twists commute with everything, so by §8 a gauge-only coupling lifts no cancellation and dresses
+every ordering of a nuclear word by the same count. If the converse holds in general, the requirement
+that the electron be colour-blind forces the electron–nucleus coupling into the commuting class. Then
+chemistry can do in this algebra only what conventional screening does: reweight a nuclear channel
+by a factor that ignores its internal structure. That would be a no-go for the stronger hypothesis
+of [`Chemical_Fusion.md`](Chemical_Fusion.md) §1. It is a conjecture resting on a finite
+computation, recorded with a kill condition: one closed word with a spatial twist that is
+colour-blind on all nuclear words refutes it.
+
+**Where CH3 stands.** Neither proton representation gives a consistent picture. The §30 proton
+cannot close with any lepton, and the closed proton's electron coupling is not colour-blind. The
+next step is to try to prove the converse (colour-blind ⟹ gauge-only) for all lengths. If it holds,
+it settles the program's central question in the negative.
