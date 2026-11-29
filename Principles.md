@@ -48,6 +48,9 @@ or **refutes**, and update the row in the same PR. New principles get the next f
 section. IDs are never reused: a refuted principle stays, marked *Rejected route*, so the next attempt
 can see what failed.
 
+Every principle carries its proved exceptions or limits, and the same rows are kept as a taxonomy
+of principles and exceptions, family by family, in [`Principle_Ladder.md`](Principle_Ladder.md).
+
 ---
 
 ## A. Foundations (what is assumed)
