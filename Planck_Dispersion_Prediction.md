@@ -16,8 +16,12 @@ violation this is a subluminal quadratic effect at `E_QG,2 = 3 E_P` along a body
 `E_QG,2 > 6×10⁻⁸ E_P` ([LHAASO, GRB 221009A](https://arxiv.org/abs/2402.06009)). The prediction
 therefore sits about `5×10⁷` beyond present reach in energy scale, `2.5×10¹⁵` in speed. It is a
 falsifiable number, but it cannot be told apart from special relativity by any experiment now
-running. It is also conditional on several bridges (§2.3), and the verified comparators are photon
-measurements while the walk is a fermion law. That is the honest size of this answer to issue #11.
+running. It is also conditional on several bridges (§2.3), and the timing comparators are photon
+measurements while the walk is a fermion law. A threshold reaction closes most of that distance:
+if photons are not on the walk, photons above about `290 PeV` (`180 PeV` for the census photon) decay
+to electron pairs, which special relativity forbids (§2.6). The photons observed so far reach about
+`1.4 PeV`, so that gap is a factor of about 200 in photon energy, and the test turns the open photon
+law (bridge 4) into a measurable question. That is the honest size of this answer to issue #11.
 
 ## 1. Why not the other suggested routes
 
@@ -121,8 +125,9 @@ delay `8.6×10⁻¹⁵ s` relative to low-energy photons.
   (Fermi-LAT, GRB 090510). Both are far below the predicted `3 E_P`.
 
 **Fermion comparators.** The walk is a fermion law, and the verified limits above are for photons.
-Neutrino and electron limits on quadratic Lorentz violation exist but are not compiled or checked
-here, so no fermion comparison is claimed yet. Flavour-mixing limits do not apply: the walk's effect
+The electron enters through a threshold reaction, photon decay (§2.6), which
+compares the electron law with the photon law and comes about `1,500` times closer than timing.
+Neutrino time-of-flight limits are not compiled yet. Flavour-mixing limits do not apply: the walk's effect
 is the same for every flavour.
 
 **Conditional consequence.** *If* photons followed the walk, the effect would scale as the square of
@@ -175,6 +180,20 @@ bridge 4. If photons follow the walk too, there is no decay at any energy and th
 So a detection of photons well above `300 PeV` would not refute the walk; it would refute the
 combination "electrons on the walk, photons not", and both QLF photon readings other than the walk's.
 
+**Retrospective comparison (the data were public before this registration).** The highest-energy
+photon in [LHAASO's Lorentz-violation analysis](https://arxiv.org/abs/2106.12350) (PRL 128, 051102)
+is `1.42 PeV`, from LHAASO J2032+4102. That it arrived bounds the electron's quartic coefficient at
+`η ≤ 12 m_e²/k⁴`, which in the timing convention of §2.4 (`E_QG,2 = η^{−1/2}` for the walk) is
+`E_QG,2 > 9.3×10⁻⁵ E_P` with an undispersed photon and `> 2.4×10⁻⁴ E_P` with the census photon. That
+is about **1,500 times** the LHAASO timing bound (`6×10⁻⁸ E_P`), and the predicted `3 E_P` sits about
+`3×10⁴` beyond it rather than `5×10⁷`. In photon energy the gap is a factor of about 200 (`1.42 PeV`
+against `255–289 PeV`). LHAASO has also reported photons up to about `2.5 PeV` from the Cygnus bubble
+([IHEP release](https://english.ihep.cas.cn/tfyzx/news/highlight/202403/t20240331_659083.html),
+Science Bulletin 2024); that figure is taken from the release and not used here. This agreement is
+consistency, not a test passed. [`planck_dispersion_prediction.py`](planck_dispersion_prediction.py)
+computes the split minimum, the thresholds and this bound, and checks the threshold against the
+unexpanded kinematics at 60 digits (closed at `0.99 k_th`, open at `1.01 k_th`).
+
 **Not applicable.** Vacuum Cherenkov radiation (`e → eγ`), the electron-decay bound of
 [He & Ma (2022)](https://arxiv.org/abs/2210.14817) and neutrino pair emission (`ν → ν e⁺e⁻`) all need a
 particle **faster** than the photon. The walk is never faster than `c`
@@ -220,7 +239,7 @@ discriminating test only within about a factor of 3 of `E_P` in `E_QG,2`.
 | Axis exactness, diagonal phase bounds, all-direction group velocity `≤ c` | `F` (proved, no axioms) |
 | Coefficients `(1 − P₄)/12`, `(1 − P₄)/4`, direction average | `N` (exact series, numerical check) |
 | Step = Planck time; fermions follow the walk; frame prescription | `B` (declared bridges) |
-| Fermion comparator data | not compiled (photon limits only) |
+| Fermion comparator data | electron via photon decay (§2.6, retrospective); neutrino timing not compiled |
 | Photon sign | open (two QLF readings disagree) |
 | Photon-decay thresholds (§2.6) | `N` (leading-order kinematics, checked against the unexpanded dispersion); conditional on bridges 1–3 and a non-walk photon law |
 | Agreement with the linear-LIV exclusions | retrospective consistency, not evidence |
