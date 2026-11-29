@@ -454,3 +454,43 @@ multiplies each channel by the same count `C(n+m, n)` and lifts no interference 
 two inputs that are not derived here, the §30 representations and the interleaving weight as the
 coupling (CH4). It closes the interleaving route to a chemically lifted zero. What it leaves open is
 CH6's other route, reweighting channels by the action they can exchange, and CH5–CH8.
+
+## 16. Registered before proving or computing (2026-11-29): CH6 as a rogue wave
+
+CH6 asks whether the nuclear response distinguishes chemical organizations. §8 and §15 leave one
+route: chemistry **reweights** nuclear channels. Jim's framing is a rogue wave, and the dictionary
+is exact enough to test. A rogue wave is many small components arriving in phase at one place, so
+that the crest grows like the number of components rather than its square root. Here the
+components are the interleavings of a nuclear word `u` (length `n`) with a chemical word `v`
+(length `m`), there are `C(n+m, n)` of them, and each carries a sign. Their sum is the weight
+`w(u, v)`, so the **focusing ratio** is `ρ = |w| / C(n+m, n)`: `ρ = 1` is complete focusing, and
+independent random signs would give `|w|` of order `√C`.
+
+**RW1 (theorem target): perfect focusing iff gauge-only.** `|w(u, v)| = C(n+m, n)` for every
+nuclear word `u` if and only if every twist of `v` is a gauge twist. Kill: a word with a spatial
+twist that focuses perfectly on every `u`.
+
+**RW2 (theorem target): a closed block focuses.** If a chemical word `c` is count-balanced, inserting
+it unbroken anywhere in `u` gives the same fold, `fold c · fold u` up to its Pauli scalar. So a
+closed cycle that couples as a block, such as the electron's `^ < v >`, focuses perfectly and is
+colour-blind, whatever its letters. Kill: an insertion position that changes the fold.
+
+**RW3 (theorem target): no organization is seen.** Two gauge-only chemical words of equal length
+have equal weights on every nuclear word. So colour-blind chemistry distinguishes organizations
+only by how many gauge twists take part. Kill: two such words with different weights.
+
+**RW4 (theorem target): the environment favours longer nuclear histories.** For gauge-only `v`,
+`w(u′, v)·(n+1) = w(u, v)·(n+m+1)` when `u′` has length `n+1` and `u` length `n`. Reading, stated
+now: each extra nuclear twist costs `1/8` in the cylinder measure and gains `(n+m+1)/(n+1)` ways,
+so the environment makes the longer history outweigh the shorter one once `m > 7(n+1)`. This is a
+frequency statement, not priority: what closes first is unchanged.
+
+**RW5 (census, registered direction): is the tail heavier than random?** Over all pairs with
+`n = m = L`, `u` and `v` each containing at least one spatial twist, measure the fraction `F_L`
+with `|w| > 2√C(2L, L)`, the "rogue" threshold of twice the root-mean-square for independent signs.
+Independent signs give about `4.55 %` (two-sided Gaussian). Hypothesis: `F_5 > 4.55 %`, a tail
+heavier than random, as real seas have. Kill: `F_5 ≤ 4.55 %`. Reported alongside, with no
+prediction: `F_L` for `L = 1..5`, the mean of `w²/C` (`1` for independent signs), and the median
+`ρ` as `m` grows at fixed `n`. The sign depends only on each twist's axis, so the census runs over
+words in the four axis classes, each class word standing for `2^length` twist words; the fraction
+is unchanged by that.
