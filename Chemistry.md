@@ -257,6 +257,13 @@ closure-**neutral** class rather than substitution specifically — balanced com
 (`CH₄ + 2O₂ → CO₂ + 2H₂O`, `3 → 3`). Verified over a table of named reactions in
 [`hydrocarbon_census.py`](hydrocarbon_census.py).
 
+**From molecules to nuclei.** Whether a shared closure at the chemical scale can take part in a
+nuclear closure is the program of [`Chemical_Fusion.md`](Chemical_Fusion.md). Its algebraic gates are
+proved ([`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean)): the two-site resolvent
+of [`lean/QLF_SharedClosure.lean`](lean/QLF_SharedClosure.lean) extends to a nuclear and a chemical
+sector, and a coupling can lift a cancellation that a symmetry enforces only by breaking that
+symmetry. The coupling itself is not derived.
+
 ## 12. Honest scope
 
 The **shared-closure bond** is the QLF principle (proven for H₂/atoms; `Bound_States_QLF.md`,

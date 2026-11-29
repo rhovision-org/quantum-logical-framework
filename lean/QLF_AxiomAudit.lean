@@ -118,6 +118,7 @@ import QLF_TensorFromClosure
 import QLF_VacuumResolvent
 import QLF_MixingUnitarity
 import QLF_SharedClosure
+import QLF_ChemicalCoupling
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -660,6 +661,11 @@ import QLF_CulturalExistence
 #print axioms QLF.SharedClosure.bonding_above
 #print axioms QLF.SharedClosure.symmetric_split
 #print axioms QLF.SharedClosure.feshbach_entry
+#print axioms QLF.ChemicalCoupling.block_resolvent_fromBlocks
+#print axioms QLF.ChemicalCoupling.feshbach_is_block_case
+#print axioms QLF.ChemicalCoupling.equivariant_coupling_keeps_symmetry
+#print axioms QLF.ChemicalCoupling.preserves_all_zeros_iff_uniform
+#print axioms QLF.ChemicalCoupling.preserves_protected_zeros_iff_invariant
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

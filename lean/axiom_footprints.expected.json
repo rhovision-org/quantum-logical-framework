@@ -574,6 +574,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalCoupling.block_resolvent_fromBlocks": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.equivariant_coupling_keeps_symmetry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.feshbach_is_block_case": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.preserves_all_zeros_iff_uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.preserves_protected_zeros_iff_invariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ClassFactoring.circulation_invisible": [
     "Quot.sound",
     "propext"
