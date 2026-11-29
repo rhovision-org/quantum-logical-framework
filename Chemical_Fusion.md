@@ -141,3 +141,29 @@ deuteron's `³S₁`, `T = 0` channel, and that `¹S₀` does not bind is a fact 
 (the `np` singlet is unbound too). The weak necessity is flavour conversion, β⁺ in pp or electron
 capture in pep, not β⁺ as such. And the binding fold `deuteron_channel_closes` holds for identical
 twist pairs (`deuteron_channel_closes_identical`), so it does not witness distinguishability.
+
+## 7. CH4 census, registered before running (2026-11-29)
+
+**Setup.** The only coupling the twist algebra gives two strands is a joint history: the nuclear
+word `u` and the chemical word `v` interleaved, closing when the joint word is count-balanced
+(so, by `count_balanced_pauli_closed`, Pauli-closed). Its amplitude is the Pauli fold of the joint
+word, the substrate's own amplitude rule, so no dressing factor is chosen. A nuclear **order
+channel** is the set of distinct orderings of one multiset of twists; it is *cancelled* when the
+folds of its orderings sum to zero (as `^>` and `>^` do: `σyσx + σxσy = 0`). The census takes every
+order channel of length `n ≤ 3` that cancels, every chemical word `v` of length `m ≤ 3` that
+completes it to a joint closure, and sums the fold over all interleavings of every ordering with
+`v`. The channel is *lifted* when that sum is non-zero.
+
+**Registered expectations.**
+
+- **R1 (theorem check).** If every twist of `v` commutes with every twist of the channel, no channel
+  is lifted. Zero exceptions are required; one exception means the Lean theorem or the script is
+  wrong.
+- **R2 (theorem check).** Placing `v` after `u` (concatenation, no interleaving) lifts nothing. Zero
+  exceptions required.
+- **R3 (exploratory, no value registered).** The fraction of cancelled channels that some
+  completing `v` lifts, and the fraction of (channel, `v`) pairs that lift. Reported whatever it is.
+
+**What this can and cannot show.** It decides which joint histories the algebra lets change a
+nuclear cancellation. It says nothing about whether real nuclear or chemical states are such words
+(CH3), and it carries no energy scale.
