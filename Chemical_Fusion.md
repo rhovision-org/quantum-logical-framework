@@ -358,3 +358,22 @@ on its own either); that needs the binding scale, which the twist algebra does n
 **Where this leaves CH3.** Three ordering rules fail, and the electron–nucleon pair fails the
 colour-blindness check. The next real step is a pair of representations that (a) closes as hydrogen
 and (b) gives a colour-blind electron coupling, derived rather than repaired.
+
+## 12. Registered before running (2026-11-29): the closed-word representation
+
+§11 found that the §30 proton `> ^ / +` and the electron `^ < v > +` do not close as hydrogen. The
+repository has a second proton representation, the closed three-axis word `> ^ / < \ v` of
+[`lean/QLF_DiversityEmergence.lean`](lean/QLF_DiversityEmergence.lean) `protonWord`, whose baryon
+number is the junction winding (`protonWord_baryon`) rather than a twist count. Paired with the
+electron's closed cycle `^ < v >` ([`lean/QLF_ElectronClosure.lean`](lean/QLF_ElectronClosure.lean)),
+it is a candidate for CH3.
+
+- **H1 (structural, not evidence).** The pair closes as hydrogen. This holds by construction, since
+  both words are closures, so passing it shows nothing beyond consistency.
+- **H2 (the real test).** The electron's interleaving weight is the same on the three colour-cycle
+  images of `protonWord`, for the closed cycle `^ < v >` and for the charged electron `^ < v > +`.
+  *Pass:* equal weights on each orbit. *Fail:* any difference.
+- **N1 (a theorem to prove, registered as expected).** In §30's bookkeeping every closure has zero net
+  spatial count `N`, so no word with `N = 0` (any lepton) closes with the §30 proton, in any order.
+  If this holds, hydrogen can never be a closure of a §30 proton and a lepton, whatever the lepton's
+  word, and §11's gap is a no-go rather than a missing word.
