@@ -4,7 +4,7 @@
 **Module:** [`lean/QLF_Manifestation.lean`](lean/QLF_Manifestation.lean)
 **Audit anchors:** twelve `QLF.Manifestation.*` entries in
 [`lean/axiom_footprints.expected.json`](lean/axiom_footprints.expected.json)
-(current baseline: 375 anchors). The module also proves
+(the exact-footprint baseline). The module also proves
 `closures_at_least_eight_pow`; it is part of the module but is not a separate
 baseline entry.
 **Merged by:** PR #226.

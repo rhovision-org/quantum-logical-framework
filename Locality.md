@@ -33,9 +33,12 @@ close**. A shared closure can join two endpoints that are spacelike and that no 
 not reconstructible from either body's record
 ([`QLF_SharedReality`](lean/QLF_SharedReality.lean) `zfa_not_from_one_body`), but that theorem
 does not give the distribution of locally accessible records; a census measure whose marginals do
-not signal is still owed. **The closure
-counting theory has not yet been shown to produce these local quantum statistics.** That is the
-next proof that matters (§6, issue [#318](https://github.com/rhovision-org/quantum-logical-framework/issues/318)).
+not signal is still owed. A pre-registered census measure, `M1` in
+[Substrate_Measure.md](Substrate_Measure.md) ([`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean)),
+supplies one for free pairs: it weighs every pair of ways by its signed joint-closure value, does
+not signal, reaches `2√2`, and equals `probT` on the singlet. It rests on three named inputs (a
+square-root normalization, a uniform moment form, and the pair birth), so the substrate measure
+`μ_QLF` stays open (§6, issue [#318](https://github.com/rhovision-org/quantum-logical-framework/issues/318)).
 
 ## 2. Einstein vindicated, and where
 
@@ -198,10 +201,14 @@ issue [#318](https://github.com/rhovision-org/quantum-logical-framework/issues/3
   is not that measure.
 * **Measurement independence** is a modelling input. Settings and state are independent variables
   in every theorem.
-* **The substrate measure.** The missing construction is a measure `μ_QLF` over admissible
-  histories, built only from what each perspective holds, whose marginals satisfy
+* **The substrate measure.** The target is a measure `μ_QLF` over admissible histories, built
+  only from what each perspective holds, whose marginals satisfy
   `Σ_B P_μ(A,B|a,b) = P_μ(A|a)` for every remote context while reproducing the quantum
-  correlations. P6 shows uniform counting over joint closures is not it.
+  correlations. P6 shows uniform counting over joint closures is not it. The candidate `M1`
+  ([Substrate_Measure.md](Substrate_Measure.md)) meets the four targets on free pairs with
+  spatial settings; single-twist settings are classical under it (`alphabet_chsh_le_two`). Its
+  normalization, moment form and pair birth are inputs, and interacting histories and multi-twist
+  ways are not covered.
 * **L2: why the tick reading is spacetime.** This is open. The shared-pair birth posit (PR #219) is
   the physical input to "light is the open half of a shared closure".
 * **L2b: from open null strands to completed light interactions.** Only ZFA events occur, so a null
@@ -223,7 +230,7 @@ issue [#318](https://github.com/rhovision-org/quantum-logical-framework/issues/3
 * "Null means zero distance" (`null_not_zero_time`, `null_not_zero_space`).
 * "Shared closure means zero Minkowski separation" (`pair_endpoints_spacelike`).
 * "No-signalling is Bell locality" (§5, Bell audit).
-* "QLF locality is derived from the closure census" (it is proved in the operator representation).
+* "QLF locality is derived from the closure census" (it is proved in the operator representation; the census measure `M1` reproduces it on free pairs with named inputs, [Substrate_Measure.md](Substrate_Measure.md)).
 * "No-signalling proves there is no ontic action at a distance" (§2, notion 3).
 * "The shared event explains the correlations" (§2).
 * "QLF evades Bell's theorem".
