@@ -121,6 +121,7 @@ import QLF_SharedClosure
 import QLF_ChemicalCoupling
 import QLF_CrossCoupling
 import QLF_ChemicalRepresentation
+import QLF_ColourBlindCoupling
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -689,6 +690,8 @@ import QLF_CulturalExistence
 #print axioms QLF.ChemicalRepresentation.closed_hydrogen_closes
 #print axioms QLF.ChemicalRepresentation.closed_proton_colour_weights
 #print axioms QLF.ChemicalRepresentation.gauge_coupling_colour_blind
+#print axioms QLF.ColourBlindCoupling.colour_blind_iff_gauge
+#print axioms QLF.ColourBlindCoupling.colour_blind_preserves_zero
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

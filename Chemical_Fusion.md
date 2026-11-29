@@ -427,3 +427,30 @@ has no spatial twist.
 **Kill condition.** If the proof fails because the claim is false, the counterexample is a word
 with a spatial twist that is colour-blind on every nuclear word, and the conjecture of §13 is
 refuted.
+
+## 15. Result: claim C is a theorem
+
+Claim C holds at every length. [`QLF_ColourBlindCoupling`](lean/QLF_ColourBlindCoupling.lean)
+proves it with no axioms, by the route registered in §14.
+
+* **`weight_closed`.** For the nuclear word `+^r t`, the weight on `v` is `Σ_k C(k+r, r)·s_t(k)`.
+  The gauge twists commute with everything, so only the position of `t` among the letters of `v`
+  carries a sign, and `C(k+r, r)` counts the ways the `r` gauge twists sit among the first `k`.
+* **`pascal_system`.** If `Σ_{k≤m} C(k+r, r)·g(k) = 0` for every `r ≥ c`, then `g = 0` on `0..m`.
+  Differencing in `r` (Pascal's rule) reduces `m` by one.
+* **`colour_blind_iff_gauge`.** Colour-blindness on `+^r >` and `+^r ^` for every `r` gives
+  `s_> = s_^ = s_/` at every prefix of `v`. The first letter then has the same sign against all
+  three spatial axes, which only a gauge twist has; with that letter gauge, the condition passes to
+  the rest of `v`. The converse is `gauge_coupling_colour_blind` (§13).
+* **`colour_blind_preserves_zero`.** A gauge-only word commutes with every nuclear twist, so by
+  `commuting_interleaving_preserves_zero` (§8) interleaving it leaves every cancelled order channel
+  cancelled.
+
+The kill condition of §14 was not met: no colour-blind word carries a spatial twist.
+
+**Reading.** If the chemical coupling is colour-blind, as electromagnetism is in the Standard Model
+and under the §27b amendment, then interleaving chemistry with a nucleus can only screen: it
+multiplies each channel by the same count `C(n+m, n)` and lifts no interference zero. This rests on
+two inputs that are not derived here, the §30 representations and the interleaving weight as the
+coupling (CH4). It closes the interleaving route to a chemically lifted zero. What it leaves open is
+CH6's other route, reweighting channels by the action they can exchange, and CH5–CH8.

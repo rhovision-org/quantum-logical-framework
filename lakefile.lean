@@ -334,6 +334,7 @@ lean_lib QLF where
     `QLF_ChemicalCoupling,
     `QLF_CrossCoupling,
     `QLF_ChemicalRepresentation,
+    `QLF_ColourBlindCoupling,
     `QLF_PolaronBranches,
     `QLF_NonAbelianGauss,
     `QLF_HiddenZeros,

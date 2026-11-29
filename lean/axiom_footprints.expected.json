@@ -1222,6 +1222,16 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ColourBlindCoupling.colour_blind_iff_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ColourBlindCoupling.colour_blind_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CompactBound.A_bound": [
     "Classical.choice",
     "Quot.sound",
