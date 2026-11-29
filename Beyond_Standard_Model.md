@@ -46,7 +46,7 @@ The SM cannot even *formulate* "why is α 1/137" or "why is Ω_Λ ≈ 0.69." QLF
 
 - **α requires 3 spatial dimensions.** `alpha_QLF_eq : alpha_QLF = 1/137` with the closed form `α(d)=1/(128+d²)` (`alpha_at_dim_closed_form`): `alpha_QLF_2d_counterfactual` (2D → 1/132), `alpha_QLF_4d_counterfactual` (4D → 1/144), `alpha_at_dim_five` (5D → 1/153), `only_3d_substrate_gives_137` ([`lean/QLF_FineStructureSubstrate.lean`](lean/QLF_FineStructureSubstrate.lean)). The fine-structure constant *and* the 3-dimensionality of space are the same fact — and 3-D is **over-determined**: the higher-`d` values don't merely miss α, they break stable atoms (by QLF's own `V∝1/r^(d−2)` law, Ehrenfest), the nuclear `ℓ=3` magic numbers, and the 3-axis gauge unification at once ([`Alpha.md`](Alpha.md) §4a).
 - **Koide `Q=2/3` requires 3 generations and 2 transverse axes.** `koide_two_thirds` ([`lean/QLF_Koide.lean`](lean/QLF_Koide.lean)); only `N=3 ∧ A²=2` give 2/3 ([`koide_tau_demo.py`](koide_tau_demo.py) §3b counterfactuals).
-- **Ω_Λ = log 2 requires exactly the 2 gauge axes.** `Omega_Lambda_QLF = Real.log 2` with `only_2_gauge_matches_observed_Omega_Lambda` (4-gauge → 2 log 2, 0-gauge → 0) ([`lean/QLF_CosmologicalConstant.lean`](lean/QLF_CosmologicalConstant.lean)).
+- **Ω_Λ ≈ log 2 is an observed match, not a derivation.** `only_2_gauge_matches_observed_Omega_Lambda` (4-gauge → 2 log 2, 0-gauge → 0) is arithmetic on the horizon count, and that count's `log 2` prefactor does not survive: the every-epoch reading is excluded by early-universe data and the first law recounts it to `1/4` or `1` ([`Cosmological_Constant.md`](Cosmological_Constant.md) status note, [`lean/QLF_CosmologicalConstant.lean`](lean/QLF_CosmologicalConstant.lean)).
 - **m_p/m_e = 6π⁵** (`mass_ratio_QLF_eq`, 0.002%), with counterfactuals tying it to 3-quark permutation symmetry.
 - **The SM gauge group is the symmetry of the 3 axes** — all three gauge algebras machine-verified (`no_magnetic_monopoles`, `weak_isospin_su2`, `trace_commutator_zero`), dims `1+3+8=12`, `1+8=9=N` ([`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md)).
 - **The neutrino is Majorana, the electron is Dirac** — `neutrino_majorana` / `electron_not_majorana` ([`lean/QLF_Majorana.lean`](lean/QLF_Majorana.lean)): the antiparticle is the Hermitian conjugate (conjugate-and-reverse), the neutrino loop `^v` is a fixed point of it, the electron loop is not. The SM is *agnostic* on Dirac-vs-Majorana; QLF entails it (given the `^v` assignment), and entails that *only* the neutrino is self-conjugate. So a lepton-number-violating **Majorana mass** is available to the neutrino and *only* the neutrino (`majorana_mass_only_neutrino`, [`lean/QLF_NeutrinoMass.lean`](lean/QLF_NeutrinoMass.lean)) — the charged leptons are Dirac — and the **PMNS** matrix accordingly carries `N−1 = 2` *extra* Majorana phases (`1 Dirac + 2 Majorana = 3` total, `pmns_total_cp_phases`, [`lean/QLF_PMNS.lean`](lean/QLF_PMNS.lean)), unlike CKM's single Dirac phase. The empirical signature is `0νββ` (§3).
@@ -120,7 +120,7 @@ is the continuum/choice boundary of the Millennium program, and that is **ZFC's*
 ## 4. Beyond the SM **and** GR
 
 - **Gravity is emergent**, not a fundamental force — and QLF reproduces GR's first triumph: **Mercury's perihelion advance ≈ 42.98″/century** to 0.03% (`mercury_perihelion_substrate_summary`, [`lean/QLF_MercuryPerihelion.lean`](lean/QLF_MercuryPerihelion.lean)), with `G` and `c` substrate-derived.
-- **The cosmological constant** — `Ω_Λ = log 2` (1.2%) closing the **10¹²² "vacuum catastrophe,"** QFT+GR's worst prediction (`only_2_gauge_matches_observed_Omega_Lambda`, [`lean/QLF_CosmologicalConstant.lean`](lean/QLF_CosmologicalConstant.lean)). This is the single most beyond-SM-and-GR result in the corpus.
+- **The cosmological constant** — the `(R_H/L_P)²` horizon count closing the **10¹²² "vacuum catastrophe,"** QFT+GR's worst prediction; `Ω_Λ ≈ log 2` (1.2%) is an observed match whose derivation was withdrawn (`only_2_gauge_matches_observed_Omega_Lambda`, [`lean/QLF_CosmologicalConstant.lean`](lean/QLF_CosmologicalConstant.lean)). This is the single most beyond-SM-and-GR result in the corpus.
 
 ---
 
@@ -129,7 +129,7 @@ is the continuum/choice boundary of the Millennium program, and that is **ZFC's*
 - It does **not** derive most of the SM's *values*: the quark-mass values, the CKM/PMNS angles, the weak/strong coupling values, and the Higgs mass and VEV are all 🔵 open (§1) — the **Yukawa value sector**. The *mechanisms*, however, are machine-anchored: the gauge force as holonomy (`QLF_GaugeHolonomy`), confinement (`QLF_Confinement`), mass = gauge-fold delay + custodial `ρ=1` (`QLF_HiggsMechanism`), mixing unitarity (`QLF_CKM`/`QLF_PMNS`), and the Majorana neutrino mass (`QLF_NeutrinoMass`). (`θ_QCD` is ✅ derived as 0 without an axion.)
 - The lepton sector is **constrained, not closed**: `Q=2/3` is derived, but the scale and the Koide angle are inputs ([`Weak_Force.md`](Weak_Force.md) §5c — the angle is `δ = 0.222222047`; `2/9` is a flagged candidate hypothesis, not a derivation).
 - α matches at **0.026%**, not exactly — the residual (Schwinger-scale) is open.
-- The beyond-SM predictions (§3) **cannot be proved** by theory alone — the Majorana / `0νββ` prediction (though `neutrino_majorana` is machine-verified given the `^v` assignment) awaits an experimental `0νββ` observation; dark-matter-as-denser-logic now makes a **sharp, blind, parameter-free** prediction — the SPARC Radial Acceleration Relation reproduced at the observational floor with `a₀ = cH₀/2π` derived ([`SPARC.md`](SPARC.md)).
+- The beyond-SM predictions (§3) **cannot be proved** by theory alone — the Majorana / `0νββ` prediction (though `neutrino_majorana` is machine-verified given the `^v` assignment) awaits an experimental `0νββ` observation; dark-matter-as-denser-logic now makes a **parameter-free** match on a retrospective benchmark — the SPARC Radial Acceleration Relation reproduced at the observational floor with `a₀ = cH₀/2π` derived ([`SPARC.md`](SPARC.md)).
 - The Riemann-hypothesis link is an **axiom** (`spectral_hilbert_polya`), not a proof.
 
 ---
@@ -139,8 +139,8 @@ is the continuum/choice boundary of the Millennium program, and that is **ZFC's*
 | | count | nature |
 |---|---|---|
 | SM parameters QLF **derives** (machine-verified) | 1 coupling (α) + `θ̄=0` (strong-CP, no axion) | retrodiction, but the *derivation* is proved |
-| Beyond-SM/GR quantities derived | Ω_Λ, Λ, Mercury perihelion, m_p/m_e | retrodiction; several Lean-anchored |
-| Falsifiable predictions | 3 sharp (Majorana ν₁, `m_ββ ≈ 0.25 meV`, normal ordering, `neutrino_majorana` / `one_axis_majorana`; **no cosmological drift of α(0)**, `no_cosmological_drift_of_alpha`; **the dark-matter RAR** — blind, parameter-free on 147 SPARC galaxies, [`SPARC.md`](SPARC.md)) + 1 soft (sterile ν) | untested; physics, not proof |
+| Beyond-SM/GR quantities derived | Λ's order of magnitude, Mercury perihelion, m_p/m_e (Ω_Λ ≈ log 2 is a match, not derived) | retrodiction; several Lean-anchored |
+| Falsifiable predictions | 3 sharp (Majorana ν₁, `m_ββ ≈ 0.25 meV`, normal ordering, `neutrino_majorana` / `one_axis_majorana`; **no cosmological drift of α(0)**, `no_cosmological_drift_of_alpha`; **the dark-matter RAR** — parameter-free, retrospective on 147 SPARC galaxies, [`SPARC.md`](SPARC.md)) + 1 soft (sterile ν) | untested; physics, not proof |
 | SM parameters left **open** | the large majority (quarks, CKM, couplings, Higgs numbers, ν masses) | 🔵 |
 
 **Bottom line.** Two senses of "theory of everything" must be kept apart — but they are **not** in
@@ -156,7 +156,7 @@ tension, because one is about *what reality is* and the other about *how far we 
   [`VacuumEnergy.md`](VacuumEnergy.md) §6).
 - **As a parameter-complete *derivation*** — having *computed* every SM+gravity constant from the
   substrate — QLF is **not yet finished**, and this document is the honest ledger of the distance: it
-  derives α, Koide → m_τ, `θ̄=0`, `Ω_Λ`, m_p/m_e, Mercury, … (§§1–4), and the rest await derivation.
+  derives α, Koide → m_τ, `θ̄=0`, m_p/m_e, Mercury, … (§§1–4), and the rest await derivation.
   But "await derivation" is **calculational depth — deeper investigation, normal-science unpacking —
   not a hole where the theory could be wrong.** The ontology is closed; what is open is *which numbers
   we have computed*, not *whether the substrate is the right one*. (The sole genuine *external* limit
@@ -181,7 +181,7 @@ QLF takes neither as an axiom: reversibility and energy conservation are *output
 - [`Weak_Force.md`](Weak_Force.md) §5 — Koide `Q=2/3`, `m_τ`, the Koide angle.
 - [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md), [`DarkMatter.md`](DarkMatter.md) — the beyond-SM predictions.
 - [`SUSY_QLF.md`](SUSY_QLF.md) — supersymmetry as the half-spin shift; no doubled spectrum, and the hierarchy problem dissolved (§3c).
-- [`Cosmological_Constant.md`](Cosmological_Constant.md) — `Ω_Λ = log 2`, the vacuum catastrophe.
+- [`Cosmological_Constant.md`](Cosmological_Constant.md) — the vacuum catastrophe closed by the horizon count; `Ω_Λ ≈ log 2` an observed match.
 - [`CP-Violation-and-Chirality.md`](CP-Violation-and-Chirality.md) §4a–4b — strong-CP `θ̄=0` without an axion, and the Sakharov baryogenesis conditions.
 - [`Alpha.md`](Alpha.md) — the canonical α doc: first-principles derivation, the IR / 3-D-rendered scale, the dimension-flow running, the no-cosmological-drift prediction, and the 4D/5D over-determination.
 - Lean anchors: `alpha_QLF_eq`, `alpha_at_dim_closed_form`, `no_cosmological_drift_of_alpha`, `koide_two_thirds`, `Omega_Lambda_QLF`, `mass_ratio_QLF_eq`, `mercury_perihelion_substrate_summary`, `weak_isospin_su2`, `trace_commutator_zero`, `neutrino_majorana`, `theta_zero_on_closure`.

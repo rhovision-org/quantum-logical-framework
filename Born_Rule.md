@@ -418,6 +418,19 @@ QLF reading: the path-integral sum gives $\cos(\theta/2)$ as the constructively-
     integers.
 - **Remaining canonical cases** — two-spin singlet, Mach–Zehnder, three-path interference — still to be
   run, and to be run **blind**, with the symmetry-lock check above applied to every agreement.
+- **Where the frontier stands (2026-11-29, for [issue #11](https://github.com/rhovision-org/quantum-logical-framework/issues/11)).**
+  A proposed gate list (BR1–BR7) was checked against what is already proved. The measure is not
+  the open problem; the amplitude is.
+
+  | Gate | Status | Anchor |
+  |---|---|---|
+  | BR1, spectral criterion for a convergent amplitude | **Proved** for every exponential-sum readout; certified at capacity 2, and **no** convergent geometry at capacity 3, so the coherent `T_c` is a truncation artifact | `readout_summable_iff`, `amplitude_exists_iff` ([`QLF_ReadoutCriterion`](lean/QLF_ReadoutCriterion.lean)), [`Born_Readout_Criterion.md`](Born_Readout_Criterion.md) |
+  | BR2, derive the selection rule from the algebra | Moot as posed: the capacity-2 rule (squared eigenvalue moduli 5 and 7) does not continue to capacity 3 | as above |
+  | BR3, a construction that survives capacity | **Open, and it is the frontier.** Re-weighting one strand's census is exhausted (normalized weight: no constructive interference; coherent sum: diverges at `R ≥ 3`). The next construction needs multi-history (joint) closure | `no_constructive_interference` ([`QLF_KraftMeasure`](lean/QLF_KraftMeasure.lean)) |
+  | BR4, quadratic interference, `I₃ = 0` | Conditional: `I₃ = 0` plus a PSD decoherence matrix is exactly a vector amplitude, and only degree 2 gives the factor 2. Why the census weight has `I₃ = 0` is open | `vector_amplitude_iff`, `quantum_factor_iff_degree_two` ([`QLF_InterferenceNoGo`](lean/QLF_InterferenceNoGo.lean)) |
+  | BR5, complex amplitudes and Born normalization | Partly: the pair form `a·ā` is unique, and the Born weights are forced given additivity over refined ways (a premise). Why the amplitude space is two-dimensional is open | `unique_pair_form` ([`QLF_BornCounting`](lean/QLF_BornCounting.lean)), `born_from_ways` ([`QLF_BornFromWays`](lean/QLF_BornFromWays.lean)) |
+  | BR6, Bell statistics | Operator level proved (Tsirelson bound; the closed two-spin state is the singlet). Census level: reproduced on free pairs with named inputs, and single-twist settings are classical. The census does not yet render a continuous angle (§8 above) | `tsirelson_bound`, `closed_iff_singlet`, `probT_eq_mu`, `alphabet_chsh_le_two` ([`Substrate_Measure.md`](Substrate_Measure.md)) |
+  | BR7, a finite-capacity correction that differs from QM | Open; it needs a construction that passes BR3 first | — |
 - **Uniqueness of the probability functional — delivered by counting, not Gleason.** [`QLF_BornFromWays`](lean/QLF_BornFromWays.lean) proves that any probability assignment on a Gaussian-integer register that is symmetric under relabeling, normalized, and additive over unit ways is the Born rule (`born_from_ways`, `assignment_unique`). It is a finite uniqueness characterization under refinement additivity, following the strategy of Zurek's envariance argument (not a formalization of it); because amplitudes are Gaussian integers, every weight is rational and no continuity step is needed. Additivity over refined ways is a premise: the unit-way partition is constructed mathematically (`exists_refinement`), not yet shown to be a physical, amplitude-preserving refinement carried out by QLF dynamics. Write-up: [`Closure_Unitarity.md`](Closure_Unitarity.md) §16. What it does not settle is which census quantity is the register, and whether the substrate refines.
 - **Quantum contextuality**: Bell-Kochen-Specker theorem is the constraint that probability assignments must be consistent across measurement contexts. QLF's per-context possibility trees should derive this consistency automatically.
 

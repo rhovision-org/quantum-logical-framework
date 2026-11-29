@@ -75,7 +75,7 @@ issues.
 
 ### Hook 4 (the one journalist-ready result) — `a₀ = cH₀/2π` on SPARC.
 
-Every popularization needs one concrete story. This is it: one formula, zero knobs, blind-tested
+Every popularization needs one concrete story. This is it: one formula, zero knobs, benchmarked retrospectively
 against **147 real galaxies** (2696 points), landing at the observational floor.
 
 - QLF, parameter-free, with the *derived* `a₀ = cH₀/2π`: **0.133 dex** scatter, **zero** systematic
@@ -157,7 +157,7 @@ Trim to platform length as needed; the first post is the whole pitch if only one
 > they don't — hundreds of machine-verified Lean modules, zero gaps in the core.
 
 > **7/** One concrete result, checkable today: the galaxy rotation-curve law `a₀ = cH₀/2π`, zero free
-> parameters, blind-tested on 147 real galaxies — hits the observational floor (0.133 dex, zero
+> parameters, benchmarked retrospectively on 147 real galaxies — hits the observational floor (0.133 dex, zero
 > offset). Newton misses by 2.7×. The standard dark-matter halo needs 294 fitted parameters to match
 > what this gets with none.
 

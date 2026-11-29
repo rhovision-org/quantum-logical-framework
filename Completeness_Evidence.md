@@ -54,7 +54,7 @@ One structure — the 8-twist alphabet with its 6+2 split and the closure census
 | α⁻¹ leading value | 3² tensor, IR anchor; bounds 137 < α⁻¹ < 137.048; **cross-sector overdetermination joint** (dimension × bare-coupling × elementarity meet at 137, zero slack) | measured 137.036 inside the verified bounds; the leading value is a *machine-checked joint*, not a fit (`d` substrate-derived); **residual open** (reformulated as the #117 running-coefficient tower) | `QLF_AlphaBound`, `QLF_AlphaRigidity` |
 | Ω_Λ | 2/8 of the alphabet | consistent | `electroweak_substrate_signature` |
 | sin²θ_W (unification) | 3/8 spatial fraction | RG running to 0.231 **open** | `QLF_WeinbergAngle` |
-| a₀ = cH₀/2π | closure-loop period, 2π derived | SPARC blind test, parameter-free, 0.133 dex floor | `QLF_MondScale`, `QLF_MondNu` |
+| a₀ = cH₀/2π | closure-loop period, 2π derived | SPARC retrospective benchmark, parameter-free, 0.133 dex floor | `QLF_MondScale`, `QLF_MondNu` |
 | Koide Q = 2/3 | N=3 axes, A²=2 | m_τ to 0.006% (scale is input) | `QLF_Koide` |
 | π | closure census, Wallis | derived by construction | `QLF_PhysicalPi` |
 | ln R_p = 14π | b₀=7 from N_c=3, n_f=6 | 0.07% at the posit; **band ×15 in value** | `QLF_BetaFunction`, `QLF_AlphaS` |

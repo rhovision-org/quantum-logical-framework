@@ -187,7 +187,7 @@ kept distinct):
 - **Structural / SOC observables (derived structure; absolute value open).** The four forces as one
   perspective-dependent closure (§4a, [`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md)); dark
   matter as denser logic on the *same* Hubble horizon, `a₀ = cH₀/2π` (the `1/2π` prefactor confirmed by
-  the blind SPARC fit, [`DarkMatter.md`](DarkMatter.md)); the electroweak / mass scale `v = R_stable`,
+  the retrospective SPARC fit, [`DarkMatter.md`](DarkMatter.md)); the electroweak / mass scale `v = R_stable`,
   reduced to the single self-organized-critical density `ρ*` (frontier #1).
 - **Open residuals (named, not hidden).** (`G`'s dimensionless content is now reduced to one exactly known
   number, `1/α_s(substrate) = 49.03355` — `b₀² = 49` plus `+0.0336` — and shown **not** to be the MS-bar
@@ -882,7 +882,7 @@ These three tiers are kept distinct.
 - the observed cosmic age near 13.8 Gyr as a derived Planck-tick count (§5);
 - dark-energy-like acceleration from event synthesis, with `Ω_Λ ≈ log 2` (1.2%) an observed match whose derivation is open;
 - finite black-hole interiors without information loss;
-- the galactic radial-acceleration relation from `a₀ = cH₀/2π` (parameter-free blind SPARC fit).
+- the galactic radial-acceleration relation from `a₀ = cH₀/2π` (parameter-free retrospective SPARC fit).
 
 **Falsifiable kill conditions (the theory dies if any fails).** These are sharp, already-published
 tests — a single confirmed violation refutes the framework, not merely a parameter (full list + status
