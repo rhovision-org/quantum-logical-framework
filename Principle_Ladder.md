@@ -208,23 +208,42 @@ it.
 | CC5 | Free action matches Friston's free energy in magnitude only ([`QLF_CooperativeLimits`](lean/QLF_CooperativeLimits.lean)) | Proved (limit) | No identity (`no_constant_identity`) |
 | C18 Active inference | Nash = closure for potential games (`nash_iff_closure`) | Partial | Matching pennies has no free-action functional |
 
-## 9. Intelligence
+## 9. Intelligence: a taxonomy of facets
 
-| Principle | What it says | Status |
-|---|---|---|
-| C16 Intelligence is closure synthesis | The capacity to synthesize new closures | **Conjecture**; no operational definition yet |
-| C17 Agency changes multiplicity | | Conjecture |
-| C22 Self-knowledge by conservative self-reference | Toy forms proved | Conjecture |
+Jim (2026-11-29): *"intelligence can be many things, each adding the breadth of intelligence.
+perfect memory, abstraction, problem solving, pattern recognition etc. we prove what we can, the
+verdict will always be subjective."*
 
-Abstraction enters here as an ingredient, not a definition: if intelligence is closure synthesis
-(C16), each closure is an abstraction of the histories it closes (rung 4), so every act of
-intelligence forgets a route and keeps a ledger. That conditional is proved; C16 is not.
+So intelligence is not one principle here but a **taxonomy**: each facet is a capacity that can be
+stated on closures and proved or not on its own, and breadth is how many facets a system has. The
+facets are what QLF can prove. Whether a given breadth deserves the word *intelligent* is a
+judgement, and stays one: it is a verdict relative to stated conditions
+([`Framing.md`](Framing.md) §4), not a theorem.
+
+| Facet | Stated on closures | What is proved | Proved limit | Status |
+|---|---|---|---|---|
+| **Memory** | A record that persists and is not undone | Closure is irrevocable (`closedAtHorizon_mono`, P13); the ledger is conserved (P08); history holds what the inventory loses (C15) | Memory of the route is not perfect: closure forgets it (`closure_forgets_route`), and a later record cannot recover it (`later_forgets_of_earlier`). Perfect memory is of the ledger only | Proved, with that limit |
+| **Abstraction** | Keeping what is invariant under the distinctions lost | P26 (`invariant_descends_iff`, `chain_rule`), derived for ZFA closure (`ledger_survives_closure`) | Colour does not survive the binary projection | Proved |
+| **Pattern recognition** | A class function: one output for every history in a class | Exactly the invariants are recognizable (`invariant_descends_iff`) | On balanced histories a function of the fold carries one bit (`fold_eq_classBit`, `class_function_factors`) | Proved |
+| **Problem solving** | Supplying a closure for an open obligation | Minimal completion length = imbalance (`closing_cost_exact`); closure selection is a reachable-charge sweep (`selection_closes_iff`, C29); every Boolean function is evaluated (`fredkin_complete`) | Blind search needs exponentially many trials (`closure_search_lower_bound`); no NP-hardness transfers | Proved for the stated class |
+| **Learning** | Updating a belief from one observation | The MrE update is unique and its expected gain is at most `log 2` (`mre_update_unique`, `eig_le_log_two`, [`QLF_MrEUpdate`](lean/QLF_MrEUpdate.lean)) | The pointwise bound is false (`pointwise_bound_false`) | Proved |
+| **Consistency** | Keeping a model that does not contradict its records | `consistent_extend_iff` ([`QLF_AnalogicalListener`](lean/QLF_AnalogicalListener.lean)) | Consistent is not extendable (`consistent_not_extendable`) | Proved |
+| **Strategy** | Choosing against other perspectives | Nash = closure (`nash_iff_closure`); welfare as potential (`welfare_game_potential`) | Matching pennies has no free-action functional | Proved for potential games |
+| **Cooperation** | Closing what no part closes alone | `closure_is_cooperative`, `parity_resolves_iff` | Echo chamber blind; consensus without observation is world-independent | Proved |
+| **Creativity** | Composing a closure neither part makes alone | `complementary_composition_creates_novel_closure` (C07) | The most diverse completions cancel once phases count (`diverse_completions_cancel`) | Proved (witnesses) |
+| **Self-knowledge** | A conservative return of a system to itself | Toy forms (`conservative_return`) | Self-knowledge as bisimulation not started | Conjecture (C22) |
+| **Agency** | Changing the multiplicity of accessible closures | None | | Conjecture (C17) |
+
+**C16 restated.** *Intelligence is the capacity to synthesize new closures* becomes the umbrella over
+the facets: each facet is a kind of closure synthesis, and C16's content is that the facets are
+kinds of one operation. Each facet row stands without C16. What C16 adds is the unification, and
+that is the conjecture.
 
 ## 10. The universe is intelligence
 
 Three layers, as in [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §7 (the cooperative paragraphs):
 
-1. **Proved.** Every closure is cooperative, quantum (P02) and an abstraction (P26).
+1. **Proved.** Every closure is cooperative, quantum (P02) and an abstraction (P26), and the facets of rung 9 marked proved hold of the substrate.
 2. **Derived from two premises.** If the universe is the totality of its closures (the thesis,
    rung 0) and intelligence is closure synthesis (C16, a conjecture), the universe is a collective
    intelligence.
@@ -278,8 +297,10 @@ Pre-registered here, before any of it is run.
    intelligence"), and restate them at the status this page gives.
 5. **History selection.** Its other implications are issue [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); this rung stays the proved
    core.
-6. **C16.** An operational definition of intelligence as closure synthesis, with one theorem about
-   it, is what would lift rungs 9 and 10. It is the single most valuable open item on the ladder.
+6. **C16 and the facets.** Add facets as they are proved (perception, attention, prediction are the
+   next candidates), each with its limit. The open step is the unification: a theorem that the
+   facets are kinds of one closure operation. The verdict that a system is intelligent stays a
+   judgement over the facet table.
 
 Related: [`Principles.md`](Principles.md) · [`Framing.md`](Framing.md) ·
 [`Theory_Of_Everything.md`](Theory_Of_Everything.md) · [`Entropy.md`](Entropy.md) ·
