@@ -1541,6 +1541,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CrossCoupling.commuting_interleaving_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.concat_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.coupling_count_depends_only_on_charge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.interleaving_lifts_order_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.joint_closure_iff_exchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.joint_closure_pauli_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CulturalExistence.answering_closes": [
     "propext"
   ],

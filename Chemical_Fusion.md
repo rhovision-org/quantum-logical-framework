@@ -3,9 +3,10 @@
 > Part of the [Quantum Logical Framework (QLF)](README.md). **ZFA** (Zero Free Action) is equal and
 > opposite quantum logical action with zero free energy, the principle of QLF.
 
-**Status.** A research program with its algebraic gates proved. CH0–CH2 are theorems in
-[`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean) (no axioms). CH3–CH8, which carry
-the physics, are open. No fusion-enabling chemistry is claimed, and no fusion number is registered.
+**Status.** A research program with its algebraic gates proved and its coupling derived. CH0–CH2 are
+theorems in [`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean); CH4, the coupling the
+twist algebra gives two strands, is derived in [`lean/QLF_CrossCoupling.lean`](lean/QLF_CrossCoupling.lean)
+(§8). Both have no axioms. CH3 and CH5–CH8, which carry the physics, are open. No fusion-enabling chemistry is claimed, and no fusion number is registered.
 
 ## 1. The question
 
@@ -103,7 +104,7 @@ theorems, not a theorem about nuclei.
 | CH1 | Uniform environmental dressing preserves interference zeros | **Proved** (`uniform_dressing_preserves_zero`, `scalar_self_energy_keeps_symmetry`) |
 | CH2 | Classify when nonuniform dressing changes zeros without breaking symmetries | **Proved** for finite channels and involutive symmetries (`preserves_all_zeros_iff_uniform`, `preserves_protected_zeros_iff_invariant`, `equivariant_coupling_keeps_symmetry`) |
 | CH3 | Derive chemical and nuclear state representations independently | Open |
-| CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | Open, and the gate everything after depends on |
+| CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
 | CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
 | CH6 | Decide whether the nuclear response distinguishes chemical organizations | Open |
 | CH7 | Recover the conventional limit (screening, lattice recoil) | Open |
@@ -124,13 +125,13 @@ environmental question CF4 asks, and CH8 would supply CF7's observable.
 
 ## 5. What was not done, and why
 
-- **No chemical census script.** A finite census of environmental closure classes would have to
-  choose the dressing factors `w_i`, and with no derived coupling that choice is the tuned coupling the
-  method forbids. The census comes after CH4.
+- **The census waited for CH4.** A census of environmental closure classes run before the coupling
+  was derived would have had to choose the dressing factors `w_i`, which is the tuned coupling the
+  method forbids. With CH4 derived (§8), the census uses the Pauli fold and chooses nothing.
 - **No simulator.** [`fusion_sim.py`](fusion_sim.py) is illustrative, not predictive
   ([`Fusion.md`](Fusion.md) §4: temperature does not enter its closure search, and its Q-value is a
   fixed scaling). A chemical simulator should not inherit those choices.
-- **No registered test.** CH6–CH8 will need one, written down before any data are read.
+- **No registered physical test.** CH6–CH8 will need one, written down before any data are read. §7 registers an algebraic census only.
 
 ## 6. Corrections made alongside
 
@@ -167,3 +168,65 @@ completes it to a joint closure, and sums the fold over all interleavings of eve
 **What this can and cannot show.** It decides which joint histories the algebra lets change a
 nuclear cancellation. It says nothing about whether real nuclear or chemical states are such words
 (CH3), and it carries no energy scale.
+
+## 8. CH4: the derived coupling, and the census result
+
+**The coupling.** Take two strands, a nuclear word `u` and a chemical word `v`. The twist algebra
+offers one way for them to share a closure: a joint history (any interleaving of the two) that is a
+ZFA closure. From that alone, with no constant chosen:
+
+- **It is an exchange of signed action.** A joint history closes iff `act u = −act v`
+  (`joint_closure_iff_exchange`), and is then Pauli-closed (`joint_closure_pauli_closed`). The
+  chemical strand must carry exactly the opposite signed action of the nuclear one. This is ZFA,
+  equal and opposite logical action, read across two strands.
+- **The sectors are not separable.** `[^]` and `[v]` each fail to close and close together
+  (`cross_closure_exists`), so the first kill condition of §4 does not hold here.
+- **At the count level it sees only the exchanged charge.** How many words of any finite reservoir
+  complete a nuclear history depends on that history only through its signed action
+  (`coupling_count_depends_only_on_charge`). Every history of a nuclear transition has the same
+  signed action, so by CH1 the count coupling reweights whole channels and changes no cancellation
+  within one.
+- **Sequential chemistry changes no cancellation.** If `v` follows `u`, the joint fold is
+  `fold u · fold v` (`fold_append`), so a cancelled channel stays cancelled (`concat_preserves_zero`).
+- **Commuting chemistry changes none either.** Twists commute when they share an axis or one is a
+  gauge twist (`twist_commute_of_compatible`). If every chemical twist commutes with every nuclear
+  one, each of the `C(n+m, n)` interleavings (`length_shuffles`) folds as the concatenation
+  (`commuting_shuffle_fold`), and the zero survives (`commuting_interleaving_preserves_zero`).
+- **Interleaved anticommuting chemistry can.** `^>` and `>^` cancel (`order_channel_cancels`);
+  summed over every interleaving with the completing word `v<`, they give `4·I`
+  (`interleaving_lifts_order_zero`), and every one of those joint histories is a closure
+  (`lifted_histories_close`).
+
+So the selection rule is: **chemistry can change a nuclear cancellation only through joint histories
+in which its twists overlap the nuclear ones in time and lie on different spatial axes.** That is
+the CH2 condition (break the protecting symmetry) made concrete: anticommutation is what makes the
+dressing differ from one ordering to another.
+
+**The census** ([`chemical_closure_census.py`](chemical_closure_census.py), output in
+[`data/chemical_closure_census.json`](data/chemical_closure_census.json), registered in §7 before it
+ran; the single `^>`/`>^` example above was computed before the registration, the census after). At
+`n ≤ 3`, `m ≤ 3`:
+
+| Registered | Result |
+|---|---|
+| R1: commuting completions lift nothing | 0 violations, but **vacuous at this depth**: no completing word commutes with a cancelled channel. A cancelled order channel needs two spatial axes, and its completion must carry their opposite twists, which anticommute with the other axis |
+| R2: concatenation lifts nothing | 0 violations over 216 (channel, `v`) pairs |
+| R3: fraction lifted (no value registered) | **All** of them: 44 of 44 cancelled channels, and 216 of 216 completing pairs |
+
+Two further facts, found after the registration and labelled as such:
+
+- At `n ≤ 4`, `m ≤ 3`, every cancelled channel is still lifted by every completion (312 of 312 pairs).
+- **Every cancelled order channel is open.** No order channel of a closed multiset cancels at
+  length 2, 4 or 6 (4, 10 and 20 multisets checked). Closed words fold to `±I`, and over a multiset's
+  orderings those signs do not cancel.
+
+**What this means for the program.** The lifting is real algebra, but it is not a chemical effect.
+The cancellations that exist are between *open* nuclear histories, which do not close on their own.
+Any completer that interleaves with anticommuting twists lifts them, and the algebra is label-blind:
+it does not distinguish a chemical completer from a nuclear one. A **closed** nuclear channel showed
+no order cancellation to lift at the lengths checked. So, in this algebra, "chemistry lifts a nuclear
+interference zero" has nothing to act on. What survives is the count-level statement: chemistry
+**reweights** nuclear channels by the signed action it can exchange. A channel is reachable only if
+the environment can supply the opposite action, and its weight is the number and phase of the ways
+the environment can do so. That is where CH6 should look, and it needs CH3, an independent
+representation of nuclear and chemical states, before any number means anything.

@@ -119,6 +119,7 @@ import QLF_VacuumResolvent
 import QLF_MixingUnitarity
 import QLF_SharedClosure
 import QLF_ChemicalCoupling
+import QLF_CrossCoupling
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -666,6 +667,12 @@ import QLF_CulturalExistence
 #print axioms QLF.ChemicalCoupling.equivariant_coupling_keeps_symmetry
 #print axioms QLF.ChemicalCoupling.preserves_all_zeros_iff_uniform
 #print axioms QLF.ChemicalCoupling.preserves_protected_zeros_iff_invariant
+#print axioms QLF.CrossCoupling.joint_closure_iff_exchange
+#print axioms QLF.CrossCoupling.joint_closure_pauli_closed
+#print axioms QLF.CrossCoupling.coupling_count_depends_only_on_charge
+#print axioms QLF.CrossCoupling.concat_preserves_zero
+#print axioms QLF.CrossCoupling.commuting_interleaving_preserves_zero
+#print axioms QLF.CrossCoupling.interleaving_lifts_order_zero
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath
