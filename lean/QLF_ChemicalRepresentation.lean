@@ -1,0 +1,209 @@
+import QLF_CrossCoupling
+import QLF_ElectronClosure
+
+/-!
+# QLF_ChemicalRepresentation — nucleons and electrons as strands (gate CH3, partial)
+
+[`QLF_CrossCoupling`](QLF_CrossCoupling.lean) derived the coupling between two strands of twist
+words (CH4). CH3 asks for nuclear and chemical states represented independently, so that the
+coupling can be evaluated on them. This module takes the representations the repository already
+derived for other reasons and evaluates the coupling on them. No representation is chosen here.
+
+* **Provenance.** The nucleon words are [`QLF_QuarkSignature`](QLF_QuarkSignature.lean)
+  `nucleon_charges` (`Carbon_Superconductivity.md` §30, adopted 2026-10-03): the proton is
+  `> ^ / +` and the neutron `> ^ + / +`. The charged electron is
+  [`QLF_ElectronClosure`](QLF_ElectronClosure.lean) `electronCharged`, the closed cycle `^ < v >`
+  plus one `+`; the positron is `positronCycle ++ [−]`; the neutrino is `^ v` (`lepton_charges`).
+
+**Results.**
+
+* **`electron_exchanges_only_gauge`.** The electron's signed action is one gauge unit: its spatial
+  cycle is closed. So, by CH4, an electron can supply a nucleus only gauge action.
+* **`pep_conserves_action`, `pp_conserves_action`, `capture_conserves_action`.** The pep reaction
+  `p + e⁻ + p → d + ν`, the pp reaction `p + p → d + e⁺ + ν` and electron capture `p + e⁻ → n + ν`
+  conserve signed action in these representations, so each is a joint closure in the CH4 sense
+  once the products are reversed.
+* **`twist_swap`, `signed_shuffle_fold`, `interleaved_single_eq_weight`.** Any two twists commute or
+  anticommute. So every interleaving of `u` with `v` folds to `±(fold u · fold v)`, and the summed
+  dressing is an **integer weight** times the sequential one: `Σ_h fold h = w(u, v) · fold u · fold v`.
+  The weight is the signed count of interleavings, `+1` for an even number of anticommuting
+  crossings and `−1` for odd.
+* **`electron_weight_order_sensitive`.** The weight depends on the order of the nuclear word, not
+  only on its letters: the electron weights `^ >` by `1` and `> ^` by `5`.
+* **`neutron_ordering_decouples`.** For the neutron ordering `+ ^ + > /` the electron's weight is
+  `0`: summed over its interleavings, the electron does not couple to that ordering at all.
+* **`proton_core_order_channel_cancels`.** The six orderings of the proton's spatial core `> ^ /`
+  fold to `±i·I` with signs that cancel, so the proton cannot be represented as the unordered sum of
+  its orderings.
+
+**What this leaves open, precisely.** The §30 signature fixes a nucleon's letters, not their order,
+and the electron's coupling depends strongly on the order (the proton's orderings get weights from
+`−6` to `30`). The unordered reading is excluded because it cancels. So CH3 needs a principle that
+fixes the order of a nucleon word, or a reading of a nucleon as a weighted set of orderings, derived
+rather than chosen. Until then no weight is a nucleon's weight. Part of the
+[Quantum Logical Framework (QLF)](../README.md).
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace QLF.ChemicalRepresentation
+
+open QLF Matrix QLF.CrossCoupling
+
+/-! ## The representations (imported, not chosen) -/
+
+/-- The proton `uud`: `QLF_QuarkSignature.nucleon_charges`. -/
+def protonW : List Twist := [Twist.right, Twist.up, Twist.slash, Twist.plus]
+/-- The neutron `udd`: `QLF_QuarkSignature.nucleon_charges`. -/
+def neutronW : List Twist := [Twist.right, Twist.up, Twist.plus, Twist.slash, Twist.plus]
+/-- The charged electron: `QLF.electronCharged`. -/
+def electronW : List Twist := QLF.electronCharged
+/-- The positron: `QLF.positronCharged`. -/
+def positronW : List Twist := QLF.positronCharged
+/-- The neutrino: `QLF_QuarkSignature.lepton_charges`. -/
+def neutrinoW : List Twist := [Twist.up, Twist.down]
+
+/-- The unit of gauge action. -/
+def gaugeUnit : Fin 4 → ℤ := fun a => if a = 3 then 1 else 0
+
+/-- **The electron exchanges only gauge action.** -/
+theorem electron_exchanges_only_gauge : act electronW = gaugeUnit := by
+  funext a; fin_cases a <;> rfl
+
+theorem positron_exchanges_only_gauge : act positronW = -gaugeUnit := by
+  funext a; fin_cases a <;> rfl
+
+/-- **pep conserves signed action**: `p + e⁻ + p → (p n) + ν`. -/
+theorem pep_conserves_action :
+    act protonW + act electronW + act protonW = act protonW + act neutronW + act neutrinoW := by
+  funext a; fin_cases a <;> rfl
+
+/-- **pp conserves signed action**: `p + p → (p n) + e⁺ + ν`. -/
+theorem pp_conserves_action :
+    act protonW + act protonW = act protonW + act neutronW + act positronW + act neutrinoW := by
+  funext a; fin_cases a <;> rfl
+
+/-- **Electron capture conserves signed action**: `p + e⁻ → n + ν`. -/
+theorem capture_conserves_action :
+    act protonW + act electronW = act neutronW + act neutrinoW := by
+  funext a; fin_cases a <;> rfl
+
+/-! ## Interleaving signs -/
+
+/-- `true` when two twists anticommute: both spatial, on different axes. -/
+def anti (s t : Twist) : Bool := axisOf s != 3 && axisOf t != 3 && axisOf s != axisOf t
+
+/-- The swap sign of two twists. -/
+def eps (s t : Twist) : ℤ := if anti s t then -1 else 1
+
+/-- **Any two twists commute or anticommute.** -/
+theorem twist_swap (s t : Twist) :
+    t.toMatrix * s.toMatrix = (eps s t : ℂ) • (s.toMatrix * t.toMatrix) := by
+  cases s <;> cases t <;>
+    simp [eps, anti, axisOf, Twist.toMatrix, σx, σy, σz]
+
+/-- The sign of moving `b` in front of a word. -/
+def crossW (b : Twist) : List Twist → ℤ
+  | [] => 1
+  | s :: w => eps s b * crossW b w
+
+private lemma move_front (b : Twist) (w : List Twist) :
+    b.toMatrix * fold w = (crossW b w : ℂ) • (fold w * b.toMatrix) := by
+  induction w with
+  | nil => simp [fold_nil, crossW]
+  | cons s w ih =>
+    rw [fold_cons, ← Matrix.mul_assoc, twist_swap s b, Matrix.smul_mul, Matrix.mul_assoc, ih,
+      Matrix.mul_smul, smul_smul, crossW, Matrix.mul_assoc]
+    push_cast
+    ring_nf
+
+/-- Interleavings with their signs. -/
+def sshuf : List Twist → List Twist → List (List Twist × ℤ)
+  | [], v => [(v, 1)]
+  | u, [] => [(u, 1)]
+  | a :: u, b :: v =>
+      (sshuf u (b :: v)).map (fun p => (a :: p.1, p.2)) ++
+        (sshuf (a :: u) v).map (fun p => (b :: p.1, crossW b (a :: u) * p.2))
+
+theorem sshuf_nil_right (u : List Twist) : sshuf u [] = [(u, 1)] := by
+  cases u <;> simp [sshuf]
+
+theorem sshuf_fst (u v : List Twist) : (sshuf u v).map Prod.fst = shuffles u v := by
+  induction u generalizing v with
+  | nil => simp [sshuf, shuffles]
+  | cons a u ihu =>
+    induction v with
+    | nil => simp [sshuf_nil_right, shuffles_nil_right]
+    | cons b v ihv =>
+      simp only [sshuf, shuffles, List.map_append, List.map_map]
+      rw [← ihu (b :: v), ← ihv]
+      simp [Function.comp_def]
+
+/-- **Every interleaving folds to a sign times the sequential fold.** -/
+theorem signed_shuffle_fold (u v : List Twist) :
+    ∀ p ∈ sshuf u v, fold p.1 = (p.2 : ℂ) • (fold u * fold v) := by
+  induction u generalizing v with
+  | nil => intro p hp; simp [sshuf] at hp; subst hp; simp [fold_nil]
+  | cons a u ihu =>
+    induction v with
+    | nil => intro p hp; simp [sshuf_nil_right] at hp; subst hp; simp [fold_nil]
+    | cons b v ihv =>
+      intro p hp
+      simp only [sshuf, List.mem_append, List.mem_map] at hp
+      rcases hp with ⟨q, hq, rfl⟩ | ⟨q, hq, rfl⟩
+      · simp only
+        rw [fold_cons a q.1, ihu (b :: v) q hq, fold_cons a u, Matrix.mul_smul, Matrix.mul_assoc]
+      · simp only
+        rw [fold_cons b q.1, ihv q hq, Matrix.mul_smul, ← Matrix.mul_assoc, move_front b (a :: u),
+          Matrix.smul_mul, smul_smul, Matrix.mul_assoc, ← fold_cons b v]
+        push_cast
+        ring_nf
+
+/-- The electron-style **interleaving weight**: the signed count of interleavings. -/
+def weight (u v : List Twist) : ℤ := ((sshuf u v).map Prod.snd).sum
+
+/-- **The summed dressing is an integer weight times the sequential one.** -/
+theorem interleaved_single_eq_weight (u v : List Twist) :
+    ((shuffles u v).map fold).sum = (weight u v : ℂ) • (fold u * fold v) := by
+  rw [← sshuf_fst, List.map_map]
+  have : ∀ L : List (List Twist × ℤ), (∀ p ∈ L, fold p.1 = (p.2 : ℂ) • (fold u * fold v)) →
+      (L.map (fold ∘ Prod.fst)).sum = ((L.map Prod.snd).sum : ℂ) • (fold u * fold v) := by
+    intro L hL
+    induction L with
+    | nil => simp
+    | cons x L ih =>
+      simp only [List.map_cons, List.sum_cons, Function.comp_apply, Int.cast_add, add_smul]
+      rw [hL x (by simp), ih (fun p hp => hL p (by simp [hp]))]
+  rw [this _ (signed_shuffle_fold u v), weight]
+
+/-! ## Evaluated on the imported representations -/
+
+/-- **The electron's weight depends on the order of the nuclear word.** -/
+theorem electron_weight_order_sensitive :
+    weight [Twist.up, Twist.right] electronW = 1 ∧ weight [Twist.right, Twist.up] electronW = 5 := by
+  simp [weight, sshuf, crossW, eps, anti, axisOf, electronW, QLF.electronCharged, QLF.electronCycle]
+
+set_option maxRecDepth 20000 in
+/-- **An ordering of the neutron the electron does not couple to.** -/
+theorem neutron_ordering_decouples :
+    weight [Twist.plus, Twist.up, Twist.plus, Twist.right, Twist.slash] electronW = 0 := by
+  simp [weight, sshuf, crossW, eps, anti, axisOf, electronW, QLF.electronCharged, QLF.electronCycle]
+
+/-- The electron's weights on the proton word and on the reversed-core ordering `^ > + /` differ. -/
+theorem proton_weights_differ :
+    weight protonW electronW = 14 ∧
+      weight [Twist.up, Twist.right, Twist.plus, Twist.slash] electronW = -6 := by
+  simp [weight, sshuf, crossW, eps, anti, axisOf, electronW, protonW, QLF.electronCharged, QLF.electronCycle]
+
+/-- **The proton's spatial core cancels as an order channel.** The six orderings of `> ^ /` fold
+    to `±i·I` with signs that sum to zero. -/
+theorem proton_core_order_channel_cancels :
+    ([[Twist.right, Twist.up, Twist.slash], [Twist.right, Twist.slash, Twist.up],
+      [Twist.up, Twist.right, Twist.slash], [Twist.up, Twist.slash, Twist.right],
+      [Twist.slash, Twist.right, Twist.up], [Twist.slash, Twist.up, Twist.right]].map fold).sum
+      = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [fold, twistMatrixFold, Twist.toMatrix, σx, σy, σz]
+
+end QLF.ChemicalRepresentation

@@ -120,6 +120,7 @@ import QLF_MixingUnitarity
 import QLF_SharedClosure
 import QLF_ChemicalCoupling
 import QLF_CrossCoupling
+import QLF_ChemicalRepresentation
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -673,6 +674,12 @@ import QLF_CulturalExistence
 #print axioms QLF.CrossCoupling.concat_preserves_zero
 #print axioms QLF.CrossCoupling.commuting_interleaving_preserves_zero
 #print axioms QLF.CrossCoupling.interleaving_lifts_order_zero
+#print axioms QLF.ChemicalRepresentation.interleaved_single_eq_weight
+#print axioms QLF.ChemicalRepresentation.electron_exchanges_only_gauge
+#print axioms QLF.ChemicalRepresentation.pep_conserves_action
+#print axioms QLF.ChemicalRepresentation.electron_weight_order_sensitive
+#print axioms QLF.ChemicalRepresentation.neutron_ordering_decouples
+#print axioms QLF.ChemicalRepresentation.proton_core_order_channel_cancels
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

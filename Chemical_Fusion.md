@@ -6,7 +6,9 @@
 **Status.** A research program with its algebraic gates proved and its coupling derived. CH0–CH2 are
 theorems in [`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean); CH4, the coupling the
 twist algebra gives two strands, is derived in [`lean/QLF_CrossCoupling.lean`](lean/QLF_CrossCoupling.lean)
-(§8). Both have no axioms. CH3 and CH5–CH8, which carry the physics, are open. No fusion-enabling chemistry is claimed, and no fusion number is registered.
+(§8). CH3 is evaluated on the representations the repository already has, and stops at one named gap
+([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean), §9). All three
+modules have no axioms. CH5–CH8, which carry the physics, are open. No fusion-enabling chemistry is claimed, and no fusion number is registered.
 
 ## 1. The question
 
@@ -103,7 +105,7 @@ theorems, not a theorem about nuclei.
 | CH0 | Extend the shared-closure resolvent to interacting sectors | **Proved** (`block_resolvent_entry`, `block_resolvent_fromBlocks`) |
 | CH1 | Uniform environmental dressing preserves interference zeros | **Proved** (`uniform_dressing_preserves_zero`, `scalar_self_energy_keeps_symmetry`) |
 | CH2 | Classify when nonuniform dressing changes zeros without breaking symmetries | **Proved** for finite channels and involutive symmetries (`preserves_all_zeros_iff_uniform`, `preserves_protected_zeros_iff_invariant`, `equivariant_coupling_keeps_symmetry`) |
-| CH3 | Derive chemical and nuclear state representations independently | Open |
+| CH3 | Derive chemical and nuclear state representations independently | **Partial** (§9): existing nucleon and electron words evaluated; blocked on a derived ordering of nucleon words |
 | CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
 | CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
 | CH6 | Decide whether the nuclear response distinguishes chemical organizations | Open |
@@ -230,3 +232,58 @@ interference zero" has nothing to act on. What survives is the count-level state
 the environment can supply the opposite action, and its weight is the number and phase of the ways
 the environment can do so. That is where CH6 should look, and it needs CH3, an independent
 representation of nuclear and chemical states, before any number means anything.
+
+## 9. CH3: the coupling on the repository's own nucleons and electrons
+
+CH3 asks for nuclear and chemical states represented independently of the coupling. The repository
+already has such representations, derived for other reasons, so none is chosen here:
+
+- the nucleons of `Carbon_Superconductivity.md` §30 (adopted 2026-10-03), as
+  [`lean/QLF_QuarkSignature.lean`](lean/QLF_QuarkSignature.lean) `nucleon_charges` writes them:
+  proton `> ^ / +`, neutron `> ^ + / +`;
+- the charged electron of [`lean/QLF_ElectronClosure.lean`](lean/QLF_ElectronClosure.lean), the
+  closed cycle `^ < v >` plus one `+`, with the positron as its reverse and the neutrino `^ v`.
+
+[`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean) evaluates the CH4
+coupling on them (no axioms).
+
+**Proved.**
+
+- **The electron exchanges only gauge action** (`electron_exchanges_only_gauge`). Its spatial cycle
+  is closed, so in the CH4 sense the electron can supply a nucleus nothing but charge.
+- **The weak reactions balance.** pep (`p + e⁻ + p → d + ν`), pp (`p + p → d + e⁺ + ν`) and electron
+  capture (`p + e⁻ → n + ν`) conserve signed action in these representations
+  (`pep_conserves_action`, `pp_conserves_action`, `capture_conserves_action`). This is consistent
+  with the corrected [`Fusion.md`](Fusion.md) §3a: the pep branch is the same weak conversion with
+  the electron supplying the gauge unit that β⁺ would carry away.
+- **The interleaved dressing is an integer weight.** Any two twists commute or anticommute
+  (`twist_swap`), so every interleaving folds to `±(fold u · fold v)` (`signed_shuffle_fold`), and the
+  sum over interleavings is `w(u, v) · fold u · fold v` for an integer `w`: the signed count of
+  interleavings (`interleaved_single_eq_weight`). That is the substrate's rule "frequency is
+  multiplicity", with signs.
+- **The weight depends on the nuclear word's order.** The electron weights `^ >` by `1` and `> ^` by
+  `5` (`electron_weight_order_sensitive`). For the neutron ordering `+ ^ + > /` the weight is `0`: the
+  electron does not couple to it at all (`neutron_ordering_decouples`). The §30 proton word gets `14`,
+  and `^ > + /` gets `−6` (`proton_weights_differ`).
+- **The proton cannot be the unordered sum of its orderings.** The six orderings of its spatial core
+  `> ^ /` fold to `±i·I` and cancel (`proton_core_order_channel_cancels`).
+
+**Computed** ([`chemical_closure_census.py`](chemical_closure_census.py) `--electron-weights`, output
+in [`data/electron_nucleon_weights.json`](data/electron_nucleon_weights.json); exploratory, no
+prediction registered). Over the 24 orderings of the proton word the electron's weight runs from `−6`
+to `30`, and over the 60 distinct orderings of the neutron word from `−20` to `86`.
+
+**The gap, named.** The §30 signature fixes which twists a nucleon has, not their order. The coupling
+is strongly order-sensitive, and the order-free reading cancels. So the electron's coupling to a
+nucleon is not yet a number: it is one number per ordering. CH3 needs a derived principle for the
+order of a nucleon word (or for weighting its orderings), and choosing one to make a weight come out
+would be the tuned coupling §4 excludes. Candidates to examine rather than adopt: the first-closure
+ordering (`/solve`'s least-excursion rule, [`QucalcSearch.md`](QucalcSearch.md)), the colour-cycle
+order of [`lean/QLF_ColourFlux.lean`](lean/QLF_ColourFlux.lean), and a weighting by each ordering's
+own closure multiplicity.
+
+**What already holds without the order.** Whatever the order, the electron can exchange only gauge
+action, so it can open only channels whose nuclear side differs by charge. Its dressing of any one
+ordering is a pure number times the sequential factor, so it changes how much each ordering counts,
+never the matrix structure of a nuclear history. Both statements are about reweighting, which is
+where §8 said CH6 should look.

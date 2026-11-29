@@ -599,6 +599,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalRepresentation.electron_exchanges_only_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.electron_weight_order_sensitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.interleaved_single_eq_weight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.neutron_ordering_decouples": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.pep_conserves_action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.proton_core_order_channel_cancels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ClassFactoring.circulation_invisible": [
     "Quot.sound",
     "propext"
