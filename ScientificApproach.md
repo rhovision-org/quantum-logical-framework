@@ -290,7 +290,10 @@ Two rules govern the labels:
 [`Framing.md`](Framing.md) §2a). Agreement is not a proof, but it is what promotes a proved substrate statement to a
 physical principle: one substrate theorem plus one empirical agreement makes it a principle for the
 domain the comparator covers. Whether the agreement was retrospective or pre-registered is recorded
-on the row as a note on the evidence, not as a gate. From then on, progress is finding exceptions:
+on the row as a note on the evidence, not as a gate. The row keeps three layers apart: the formal
+theorem, the supported statement (exactly what the comparison agrees with, in its domain), and the
+extrapolation (the broader identification, reused elsewhere as a working hypothesis and never
+credited with the agreement). From then on, progress is finding exceptions:
 each one restricts the domain (P12), and a principle with none found carries `unknown` as its
 exception field. A continuum limit is a rendering (A10), not a precondition. The bridge protocol of
 §5 still types each arrow from substrate to observable; it describes the domain, it does not

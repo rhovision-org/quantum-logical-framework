@@ -141,8 +141,19 @@ proved substrate theorem behind a wall of continuum obligations. The working rul
    The record says which it is, so a reader can weigh it: a comparator known before the theorem
    (*retrospective*) is labelled so, and a pre-registered one is labelled so. The label is a note on
    the evidence, not a gate on the principle.
-3. **Principles are reused, not quarantined.** A promoted principle applies in every domain by default.
-   It is not re-bridged regime by regime.
+3. **Three layers, kept apart.** Every promoted row separates
+   - the **formal theorem**, which is proved about closures and holds wherever its hypotheses do;
+   - the **supported statement**, exactly what the comparison agrees with, in the comparator's
+     domain and no further (B01's photon-timing null supports *no linear Planck-scale dispersion term
+     below the energies measured*, not delay-generated spacetime across the sub-Planck regime);
+   - the **extrapolation**, the broader identification the principle names, which is reused in
+     every other domain as a **working hypothesis**.
+
+   Reuse is the default: a principle is not quarantined or re-bridged regime by regime before it is
+   applied. Each untested domain it is applied in is an exception hunt, and its status there is
+   *reused, untested* until a comparator in that domain agrees (which widens the supported domain) or
+   an exception is found (which restricts it). Agreement in one domain is never transferred to
+   another.
 4. **Progress is finding exceptions.** Every finite capacity has an exception (P12,
    [`Law_Of_Exceptions.md`](Law_Of_Exceptions.md)). An exception does not refute a principle; it
    restricts its domain, and finding it is the next frontier.

@@ -30,7 +30,9 @@ Four rules keep the taxonomy honest:
    row; a new family becomes a rung.
 2. **No row without its exception column.** If no exception has been found, the cell says
    `unknown`: the boundary is open, not absent. A physical row is promoted by its substrate theorem
-   plus one agreement ([`Framing.md`](Framing.md) §2a); after that, progress is finding exceptions
+   plus one agreement ([`Framing.md`](Framing.md) §2a). The agreement supports exactly what was
+   compared, in the comparator's domain; elsewhere the principle is reused as a working hypothesis,
+   *reused, untested*, until that domain has a comparator of its own. After that, progress is finding exceptions
    (P12), and each one restricts the domain
    ([#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)).
 3. **Prove what we can; the verdict stays a judgement.** Rows are proved or not on their own. Whether

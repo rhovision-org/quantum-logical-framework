@@ -1,0 +1,378 @@
+{
+  "description": "Crosswalk between the claim ledger (claim_records/) and the principles registry (Principles.md §D). Every claim_records JSON file has exactly one entry. ledger_evidence_status is a snapshot: when a record's evidence_status changes, the checker fails until this entry is reviewed. The ledger's empirical tier (gates G3-G5) and the registry's Promoted status (issue #359, Framing.md §2a) are different tiers and are recorded side by side, not merged. Migration of the records into the registry schema is deferred.",
+  "checker": "scripts/check_principles_crosswalk.py",
+  "roles": {
+    "comparator_for_promoted_row": "supplies the agreement for a Promoted row's supported statement",
+    "anchor_for_row_awaiting_comparator": "supplies the substrate anchor of a row with no comparator yet",
+    "formal_anchor": "formal content of a principle; any comparator is imported",
+    "exception_hunt": "a test that can find an exception to the named row",
+    "unmapped": "no registry row yet; mapping deferred"
+  },
+  "migration": "deferred",
+  "records": [
+    {
+      "file": "claim_records/alpha.json",
+      "record_id": "QLF-ALPHA-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "VERIFIED",
+        "numerical": "REPRODUCED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B13"
+      ],
+      "role": "comparator_for_promoted_row",
+      "note": "The CODATA retrodiction is the agreement that promotes B13's supported statement (the leading 137 and the structural 137.032). The ledger's empirical NOT_ESTABLISHED is its stricter G3-G5 tier (prospective, independent), not a contradiction."
+    },
+    {
+      "file": "claim_records/born_rule.json",
+      "record_id": "QLF-BORN-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "VERIFIED",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B09"
+      ],
+      "role": "comparator_for_promoted_row",
+      "note": "Born statistics are the retrospective agreement for B09; the ledger records the formal characterization and keeps the physical refinement open."
+    },
+    {
+      "file": "claim_records/coincidence_slice.json",
+      "record_id": "QLF-COINCIDENCE-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/conformal_comparison.json",
+      "record_id": "QLF-CONFORMAL-C1-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/conscious_update_rule.json",
+      "record_id": "QLF-CONSCIOUS-UPDATE-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/continuum_limit.json",
+      "record_id": "QLF-CONTINUUM-LIMIT-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B03"
+      ],
+      "role": "exception_hunt",
+      "note": "Negative: fluxoid labels read as Regge lengths do not give the geometry, which restricts one continuum route for B03."
+    },
+    {
+      "file": "claim_records/diversity_d3.json",
+      "record_id": "QLF-DIVERSITY-D3-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D3 interface census for C07; no diversity advantage claimed."
+    },
+    {
+      "file": "claim_records/diversity_d8a.json",
+      "record_id": "QLF-DIVERSITY-D8A-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D8a gate ledger for C07."
+    },
+    {
+      "file": "claim_records/diversity_d8c.json",
+      "record_id": "QLF-DIVERSITY-D8C-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D8c gate ledger for C07."
+    },
+    {
+      "file": "claim_records/diversity_d8c2a.json",
+      "record_id": "QLF-DIVERSITY-D8C2A-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D8c2a gate ledger for C07."
+    },
+    {
+      "file": "claim_records/diversity_d8c2b.json",
+      "record_id": "QLF-DIVERSITY-D8C2B-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D8c2b gate ledger for C07."
+    },
+    {
+      "file": "claim_records/diversity_novel_outcome.json",
+      "record_id": "QLF-DIVERSITY-E1-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "E1/D8b on concatenation for C07."
+    },
+    {
+      "file": "claim_records/diversity_obligation.json",
+      "record_id": "QLF-DIVERSITY-D3T-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "C07"
+      ],
+      "role": "exception_hunt",
+      "note": "D3T obligation ledger for C07."
+    },
+    {
+      "file": "claim_records/gluon_abelian_control.json",
+      "record_id": "QLF-GLUON-ABELIAN-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/gluon_closure_slice.json",
+      "record_id": "QLF-GLUON-CLOSURE-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/gupta_ccc_tl.json",
+      "record_id": "QLF-GUPTA-TESTS-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/gupta_scale_free.json",
+      "record_id": "QLF-GUPTA-SCALEFREE-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/kill_conditions.json",
+      "record_id": "QLF-KILL-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/lepton_mass_ratio.json",
+      "record_id": "QLF-LEPTON-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B13"
+      ],
+      "role": "exception_hunt",
+      "note": "Frozen Koide selection test for B13 in the lepton sector."
+    },
+    {
+      "file": "claim_records/lepton_stage_b.json",
+      "record_id": "QLF-LEPTON-STAGEB-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B13"
+      ],
+      "role": "exception_hunt",
+      "note": "Stage B of the lepton test; the rungs separate only through depth."
+    },
+    {
+      "file": "claim_records/map_is_territory.json",
+      "record_id": "QLF-MAP-TERRITORY-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [],
+      "role": "unmapped",
+      "note": "No registry row names this test yet; mapping deferred."
+    },
+    {
+      "file": "claim_records/relativity_boost.json",
+      "record_id": "QLF-RELATIVITY-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "CANDIDATE",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B12"
+      ],
+      "role": "anchor_for_row_awaiting_comparator",
+      "note": "Free-walk boost covariance is B12's substrate anchor; no comparator recorded."
+    },
+    {
+      "file": "claim_records/sparc_rar.json",
+      "record_id": "QLF-SPARC-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "VERIFIED",
+        "numerical": "REPRODUCED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B03"
+      ],
+      "role": "comparator_for_promoted_row",
+      "note": "The SPARC benchmark is one of the two agreements that promote B03's supported statement. Its empirical NOT_ESTABLISHED is the ledger's G3-G5 tier."
+    },
+    {
+      "file": "claim_records/spatial_response_derived.json",
+      "record_id": "QLF-SPATIAL-RESPONSE-DERIVED-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B04"
+      ],
+      "role": "exception_hunt",
+      "note": "Negative: the derived orientation ledger does not predict contraction, a restriction on B04."
+    },
+    {
+      "file": "claim_records/spatial_response_slice.json",
+      "record_id": "QLF-SPATIAL-RESPONSE-001",
+      "record_type": "test_ledger",
+      "ledger_evidence_status": null,
+      "registry_ids": [
+        "B04"
+      ],
+      "role": "exception_hunt",
+      "note": "Draft finite-slice ledger for B04; not a gravity or metric claim."
+    },
+    {
+      "file": "claim_records/stationary_action.json",
+      "record_id": "QLF-STATIONARY-ACTION-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "CANDIDATE",
+        "numerical": "NOT_ESTABLISHED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "B10"
+      ],
+      "role": "anchor_for_row_awaiting_comparator",
+      "note": "The census action limit is B10's substrate anchor; the physical action bridge has no comparator."
+    },
+    {
+      "file": "claim_records/three_polarizer.json",
+      "record_id": "QLF-TP-001",
+      "record_type": "claim",
+      "ledger_evidence_status": {
+        "formal": "VERIFIED",
+        "numerical": "REPRODUCED",
+        "empirical": "NOT_ESTABLISHED",
+        "bridge": "OPEN"
+      },
+      "registry_ids": [
+        "P03"
+      ],
+      "role": "formal_anchor",
+      "note": "The MO2 laws are P03's formal content; the 1/8 transmission is imported Malus/Born, not a QLF agreement."
+    }
+  ],
+  "promoted_rows_without_record": {
+    "B01": "Photon-timing null; no claim record yet",
+    "B05": "Shares B01's comparator; no claim record yet",
+    "B08": "Bérut et al. (2012); no claim record yet"
+  }
+}

@@ -462,7 +462,13 @@ When reviewing or writing:
 1. **Do not flag a physical principle as an "unbridged `B-OPEN` violation."** `B-OPEN` is a status
    (what the operational map has not yet derived), not a quarantine.
 2. **Verify the substrate anchor** exists and says what is claimed.
-3. **Check for at least one empirical agreement**, and record whether it was retrospective.
+3. **Check for at least one empirical agreement**, and record whether it was retrospective. Keep
+   three layers apart: the formal theorem, the **supported statement** (exactly what the comparison
+   agrees with, in its domain), and the **extrapolation** (the broader identification, reused
+   elsewhere as a working hypothesis, *reused, untested* per domain). Never transfer the agreement
+   to the identification. The claim ledger and the registry are tied by
+   [`data/principles_crosswalk.json`](data/principles_crosswalk.json), which
+   `scripts/check_principles_crosswalk.py` checks in CI.
 4. **Hunt for exceptions.** Every principle carries a *Domain and known exceptions* field, `unknown`
    until one is found. An exception restricts the domain; it does not refute the principle (P12).
    Finding one is progress, and it goes in the field and in [`Principle_Ladder.md`](Principle_Ladder.md).
