@@ -191,6 +191,7 @@ QLF is the mathematics that has **active inference built into its foundation**. 
 - [**MRE.md**](MRE.md) — the per-event log 2 quantum that is the math's selection principle
 
 ### 1. Big-picture orientation
+- [**The_Quantum.md**](The_Quantum.md) — where the quantum is: the four ideas together (an a priori database of the possible, native active inference, strange loops or reflection, history selection), each labelled Derived, Known fact, Bridge or Reading, and the page the quantum-os, rhogov and rholo docs draw on
 - [**Philosophy.md**](Philosophy.md) — the possibilist foundation of QLF, Zero Free Action, local time synthesis, active inference, holography, the critique of ZFC-style infinity, and (§9) dialectical closure (Aufhebung = cancel/preserve/lift)
 - [**Map_Is_Territory.md**](Map_Is_Territory.md) — graded reading of “map ≡ territory”: formal substrate components `F`, the identity `B-OPEN`, ZFA exclusivity `E-candidate`.
 - [**Lepton_Mass_Ratio_Protocol.md**](Lepton_Mass_Ratio_Protocol.md) — pre-registered #140 attempt at charged-lepton ratios; topology and comparison rules frozen before target access. No result is claimed; `B-OPEN`.
