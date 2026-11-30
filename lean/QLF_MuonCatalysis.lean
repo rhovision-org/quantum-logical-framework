@@ -14,19 +14,16 @@ Standard Model**, and adds the reading that "cold" means crossing the critical-d
 [`Fusion.md`](../Fusion.md) §2 by **generation-depth** (a deeper-generation completer shrinks the
 blanket, raising `ρ`) rather than by temperature.
 
-This module anchors the one structural claim that is QLF's to own: **catalysis touches the rate, never
-the necessity.** The §3a keystone ([`QLF_Fusion`](QLF_Fusion.lean)) says two *identical* proton
-blankets are Pauli-insulated, so the first join needs a real β⁺ (`u→d`) to make them distinguishable.
-A catalyst (any lepton completer e⁻/μ⁻/τ⁻) changes the *overlap / logical density* — the rate — but
-**not the identity** of the two protons. So the Pauli block, and hence the β⁺ necessity, is
-**catalyst-independent**:
+This module records one structural point: **catalysis changes the rate, not which channels exist.**
+[`QLF_Fusion`](QLF_Fusion.lean) packages `fermi_antisym p p = 0` with the Hermitian-pair fold. A
+lepton completer (e⁻/μ⁻/τ⁻) changes the overlap, not the flavour of the two nuclei, so two protons
+still need a weak `u→d` conversion (β⁺, or electron capture in the pep branch) to reach the bound
+`T = 0` channel. μCF matters for D–T and D–D, where no weak step is needed.
 
-* `catalysis_preserves_necessity` — the identical-pair block `fermi_antisym p p = 0` holds for *any*
-  catalyst (the `catalyst` argument is deliberately unused — that invariance *is* the content: no
-  completer can supply distinguishability).
-* `catalyzed_join_still_requires_beta` — the full keystone (`pp_join_requires_distinguishability`)
-  holds with any catalyst present: identical-pair block ∧ distinguishable-pair bind. Catalysis cannot
-  bypass the β⁺ step; it can only accelerate it.
+* `catalysis_preserves_necessity`, `catalyzed_join_still_requires_beta` — the `QLF_Fusion` facts
+  restated with a `catalyst` argument that does not occur in the statement. The invariance is
+  bookkeeping (a statement that does not mention the catalyst cannot depend on it); the physics
+  claim it labels is the reading above, not a consequence of the theorem.
 
 ## Honest scope
 
@@ -48,7 +45,7 @@ open QLF QLF.Fusion
 /-- **The β⁺ necessity is catalyst-independent.** The identical-proton-pair Pauli block
     `fermi_antisym p p = 0` depends only on the proton's self-identity, **not** on the catalyst — the
     `catalyst` argument is unused, and that is exactly the point: no lepton completer (e⁻/μ⁻/τ⁻) can
-    make two identical protons distinguishable. Only a real `u→d` β⁺ step can. Direct reuse of
+    change the flavour of two protons; only a weak `u→d` conversion can. Direct reuse of
     `pauli_exclusion`. -/
 theorem catalysis_preserves_necessity (proton catalyst : RhoProcess) :
     fermi_antisym proton proton = 0 :=
@@ -64,10 +61,8 @@ theorem catalyzed_join_still_requires_beta (proton catalyst : RhoProcess) (s t :
       (s.toMatrix * s.conj.toMatrix) * (t.toMatrix * t.conj.toMatrix) = (1 : M) :=
   pp_join_requires_distinguishability proton s t
 
-/-- **Established constructively:** lepton-catalyzed (cold) fusion accelerates the gated first join by
-    raising logical density via a deeper-generation completer, but **cannot bypass the β⁺ necessity** —
-    the keystone is catalyst-independent (`catalyzed_join_still_requires_beta`, reusing
-    `QLF_Fusion`). **Open (SM/engineering, not QLF):** the muon economy — production cost + α-sticking
+/-- **Recorded:** lepton catalysis raises the overlap of D–T and D–D; for p–p it cannot replace the
+    weak flavour conversion (`catalyzed_join_still_requires_beta`, a restatement of `QLF_Fusion`). **Open (SM/engineering, not QLF):** the muon economy — production cost + α-sticking
     keep μCF ≈2× energy-negative; the τ⁻ is too short-lived to catalyze (the depth↔lifetime
     trade-off). See `Fusion.md` §3b. -/
 theorem muon_catalysis_in_progress : True := trivial

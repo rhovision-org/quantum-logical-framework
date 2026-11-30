@@ -644,6 +644,102 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ChemicalCoupling.block_resolvent_fromBlocks": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.equivariant_coupling_keeps_symmetry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.feshbach_is_block_case": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.preserves_all_zeros_iff_uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalCoupling.preserves_protected_zeros_iff_invariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.closed_hydrogen_closes": [],
+  "QLF.ChemicalRepresentation.closed_proton_colour_weights": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.closure_neutral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.colour_cycle_weights_differ": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.electron_exchanges_only_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.electron_weight_order_sensitive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.gauge_coupling_colour_blind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.hydrogen_words_not_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.interleaved_single_eq_weight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.neutron_ordering_decouples": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.no_dd_antimuon_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.no_lepton_closes_proton": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.pep_conserves_action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.positive_never_close": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ChemicalRepresentation.proton_core_order_channel_cancels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ClassFactoring.circulation_invisible": [
     "Quot.sound",
     "propext"
@@ -1196,6 +1292,16 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ColourBlindCoupling.colour_blind_iff_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ColourBlindCoupling.colour_blind_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CompactBound.A_bound": [
     "Classical.choice",
     "Quot.sound",
@@ -1582,6 +1688,36 @@
     "propext"
   ],
   "QLF.Courant.weitzenboeck": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.commuting_interleaving_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.concat_preserves_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.coupling_count_depends_only_on_charge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.interleaving_lifts_order_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.joint_closure_iff_exchange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CrossCoupling.joint_closure_pauli_closed": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -3660,6 +3796,31 @@
     "propext"
   ],
   "QLF.Resonance.stable_iff_no_leak": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.closed_block_focuses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.cross_length_channel_lifted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.gauge_interleaved_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.gauge_length_reweighting": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.perfect_focus_iff_gauge": [
     "Classical.choice",
     "Quot.sound",
     "propext"

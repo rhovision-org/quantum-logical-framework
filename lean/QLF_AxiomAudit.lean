@@ -118,6 +118,11 @@ import QLF_TensorFromClosure
 import QLF_VacuumResolvent
 import QLF_MixingUnitarity
 import QLF_SharedClosure
+import QLF_ChemicalCoupling
+import QLF_CrossCoupling
+import QLF_ChemicalRepresentation
+import QLF_ColourBlindCoupling
+import QLF_RogueFocusing
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -661,6 +666,39 @@ import QLF_CulturalExistence
 #print axioms QLF.SharedClosure.bonding_above
 #print axioms QLF.SharedClosure.symmetric_split
 #print axioms QLF.SharedClosure.feshbach_entry
+#print axioms QLF.ChemicalCoupling.block_resolvent_fromBlocks
+#print axioms QLF.ChemicalCoupling.feshbach_is_block_case
+#print axioms QLF.ChemicalCoupling.equivariant_coupling_keeps_symmetry
+#print axioms QLF.ChemicalCoupling.preserves_all_zeros_iff_uniform
+#print axioms QLF.ChemicalCoupling.preserves_protected_zeros_iff_invariant
+#print axioms QLF.CrossCoupling.joint_closure_iff_exchange
+#print axioms QLF.CrossCoupling.joint_closure_pauli_closed
+#print axioms QLF.CrossCoupling.coupling_count_depends_only_on_charge
+#print axioms QLF.CrossCoupling.concat_preserves_zero
+#print axioms QLF.CrossCoupling.commuting_interleaving_preserves_zero
+#print axioms QLF.CrossCoupling.interleaving_lifts_order_zero
+#print axioms QLF.ChemicalRepresentation.interleaved_single_eq_weight
+#print axioms QLF.ChemicalRepresentation.electron_exchanges_only_gauge
+#print axioms QLF.ChemicalRepresentation.pep_conserves_action
+#print axioms QLF.ChemicalRepresentation.electron_weight_order_sensitive
+#print axioms QLF.ChemicalRepresentation.neutron_ordering_decouples
+#print axioms QLF.ChemicalRepresentation.proton_core_order_channel_cancels
+#print axioms QLF.ChemicalRepresentation.closure_neutral
+#print axioms QLF.ChemicalRepresentation.positive_never_close
+#print axioms QLF.ChemicalRepresentation.no_dd_antimuon_closure
+#print axioms QLF.ChemicalRepresentation.hydrogen_words_not_closed
+#print axioms QLF.ChemicalRepresentation.colour_cycle_weights_differ
+#print axioms QLF.ChemicalRepresentation.no_lepton_closes_proton
+#print axioms QLF.ChemicalRepresentation.closed_hydrogen_closes
+#print axioms QLF.ChemicalRepresentation.closed_proton_colour_weights
+#print axioms QLF.ChemicalRepresentation.gauge_coupling_colour_blind
+#print axioms QLF.ColourBlindCoupling.colour_blind_iff_gauge
+#print axioms QLF.ColourBlindCoupling.colour_blind_preserves_zero
+#print axioms QLF.RogueFocusing.perfect_focus_iff_gauge
+#print axioms QLF.RogueFocusing.closed_block_focuses
+#print axioms QLF.RogueFocusing.gauge_length_reweighting
+#print axioms QLF.RogueFocusing.gauge_interleaved_eq
+#print axioms QLF.RogueFocusing.cross_length_channel_lifted
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

@@ -41,6 +41,7 @@ interaction; the logical complexity inside them is far larger.
 | The one conjecture (equal and opposite logical action); QLF as the quantum computer that tests models, equivalent to any solution | [Framing.md](Framing.md), [Principles.md](Principles.md) §A |
 | The principles rebuilt bottom-up, from equal and opposite action on the eight twists to intelligence, with every proved exception and where each principle applies; abstraction (lost information leaves an abstraction) is proved and placed | [Principle_Ladder.md](Principle_Ladder.md), `QLF_Abstraction` |
 | Possibilist ontology; ZFA first, then every way | [Philosophy.md](Philosophy.md) §3a, [possibilist-ontology.md](possibilist-ontology.md) |
+| The four ideas together: a priori database, native active inference, strange loops, history selection | [The_Quantum.md](The_Quantum.md) |
 | Only logic is assumed; QLF's construction is one model | [Philosophy.md](Philosophy.md) §3d, [UniversalRelativity.md](UniversalRelativity.md) §4b |
 | The method: status labels, kill conditions, counting ways | [ScientificApproach.md](ScientificApproach.md), [MostWays_First.md](MostWays_First.md) |
 | The eight twists and why eight | [eight-twists-sufficiency.md](eight-twists-sufficiency.md), [HALF-SPIN-ZFA-EMBEDDING.md](HALF-SPIN-ZFA-EMBEDDING.md) |
@@ -93,6 +94,7 @@ interaction; the logical complexity inside them is far larger.
 | The neutrino word is a vacuum closure; organization, not inventory, carries phase; the shortest handed closures with the half-spin sign are the electron loops | [Vacuum_Correlation.md](Vacuum_Correlation.md) | [7 Particles](FlowChart.md#7-particles-and-the-standard-model) |
 | Atoms | [Atomic_Structure_QLF.md](Atomic_Structure_QLF.md) | [4 Atoms and QED](FlowChart.md#4-atoms-and-qed) |
 | Molecules: a bond is a shared closure | [Chemistry.md](Chemistry.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
+| Chemistry coupled to nuclear closure (open; algebraic gates CH0–CH2 proved) | [Chemical_Fusion.md](Chemical_Fusion.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Folding | [Protein_Folding.md](Protein_Folding.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Morphogenesis: closure erases the balanced part and the conserved residue differentiates | [Morphogenesis.md](Morphogenesis.md), [`QLF_Morphogenesis`](lean/QLF_Morphogenesis.lean) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Life: generate and select | [Evolution.md](Evolution.md), [Quantum_Biology.md](Quantum_Biology.md), [ZFA_DNA.md](ZFA_DNA.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |

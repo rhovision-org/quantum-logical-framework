@@ -16,6 +16,11 @@ Key QLF principles implemented:
 
 The simulator reuses the IntuitionisticEngine from particles.py (v2.2) for full consistency.
 
+STATUS: ILLUSTRATIVE, NOT PREDICTIVE (Fusion.md section 4). Temperature sets only the
+frequency label on the emitted radiation, not the closure search, so the outcome is the same
+at every temperature; the Q-value is a fixed scaling of a length difference; the nucleus
+seeds are assigned by hand. It gives no fusion number.
+
 Run examples:
     python fusion_sim.py --reaction D-T --temperature 15  # keV plasma temperature
     python fusion_sim.py --reaction D-D --show-topology --verbose
