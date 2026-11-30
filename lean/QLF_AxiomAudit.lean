@@ -208,6 +208,8 @@ import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
 import QLF_Abstraction
+import QLF_Agency
+import QLF_ClosureInference
 import QLF_SantaClosure
 import QLF_CulturalExistence
 
@@ -1531,6 +1533,29 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Abstraction.closureSetoid_is_abstraction
 #print axioms QLF.Abstraction.binary_abstraction_forgets_colour
 #print axioms QLF.Abstraction.octoid_balance_iff_zfa
+#print axioms QLF.Agency.organization_changes_closure_multiplicity
+#print axioms QLF.Agency.unrestricted_no_advantage
+#print axioms QLF.Agency.context_reverses_advantage
+#print axioms QLF.Agency.adaptive_closure_advantage
+#print axioms QLF.Agency.witnessW_eq
+#print axioms QLF.Agency.fixed_operation_suboptimal
+#print axioms QLF.Agency.exists_optimal
+#print axioms QLF.Agency.abstract_optimal_iff_common_optimizer
+#print axioms QLF.Agency.agency_preserved_by_abstraction
+#print axioms QLF.Agency.forgetting_context_loses_agency
+#print axioms QLF.Agency.operation_repertoire_monotone
+#print axioms QLF.ClosureInference.closure_infers_complement
+#print axioms QLF.ClosureInference.term_ge
+#print axioms QLF.ClosureInference.term_eq
+#print axioms QLF.ClosureInference.kl_nonneg
+#print axioms QLF.ClosureInference.kl_eq_zero_iff
+#print axioms QLF.ClosureInference.cond_nonneg
+#print axioms QLF.ClosureInference.sum_cond
+#print axioms QLF.ClosureInference.kl_cond_decomp
+#print axioms QLF.ClosureInference.closure_conditioning_minimizes_kl
+#print axioms QLF.ClosureInference.inference_composes
+#print axioms QLF.ClosureInference.closure_information_gain
+#print axioms QLF.ClosureInference.binary_closure_information_special_case
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
