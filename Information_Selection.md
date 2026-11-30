@@ -53,7 +53,11 @@ Every closure is inference (`closure_infers_complement`). There is no chooser (J
 own organization changes the multiplicity of the closures it can reach, as `^+^` and `^^+` carry the
 same twists and reach one and two completions (`organization_changes_closure_multiplicity`, C17). Read
 this way active inference is ZFA's own action, every closure selecting its complement, so it is
-foundational as a reading of the one conjecture, not a second premise. A forced closure, with one
+foundational as a reading of the one conjecture, not a second premise. Jim: *"the listener selects a
+history and that history, if it closes, is active inference."* What selects is the listener's
+capacity, not a choice: a listener of capacity `R` receives exactly the histories whose excursion
+stays within `R` (`closedAtHorizon_iff_maxExcursion_le`), and conditioning on what closes is the
+unique minimum-relative-entropy revision (`closure_conditioning_minimizes_kl`). A forced closure, with one
 admissible completion, selects nothing and gains no information, so it is not active inference.
 Without the successor rule organization changes nothing (`unrestricted_no_advantage`), and the policy
 in [`QLF_Agency`](lean/QLF_Agency.lean) is still supplied by the modeller; deriving it from the
