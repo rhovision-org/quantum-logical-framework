@@ -100,6 +100,7 @@ interaction; the logical complexity inside them is far larger.
 | Life: generate and select | [Evolution.md](Evolution.md), [Quantum_Biology.md](Quantum_Biology.md), [ZFA_DNA.md](ZFA_DNA.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Does diversity compose into advantage? (program #290: a cross-type witness passes; the advantage screens tested so far fail) | [Diversity_Composition_QLF.md](Diversity_Composition_QLF.md), [Diversity_Novel_Outcome_E1.md](Diversity_Novel_Outcome_E1.md), [Diversity_Interface_D3.md](Diversity_Interface_D3.md), [Diversity_Interface_Census_D3.md](Diversity_Interface_Census_D3.md), [Diversity_Continuation_D8c.md](Diversity_Continuation_D8c.md), [Diversity_Advantage_D8c2a.md](Diversity_Advantage_D8c2a.md), [Diversity_Revision_D8c2b.md](Diversity_Revision_D8c2b.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Minds and collectives | [Consciousness.md](Consciousness.md), [Conscious_Update_Rule.md](Conscious_Update_Rule.md), [QLF_as_Intelligence.md](QLF_as_Intelligence.md), [Game_Theory_QLF.md](Game_Theory_QLF.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
+| Regulation, inquiry and societies: only variety absorbs variety, the ledger is the minimal sufficient record, and the social principles built on them | [Requisite_Variety.md](Requisite_Variety.md), [Social_Principles.md](Social_Principles.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 
 ### 4a. The cooperative-construction spine
 

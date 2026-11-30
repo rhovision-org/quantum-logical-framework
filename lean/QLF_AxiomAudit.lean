@@ -210,6 +210,8 @@ import QLF_RecordForgetting
 import QLF_Abstraction
 import QLF_Agency
 import QLF_ClosureInference
+import QLF_RequisiteVariety
+import QLF_SocialPrinciples
 import QLF_SantaClosure
 import QLF_CulturalExistence
 
@@ -1560,6 +1562,55 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ClosureInference.query_answers_form_abstraction
 #print axioms QLF.ClosureInference.query_refinement_distinguishes_models
 #print axioms QLF.ClosureInference.query_composition
+#print axioms QLF.RequisiteVariety.variety_bound
+#print axioms QLF.RequisiteVariety.ashby_law
+#print axioms QLF.RequisiteVariety.perfect_regulation_needs_variety
+#print axioms QLF.RequisiteVariety.regulation_iff_closure
+#print axioms QLF.RequisiteVariety.ashby_on_closures
+#print axioms QLF.RequisiteVariety.requisite_variety_from_balance
+#print axioms QLF.RequisiteVariety.netAction_wordOf
+#print axioms QLF.RequisiteVariety.ledger_regulator_closes
+#print axioms QLF.RequisiteVariety.requisite_variety_tight
+#print axioms QLF.RequisiteVariety.one_response_absorbs_two_disturbances
+#print axioms QLF.RequisiteVariety.l1_netAction_le_length
+#print axioms QLF.RequisiteVariety.response_length_ge
+#print axioms QLF.RequisiteVariety.pushforward_nonneg
+#print axioms QLF.RequisiteVariety.pushforward_pos_iff
+#print axioms QLF.RequisiteVariety.pushforward_comp
+#print axioms QLF.RequisiteVariety.negMulLog_pos_of
+#print axioms QLF.RequisiteVariety.condEntropy_eq_zero_iff
+#print axioms QLF.RequisiteVariety.entropy_pushforward_injective
+#print axioms QLF.RequisiteVariety.predictiveLoss_eq_condEntropy
+#print axioms QLF.RequisiteVariety.predictive_loss_nonneg
+#print axioms QLF.RequisiteVariety.abstraction_preserves_predictive_information_iff
+#print axioms QLF.RequisiteVariety.invariant_preserves_predictive_information
+#print axioms QLF.RequisiteVariety.forgetting_relevant_distinction_costs
+#print axioms QLF.RequisiteVariety.closure_queries_see_exactly_ledger
+#print axioms QLF.RequisiteVariety.ledger_sufficient_for_closure
+#print axioms QLF.RequisiteVariety.ledger_minimal_sufficient
+#print axioms QLF.RequisiteVariety.Inquiry.inquiry_bound
+#print axioms QLF.RequisiteVariety.Inquiry.identification_needs_depth
+#print axioms QLF.SocialPrinciples.requisite_variety_cooperation
+#print axioms QLF.SocialPrinciples.clones_add_no_variety
+#print axioms QLF.SocialPrinciples.clone_collective_bound
+#print axioms QLF.SocialPrinciples.diversity_regulates_what_no_member_can
+#print axioms QLF.SocialPrinciples.minimal_capable_coalition
+#print axioms QLF.SocialPrinciples.irreducible_obligation_needs_everyone
+#print axioms QLF.SocialPrinciples.minimal_coalition_not_unique
+#print axioms QLF.SocialPrinciples.constraint_release_expands_cooperation
+#print axioms QLF.SocialPrinciples.released_options_were_excluded
+#print axioms QLF.SocialPrinciples.forgiveness_enables_new_option
+#print axioms QLF.SocialPrinciples.unsafe_forgetting_admits
+#print axioms QLF.SocialPrinciples.replication_adds_no_information
+#print axioms QLF.SocialPrinciples.independent_evidence_can_resolve
+#print axioms QLF.SocialPrinciples.synthesis_exceeds_fixed_alternatives
+#print axioms QLF.SocialPrinciples.synthesis_example
+#print axioms QLF.SocialPrinciples.anchored_ideation_adds_no_information
+#print axioms QLF.SocialPrinciples.forks_preserve_dissent
+#print axioms QLF.SocialPrinciples.coercion_admits_only_objected_options
+#print axioms QLF.SocialPrinciples.scoped_delegation_dominates
+#print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
+#print axioms QLF.SocialPrinciples.scoped_delegation_strict
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
