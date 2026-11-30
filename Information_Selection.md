@@ -55,10 +55,15 @@ same twists and reach one and two completions (`organization_changes_closure_mul
 this way active inference is ZFA's own action, every closure selecting its complement, so it is
 foundational as a reading of the one conjecture, not a second premise. Jim: *"the listener selects a
 history and that history, if it closes, is active inference."* What selects is the listener's
-capacity, not a choice: a listener of capacity `R` receives exactly the histories whose excursion
-stays within `R` (`closedAtHorizon_iff_maxExcursion_le`), and conditioning on what closes is the
-unique minimum-relative-entropy revision (`closure_conditioning_minimizes_kl`). A forced closure, with one
-admissible completion, selects nothing and gains no information, so it is not active inference.
+capacity, not a choice: for balanced gauge-free histories, a listener of capacity `R` receives
+exactly those whose excursion stays within `R` (`closedAtHorizon_iff_maxExcursion_le`, hypotheses
+`NoGauge s` and `level s = 0`), and, for a prior positive on the closure-compatible set `C` with
+`p(C) > 0` (normalized, for the information reading), conditioning on what closes is the unique
+minimum-relative-entropy revision (`closure_conditioning_minimizes_kl`). A forced closure, with one
+admissible completion, involves no selection among admissible completions, so it is not active
+inference. That is not the same as gaining no information: learning compatibility gains `−log p(C)`,
+which is zero only when `p(C) = 1`, not whenever `|C| = 1` (a uniform prior over two candidates with
+one compatible gains `log 2`).
 Without the successor rule organization changes nothing (`unrestricted_no_advantage`), and the policy
 in [`QLF_Agency`](lean/QLF_Agency.lean) is still supplied by the modeller; deriving it from the
 network's own closures is open.
