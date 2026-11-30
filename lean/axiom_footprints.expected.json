@@ -2349,6 +2349,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InformationSelection.listener_horizon_twists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InformationSelection.mass_vanishes_of_weight_lt_one": [
     "Classical.choice",
     "Quot.sound",
@@ -2363,6 +2368,10 @@
     "propext"
   ],
   "QLF.InformationSelection.net_destruction_extinct": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.noGauge_twist_projection": [
     "Quot.sound",
     "propext"
   ],

@@ -1614,6 +1614,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SocialPrinciples.scoped_delegation_strict
 #print axioms QLF.InformationSelection.forgetting_untested_keeps_options
 #print axioms QLF.InformationSelection.useful_forgetting_witness
+#print axioms QLF.InformationSelection.noGauge_twist_projection
+#print axioms QLF.InformationSelection.listener_horizon_twists
 #print axioms QLF.InformationSelection.advantage_eq
 #print axioms QLF.InformationSelection.creators_outpersist_iff
 #print axioms QLF.InformationSelection.free_rider_keeps_pace

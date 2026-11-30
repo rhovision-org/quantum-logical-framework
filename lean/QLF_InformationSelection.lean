@@ -1,4 +1,5 @@
 import QLF_Abstraction
+import QLF_ClosureDepthLaw
 
 /-!
 # QLF_InformationSelection — structures that create information for others prevail, in a model
@@ -94,6 +95,29 @@ theorem useful_forgetting_witness :
   decide
 
 end Relevant
+
+-- ============================================================================
+-- §1a  The listener's horizon covers gauge twists
+-- ============================================================================
+
+/-- **No twist projects to the unsigned gauge symbol.** The gauge twists `+` and `−` project to the
+    signed phases `pos` and `neg` like every other axis, so the `NoGauge` hypothesis of the depth law
+    holds for the projection of every twist history, gauge twists included. -/
+theorem noGauge_twist_projection (h : List Twist) :
+    QLF.ClosureDepthLaw.NoGauge (h.map QLF.ColourClosure.topoOf) := by
+  intro hm
+  obtain ⟨t, -, ht⟩ := List.mem_map.1 hm
+  cases t <;> simp [QLF.ColourClosure.topoOf] at ht
+
+/-- **The listener's horizon on twist histories, gauge twists included.** For any twist history whose
+    projected walk is balanced, a listener of capacity `R` closes it iff its excursion stays within
+    `R`. The projection is blind to axis (`binary_projection_blind`), so this is a statement about the
+    projected walk, not about the eight-twist count balance. -/
+theorem listener_horizon_twists (h : List Twist)
+    (hbal : QLF.ClosureDepthLaw.level (h.map QLF.ColourClosure.topoOf) = 0) (R : ℕ) :
+    QLF.HorizonClosure.closedAtHorizon R (h.map QLF.ColourClosure.topoOf) ↔
+      QLF.ClosureDepth.maxExcursion (h.map QLF.ColourClosure.topoOf) ≤ R :=
+  QLF.ClosureDepthLaw.closedAtHorizon_iff_maxExcursion_le (noGauge_twist_projection h) hbal R
 
 -- ============================================================================
 -- §2  The joint-closure persistence model

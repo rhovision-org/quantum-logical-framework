@@ -55,9 +55,12 @@ same twists and reach one and two completions (`organization_changes_closure_mul
 this way active inference is ZFA's own action, every closure selecting its complement, so it is
 foundational as a reading of the one conjecture, not a second premise. Jim: *"the listener selects a
 history and that history, if it closes, is active inference."* What selects is the listener's
-capacity, not a choice: for balanced gauge-free histories, a listener of capacity `R` receives
-exactly those whose excursion stays within `R` (`closedAtHorizon_iff_maxExcursion_le`, hypotheses
-`NoGauge s` and `level s = 0`), and, for a prior positive on the closure-compatible set `C` with
+capacity, not a choice: for balanced histories, gauge twists included, a listener of capacity `R`
+receives exactly those whose excursion stays within `R` (`listener_horizon_twists`, from
+`closedAtHorizon_iff_maxExcursion_le`). That theorem's `NoGauge` hypothesis excludes only the unsigned
+gauge symbol of the binary string, which blocks cancellation; the gauge twists `+` and `−` project to
+signed phases like every other axis, so no twist history contains it (`noGauge_twist_projection`).
+The statement is about the projected walk, which is blind to axis (`binary_projection_blind`). And, for a prior positive on the closure-compatible set `C` with
 `p(C) > 0` (normalized, for the information reading), conditioning on what closes is the unique
 minimum-relative-entropy revision (`closure_conditioning_minimizes_kl`). A forced closure, with one
 admissible completion, involves no selection among admissible completions, so it is not active
