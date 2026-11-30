@@ -424,6 +424,17 @@ Applied honestly to this repository's own results, that means:
 
 ---
 
+### §7b The registry workflow
+
+The law is also how the registry moves. Every physical principle in
+[`Principles.md`](Principles.md) §D carries a *Domain and known exceptions* field, `unknown` until an
+exception is found ([`Framing.md`](Framing.md) §2a, issue
+[#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)). Since every finite
+capacity has an exception at a greater one, every principle stated at a finite capacity has a
+boundary. Finding it does not refute the principle; it restricts the domain, and the place it breaks
+is the next frontier. [`Principle_Ladder.md`](Principle_Ladder.md) keeps the same taxonomy rung by
+rung.
+
 ## §7a Limits on finite-capacity verdicts
 
 The theorem bounds every model-testing verdict reached at a finite capacity

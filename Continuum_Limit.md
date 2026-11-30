@@ -5,6 +5,12 @@ toy continuum limit) and of the bridge-closure roadmap whose plan record is
 [`Stationary_Action.md`](Stationary_Action.md). The test is a concrete map from ZFA fluxoid labels to a Regge
 geometry. It is run blind against kill conditions that are stated here first.
 
+**What a continuum limit is for** ([`Framing.md`](Framing.md) §2a, issue
+[#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)). A continuum limit is a
+result about the rendering of closures (A10). It is not a precondition for the physical principles it
+renders: those are promoted by a substrate theorem and an agreement, and this test probes their
+continuum domain.
+
 ## §1 Pre-registration (committed before the companion script was run)
 
 ### The construction

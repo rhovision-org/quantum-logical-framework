@@ -28,8 +28,10 @@ Status follows the two axes of [`ScientificApproach.md`](ScientificApproach.md) 
 - **Mathematical:** *Proved* (machine-checked in Lean, axioms named) · *Exact computational*
   (exhaustive or exact-arithmetic over a stated finite domain) · *Paper proof* (a written proof not yet
   in Lean) · *Numerical evidence* · *Conjecture*.
-- **Physical:** *Internal* (a substrate fact, no physical claim) · *Open bridge* (`B-OPEN`) ·
-  *Consistency* · *Retrodiction* · *Pre-registered* · *Predicted absent* · *Derived bridge*.
+- **Physical:** *Internal* (a substrate fact, no physical claim) · *Awaiting comparator* ·
+  *Promoted* (§D; [`Framing.md`](Framing.md) §2a) · *Consistency* ·
+  *Retrodiction* · *Pre-registered* · *Predicted absent*. `B-OPEN` in older records means *awaiting
+  comparator*; it is a status, not a gate.
 - **Record:** *Restricted* (the general statement fails; a narrower one holds) · *Rejected route* ·
   *Superseded*.
 
@@ -48,6 +50,9 @@ or **refutes**, and update the row in the same PR. New principles get the next f
 section. IDs are never reused: a refuted principle stays, marked *Rejected route*, so the next attempt
 can see what failed.
 
+Every principle carries its proved exceptions or limits, and the same rows are kept as a taxonomy
+of principles and exceptions, family by family, in [`Principle_Ladder.md`](Principle_Ladder.md).
+
 ---
 
 ## A. Foundations (what is assumed)
@@ -62,8 +67,9 @@ what each now is.
 **Postulates rest on what we know fundamentally, not on conjectures of emergence.** A known-fact input
 (A10–A14) must be a fact at the substrate level: what a measurement returns, which observables are
 incompatible, how much a region can hold. Anything that emerges from closures, such as a continuum
-spacetime, a metric, fields, the Born rule or a classical limit, must be derived; until it is, it is a
-bridge in section D, never an input ([`Framing.md`](Framing.md) §2).
+spacetime, a metric, fields, the Born rule or a classical limit, is never an input; it becomes a
+principle in section D when a substrate theorem meets an agreement that could have failed, with its
+exceptions catalogued ([`Framing.md`](Framing.md) §2, §2a).
 
 | ID | Principle | Kind | Status and anchors |
 |---|---|---|---|
@@ -276,7 +282,7 @@ physical law by association.
 - **Anchors.** `obsEquiv_iff_exists_bisim`, `bisim_le_pairEquiv`, `one_closure_decides`,
   `first_closure_decides`, `phase_is_needed`
   ([`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean); [`Bridge_Tools.md`](Bridge_Tools.md)).
-- **Limits.** That the joint-closure phase is the *only* observable is `B-OPEN`.
+- **Limits.** That the joint-closure phase is the *only* observable is awaiting comparator.
 - **Status.** Proved (two-body domain).
 
 ### P20 · Selection without purpose
@@ -355,6 +361,28 @@ physical law by association.
   proposed reading. No observable map (RC2–RC6).
 - **Depends on.** P01. **Status.** Proved within the stated cases; *Internal*.
 
+### P26 · Emergent abstraction
+- **Statement.** Every deterministic record `D : H → R` that loses a distinction induces an
+  abstraction, the quotient `H/∼_D`, which is exactly the image of `D`. A property survives exactly
+  when it is invariant under the forgotten distinctions, successive loss can only coarsen, and for
+  any measure `H(X) = H(D X) + H(X | D X)`.
+- **Anchors.** `abstractionEquivRange`, `loss_leaves_abstraction`, `invariant_descends_iff`,
+  `descended_unique`, `abstraction_refines`, `coarsen_injective_iff`, `chain_rule`
+  ([`QLF_Abstraction`](lean/QLF_Abstraction.lean); [`Principle_Ladder.md`](Principle_Ladder.md) §4).
+  Reuses `Forgets` and `forgets_iff_not_injective` ([`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)).
+- **Derived instances.** ZFA closure is an abstraction: the closed histories are the class of the
+  empty history under `full_zeno_prune` (`closed_iff_vacuum_class`), the class is not a singleton
+  (`closure_forgets_route`), and the net ledger descends to it (`ledger_survives_closure`), which is
+  C06 in abstraction form. The closure classes are the abstraction of the closure token
+  (`closureSetoid_is_abstraction`).
+- **Exceptions.** Colour does not descend to the binary projection
+  (`binary_abstraction_forgets_colour`); baryon winding does not descend to the closure classes
+  (`baryonNumber_not_class_function`).
+- **Limits.** Elementary mathematics, true of any function; it is not a physical law. Each domain
+  application (holography, thermodynamics, mind) needs its own derived record and stays a reading
+  until then.
+- **Status.** Proved; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -363,7 +391,7 @@ Each row says what is already proved, what is not, and the gate.
 
 | ID | Candidate | What is proved | What is not / gate | Status |
 |---|---|---|---|---|
-| **C01** | **Time is unresolved logical depth.** | `FirstPassageAt` is unique and equals the excursion (`firstPassageAt_unique`, `firstPassageAt_iff_maxExcursion`, [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)). | Pass count is not identified with GR proper time or with the tick order of [`QLF_LocalityDefinitions`](lean/QLF_LocalityDefinitions.lean). | Proved as an operational clock; physical reading `B-OPEN`. |
+| **C01** | **Time is unresolved logical depth.** | `FirstPassageAt` is unique and equals the excursion (`firstPassageAt_unique`, `firstPassageAt_iff_maxExcursion`, [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)). | Pass count is not identified with GR proper time or with the tick order of [`QLF_LocalityDefinitions`](lean/QLF_LocalityDefinitions.lean). | Proved as an operational clock; physical reading awaiting comparator. |
 | **C02** | **Capacity and latency are dual.** | `least_capacity_iff_firstPassageAt`, `closes_iff_latency_fits` ([`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)). | The first is order-theoretic bookkeeping and the second restates the depth law (P15). | Proved, bookkeeping. |
 | **C03** | **Latency depends on ordering, not inventory.** | Two rearrangements of the same events close after `d` and `1` passes (`same_census_different_latency`); no function of the event multiset fixes latency (`census_cannot_determine_first_passage`); the latencies at fixed inventory are exactly `{1,…,d}` (`latency_spectrum_exact`). All in [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean). | | Proved. |
 | **C04** | **Priority is first closure; frequency is multiplicity.** | Closure is irrevocable (P13); the shallowest closure is not the modal one (`depth_one_not_modal`, [`QLF_ClosureMultiplicity`](lean/QLF_ClosureMultiplicity.lean)). For competitors sharing no history, more ways at every horizon means at least as likely first. | That last theorem is a paper proof ([`MostWays_First.md`](MostWays_First.md) §2, checked by [`most_ways_first.py`](most_ways_first.py)), not Lean. It fails for overlapping competitors (Penney: HHH has more ways than TTHH, yet TTHH comes first 7 times in 12). "Frequency = multiplicity" holds under the uniform measure, which is a stated choice. | Priority: proved. Independent case: paper proof. Overlapping case: **Restricted**. |
@@ -374,11 +402,11 @@ Each row says what is already proved, what is not, and the gate.
 | **C09** | **Composability increases multiplicity.** | Unique prime factorization (P18) and exponential growth (P11). | The "factorial-class multiplicity" of composable structures ([`Philosophy.md`](Philosophy.md) §3a) is not proved. | Partial. |
 | **C10** | **Self-similar structures dominate manifestation.** | Self-similar closure families exist and are counted; all sit at excursion 1, so every horizon hears them ([`self_similar_closures.py`](self_similar_closures.py)). | "Dominate" has no proved measure statement. | Exact computational (existence); dominance is a conjecture. |
 | **C11** | **Interaction is first shared closure of independent histories.** | Shared closure is forced (P06); pair-built events read the same from either body, but whether an event was shared is not reconstructible from the bodies' words (`shared_event_not_from_bodies`, `pairing_not_reconstructible`, [`QLF_SharedEvent`](lean/QLF_SharedEvent.lean)); binding needs opposite orientation (`bind_iff_opposite`, [`QLF_Morphogenesis`](lean/QLF_Morphogenesis.lean)). | The *first* in the statement, and any dynamics of interaction, are not formalized. | Partial. |
-| **C12** | **Every perspective is a finite information boundary.** | A04 and P17. | The identification of a perspective with a capacity is the A08 bridge. | Structural; `B-OPEN`. |
+| **C12** | **Every perspective is a finite information boundary.** | A04 and P17. | The identification of a perspective with a capacity is the A08 bridge. | Structural; awaiting comparator. |
 | **C13** | **Shared reality is the overlap of perspectives.** | `shared_iff_overlap`, `global_zfa_not_from_pair`, `relay_phase_transfer` ([`QLF_SharedReality`](lean/QLF_SharedReality.lean)); `joint_record_minimal`, `single_body_perspectives_share_only_constants` ([`QLF_PerspectiveHolography`](lean/QLF_PerspectiveHolography.lean)). | Accessibility from dynamics, shared-pair birth, and no-signalling for correlated histories ([`Holography_Audit.md`](Holography_Audit.md) §5). | Partial. |
 | **C14** | **The boundary determines the accessible interior.** | Closure is a boundary property (`closure_iff_boundary_silent`, bookkeeping); every prefix closes (`every_prefix_closes`, so it constrains no path); the area law follows from locality (`cutEntropy_le_area`; `local_area_law`, [`QLF_LocalAreaLaw`](lean/QLF_LocalAreaLaw.lean)). Closure detects but cannot correct single errors (`single_error_not_correctable`). | The single-history projection is many-to-one ([`Holographic.md`](Holographic.md)). The perspective-consistent reconstruction theorem is open (issue [#296](https://github.com/rhovision-org/quantum-logical-framework/issues/296)). | Restricted formal results. |
 | **C15** | **History carries memory that the instantaneous state loses.** | Two histories with the same events, hence the same inventory and net action, have different latencies (`census_cannot_determine_first_passage`, [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)). So inventory and net action are not a sufficient state for latency. | The pruning system on full histories is deterministic; the memory lives in the *projection*. Readings for memory, consciousness or QuantumOS are conjecture. | Proved for the projection. |
-| **C16** | **Intelligence is the capacity to synthesize new closures.** | None specific. | Operational definition is `B-OPEN` ([`Claim_Status.md`](Claim_Status.md), strange-loop section; [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md)). | Conjecture. |
+| **C16** | **Intelligence is the capacity to synthesize new closures.** Intelligence is a taxonomy of facets, each adding breadth (Jim, 2026-11-29: *"we prove what we can, the verdict will always be subjective"*). | Facets proved on their own: memory with its route limit, abstraction (P26), pattern recognition, problem solving (C29), learning (`mre_update_unique`), consistency, strategy (C18), cooperation, creativity (C07) ([`Principle_Ladder.md`](Principle_Ladder.md) §9). | Operational definition is awaiting comparator ([`Claim_Status.md`](Claim_Status.md), strange-loop section; [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md)). | Conjecture. |
 | **C17** | **Agency is the capacity to change the multiplicity of accessible closures.** | None; the reading is [`Philosophy.md`](Philosophy.md) §3c, with laser cooling as the worked example ([`Mpemba.md`](Mpemba.md)). | A model where an agent's structure provably changes `W`. | Conjecture. |
 | **C18** | **Active inference is the selection of jointly closing relations.** | For games: Nash equilibrium is closure (`nash_iff_closure`); a game has a free-action functional iff it is a potential game (`free_action_iff_four_cycle`); paying everyone the total makes welfare the potential (`welfare_game_potential`) ([`QLF_PotentialGames`](lean/QLF_PotentialGames.lean), [`Game_Theory_QLF.md`](Game_Theory_QLF.md)). | Matching pennies has no free-action functional. Active inference beyond potential games is open. | Partial. |
 | **C19** | **Emergence proceeds by cancellation, preservation and lifting.** | Ingredients: inserting a closed part acts as a phase (P05); the ledger is conserved (P08). | The triple is a reading ([`Philosophy.md`](Philosophy.md) §9), not a theorem. | Reading with partial anchors. |
@@ -392,8 +420,8 @@ Each row says what is already proved, what is not, and the gate.
 | **C27** | **Anthropic observational equivalence** ([`Framing.md`](Framing.md) §3a, O2). *Every correct, computable model agrees with QLF on everything observable.* | Observation is closure (A01 applied to observers); `ObsEquiv` is the tensor quotient for two bodies (`obsEquiv_iff_pairEquiv`, [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)); classical models run natively (`fredkin_complete`). | Universality does not give equivalence: a universal computer runs incorrect models too. Gate: `Correct(M) ⟹ ∃ E_M, O_QLF ∘ E_M = O_M`, preserving observables, dynamics and distributions; `ObsEquiv` extended to `N` bodies and the entangled sector. Premise: the model is computable (Deutsch 1985). Proved step: equivalent models receive the same verdict on every observable proposition (`equivalent_same_verdicts`, [`QLF_ModelTesting`](lean/QLF_ModelTesting.lean)). **The gate, proved at the level of records** ([`QLF_AnthropicEquivalence`](lean/QLF_AnthropicEquivalence.lean)): every model with a computable admissibility test and finite records has an encoding with `O_QLF ∘ E_M = O_M`, one decoder for all models (`anthropic_equivalence`), failing exactly where the model forbids (`encodeModel_canFail_iff`), with verdicts and ensemble counts transferred (`verdicts_transfer`, `frequencies_transfer`); for conservation-law models the encoding never consults admissibility (`conservation_equivalence`). Still open: `ObsEquiv` beyond two bodies. | **Proved** for records under the computability premise; `N`-body `ObsEquiv` open. |
 | **C28** | **Model testing has five verdicts** ([`Framing.md`](Framing.md) §4, O3). *Any finitely expressible model, encoded as closures by an encoding that can fail, is necessary, possible, impossible, equivalent or undetermined relative to stated conditions.* | Worked verdicts: local hidden variables and non-contextual assignments impossible (`chsh_factorizable_le` with `singlet_chsh`; `no_choice_fixed_in_advance`), Boolean circuits possible (`fredkin_complete`). | **Interface built** ([`QLF_ModelTesting`](lean/QLF_ModelTesting.lean)): `Encoding`, the verdict predicates, `CanFail`; `vacuous_of_cannot_fail` proves a test through an encoding that cannot fail reduces to the model alone, and `pairEncoding_cannot_fail` shows the `qlf_universality` pattern is such an encoding. Open: instances for the worked verdicts (Bell, Kochen–Specker) stated through the interface. | Method; interface proved. |
 | **C29** | **Computing by closure** ([`Framing.md`](Framing.md) §4a, O4). *A problem stated as its unresolved distinctions is solved by the substrate supplying an admissible closure.* | `closing_cost_exact` (minimal completion length = imbalance), `completion_perm_closes` ([`QLF_QuantumComputer`](lean/QLF_QuantumComputer.lean)). | Proved only for conjugate imbalance, not arbitrary constraints; encoding a hard problem can carry its hardness ([`P_vs_NP_QLF.md`](P_vs_NP_QLF.md)). **Closure selection** ([`QLF_ClosureSelection`](lean/QLF_ClosureSelection.lean)): choosing offered words so that an obligation closes is decided by a reachable-charge sweep (`selection_closes_iff`, `closable_iff`) with at most `(2L + 1)⁴` states (`reachable_card_le`); Subset Sum embeds in unary (`subset_sum_embeds`), so no NP-hardness transfers. The class is conservation of written counts. Open: optimization and collective inference beyond it. | **Proved** for closure selection. |
-| **C30** | **Entropy is the forgotten complement of a finite record.** *Possibilities multiply globally; a finite record retains only distinctions that can affect its admissible continuations, and the rest is relative entropy. Possibilistic existence is A02; entropy concerns access and retention, not permission.* | The finite record partition `H(H)=H(R_B)+L_B` is the standard Shannon identity, checked on the uniform census in [`entropy_synthesis.py`](entropy_synthesis.py). The singlet local entropy is proved (`singlet_reduced`, `entropy_half_half`, `cutEntropy_eq_vonNeumann`); closure keeps at most one sign forward (`closure_renewal`); the many-to-one bill is dimensionless `log 2` per closure (`garbageBill_eq_closures`). See [`Entropy.md`](Entropy.md). | The partition is proved for a deterministic record under the uniform measure, with forgetting iff noninjectivity (`record_partition`, `forgotten_pos_iff_not_injective`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); non-uniform measures and permanent-loss conditions over every admissible continuation remain targets. Physical bridges: the 50% permanent-loss claim, joule-scale Landauer work, horizon normalization, and the Jacobson/GR reconstruction. | **Finite identity + proved anchors; physical bridges B-OPEN.** |
-| **C31** | **A thought is a closure with consequences, not a command** (Jim, 2026-11-28: *"thoughts are things... the closure exists and has effect but likely not the effect you intended"*). *A thought is real in the listener's record and changes the subsequent race, but it does not directly select an external closure; the effect need not match the intention.* | The finite dynamic model updates `B_{t+1}=U(B_t,i_next)` and makes the next expression a listener-relative `argmin d`; a thought closure is an actual entry in `B`. A06 forbids observer potency: no observer appears in A01. Gate D11 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1b separates a thought's real consequences from intention-control. | No theorem that a specific thought causes a specific physical outcome; no psychokinesis, no direct external actualization. The bridge from thought to action through a physical implementation is open. | **Finite dynamic shadow + absence of observer potency; physical action bridge B-OPEN.** |
+| **C30** | **Entropy is the forgotten complement of a finite record.** *Possibilities multiply globally; a finite record retains only distinctions that can affect its admissible continuations, and the rest is relative entropy. Possibilistic existence is A02; entropy concerns access and retention, not permission.* | The finite record partition `H(H)=H(R_B)+L_B` is the standard Shannon identity, checked on the uniform census in [`entropy_synthesis.py`](entropy_synthesis.py). The singlet local entropy is proved (`singlet_reduced`, `entropy_half_half`, `cutEntropy_eq_vonNeumann`); closure keeps at most one sign forward (`closure_renewal`); the many-to-one bill is dimensionless `log 2` per closure (`garbageBill_eq_closures`). See [`Entropy.md`](Entropy.md). | The partition is proved for a deterministic record under the uniform measure, with forgetting iff noninjectivity (`record_partition`, `forgotten_pos_iff_not_injective`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); the chain rule for any measure on a deterministic record is `chain_rule` ([`QLF_Abstraction`](lean/QLF_Abstraction.lean), P26); permanent-loss conditions over every admissible continuation remain a target. Physical bridges: the 50% permanent-loss claim, joule-scale Landauer work, horizon normalization, and the Jacobson/GR reconstruction. | **Finite identity + proved anchors; physical domain awaiting comparator.** |
+| **C31** | **A thought is a closure with consequences, not a command** (Jim, 2026-11-28: *"thoughts are things... the closure exists and has effect but likely not the effect you intended"*). *A thought is real in the listener's record and changes the subsequent race, but it does not directly select an external closure; the effect need not match the intention.* | The finite dynamic model updates `B_{t+1}=U(B_t,i_next)` and makes the next expression a listener-relative `argmin d`; a thought closure is an actual entry in `B`. A06 forbids observer potency: no observer appears in A01. Gate D11 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1b separates a thought's real consequences from intention-control. | No theorem that a specific thought causes a specific physical outcome; no psychokinesis, no direct external actualization. The bridge from thought to action through a physical implementation is open. | **Finite dynamic shadow + absence of observer potency; physical action awaiting comparator.** |
 | **C32** | **Apparent wish realization may indicate an enabled deeper closure, not a command** (Jim, 2026-11-28: *"we get the feeling of cosmic consciousness and the wish most often is realized suggesting a deeper closure enabled"*). *The report is compatible with the quieted receiver regime coupling to a slower joint closure that makes an already-admissible outcome more accessible; the wish itself does not select the outcome.* | The receiver regime is already modeled (`quieting_shifts_to_external`, `conscious_external`): quieting moves the conscious channel to a lower-frequency external joint closure. C31/D11 fix what a thought can and cannot do. A06 forbids observer potency. | No measured rate that wishes are realized more often than baseline; no theorem that a wish raises an outcome's probability; no mechanism of a "deeper closure" beyond the receiver-regime analogy ([`Consciousness.md`](Consciousness.md) §4). Ordinary action/attention and selection/reporting bias are explicit rivals. **Kill condition:** pre-register the wish and window, estimate the base rate, and control for action and attention; if the realized rate is not above baseline, reject the reading for that dataset. | **Conjecture; pre-registration required.** |
 | **C33** | **A feeling is a deep closure not exhausted by words** (Jim, 2026-11-28: *"feelings are equivalent to deep closures beyond words"*). *The functional role of a feeling is a deep, integrated, self-relevant closure; its verbal report is a lower-dimensional record, so the word need not carry the whole closure.* | The architecture is modeled: `f = 1/T` with deeper integration and listener-relative access; D8 already makes feeling a listener context that changes memory accessibility. The record partition `H(F)=H(R_W)+L_W` is the standard identity behind "beyond words" ([`Entropy.md`](Entropy.md) §3); D12 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1c fixes the scope. | No theorem that the verbal record is lossy for a specific feeling; no theorem that every deep closure is felt; no theory of qualia. The inside view—the felt quality of the closure—remains the §6 qualia hypothesis. Words can evoke or partially report a feeling; no total ineffability is claimed. | **Functional/architectural reading + standard record identity; qualia hypothesis.** |
 
@@ -405,35 +433,66 @@ persistence and resilience of organized structures increase.
 
 ---
 
-## D. Physical bridges (open obligations)
+## D. Domain-restricted physical principles
 
-None of these is promoted by the formal results it rests on. The `Claim_Status` code for each is
-`B-OPEN` unless stated.
+A physical principle is promoted the way [`Framing.md`](Framing.md) §2a sets out
+([#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)): a substrate anchor
+plus at least one empirical comparator, restricted to the domain the comparator covers, with its
+exceptions catalogued as they are found. One agreement is enough (Jim, 2026-11-29). Two statuses,
+with a note on the evidence:
 
-| ID | Bridge | First-order formal content | Outstanding obligation |
-|---|---|---|---|
-| **B01** | Space is synthesized by delay | P14 | Derive a metric from closure relations; the continuum-limit stages are in [`Continuum_Limit.md`](Continuum_Limit.md). |
-| **B02** | Everything is a clock | Periodic return clock ([`QLF_LoopClosure`](lean/QLF_LoopClosure.lean)); C01 | Identify recurring closures with independent clocks. |
-| **B03** | Gravity is balancing action | `order_metric_continuum_limit`, `benincasa_dowker_limit` are named axioms ([`CLAUDE.md`](CLAUDE.md) axiom inventory) | Derive gravitational dynamics. |
-| **B04** | Binding contracts space; unbound like orientation expands it | `like_poles_expand`, `opposite_poles_destroy` ([`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean)) | The spatial response with a distance law, not an assumed contraction. |
-| **B05** | Light is local in null geometry | `symbol_det` ([`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean)) | Reading the symbol's zeros as light's dispersion is an assumption (the kinetic reading). |
-| **B06** | Charge is emergent | Closures are neutral (`zfa_closure_is_neutral`, [`QLF_ElectronClosure`](lean/QLF_ElectronClosure.lean)); [`QLF_Handedness`](lean/QLF_Handedness.lean) | Measurable charge from orientation and closure. |
-| **B07** | Mass is persistent internal recurrence | `force_scales_with_shift` ([`QLF_Inertia`](lean/QLF_Inertia.lean), continuum algebra) | A counting version; the same `m` as the gauge-fold depth ([`Inertia.md`](Inertia.md)). |
-| **B08** | Energy is informational activity | `log 2` per closure ([`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)) | The physical energy observable. |
-| **B09** | Probabilities come from ways of closing | `born_from_ways`, `assignment_unique` ([`QLF_BornFromWays`](lean/QLF_BornFromWays.lean)); cylinder measure P22/A07 | Cylinder measure = event probability is open; physical refinement is a premise ([`Born_Rule.md`](Born_Rule.md)). |
-| **B10** | Stationary action is the continuum rendering of ZFA | | The S-bridge ([`Lagrangian_Formulation.md`](Lagrangian_Formulation.md)). |
-| **B11** | Holography follows from isolation | C14 | Reconstruction and its uniqueness domain (issue #296). |
-| **B12** | Relativity follows from perspective | The step census has a preferred frame (`step_census_frame_dependent`); large-scale isotropy is Euclidean, not boost invariance (`boost_not_euclidean`) ([`QLF_RelativityScale`](lean/QLF_RelativityScale.lean)). Free Dirac-walk boost covariance has a claim record with bridge `OPEN` ([`claim_records/relativity_boost.json`](claim_records/relativity_boost.json)). | Boost covariance of the interacting theory without a preferred frame ([`Relativity_Principle.md`](Relativity_Principle.md)). |
-| **B13** | Constants are closure invariants | α leading 137 and the formal band ([`Claim_Status.md`](Claim_Status.md)) | The coupling, scale and observable maps. |
-| **B14** | Thermodynamic entropy comes from closure statistics | Cut entropy is the von Neumann entropy of cut singlets (`cutEntropy_eq_vonNeumann`, [`QLF_HolographicCompletion`](lean/QLF_HolographicCompletion.lean)) | Thermodynamic ensembles and entropy accounting. |
-| **B15** | Recurring dominance is frequency in the world | C04 | That census multiplicity is the observed rate (needs B09). |
-| **B16** | Vacuum correlations set both the α residual and neutrino phase evolution (AI review, 2026-11-27) | P24 (V0 for common mode, V1); [`QLF_NeutrinoOscillation`](lean/QLF_NeutrinoOscillation.lean) precession; the α bracket ([`Alpha_Residual.md`](Alpha_Residual.md)) | V2: a connected correlation `K_R(a,b)` from a phase-weighted closure measure fixed before the comparison (the post hoc weighting of [`Carbon_Superconductivity.md`](Carbon_Superconductivity.md) §47 failed on the proton, §48); V3–V6: the α correction without fitting, neutrino phase differences, mixing angles and `Δm²`, one mechanism for both, within oscillation decoherence bounds. The 0.36 meV ↔ 87 GHz match with [`VacuumEnergy.md`](VacuumEnergy.md) §4 is a coincidence until a coupling is derived. |
+- **Promoted.** Substrate anchor plus at least one agreement. The note says *retrospective* when the
+  comparator was known before the theorem, *pre-registered* when it was fixed first. What is
+  empirically supported is the row's **supported statement**, exactly what the comparison agrees
+  with; the **Principle** column is the broader identification, reused elsewhere as a working
+  hypothesis (*reused, untested* in each domain without its own comparator). Agreement is never
+  transferred from the supported statement to the identification ([`Framing.md`](Framing.md) §2a,
+  rule 3).
+- **Awaiting comparator.** Substrate anchor, no comparator yet. Stated as a principle of the
+  substrate; its physical domain is `unknown`.
+
+A continuum limit is a rendering (A10) and is not a gate on any row. The claim ledger
+([`claim_records/`](claim_records/README.md)) is tied to this table by the machine-readable crosswalk
+[`data/principles_crosswalk.json`](data/principles_crosswalk.json): each record is named as the
+comparator of a promoted row, the anchor of a row awaiting one, a formal anchor, an exception hunt,
+or unmapped. The ledger's *empirical* tier (gates G3–G5) and *Promoted* here are different tiers and
+sit side by side; [`scripts/check_principles_crosswalk.py`](scripts/check_principles_crosswalk.py)
+fails in CI if a record or a row changes without the crosswalk. Migrating the records into this
+schema is deferred. The IDs B01–B16 are kept, since
+IDs are never reused; the earlier wording of each row as an open obligation is in the git history.
+
+**Promoted already.** P21 (perspective locality): no factorizable model reaches the singlet's CHSH
+value (`no_factorizable_model`, `chsh_factorizable_le`, [`QLF_PerspectiveLocality`](lean/QLF_PerspectiveLocality.lean);
+`singlet_chsh`, [`QLF_JointClosure`](lean/QLF_JointClosure.lean)), and loophole-free Bell tests
+could have found the factorizable bound respected and did not (Hensen et al. 2015; retrospective). Domain: two sites,
+two settings each. Known exception: a naive census record signals (`record_signals`).
+
+| ID | Principle (identification; a working hypothesis beyond the supported statement) | Substrate anchor (formal theorem) | Supported statement (exactly what the comparison agrees with) | Domain and known exceptions | Status |
+|---|---|---|---|---|---|
+| **B01** | Events create spacetime: space is synthesized by delay | P14 (`distance_eq_delay`), P15, `symbol_det` ([`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean)), `walk_group_velocity_le_one` ([`QLF_WalkDispersionBound`](lean/QLF_WalkDispersionBound.lean)) | No linear Planck-scale term in photon arrival-time dispersion, up to the energies LHAASO and Fermi-LAT measured, as the walk's quadratic leading correction requires ([`Planck_Dispersion_Prediction.md`](Planck_Dispersion_Prediction.md)). Not a measurement of delay-generated spacetime across the sub-Planck regime | Below the Planck energy. The step census has a preferred frame (`step_census_frame_dependent`); large-scale isotropy is Euclidean, not boost invariance (`boost_not_euclidean`) | Promoted for the supported statement (retrospective: the data were public before the prediction was registered) |
+| **B02** | Everything is a clock; time is unresolved logical depth | C01 (`firstPassageAt_iff_maxExcursion`, [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)); [`QLF_LoopClosure`](lean/QLF_LoopClosure.lean) | None yet | Pass count is not event count (P16); balanced histories with a gauge twist never close (P15). Physical domain `unknown` | Awaiting comparator |
+| **B03** | Gravity is balancing action | `bdCurvature_chain_zero`, `conformal_structure_is_the_order`; the continuum steps are the named axioms `benincasa_dowker_limit`, `order_metric_continuum_limit` | Two numbers, each from a model that uses the continuum axioms: Mercury's anomalous perihelion advance, 42.99″/century; and the declared RAR formula with `a₀ = cH₀/2π` fitting 147 SPARC galaxies at 0.133 dex scatter ([`claim_records/sparc_rar.json`](claim_records/sparc_rar.json), [`Claim_Status.md`](Claim_Status.md)). Not a measurement that gravity is balancing action | Weak field and galactic equilibrium. The RAR interpolation is not derived. Otherwise `unknown` | Promoted for the supported statement (retrospective) |
+| **B04** | Binding contracts space; unbound like orientation expands it | `like_poles_expand`, `opposite_poles_destroy` ([`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean)) | None yet | No distance law yet. `unknown` | Awaiting comparator |
+| **B05** | Light is local in null geometry | `symbol_det`, `walk_group_velocity_le_one` | As B01: no linear dispersion term in the measured photon band. Not a test of the kinetic reading | The kinetic reading of the symbol's zeros is assumed; the palindromic walk gives the opposite off-axis sign | Promoted for the supported statement (retrospective) |
+| **B06** | Charge is emergent | `zfa_closure_is_neutral`, `chiralCharge_eq_gauge_counts` ([`QLF_ElectronClosure`](lean/QLF_ElectronClosure.lean)); [`QLF_Handedness`](lean/QLF_Handedness.lean) | None recorded | `unknown` | Awaiting comparator |
+| **B07** | Mass is persistent internal recurrence | `force_scales_with_shift` ([`QLF_Inertia`](lean/QLF_Inertia.lean)) | None yet; the gates are Hughes–Drever and Gravity Probe B ([`Inertia.md`](Inertia.md)) | Continuum algebra, not a count; the rotational sector is open | Awaiting comparator |
+| **B08** | Energy is informational activity | `log 2` per closure (`binary_kl_delta_uniform`, [`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)) | The `ln 2` per erased bit (in units of kT) that Bérut et al. (2012) measured for a colloidal one-bit memory. Not a measurement that energy in general is informational activity | The substrate quantum is dimensionless; the joule scale is set by A13. Otherwise `unknown` | Promoted for the supported statement (retrospective) |
+| **B09** | Probabilities come from ways of closing | `born_from_ways`, `assignment_unique` ([`QLF_BornFromWays`](lean/QLF_BornFromWays.lean)) | Measured outcome frequencies follow squared-amplitude weights, known in advance; the formal result is a characterization under stated `ProbAssignment` assumptions ([`claim_records/born_rule.json`](claim_records/born_rule.json)) | Finite Gaussian-integer registers. Closed histories cannot be normalized to one by fiat (P22) | Promoted for the supported statement (retrospective) |
+| **B10** | Stationary action is the continuum rendering of ZFA | [`Lagrangian_Formulation.md`](Lagrangian_Formulation.md) | None yet | `unknown` | Awaiting comparator |
+| **B11** | Holography follows from isolation | C14: `cutEntropy_le_area`, `local_area_law` ([`QLF_LocalAreaLaw`](lean/QLF_LocalAreaLaw.lean)) | None yet | Needs locality: non-local pairs break the area law (`nonlocal_pairs_break_area_law`); closure detects but cannot correct single errors | Awaiting comparator |
+| **B12** | Relativity follows from perspective | Free Dirac-walk boost covariance ([`claim_records/relativity_boost.json`](claim_records/relativity_boost.json)) | None recorded | The step census has a preferred frame; the interacting theory is not covered ([`Relativity_Principle.md`](Relativity_Principle.md)) | Awaiting comparator |
+| **B13** | Constants are closure invariants | α: `137 < α⁻¹ < 137.048`, leading 137 ([`QLF_AlphaBound`](lean/QLF_AlphaBound.lean)); `m_p/m_e = 6π⁵` structure | Two numbers: the leading 137 and the structural `α⁻¹ = 137.032` against CODATA (0.026 %), and `6π⁵` against the PDG `m_p/m_e` (0.002 %) ([`claim_records/alpha.json`](claim_records/alpha.json), [`Claim_Status.md`](Claim_Status.md)). Not a measurement that every constant is a closure invariant. Failable and pending: α does not drift | The α residual beyond `w = ½` is not derived; the frequency weighting that fits α fails on the proton ([`Carbon_Superconductivity.md`](Carbon_Superconductivity.md) §48) | Promoted for the supported statement (retrospective); the α drift null is pending and failable |
+| **B14** | Thermodynamic entropy comes from closure statistics | `cutEntropy_eq_vonNeumann` ([`QLF_HolographicCompletion`](lean/QLF_HolographicCompletion.lean)), `chain_rule` (P26) | None yet | Deterministic records; ensembles not built. `unknown` | Awaiting comparator |
+| **B15** | Frequency is multiplicity | C04 under the uniform measure | None yet | Fails for overlapping competitors (Penney); the uniform measure is a stated choice | Awaiting comparator |
+| **B16** | Vacuum correlations set the α residual and neutrino phase evolution (AI review, 2026-11-27) | P24; [`QLF_NeutrinoOscillation`](lean/QLF_NeutrinoOscillation.lean) precession | None; the 0.36 meV ↔ 87 GHz match with [`VacuumEnergy.md`](VacuumEnergy.md) §4 is a coincidence until a coupling is derived | The post hoc weighting of [`Carbon_Superconductivity.md`](Carbon_Superconductivity.md) §47 failed on the proton (§48) | Awaiting comparator |
 
 ---
 
 ## E. Corrected formulations
 
-Overgeneralizations found while building the registry. Use the right-hand column.
+Overgeneralizations found while building the registry. Each is a **catalogued domain exception**:
+the principle stands inside the restricted domain on the right, and the left-hand wording is what
+overstates it. None is a prohibition on stating the principle.
 
 | Do not say | Say | Where |
 |---|---|---|
@@ -445,6 +504,7 @@ Overgeneralizations found while building the registry. Use the right-hand column
 | Every terminating computation *is* a ZFA string. | Every terminating NAND-delay graph has a ZFA encoding; the encoding is not yet shown faithful. | P10 |
 | One construction proves the mechanism. | One construction proves possibility, not physical identification or uniqueness. | Section A rules |
 | All ZFA events are null. | Null propagation and ZFA closure are distinct structures; their relation is B05. | B05 |
+| Abstraction is a separate law of nature. | Abstraction is a theorem about any record that loses information; ZFA closure is one such record. | P26 |
 | ZFA defeats entropy. | ZFA resolves imbalance. Whether it produces organization that resists entropy is C20/C21, both open. | C20, C21 |
 
 ---

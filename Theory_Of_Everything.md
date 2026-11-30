@@ -15,7 +15,9 @@ lattice-Einstein representational result ([Einstein_Equations.md](Einstein_Equat
 PR #226 adds [Manifestation.md](Manifestation.md) (orientation, isolation-is-closure,
 unbounded closures, `distance_eq_delay`, and the proton as the simplest isolated
 imbalance). Both are formal `F` results in the reviewed exact-footprint baseline ([`lean/axiom_footprints.expected.json`](lean/axiom_footprints.expected.json)).
-Their physical readings remain `B-OPEN`; the map is still not evidence.
+Where a substrate result meets an agreeing comparator it is a promoted principle for that domain,
+with its exceptions listed ([Principles.md](Principles.md) §D, [Framing.md](Framing.md) §2a); the map
+itself is still not evidence.
 
 **The thesis** (Jim Whitescarver, 2026-11-11):
 
@@ -37,6 +39,7 @@ interaction; the logical complexity inside them is far larger.
 | Topic | Read |
 |---|---|
 | The one conjecture (equal and opposite logical action); QLF as the quantum computer that tests models, equivalent to any solution | [Framing.md](Framing.md), [Principles.md](Principles.md) §A |
+| The principles rebuilt bottom-up, from equal and opposite action on the eight twists to intelligence, with every proved exception and where each principle applies; abstraction (lost information leaves an abstraction) is proved and placed | [Principle_Ladder.md](Principle_Ladder.md), `QLF_Abstraction` |
 | Possibilist ontology; ZFA first, then every way | [Philosophy.md](Philosophy.md) §3a, [possibilist-ontology.md](possibilist-ontology.md) |
 | The four ideas together: a priori database, native active inference, strange loops, history selection | [The_Quantum.md](The_Quantum.md) |
 | Only logic is assumed; QLF's construction is one model | [Philosophy.md](Philosophy.md) §3d, [UniversalRelativity.md](UniversalRelativity.md) §4b |

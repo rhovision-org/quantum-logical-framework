@@ -405,5 +405,6 @@ lean_lib QLF where
     `QLF_VacuumCorrelation,
     `QLF_CooperativeClosure,
     `QLF_AnalogicalListener, `QLF_CooperativeBridge, `QLF_CooperativeLimits,
-    `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence
+    `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
+    `QLF_Abstraction
   ]

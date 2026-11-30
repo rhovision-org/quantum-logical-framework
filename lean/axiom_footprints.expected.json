@@ -1,4 +1,74 @@
 {
+  "QLF.Abstraction.abstractionEquivRange": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.abstraction_entropy_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.abstraction_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.abstraction_refines": [],
+  "QLF.Abstraction.binary_abstraction_forgets_colour": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.chain_rule": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.closed_iff_vacuum_class": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.closureSetoid_is_abstraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.closure_forgets_route": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.coarsen_injective_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.coarsen_surjective": [
+    "Quot.sound"
+  ],
+  "QLF.Abstraction.descended_unique": [
+    "Quot.sound"
+  ],
+  "QLF.Abstraction.invariant_descends_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.ledger_survives_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.loss_leaves_abstraction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.nontrivial_class_iff_forgets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Abstraction.octoid_balance_iff_zfa": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.AlphaBound.censusTail_eq": [
     "Classical.choice",
     "Quot.sound",
