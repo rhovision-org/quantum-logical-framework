@@ -395,15 +395,16 @@ physical law by association.
 - **Exceptions.** The variety that counts is the ledger, not the disturbance: `^>` and `>^` take one
   response (`one_response_absorbs_two_disturbances`). Eight primitives regulate every ledger by
   composition, paid in length (`response_length_ge`).
-- **Limits.** Count balance only; a phase goal asks for more (P24). The counting is Ashby's; the QLF
+- **Limits.** Count balance only; a phase goal asks for more (P24). The words are unrestricted and do not enforce C17's successor rule (`^` is absorbed by `v`, but `^v` violates the rule); P29 shares this scope. The counting is Ashby's; the QLF
   content is that regulation is equal and opposite action.
 - **Status.** Proved; *Internal*.
 
 ### P28 · Sufficient abstraction
 - **Statement.** A record keeps all information about an observable exactly when the observable
   descends through it on the support; otherwise forgetting costs. The signed ledger is the minimal
-  sufficient record for closure: it predicts every closure query losslessly, and a record does so iff
-  it refines the ledger.
+  sufficient record for closure: it predicts every closure query losslessly, and on a fully supported
+  family a record does so iff it refines the ledger (without full support, only refinement on the
+  positive-mass histories follows).
 - **Anchors.** `predictive_loss_nonneg`, `abstraction_preserves_predictive_information_iff`,
   `forgetting_relevant_distinction_costs`, `ledger_sufficient_for_closure`,
   `ledger_minimal_sufficient`, `entropy_pushforward_injective`

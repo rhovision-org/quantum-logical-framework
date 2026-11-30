@@ -50,6 +50,11 @@ determine `A(d)`, so for **every** regulator, with no hypothesis at all,
 - **Phase is not regulated here.** Regulation in this module means count balance. A goal that
   includes the Pauli phase asks for more, since one inventory can fold to opposite phases (P24). That
   stronger form is open.
+- **No successor rule.** The words here are unrestricted count-balanced words. They do not enforce
+  the runtime successor rule of [`QLF_Agency`](lean/QLF_Agency.lean) (no twist directly followed by its
+  conjugate). In this model a single `^` is absorbed by `v`, but `^v` violates that rule. This is a
+  scope boundary, not a contradiction: under the rule the response set changes, and the bounds
+  would have to be restated for it. The same holds for P29's closure queries.
 
 ## 2. Sufficient abstraction (P28)
 
@@ -66,10 +71,14 @@ For a record `D` and an observable `O` under any measure `p`, define the predict
 | The loss is zero exactly when `O` descends through `D` on the support | `abstraction_preserves_predictive_information_iff` |
 | An invariant loses nothing under any measure; forgetting a relevant distinction always costs | `invariant_preserves_predictive_information`, `forgetting_relevant_distinction_costs` |
 | The signed ledger predicts every closure query with no loss, although it forgets the route | `ledger_sufficient_for_closure` |
-| A record predicts every closure query losslessly exactly when it refines the ledger | `ledger_minimal_sufficient` |
+| On a fully supported family (every history has positive mass), a record predicts every closure query losslessly exactly when it refines the ledger | `ledger_minimal_sufficient` |
 | Relabeling by an injective map does not change entropy | `entropy_pushforward_injective` |
 
-So **the ledger is the minimal sufficient statistic of closure**. Closure forgets the route
+So **the ledger is the minimal sufficient statistic of closure**, under full support. Without full
+support the "only if" fails globally: if all the mass sits on one history, a constant record loses
+nothing about any query, yet it does not separate two histories with different ledgers. What survives
+is refinement on the histories of positive mass, which is what
+`abstraction_preserves_predictive_information_iff` states. Closure forgets the route
 (`closure_forgets_route`), and nothing that closure can ask about is lost by forgetting it. *Useful
 forgetting* in this exact sense is a theorem. Reading it as "intelligence grows by forgetting what does
 not matter" is a reading.
