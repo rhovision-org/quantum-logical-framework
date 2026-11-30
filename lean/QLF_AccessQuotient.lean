@@ -141,7 +141,10 @@ theorem singleton_action_injective : Function.Injective (fun t : Twist => act [t
   have h1 := congrFun h 1
   have h2 := congrFun h 2
   have h3 := congrFun h 3
-  cases t <;> cases u <;> simp_all [act, pos, Twist.conj]
+  -- Close the four concrete coordinate implications by computation.
+  clear h
+  revert h0 h1 h2 h3
+  cases t <;> cases u <;> decide
 
 /-- There is at most one elementary completion of a fixed prefix. -/
 theorem completing_twist_unique (p : List Twist) (t u : Twist)
