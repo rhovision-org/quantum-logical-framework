@@ -1,7 +1,7 @@
 # Lean 4 Formalization — Quantum Logical Framework
 
 **Build:** `lake build` on Lean 4.30.0-rc2 + Mathlib  
-**Status:** base CI passing; the new access-quotient module awaits hosted kernel verification. Source scan: zero `sorry` blocks across all 387 active modules (registered in [`../lakefile.lean`](../lakefile.lean) roots). This table is the **canonical full per-module index** — [`../CLAUDE.md`](../CLAUDE.md) keeps only a short core-anchor list and points here. The table may trail the roots by a few of the most recent modules.
+**Status:** access-quotient module kernel-verified at `a6421717`; its observed exact footprints are registered for the next CI run. Source scan: zero `sorry` blocks across all 387 active modules (registered in [`../lakefile.lean`](../lakefile.lean) roots). This table is the **canonical full per-module index** — [`../CLAUDE.md`](../CLAUDE.md) keeps only a short core-anchor list and points here. The table may trail the roots by a few of the most recent modules.
 
 ## What This Formalization Proves
 

@@ -1,4 +1,42 @@
 {
+  "QLF.AccessQuotient.access_quotient_iff": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.access_signature_coarsest": [
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.complete_prefix_access_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.completing_twist_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.forget_comp": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.forget_point": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.forget_surjective": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.one_step_reachable": [],
+  "QLF.AccessQuotient.perspective_equivariance": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.phase_access_refinement": [],
+  "QLF.AccessQuotient.query_refinement": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.singleton_action_injective": [
+    "propext"
+  ],
   "QLF.AlphaBound.censusTail_eq": [
     "Classical.choice",
     "Quot.sound",

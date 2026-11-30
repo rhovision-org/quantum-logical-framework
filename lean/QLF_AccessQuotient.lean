@@ -193,18 +193,3 @@ theorem complete_prefix_access_injective (obs : Terminal → Q → Bool) (A : Se
   rw [ht, hu, htu]
 
 end QLF.AccessQuotient
-
--- Kernel footprints are printed in this module's first hosted build before
--- registration in the exact-footprint manifest. No observed result is assumed.
-#print axioms QLF.AccessQuotient.access_quotient_iff
-#print axioms QLF.AccessQuotient.access_signature_coarsest
-#print axioms QLF.AccessQuotient.query_refinement
-#print axioms QLF.AccessQuotient.forget_point
-#print axioms QLF.AccessQuotient.forget_surjective
-#print axioms QLF.AccessQuotient.forget_comp
-#print axioms QLF.AccessQuotient.phase_access_refinement
-#print axioms QLF.AccessQuotient.perspective_equivariance
-#print axioms QLF.AccessQuotient.singleton_action_injective
-#print axioms QLF.AccessQuotient.completing_twist_unique
-#print axioms QLF.AccessQuotient.one_step_reachable
-#print axioms QLF.AccessQuotient.complete_prefix_access_injective

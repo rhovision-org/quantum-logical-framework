@@ -38,6 +38,7 @@
   proofs actually consume; that one reports what exists to be consumed.
 -/
 
+import QLF_AccessQuotient
 import QLF_ClockRedshift
 import QLF_ClockDomains
 import QLF_ClockPairing
@@ -1497,3 +1498,17 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+
+-- Access-relative abstraction (#296); observed on successful CI a6421717.
+#print axioms QLF.AccessQuotient.access_quotient_iff
+#print axioms QLF.AccessQuotient.access_signature_coarsest
+#print axioms QLF.AccessQuotient.query_refinement
+#print axioms QLF.AccessQuotient.forget_point
+#print axioms QLF.AccessQuotient.forget_surjective
+#print axioms QLF.AccessQuotient.forget_comp
+#print axioms QLF.AccessQuotient.phase_access_refinement
+#print axioms QLF.AccessQuotient.perspective_equivariance
+#print axioms QLF.AccessQuotient.singleton_action_injective
+#print axioms QLF.AccessQuotient.completing_twist_unique
+#print axioms QLF.AccessQuotient.one_step_reachable
+#print axioms QLF.AccessQuotient.complete_prefix_access_injective
