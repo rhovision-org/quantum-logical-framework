@@ -38,17 +38,26 @@ option someone's closure tests.
   - harm targeted at creators wins locally exactly when `r·c < (1 − r)·h`
     (`targeted_harm_wins_iff`, witness `targeted_harm_witness`), and never when every closure is
     joint (`joint_closure_defeats_targeted_harm`).
-* **§3 Eventually.** Under multiplicative persistence, a structure with the larger weight takes a
-  share tending to one (`stronger_share_tendsto_one`), however rare it starts. *Eventually* has no
+* **§3 Eventually.** Under multiplicative persistence with fixed positive weights `0 < w₂ < w₁`
+  and positive starting masses, a structure with the larger weight takes a share tending to one
+  (`stronger_share_tendsto_one`), however rare it starts. That is **relative** selection, not
+  absolute persistence: `creators_outpersist_iff` orders weights and does not make them positive,
+  and a weight below one sends a mass to zero while its share still tends to one
+  (`mass_vanishes_of_weight_lt_one`); with both weights above one the losing structure grows in
+  absolute mass. *Eventually* has no
   bound: for every horizon there is a starting mass so small that the stronger structure is still
   outweighed then (`no_uniform_horizon`).
 * **§4 Bad dies absolutely.** A shared pool of accessible closures that loses more than it gains
   each round is exhausted within its starting size (`net_destruction_exhausts`), and one that gains
   more than it loses grows without bound (`net_creation_grows`). A structure needs an accessible
   closure to persist, so a population that destroys more than it creates dies, destroyers included.
-  A destroyer carried by creators does not die this way; §2 and §3 are what make it lose share.
+  That last sentence is a **model interpretation**, not a theorem: it needs the survival premise
+  (persistence requires an accessible closure) and continued fixed net loss, and the pool is not
+  formally coupled to `mass` or `share`. A destroyer carried by creators does not die this way.
 
-**Not proved here:** that real societies satisfy the model, the value of `r` in any of them, whether
+**Assumed, not derived:** `Conduct.create`/`destroy` are not derived from transitions of the
+accessible sets counted by `options`, and the linear weight is an assumption of the model, not a
+consequence of ZFA. **Not proved here:** that real societies satisfy the model, the value of `r` in any of them, whether
 the linear weight is the right one, or any statement about a society before it is encoded as closures
 and compared ([`Framing.md`](../Framing.md) §2a). The social reading is a conjecture.
 -/
@@ -140,10 +149,14 @@ theorem targeted_harm_wins_iff (base spill r c h : ℝ) :
   unfold weight creator destroyer Conduct.net
   constructor <;> intro hlt <;> linarith
 
-/-- A local win for the destroyer exists: half the closures joint, one opened, two removed. -/
+/-- A local win for the destroyer exists: half the closures joint, one opened, two removed. With
+    base `3` both weights are positive (`3/2` and `2`), so it is a valid multiplicative-persistence
+    example. -/
 theorem targeted_harm_witness :
-    weight 0 0 (1 / 2) (creator 1) 2 < weight 0 0 (1 / 2) (destroyer 2) 0 := by
-  rw [targeted_harm_wins_iff]; norm_num
+    0 < weight 3 0 (1 / 2) (creator 1) 2 ∧
+      weight 3 0 (1 / 2) (creator 1) 2 < weight 3 0 (1 / 2) (destroyer 2) 0 := by
+  refine ⟨?_, (targeted_harm_wins_iff _ _ _ _ _).2 (by norm_num)⟩
+  unfold weight creator Conduct.net; norm_num
 
 /-- **When every closure is joint, targeted harm never wins.** Removing a joint closure removes it
     from the remover as well, so harm costs both sides equally and only creation separates them. -/
@@ -178,6 +191,14 @@ theorem stronger_share_tendsto_one {a b w₁ w₂ : ℝ} (ha : 0 < a) (hb : 0 < 
   unfold share mass
   rw [div_pow]
   field_simp
+
+/-- **Relative selection is not absolute persistence.** A weight below one drives a structure's mass
+    to zero even while its share tends to one: winning share is not surviving. -/
+theorem mass_vanishes_of_weight_lt_one (a : ℝ) {w : ℝ} (h0 : 0 ≤ w) (h1 : w < 1) :
+    Tendsto (mass a w) atTop (𝓝 0) := by
+  have := (tendsto_pow_atTop_nhds_zero_of_lt_one h0 h1).const_mul a
+  rw [mul_zero] at this
+  exact this
 
 /-- **No uniform horizon.** For every number of rounds there is a starting mass so small that the
     stronger structure is still outweighed at that round. *Eventually* carries no time bound. -/

@@ -1621,6 +1621,7 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.InformationSelection.targeted_harm_witness
 #print axioms QLF.InformationSelection.joint_closure_defeats_targeted_harm
 #print axioms QLF.InformationSelection.stronger_share_tendsto_one
+#print axioms QLF.InformationSelection.mass_vanishes_of_weight_lt_one
 #print axioms QLF.InformationSelection.no_uniform_horizon
 #print axioms QLF.InformationSelection.net_destruction_exhausts
 #print axioms QLF.InformationSelection.net_destruction_extinct

@@ -2349,6 +2349,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InformationSelection.mass_vanishes_of_weight_lt_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InformationSelection.net_creation_grows": [
     "Quot.sound",
     "propext"

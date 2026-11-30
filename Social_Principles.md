@@ -73,7 +73,7 @@ theorems**. The test is the proposed pre-registration gate in the experiment sec
 Jim (2026-11-30): *"what's good for society eventually will triumph and what is bad will die."* With
 good defined as creating information for others (opening closures they can make) rather than as
 surviving, the claim is proved in a joint-closure model, with its exceptions: free riders when no
-closure is joint, local wins by targeted harm, and no time bound on *eventually*. See
+closure is joint, local wins by targeted harm, and no time bound on *eventually*. The selection is relative (share under fixed positive weights), not absolute survival. See
 [`Information_Selection.md`](Information_Selection.md) and
 [`QLF_InformationSelection`](lean/QLF_InformationSelection.lean).
 

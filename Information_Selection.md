@@ -39,6 +39,21 @@ others' is intelligent in the C17 sense and bad in this one. That is the targete
 §2, and it is why "intelligence prevails" and "good prevails" are the same claim only when the
 intelligence is cooperative.
 
+**Active inference** (Jim, 2026-11-30: *"information creation is active inference"*). A reading,
+not a theorem. What is proved about active inference here is selection: a closure revises a prior by
+minimum relative entropy (`closure_conditioning_minimizes_kl`,
+[`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)), and in games Nash equilibrium is closure
+(`nash_iff_closure`, C18). That *narrows* the agent's possibilities: it creates information for the
+agent by closing. C40 counts the other side, the closures that act opens for others. The two coincide
+only for the joint part of a closure, which is the model's `r`. No identity with Friston's free
+energy is claimed (CC5: magnitudes match, `no_constant_identity`).
+
+Every closure is inference (`closure_infers_complement`); not every closure is *active* inference.
+Active means a choice changes the multiplicity of accessible closures (C17). A forced closure, with
+one admissible completion, carries no information gain; without the successor rule organization
+changes nothing (`unrestricted_no_advantage`); and where agency exists the policy is still supplied
+from outside ([`QLF_Agency`](lean/QLF_Agency.lean)).
+
 ## 2. The joint-closure model
 
 A structure opens `c` closures for others and removes `h` from them each round. A fraction `r` of
@@ -57,8 +72,12 @@ with `harm` the closures others remove from it.
 | Advantage identity | `advantage_eq` | `w₁ − w₂ = r·(net₁ − net₂) − (harm₁ − harm₂)`. Bookkeeping in a linear model |
 | Creators outpersist | `creators_outpersist_iff` | With untargeted harm and `r > 0`, more net creation for others is strictly more persistence, and conversely |
 | Free riders keep pace | `free_rider_keeps_pace` | With `r = 0` nothing a structure does to others changes its own weight |
-| Targeted harm can win | `targeted_harm_wins_iff`, `targeted_harm_witness` | A destroyer whose removals fall on a creator outpersists it exactly when `r·c < (1 − r)·h` (witness: `r = ½`, `c = 1`, `h = 2`) |
+| Targeted harm can win | `targeted_harm_wins_iff`, `targeted_harm_witness` | A destroyer whose removals fall on a creator outpersists it exactly when `r·c < (1 − r)·h` (witness: base `3`, `r = ½`, `c = 1`, `h = 2`, positive weights `3/2` and `2`) |
 | Joint closure defeats targeted harm | `joint_closure_defeats_targeted_harm` | At `r = 1`, removing a closure removes it from the remover too, so harm costs both sides equally and any creation wins |
+
+These results order **weights**; they do not make weights positive or say whether anything survives.
+The linear weight and `r` are assumptions of the model, and `create`/`destroy` are not yet derived
+from transitions of the accessible sets counted in §1.
 
 So the claim needs `r > 0`: the creator must be a party to some of what it creates. That is Hamilton's
 condition (1964) in another form: a benefit spread uniformly over everyone gives its producer no
@@ -67,8 +86,13 @@ zero by default: a closure is joint, so whoever opens one with a partner is a pa
 
 ## 3. "Eventually"
 
-Under multiplicative persistence, a structure with the larger weight takes a share tending to one,
-however rare it starts (`stronger_share_tendsto_one`). There is no time bound: for every horizon a
+Under multiplicative persistence with fixed weights `0 < w₂ < w₁` and positive starting masses, a
+structure with the larger weight takes a share tending to one, however rare it starts
+(`stronger_share_tendsto_one`). This is **relative** selection, not absolute persistence. A weight
+below one sends a mass to zero while its share still tends to one
+(`mass_vanishes_of_weight_lt_one`): with `r = ½`, `base + spill = 0.4`, a creator with `c = 1` and a
+destroyer with `h = 0.5` have weights `0.9` and `0.15`, so the creator wins the whole share while both
+masses vanish. With both weights above one, the losing structure still grows in absolute mass. There is no time bound: for every horizon a
 starting mass exists so small that the stronger structure is still outweighed then
 (`no_uniform_horizon`). The time to prevail grows with rarity and shrinks with the advantage; the
 proof gives a limit, not a schedule.
@@ -79,7 +103,9 @@ A shared pool of accessible closures that loses more than it gains each round is
 starting size (`net_destruction_exhausts`, `net_destruction_extinct`); one that gains more than it
 loses grows without bound (`net_creation_grows`). A structure needs an accessible closure to persist,
 so a population whose net effect destroys information dies, destroyers included, in a bounded number
-of rounds.
+of rounds. That sentence is a **model interpretation**: the theorem is pool exhaustion for fixed
+natural-number gain and loss, and dying needs the extra premise that persistence requires an
+accessible closure, with the net loss continuing. The pool is not formally coupled to mass or share.
 
 That is the absolute statement, and its limit is the free rider. A destroyer inside a population of
 creators lives on what the creators open and does not die this way. It loses **share** (§2, §3) when
@@ -89,7 +115,7 @@ creators lives on what the creators open and does not die this way. It loses **s
 
 | ID | Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|---|
-| C40 | **What creates information for others prevails** | In the joint-closure model, structures that open more accessible closures for others than they remove outpersist those that remove more, and take the whole share in the limit; a population that removes more than it opens exhausts its closures | `creators_outpersist_iff`, `stronger_share_tendsto_one`, `net_destruction_extinct`, `net_creation_grows`, `joint_closure_defeats_targeted_harm`; information as accessible closures, not raw distinctions (`forgetting_untested_keeps_options`) | (a) `r = 0`: free riders keep pace (`free_rider_keeps_pace`). (b) Targeted harm wins locally when `r·c < (1 − r)·h` (`targeted_harm_wins_iff`). (c) *Eventually* is unbounded (`no_uniform_horizon`). (d) Raw-distinction loss is not bad: useful forgetting keeps every tested option (P26, P28). (e) A destroyer carried by creators does not die absolutely; it loses share | Proved in the model; social reading a conjecture |
+| C40 | **What creates information for others prevails** | In the joint-closure model, structures that open more accessible closures for others than they remove outpersist those that remove more, and take the whole share in the limit; a population that removes more than it opens exhausts its closures | `creators_outpersist_iff`, `stronger_share_tendsto_one`, `net_destruction_extinct`, `net_creation_grows`, `joint_closure_defeats_targeted_harm`; information as accessible closures, not raw distinctions (`forgetting_untested_keeps_options`) | (a) `r = 0`: free riders keep pace (`free_rider_keeps_pace`). (b) Targeted harm wins locally when `r·c < (1 − r)·h` (`targeted_harm_wins_iff`). (c) *Eventually* is unbounded (`no_uniform_horizon`). (d) Raw-distinction loss is not bad: useful forgetting keeps every tested option (P26, P28). (e) A destroyer carried by creators does not die absolutely; it loses share | Proved in the model (relative selection under fixed positive weights; extinction an interpretation of pool exhaustion); social reading a conjecture |
 
 ## 6. What is not proved
 
@@ -102,11 +128,18 @@ creators lives on what the creators open and does not die this way. It loses **s
   the most diverse completions (`diverse_completions_cancel`), is open.
 - Mutation and invasion: a population where conduct changes over time.
 
-**Kill condition for the social reading** (pre-registered): in an encoded collective, a structure
-that removes more accessible closures than it opens holds or grows its share over the long run while
-its harm is untargeted and `r > 0` is measured positive. A
-[`QuantumOS.md`](QuantumOS.md) room can measure `r` as the fraction of a member's contributions that
-close jointly with that member, and share as the fraction of closures a member takes part in.
+**Proposed pre-registration gate for the social reading** (not frozen; the room protocol is not
+yet written). The prediction is comparative, so the test must be: among structures with **ordered
+net creation**, common base and spill, matched harm received, and `r > 0`, the one with lower net
+creation does not hold or grow its share against the one with higher net creation over a window
+fixed in advance. A net destroyer holding its share is not by itself a counterexample, since the
+others may destroy more (`−1` beats `−2`). Before any data is read, the protocol must fix: the
+observation window; how openings and removals are counted, including closures that overlap two
+members; how `r` is estimated (the fraction of a member's openings and removals that close jointly
+with that member is an approximation); and a quantitative rejection threshold. In a
+[`QuantumOS.md`](QuantumOS.md) room, a member's participation share (fraction of closures it takes
+part in) is an observable; the model's multiplicative mass is not, and the map between them is part
+of the protocol.
 
 Related: [`Social_Principles.md`](Social_Principles.md) ·
 [`Requisite_Variety.md`](Requisite_Variety.md) ·
