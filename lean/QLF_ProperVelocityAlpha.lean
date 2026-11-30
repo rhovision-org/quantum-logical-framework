@@ -5,8 +5,8 @@ import QLF_AlphaBound
 # QLF_ProperVelocityAlpha — the proper-velocity reading of α, audited
 
 Proposal under test ([`Alpha_Proper_Velocity.md`](../Alpha_Proper_Velocity.md); issues #117, #116):
-read the census value of `α⁻¹` as the *proper* velocity `u/c` of the hydrogen ground-state electron,
-and convert to the coordinate velocity `v/c = u/√(1+u²)`, i.e. `α⁻¹ = √(α_u⁻² + 1)`. Applied to the
+read the census inverse coupling as `c/u` (`α_u = u/c`, `u` the *proper* velocity of the hydrogen
+ground-state electron in the Bohr–Sommerfeld model), and convert to the coordinate velocity `v/c = u/√(1+u²)`, i.e. `α⁻¹ = √(α_u⁻² + 1)`. Applied to the
 equal-weight census value `137.032002` this gives `137.035651`.
 
 What this module proves, with no axioms:
@@ -19,18 +19,22 @@ What this module proves, with no axioms:
    (`equalWeight_eq`), and its transform lies in `(137.03565, 137.03566)`, below CODATA
    (`transformed_equalWeight_bounds`). The proposal's arithmetic is right.
 2. **The resummation cancellation** (§2). For any additive statistic on prime closures, the marked
-   total over words of `k` primes is `k·W^(k−1)·S` (`marked_words_eq`), so for *any* multiplicity
-   `m_k` given to `k`-prime compositions (any partial resummation, any `w`) the ratio of two marked
-   totals equals the prime ratio (`ratio_blind_to_resummation`). The generating-function form
-   `x∂ₓG / y∂ᵧG = x∂ₓI / y∂ᵧI` for `G = 1/(1 − I)` is `gf_ratio_cancels`. The flip side: the ratio
-   is blind to `w`, so it cannot select the partial resummation that the open residual needs.
+   total over words of `k` primes is `k·W^(k−1)·S` (`marked_words_eq`), so for any multiplicity
+   `m_k` given to `k`-prime compositions up to a finite cutoff, with fixed prime weights, two marked
+   totals stand in the prime ratio, as a cross-product equality (`ratio_blind_to_resummation`); the
+   quotient needs nonzero denominators (`ratio_same_for_all_resummations`). The generating-function
+   form for `G = 1/(1 − I)` is `gf_ratio_cancels`, also cross-multiplied. An infinite resummation
+   needs convergence and the same factorization, and nothing here excludes a preparation-dependent or
+   non-factorizing weight. The flip side: within this scope the ratio is blind to `w`.
 3. **The natural marking is axis-blind** (§3). On closures the net displacement on every axis is
    zero (`closure_net_displacement_zero`), so "net directed propagation" marks nothing. The unsigned
-   per-axis step count is the same on every axis for any axis-blind family of histories — all
-   closures, prime closures, at any length (`axis_marks_equal`, `balanced_axisBlind`,
-   `primeClosure_axisBlind`) — so spatial/gauge marking gives the ratio `3` exactly
-   (`spatial_eq_three_gauge`), never anything of order `α`. A proper-velocity bridge needs a family
-   that singles out an axis (a prepared electron), which is not yet defined.
+   per-axis step count, summed unweighted, is the same on every axis for any axis-blind family —
+   all closures, prime closures, at any length (`axis_marks_equal`, `balanced_axisBlind`,
+   `primeClosure_axisBlind`) — so spatial : gauge totals are `3 : 1` (`spatial_eq_three_gauge`).
+   This extends to weights invariant under all axis permutations, not to arbitrary weights: at
+   length 2, spatial words weighted `2` and gauge words `1` give `24 : 4`. A proper-velocity bridge
+   needs a family or weighting that breaks the four-axis symmetry; separating gauge from spatial is
+   already enough. None is defined yet.
 
 What stays open: the identification of the census coupling with a proper velocity. Nothing here
 derives it; §1 shows that the improvement it buys does not depend on the census at all.
@@ -375,8 +379,10 @@ theorem axis_marks_equal (Fam : Hist L → Prop) [DecidablePred Fam] (hF : AxisB
   · show axisCountUpTo L a h = axisCountUpTo L b (act (Equiv.swap a b) h)
     rw [← axisCountUpTo_act (Equiv.swap a b) L a h, Equiv.swap_apply_left]
 
-/-- **Spatial : gauge = 3 : 1** on any axis-blind family — all closures, prime closures, any length,
-    so on any weighting of them. Axis-type marking cannot give a ratio of order `α`. -/
+/-- **Spatial : gauge totals = 3 : 1** on any axis-blind family — all closures, prime closures, any
+    length — for unweighted sums. It extends to weights invariant under all axis permutations (for
+    example length-only weights), not to arbitrary weights. The literal ratio needs a nonempty
+    family of positive length. -/
 theorem spatial_eq_three_gauge (Fam : Hist L → Prop) [DecidablePred Fam] (hF : AxisBlind Fam) :
     ∑ h ∈ Finset.univ.filter Fam,
         (axisCountUpTo L 0 h + axisCountUpTo L 1 h + axisCountUpTo L 2 h)
