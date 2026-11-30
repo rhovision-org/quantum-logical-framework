@@ -22,6 +22,10 @@ their sum is the weight `w(u, v)`. The tests were registered in
 * **RW4 `gauge_length_reweighting`.** For gauge-only `v`, `w(u′, v)·(n+1) = w(u, v)·(n+m+1)` when
   `|u′| = n+1` and `|u| = n`: a larger coherent environment multiplies the ways of a longer nuclear
   history faster than those of a shorter one.
+* **`gauge_interleaved_eq`, `cross_length_channel_lifted`.** The colour-blind dressing of a channel
+  is its sum with each history weighted by `C(|u|+m, |u|)`. So a cancellation between histories of
+  one length survives (`colour_blind_preserves_zero`), and one between histories of different
+  lengths can be lifted: `[]` and `[+, −]` cancel bare and give `5·I` dressed by `[+, −]`.
 
 No axioms.
 -/
@@ -151,5 +155,41 @@ theorem gauge_length_reweighting (u u' v : List Twist) (n : ℕ) (hv : ∀ t ∈
     push_cast at this
     linarith
   exact key'
+
+/-! ## Channels of mixed length -/
+
+/-- **A colour-blind dressing weights each history by its own count.** For gauge-only `v`, the
+    interleaved dressing of a channel is its length-weighted sum times `fold v`. -/
+theorem gauge_interleaved_eq (U : List (List Twist)) (v : List Twist)
+    (hv : ∀ t ∈ v, axisOf t = 3) :
+    interleaved U v =
+      (U.map (fun u => (Nat.choose (u.length + v.length) u.length : ℂ) • fold u)).sum * fold v := by
+  unfold interleaved
+  induction U with
+  | nil => simp
+  | cons u U ih =>
+    rw [List.map_cons, List.sum_cons, ih, List.map_cons, List.sum_cons, add_mul,
+      interleaved_single_eq_weight, gauge_weight_eq_choose u v hv, Matrix.smul_mul]
+    push_cast
+    rfl
+
+/-- **Colour-blind chemistry can lift a zero across lengths** (the boundary of
+    `colour_blind_preserves_zero`, found in review). The empty history and `[+, −]` fold to `I` and
+    `−I` and cancel; interleaved with the gauge-only word `[+, −]` they carry `C(2,0) = 1` and
+    `C(4,2) = 6` ways, and the dressed sum is `5·I`. -/
+theorem cross_length_channel_lifted :
+    ([[], [Twist.plus, Twist.minus]].map fold).sum = 0 ∧
+      interleaved [[], [Twist.plus, Twist.minus]] [Twist.plus, Twist.minus] = (5 : ℂ) • 1 := by
+  have hv : ∀ t ∈ [Twist.plus, Twist.minus], axisOf t = 3 := by decide
+  have hf : fold [Twist.plus, Twist.minus] = -1 := by
+    simp [fold_cons, fold_nil, Twist.toMatrix]
+  have h42 : Nat.choose 4 2 = 6 := by decide
+  refine ⟨?_, ?_⟩
+  · simp [fold_nil, hf]
+  · rw [gauge_interleaved_eq _ _ hv]
+    simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, List.length_nil,
+      List.length_cons, fold_nil, hf, h42]
+    norm_num
+    module
 
 end QLF.RogueFocusing

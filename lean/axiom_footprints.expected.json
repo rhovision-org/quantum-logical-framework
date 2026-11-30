@@ -3735,6 +3735,16 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RogueFocusing.cross_length_channel_lifted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.gauge_interleaved_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.RogueFocusing.gauge_length_reweighting": [
     "Classical.choice",
     "Quot.sound",

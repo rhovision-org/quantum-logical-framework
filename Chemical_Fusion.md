@@ -110,7 +110,7 @@ theorems, not a theorem about nuclei.
 | CH3 | Derive chemical and nuclear state representations independently | **Partial** (§9): existing nucleon and electron words evaluated; blocked on a derived ordering of nucleon words |
 | CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
 | CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
-| CH6 | Decide whether the nuclear response distinguishes chemical organizations | **Decided for colour-blind chemistry** (§17): it sees only its gauge count and reweights nuclear histories by length; non-colour-blind words are distinguished by axis content |
+| CH6 | Decide whether the nuclear response distinguishes chemical organizations | **Decided for colour-blind chemistry** (§17): it sees only its gauge count and reweights nuclear histories by length, which lifts no zero in a fixed-length channel and can lift one across lengths; non-colour-blind words are distinguished by axis content |
 | CH7 | Recover the conventional limit (screening, lattice recoil) | Open |
 | CH8 | An independently testable materials-dependent prediction, or a no-go | Open |
 
@@ -399,8 +399,8 @@ lengths.
 
 **What this means.** Electromagnetism is colour-blind, which is established. In this algebra the
 interleaving couplings that respect that are, at the lengths checked, exactly the gauge-only ones. And
-gauge twists commute with everything, so by §8 a gauge-only coupling lifts no cancellation and dresses
-every ordering of a nuclear word by the same count. If the converse holds in general, the requirement
+gauge twists commute with everything, so by §8 a gauge-only coupling lifts no cancellation among
+histories of one length and dresses every ordering of a nuclear word by the same count. If the converse holds in general, the requirement
 that the electron be colour-blind forces the electron–nucleus coupling into the commuting class. Then
 chemistry can do in this algebra only what conventional screening does: reweight a nuclear channel
 by a factor that ignores its internal structure. That would be a no-go for the stronger hypothesis
@@ -450,12 +450,16 @@ proves it with no axioms, by the route registered in §14.
 
 The kill condition of §14 was not met: no colour-blind word carries a spatial twist.
 
-**Reading.** If the chemical coupling is colour-blind, as electromagnetism is in the Standard Model
-and under the §27b amendment, then interleaving chemistry with a nucleus can only screen: it
-multiplies each channel by the same count `C(n+m, n)` and lifts no interference zero. This rests on
-two inputs that are not derived here, the §30 representations and the interleaving weight as the
-coupling (CH4). It closes the interleaving route to a chemically lifted zero. What it leaves open is
-CH6's other route, reweighting channels by the action they can exchange, and CH5–CH8.
+**Scope.** `colour_blind_preserves_zero` assumes every history of the channel has one length `n`.
+Then each history is multiplied by the same count `C(n+m, n)`, so a cancellation survives. Across
+lengths the counts differ, and a cancellation can be lifted (§17, `cross_length_channel_lifted`).
+
+**Reading, conditional.** If the chemical coupling is colour-blind, as electromagnetism is in the
+Standard Model and under the §27b amendment, then interleaving chemistry with a nucleus screens
+every channel whose histories share one length: it lifts none of their interference zeros. This
+rests on two inputs that are not derived here, the §30 representations and the interleaving weight
+as the coupling (CH4). It closes the interleaving route for fixed-length channels, which include
+every order channel. What it leaves open is the length reweighting of §17, and CH5–CH8.
 
 ## 16. Registered before proving or computing (2026-11-29): CH6 as a rogue wave
 
@@ -536,10 +540,25 @@ limit is the gauge-only word itself, where every crest is the full count (RW1).
 **What this means for CH6.** The nuclear response does distinguish chemical organizations, through
 the axis content of the chemical word, but only for words that are not colour-blind. For
 colour-blind chemistry it sees one number, how many gauge twists take part (RW3), and with that
-number it reweights nuclear histories by length (RW4). Reading, in wave language: the perfectly
-coherent environment is the one that cannot lift a zero, because it focuses every nuclear word
-alike (CH1). Lifting needs the ways to focus differently on different nuclear words, which is the
-incoherent part of the coupling, and §15 shows colour-blind chemistry has none. So a rogue crest
-built by colour-blind chemistry grows every channel in proportion; it never opens a closed one.
-RW4's threshold reading (the longer history outweighs the shorter once `m > 7(n+1)`) changes how
-often channels occur, not which closes first.
+number it reweights nuclear histories by length (RW4).
+
+**Channels of mixed length** (found in review by Aria, now proved). The colour-blind dressing of a
+channel is its sum with each history `u` weighted by its own count `C(|u|+m, |u|)`
+(`gauge_interleaved_eq`). So the two cases separate:
+
+- **One length:** every history gets the same factor, and no cancellation is lifted
+  (`colour_blind_preserves_zero`). Order channels are of this kind.
+- **Mixed lengths:** the factors differ, and a cancellation can be lifted. The empty history and
+  `[+, −]` are both count-balanced and fold to `I` and `−I`, so they cancel bare. Dressed by the
+  gauge-only word `[+, −]`, they carry `C(2,0) = 1` and `C(4,2) = 6` ways, and the sum is `−I + 6I =
+  5I` (`cross_length_channel_lifted`). This is RW4's length reweighting acting inside one channel.
+
+**Reading, in wave language, conditional.** The perfectly coherent environment focuses every
+nuclear word of one length alike, so on a fixed-length channel it grows every history in
+proportion and opens no closed channel (CH1). Across lengths it grows the longer histories faster,
+and that can open a cancellation between histories of different lengths. Whether a physical
+nuclear channel holds a cancellation between histories of different lengths, and whether a real
+chemical environment supplies the gauge count `m` that lifts it, are not decided here, so the
+screening reading stays conditional on fixed-length channels. RW4's threshold reading (the longer
+history outweighs the shorter once `m > 7(n+1)`) concerns how often histories occur, not which
+closes first.

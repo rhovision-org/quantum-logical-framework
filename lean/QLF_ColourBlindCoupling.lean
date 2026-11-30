@@ -16,11 +16,12 @@ registered in [`Chemical_Fusion.md`](../Chemical_Fusion.md) §14 before the proo
   the colour cycle on every nuclear word) **iff every twist of `v` is a gauge twist**.
 * **`colour_blind_preserves_zero`.** So colour-blind chemistry commutes with every nuclear twist,
   and by [`QLF_CrossCoupling`](QLF_CrossCoupling.lean) `commuting_interleaving_preserves_zero`
-  it lifts no cancelled order channel: it can only screen.
+  it lifts no cancellation in a channel whose histories share one length, which includes every
+  order channel. Across lengths it can (`QLF_RogueFocusing.cross_length_channel_lifted`).
 
 No axioms. Reading: if electromagnetism is colour-blind, which is the Standard Model's statement
-and the §27b amendment's, then a chemical environment cannot lift a nuclear interference zero by
-interleaving. That reading rests on the representations of `QLF_ChemicalRepresentation` and on
+and the §27b amendment's, then a chemical environment cannot lift a nuclear interference zero
+between histories of one length by interleaving. That reading rests on the representations of `QLF_ChemicalRepresentation` and on
 the interleaving weight as the coupling (CH4).
 -/
 

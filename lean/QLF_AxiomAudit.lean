@@ -696,6 +696,8 @@ import QLF_CulturalExistence
 #print axioms QLF.RogueFocusing.perfect_focus_iff_gauge
 #print axioms QLF.RogueFocusing.closed_block_focuses
 #print axioms QLF.RogueFocusing.gauge_length_reweighting
+#print axioms QLF.RogueFocusing.gauge_interleaved_eq
+#print axioms QLF.RogueFocusing.cross_length_channel_lifted
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath
