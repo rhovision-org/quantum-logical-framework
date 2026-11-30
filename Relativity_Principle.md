@@ -1019,7 +1019,9 @@ Now ask the split for three things:
 
 The third fixes the label in each of the four regions, and the first two carry it across the
 region. What is left is the two-step cut of the second run. So any census whose vacuum is a band
-split of this kind gives the second run's loop, and its `FAIL`. This is an argument from the
+split of this kind gives the second run's loop, and its `FAIL`, as long as the rest of the loop
+prescription (the kernel, the weights and the intermediate-state sum) is held as in run 2. It is a
+uniqueness of the band split, not of every interacting census or loop. This is an argument from the
 checked box structure, not a formal theorem.
 
 A variable-strand census that is to give a different answer therefore has to give up one of the
@@ -1034,6 +1036,14 @@ three:
 - **give up (3)**, which loses the continuum limit for some species;
 - or **change the walk**, for example one whose band stays below `π/2`, so that the two-step gap
   at `π` never closes and no cut is needed; the walk's light speed and dispersion change with it.
+
+**Paused here (Jim, 2026-11-30).** The record stands as: under every particle/antiparticle split
+the walk itself supplies, its one-loop contact vertex has not been shown covariant. The first run
+was `INVALID` (the loop vanishes); the second, with the only split that respects the conserved
+sector, is a finite-grid `FAIL` at `O(κ⁰)`. That is a negative numerical result for this walk and
+these prescriptions, not a no-go theorem for QLF. The variable-strand census is not built; the
+three routes above (distinguishable strands, another walk, or a split that drops one of the
+conditions) are where it would resume. Interacting boost covariance stays `B-OPEN`.
 
 ## 7a. Claim-record status and open obligations
 
