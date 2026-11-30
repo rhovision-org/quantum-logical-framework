@@ -414,7 +414,7 @@ For a two-body contact-interaction walk on `ℤ³` the conservation law is now d
 | 3. Lattice conservation derived for a concrete interacting walk | **proved for two bodies on `ℤ³`** with any contact interaction (`twoBody_lattice_conservation`, `scattering_latticeConserving`) | `N` bodies: the same argument with an `N`-fold joint shift; labour |
 | 4. Amplitudes covariant at tree level | **4a done**: the frame-comparison map is defined (§6b, approved 2026-11-22), its algebra is proved (`QLF_BoostStates`), and the walk's band is covariant to `O(κ²)` on the half-step slice (pre-registered, PASS). **4b done on its grid**: the relative boost defect of the two-body tree-level vertex proxy scales as `κ²` for scalar, vector and nearest-neighbour scalar contacts (pre-registered, PASS); the spin-blind contact of stage 3 has an `O(1)` defect (predicted, confirmed); the spin-blind vertex is not boost invariant (`QLF_BoostAmplitudes`) | **4c**: stage-3 conservation extended to a matrix-valued contact (`QLF_SpinorContact`); the half-step slice's parameter-reversal identity, a structural explanation of the `O(κ²)` slopes (`QLF_HalfStepReversal`). Open: the analytic `O(κ²)` bound; interacting covariance of the contact step (vertex invariance and coin unitarity do not give it); energy-conserving amplitudes. **Which contact**: on reading (A), shared pairs give the vector contact (pre-registered, PASS; the sign proved in `QLF_SharedPairSign`) |
 | 5. Loops: lattice-scale contribution small at low energy (Collins) | first run **INVALID** (the Feynman-ordered loop vanishes, `QLF_PiDoubler`); second run, with the two-step cut, **FAIL** (§6b): the vector defect stays at `0.16`–`0.17` for every `κ`, slope `−0.016`, controls failing as required. Neither split the walk supplies has given a covariant loop (run 1 ungradable, run 2 a finite-grid FAIL) | the variable-strand census (stage 6), then a loop on it, pre-registered against both runs |
-| 6. Pair creation as a change in census strand number | **step 1 done** (§6b, "Stage 6, step 1"): the walk's particle/antiparticle split is global only on its doubled description, where it is odd under `k ↦ k + π e_z`; on its conserved parity sector the arcs meet where some `kᵢ = ±π/2` (`halfWalk_sq_shift_z_eigen`). Still **blocked on a definition** | the census with a variable number of strands, or a pre-registered lattice-scale cut; §6 has two persistent strands only |
+| 6. Pair creation as a change in census strand number | **steps 1–2 done** (§6b): the walk's own split is global only on its doubled description; on its conserved sector the arcs meet on Σ, and a band-split vacuum that respects the sector, has no other boundary and matches the continuum at every species is forced to be the two-step cut, whose loop fails (run 2). Still **blocked on a definition** | a census that gives up a filled vacuum (distinguishable strands), or a different walk; pre-registered against both runs |
 | 7. Conservative return: interacting record → closure invariants | `NOT_STARTED` | stages 3–6 |
 
 ## 6b. Stage 4: how a boost acts on the walk's states
@@ -994,6 +994,46 @@ vanishes (first run). So neither split the walk itself supplies has given a cova
 This is a result about prescriptions borrowed from the walk's band structure, not about QLF's pair
 creation, which the variable-strand census would define from closures; that is the next step, and
 the comparison Jim asked for.
+
+### Stage 6, step 2: a band-split vacuum is forced to be the two-step cut
+
+Before defining the variable-strand census, one question decides whether it can differ from the
+second run: what freedom does a census have in choosing which walk states are particles? A Fock
+construction needs a vacuum, and on a fermion walk a vacuum is a split of every momentum's states
+into particle and antiparticle modes. The walk constrains that split tightly.
+
+Off the surface Σ the zone falls into eight boxes, one per choice of `|kᵢ| < π/2` or not on each
+axis. Each box lies wholly on one side of the cut (below exactly when an even number of axes are
+outside) and contains exactly one zone corner, a band bottom below the cut and a band top above it
+(check S6 in [`walk_antiparticle_check.py`](walk_antiparticle_check.py), both slices). Inside a box
+the two-step walk is gapped at quasi-energy `π`, so its two eigenspaces are separated there and meet
+only on Σ. On the conserved sector `k ↦ k + π e_z` identifies each bottom box with a top box, which
+leaves four regions, one low-energy species in each.
+
+Now ask the split for three things:
+
+1. it is a split of the sector's own states, the eigenspaces of the two-step walk;
+2. it has no boundary other than where those eigenspaces meet, so its label is constant on each
+   region;
+3. at every low-energy species it is the continuum's split, particles at positive energy.
+
+The third fixes the label in each of the four regions, and the first two carry it across the
+region. What is left is the two-step cut of the second run. So any census whose vacuum is a band
+split of this kind gives the second run's loop, and its `FAIL`. This is an argument from the
+checked box structure, not a formal theorem.
+
+A variable-strand census that is to give a different answer therefore has to give up one of the
+three:
+
+- **give up (1)**, by not filling a vacuum at all: strands are distinguishable histories and every
+  intermediate state counts, which is the walk's own time-ordered sum over all four band pairs.
+  Its continuum counterpart is not covariant (Brown–Ravenhall), so the test cannot be covariance;
+  it can be the sharper Collins question, whether the walk adds frame dependence beyond the
+  continuum theory with the same prescription;
+- **give up (2)**, by cutting somewhere other than Σ, which only adds lattice-scale boundaries;
+- **give up (3)**, which loses the continuum limit for some species;
+- or **change the walk**, for example one whose band stays below `π/2`, so that the two-step gap
+  at `π` never closes and no cut is needed; the walk's light speed and dispersion change with it.
 
 ## 7a. Claim-record status and open obligations
 
