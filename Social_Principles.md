@@ -66,7 +66,7 @@ the same models, and those parts are listed below.
 
 **Status.** Each row is proved in its model; the charter as a whole is a commitment, and its claim
 that voluntary synthesis outperforms coercion in real groups is a **conjecture supported by these
-theorems**. The test is the [`QuantumOS.md`](QuantumOS.md) room experiment below, pre-registered.
+theorems**. The test is the proposed pre-registration gate in the experiment section below; no protocol has been frozen yet.
 
 ## What creates information prevails (C40)
 
@@ -117,6 +117,20 @@ These are registered as open, with the gate each one needs.
 obligations closed locally rather than escalated, recovery when a member leaves, and independent
 contributions combined, rather than agreement or message volume. Each test should be pre-registered
 with its kill condition before data is read ([`ScientificApproach.md`](ScientificApproach.md)).
+
+**Proposed pre-registration gate for C39** (to be frozen in its own commit before any data is
+collected):
+
+- **Comparison.** The same question posed to matched rooms in two arms. In the blind arm every member
+  submits before seeing anyone else's input. In the anchored arm members see the first submission
+  before writing their own.
+- **Outcome metric.** The number of distinct, independently sourced contributions that the room's
+  final closure uses, counted by provenance as in `support` ([`QLF_CooperativeClosure`](lean/QLF_CooperativeClosure.lean)).
+  Where the question has a checkable answer, the fraction of rooms that close on it.
+- **Kill condition.** If the blind arm does not exceed the anchored arm on the metric, beyond the
+  spread between rooms within each arm, the reading *blind ideation improves collective
+  intelligence* is rejected for that setting. The theorems stand either way: they are about the
+  model, not the rooms.
 
 Related: [`Requisite_Variety.md`](Requisite_Variety.md) · [`Cooperative_Intelligence.md`](Cooperative_Intelligence.md) ·
 [`Game_Theory_QLF.md`](Game_Theory_QLF.md) · [`Memetics_QLF.md`](Memetics_QLF.md) ·

@@ -34,16 +34,19 @@ equal and opposite action, nothing else.
   exactly when `O` descends through `D` on the support
   (`abstraction_preserves_predictive_information_iff`). So a record can forget most of a history and
   keep all of what predicts `O`. The signed ledger is such a record for closure: it predicts every
-  closure query losslessly (`ledger_sufficient_for_closure`), and a record does so for every query
-  iff it refines the ledger (`ledger_minimal_sufficient`): the ledger is the **minimal sufficient
-  statistic** of closure.
+  closure query losslessly (`ledger_sufficient_for_closure`), and on a fully supported family a
+  record does so for every query iff it refines the ledger (`ledger_minimal_sufficient`): the ledger
+  is the **minimal sufficient statistic** of closure. Without full support only refinement on the
+  positive-mass histories follows.
 * **§4 Interrogation.** Phase-blind closure queries tell two histories apart exactly when their
   ledgers differ (`closure_queries_see_exactly_ledger`). An adaptive inquiry of depth `k` with
   yes/no answers separates at most `2^k` classes (`inquiry_bound`), so identifying `N` models needs
   depth at least `log₂ N` (`identification_needs_depth`): the variety of answers must match the
   variety of models, Ashby's law read backwards.
 
-**Exceptions and scope.** The law counts ledgers, so different disturbances with the same ledger do
+**Exceptions and scope.** Words here are unrestricted: the runtime successor rule of
+`QLF_Agency` (no twist followed by its conjugate) is not enforced, so `v` absorbs `^` although `^v`
+violates that rule. The law counts ledgers, so different disturbances with the same ledger do
 not demand variety (§2). Regulation here is count balance; a goal that includes the Pauli phase is
 a stronger demand not treated here (P24: the same inventory can fold to opposite phases). Variety of
 *primitive* operations can stay at eight because composition supplies the rest, at a cost in length
