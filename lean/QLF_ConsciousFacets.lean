@@ -27,12 +27,17 @@ of [`Consciousness.md`](../Consciousness.md) §6.
    `perceive_act` is a witness.
 3. **Integration (CC2/CC6 read as binding).** Beyond `parity_irreducible`: every proper part is
    *uninformative*, each value of the whole equally often under any fixing of the part
-   (`proper_part_uninformative`), the counting form of `I(Q; part) = 0`.
+   (`proper_part_uninformative`), the counting form of `I(Q; part) = 0` for independent uniform
+   bits.
 4. **Binding frequency.** `bind = min` ([`QLF_Consciousness`](QLF_Consciousness.lean)) is the rate
-   of an OR binding only as a lower bound (`or_binding_ge_bind`), exact when one period divides the
-   other (`or_binding_exact_of_dvd`) and strict for periods 2 and 3 (`two_three_or`). An AND binding
-   (coincidence) closes at `lcm` (`and_binding_count`) and demotes (`and_binding_le_left`,
-   `two_three_and`).
+   of an OR binding only as a lower bound at every horizon (`or_binding_ge_bind`), exact when one
+   period divides the other (`or_binding_exact_of_dvd`, a sufficient condition only) and strict for
+   periods 2 and 3 over the full cycle (`two_three_or`). An AND binding (coincidence) closes at
+   `lcm` (`and_binding_count`) and never more often than either constituent
+   (`and_binding_le_left`; strictly less for periods 2 and 3, `two_three_and`, equal for equal
+   periods).
+   Sections 4 and 5 use count balance only: not the no-reversal successor rule of #364, and not
+   phase-sensitive continuations.
 5. **Thoughts.** A thought's record closes whatever its content (`thought_closure_not_content_closure`);
    a closed thought is invisible to which continuations close (`closed_thought_invisible`), and a
    thought changes them exactly when it is open (`thought_changes_continuations_iff_open`).
@@ -245,7 +250,7 @@ theorem irreducible_integration :
 
 end Integration
 
-/-! ## 3. Binding frequency: when binding promotes and when it demotes -/
+/-! ## 3. Binding frequency: when binding can promote and when it cannot -/
 
 section Binding
 
@@ -264,7 +269,8 @@ theorem and_binding_count (H a b : ℕ) : (andTimes H a b).card = H / Nat.lcm a 
   rw [this]
   exact Nat.Ioc_filter_dvd_card_eq_div H _
 
-/-- **Coincidence demotes.** An AND binding fires no more often than either constituent. -/
+/-- **Coincidence never promotes.** An AND binding fires no more often than either constituent
+(equal periods give equality). -/
 theorem and_binding_le_left (H a b : ℕ) : (andTimes H a b).card ≤ H / a := by
   rw [← Nat.Ioc_filter_dvd_card_eq_div H a]
   apply card_le_card
