@@ -13,6 +13,9 @@ of them does not hold.
   S4  two steps are pi-periodic in k_z (halfWalk_sq_shift_z): on the walk's conserved parity
       sector, k and k + pi e_z are one momentum, and on the surface where some k_i = pi/2 the
       two-step walk is -I. The two arcs meet there, so the sector has no global split.
+  S6  off the surface the zone falls into eight boxes (|k_i| < pi/2 or not, per axis). Each box lies
+      wholly below or wholly above the cut (below iff an even number of axes are outside), and
+      contains exactly one zone corner, a band bottom below the cut and a band top above it.
   S5  the Feynman ordering is Stueckelberg's: the forward arc propagated forward in time and the
       backward arc backward in time sum to the kernels stage 5 used.
 """
@@ -80,7 +83,31 @@ def checks(seed=SEED):
             if not (swap < 1e-9 and sq < TOL and sigma < TOL):
                 raise Invalid(f"{key}: S3/S4 residuals {swap:.2e} {sq:.2e} {sigma:.2e}")
     out["S5_stueckelberg"] = stueckelberg(rng)
+    out["S6_boxes"] = boxes(rng)
     return out
+
+
+def boxes(rng, n=100000, m=0.1):
+    """Each box off the surface is on one side of the cut and holds one corner of the matching kind."""
+    p = rng.uniform(-np.pi, np.pi, (n, 3))
+    inner = np.abs(p) < np.pi / 2
+    label = inner @ np.array([1, 2, 4])
+    res = {}
+    for slice_ in ("half", "raw"):
+        w = lbc.walk_bands(slice_)(p, m)[0]
+        for b in range(8):
+            sel = label == b
+            outer = 3 - int(inner[sel][0].sum())
+            below = w[sel] < np.pi / 2
+            corner = np.array([0.0 if inner[sel][0][i] else np.pi for i in range(3)])
+            wc = lbc.walk_bands(slice_)(corner[None], m)[0][0]
+            want_below = outer % 2 == 0
+            ok_side = bool(below.all()) if want_below else bool((~below).all())
+            ok_corner = abs(wc - (m if want_below else np.pi - m)) < 1e-9
+            if not (ok_side and ok_corner):
+                raise Invalid(f"{slice_} box {b}: side {ok_side}, corner {ok_corner}")
+            res[f"{slice_}_box{b}"] = "below, band bottom" if want_below else "above, band top"
+    return res
 
 
 def stueckelberg(rng, eta=0.05, T=2000):

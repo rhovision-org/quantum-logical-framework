@@ -35,5 +35,23 @@
     "residual": 6.572520305780927e-14,
     "eta": 0.05,
     "T": 2000
+  },
+  "S6_boxes": {
+    "half_box0": "above, band top",
+    "half_box1": "below, band bottom",
+    "half_box2": "below, band bottom",
+    "half_box3": "above, band top",
+    "half_box4": "below, band bottom",
+    "half_box5": "above, band top",
+    "half_box6": "above, band top",
+    "half_box7": "below, band bottom",
+    "raw_box0": "above, band top",
+    "raw_box1": "below, band bottom",
+    "raw_box2": "below, band bottom",
+    "raw_box3": "above, band top",
+    "raw_box4": "below, band bottom",
+    "raw_box5": "above, band top",
+    "raw_box6": "above, band top",
+    "raw_box7": "below, band bottom"
   }
 }
