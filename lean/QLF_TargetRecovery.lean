@@ -129,8 +129,11 @@ open QLF QLF.HorizonClosure QLF.ClosureDepth QLF.ClosureDepthLaw
 theorem prune_add (s : TopoString) (R k : ℕ) :
     boundedPrune k (boundedPrune R s) = boundedPrune (R + k) s := by
   induction k with
-  | zero => simp only [Nat.add_zero, boundedPrune]
-  | succ k ih => simp only [Nat.add_succ, boundedPrune, ih]
+  | zero => rfl
+  | succ k ih =>
+      change zeno_prune (boundedPrune k (boundedPrune R s)) =
+        zeno_prune (boundedPrune (R + k) s)
+      exact congrArg zeno_prune ih
 
 /-- Equal retained residuals remain equal under every further pruning
 budget. This is a concrete record-local continuation family. -/
