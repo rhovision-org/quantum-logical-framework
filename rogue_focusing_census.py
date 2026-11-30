@@ -32,7 +32,7 @@ def anti(a: int, b: int) -> bool:
 def weights_all_v(u, V):
     """w(u, v) for every row v of the integer array V (shape Nv x m)."""
     n, (nv, m) = len(u), V.shape
-    eps = [np.where((V[:, j] != 3) & (V[:, j] != u_i) & (u_i != 3), -1, 1) if True else None
+    eps = [np.where((V[:, j] != 3) & (V[:, j] != u_i) & (u_i != 3), -1, 1)
            for u_i in u for j in range(m)]
     eps = np.array(eps, dtype=np.int64).reshape(n, m, nv)
     # cross[i][j] = prod_{s in u[i:]} eps(s, v[j])
