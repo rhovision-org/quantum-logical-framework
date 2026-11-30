@@ -23,11 +23,16 @@ average (<P4> = 3/5 on the sphere), converts to the standard LIV parametrisation
 
     v = 1 - s (n+1)/2 (E / E_QG,n)^n      (n = 2:  deficit = (3/2) (E/E_QG,2)^2)
 
-and compares with published bounds. Pure Python, runs in about a second.
+and compares with published bounds. It also computes the photon-decay threshold (gamma -> e+e-)
+for electrons on the walk against each photon reading (section 2.6): with omega^2 = k^2 + alpha k^4
+and E^2 = p^2 + m^2 - eta p^4, eta = (1 - P4)/6, decay opens when
+(alpha + eta(1 - 3f + 3f^2)) k^4 >= m^2 / (f(1 - f)) for some split f. Pure Python, runs in about a
+second.
 Writes data/planck_dispersion_prediction.json.
 """
 import json
 import math
+from decimal import Decimal, getcontext
 import os
 import random
 
@@ -36,6 +41,8 @@ H0_KM_S_MPC = 67.4                  # Planck 2018
 OMEGA_M, OMEGA_L = 0.315, 0.685
 MPC_KM = 3.0856775814913673e19
 GEV_PER_TEV = 1e3
+M_E_GEV = 0.51099895000e-3          # CODATA 2022
+LHAASO_MAX_PHOTON_GEV = 1.42e6      # LHAASO J2032+4102, PRL 128, 051102 (arXiv:2106.12350)
 
 
 def walk_energy(k_vec):
@@ -131,6 +138,90 @@ def delay_seconds(e_high_gev, e_qg_gev, z, n=2, steps=2000):
     return (1 + n) / (2 * h0) * (e_high_gev / e_qg_gev) ** n * integ
 
 
+def decay_constant(alpha_over_eta, grid=200000):
+    """min over f of 1 / (f (1-f) (a + 1 - 3f + 3f^2)), a = alpha/eta; None if decay never opens."""
+    best, best_f = None, None
+    for i in range(1, grid // 2 + 1):
+        f = i / grid
+        c = alpha_over_eta + 1 - 3 * f + 3 * f * f
+        if c <= 0:
+            continue
+        v = 1 / (f * (1 - f) * c)
+        if best is None or v < best:
+            best, best_f = v, f
+    return best, best_f
+
+
+def photon_decay_threshold_gev(q, u):
+    """k_th with k^4 = u m^2 / eta, eta = q/6 (q = 1 - P4), in GeV."""
+    m = M_E_GEV / E_PLANCK_GEV
+    return (u * m * m / (q / 6)) ** 0.25 * E_PLANCK_GEV
+
+
+def _dcos(x):
+    term, total, n = Decimal(1), Decimal(1), 0
+    while True:
+        n += 2
+        term = -term * x * x / (n * (n - 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def _dsin(x):
+    term, total, n = x, x, 1
+    while True:
+        n += 2
+        term = -term * x * x / (n * (n - 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def _dasin(x):
+    """arcsin by its Taylor series; fine for the tiny arguments used here."""
+    term, total, n = x, x, 0
+    while True:
+        n += 1
+        term = term * x * x * (2 * n - 1) * (2 * n - 1) / ((2 * n) * (2 * n + 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def full_walk_split_check(q, u, factor, photon, grid=2000):
+    """Body diagonal only (q must be 2/3). Full Dirac-walk electron, cos E = cos m * prod cos(n_a p),
+    not the quartic ansatz; photon 'undispersed' (w = k) or 'census' (sin^2 w = sum sin^2(n_a k)).
+    Returns True if gamma -> e+e- is kinematically open at factor * k_th, with k_th from the
+    leading-order constant u. 110-digit arithmetic."""
+    getcontext().prec = 110
+    ep = Decimal(repr(E_PLANCK_GEV))
+    m = Decimal(repr(M_E_GEV)) / ep
+    eta = Decimal(repr(q)) / 6
+    k = (Decimal(repr(u)) * m * m / eta).sqrt().sqrt() * Decimal(repr(factor))
+    c3 = 1 / Decimal(3).sqrt()
+    cos_m = _dcos(m)
+
+    def electron(p):
+        c = cos_m * _dcos(p * c3) ** 3          # cos E; E = 2 asin(sqrt((1 - cos E)/2))
+        return 2 * _dasin(((1 - c) / 2).sqrt())
+
+    if photon == "undispersed":
+        omega = k
+    else:
+        omega = _dasin((3 * _dsin(k * c3) ** 2).sqrt())
+    best = min(electron(k * i / grid) + electron(k * (grid - i) / grid) for i in range(1, grid // 2 + 1))
+    return best <= omega
+
+
+def allowed_direction_fraction(rng, e_gev, u, samples=200000):
+    """Hypothesis P with the lattice orientation unknown: the fraction of uniformly random arrival
+    directions for which a photon of energy e_gev is still below its own k_th(n), i.e. q(n) < q*."""
+    m, k = M_E_GEV / E_PLANCK_GEV, e_gev / E_PLANCK_GEV
+    q_star = 6 * u * m * m / k ** 4
+    return sum(1 - p4(unit([rng.gauss(0, 1) for _ in range(3)])) < q_star for _ in range(samples)) / samples
+
+
 def main():
     rng = random.Random(20261127)
     coeff = check_coefficients(rng)
@@ -154,7 +245,40 @@ def main():
     # 10 TeV photon from GRB 221009A (z = 0.151), strongest walk direction
     dt = delay_seconds(10 * GEV_PER_TEV, walk["body_diagonal"] * E_PLANCK_GEV, 0.151)
 
+    # photon decay, electrons on the walk (section 2.6)
+    u_sr, f_sr = decay_constant(0.0)          # undispersed photon: 12 at f = (3 - sqrt 3)/6
+    u_cen, f_cen = decay_constant(2.0)        # census photon alpha = 2 eta: 16/9 at f = 1/2
+    u_walk, _ = decay_constant(-1.0)          # walk photon: never
+    thresholds = {
+        reading: {d: photon_decay_threshold_gev(q, u) / 1e6 for d, q in
+                  (("body_diagonal", body), ("face_diagonal", face), ("direction_average", avg))}
+        for reading, u in (("undispersed_photon", u_sr), ("census_photon", u_cen))
+    }
+    # full walk dispersion (not the quartic ansatz), body diagonal, both non-walk photon readings
+    split_closed_below = (not full_walk_split_check(body, u_sr, 0.99, "undispersed")
+                          and not full_walk_split_check(body, u_cen, 0.99, "census"))
+    split_open_above = (full_walk_split_check(body, u_sr, 1.01, "undispersed")
+                        and full_walk_split_check(body, u_cen, 1.01, "census"))
+    # retrospective: the 1.42 PeV LHAASO photon did not decay, so eta <= u m^2 / k^4
+    m, k = M_E_GEV / E_PLANCK_GEV, LHAASO_MAX_PHOTON_GEV / E_PLANCK_GEV
+    eqg2_bound = {r: 1 / math.sqrt(u * m * m / k ** 4) for r, u in
+                  (("undispersed_photon", u_sr), ("census_photon", u_cen))}
+
+    aria_q = photon_decay_threshold_gev(0.01, u_sr) / 1e6   # q = 0.01, near an axis
+    allowed = {f"{e_pev:g}_PeV": allowed_direction_fraction(rng, e_pev * 1e6, u_sr, 50000)
+               for e_pev in (300, 1000, 10000)}
+
     out = {
+        "photon_decay_threshold_PeV_at_q_0.01_undispersed": aria_q,
+        "photon_decay_P_allowed_direction_fraction_undispersed": allowed,
+        "photon_decay_constant_undispersed": u_sr,
+        "photon_decay_split_undispersed": f_sr,
+        "photon_decay_constant_census": u_cen,
+        "photon_decay_walk_photon_opens": u_walk is not None,
+        "photon_decay_threshold_PeV": thresholds,
+        "photon_decay_full_walk_check_body_closed_at_0.99": split_closed_below,
+        "photon_decay_full_walk_check_body_open_at_1.01": split_open_above,
+        "lhaaso_1.42PeV_photon_EQG2_bound_over_EP": eqg2_bound,
         "coefficient_check_max_relative_error": coeff,
         "walk_max_phase_velocity_excess_sampled": superlum,
         "mean_P4_sampled": p4_mean,
@@ -184,8 +308,24 @@ def main():
     print(f"Fermi-LAT bound E_QG,2 > {fermi_eqg2:.1e} E_P")
     print(f"GRB 221009A, 10 TeV photon, body diagonal: predicted delay {dt:.1e} s")
 
+    print("photon decay, electrons on the walk:")
+    print(f"  undispersed photon: k^4 >= {u_sr:.6f} m^2/eta at split f = {f_sr:.5f}")
+    print(f"  census photon:      k^4 >= {u_cen:.6f} m^2/eta at split f = {f_cen:.5f}")
+    print(f"  walk photon:        {'opens' if u_walk else 'never opens'}")
+    for reading, vals in thresholds.items():
+        print(f"  k_th {reading}:", {d: f"{v:.0f} PeV" for d, v in vals.items()})
+    print(f"  full walk dispersion, body diagonal, both photon readings: closed at 0.99 k_th {split_closed_below}, open at 1.01 k_th {split_open_above}")
+    print(f"  near an axis (q = 0.01), undispersed photon: k_th = {aria_q:.0f} PeV")
+    print("  Hypothesis P, orientation unknown: fraction of directions still allowed",
+          {k_: round(v, 4) for k_, v in allowed.items()})
+    print("  retrospective, 1.42 PeV LHAASO photon: E_QG,2 >",
+          {r: f"{v:.1e} E_P" for r, v in eqg2_bound.items()})
+
     for key, val in coeff.items():
         assert val < 1e-2, key
+    assert abs(u_sr - 12) < 1e-6 and abs(f_sr - (3 - math.sqrt(3)) / 6) < 1e-4
+    assert abs(u_cen - 16 / 9) < 1e-9 and u_walk is None
+    assert split_closed_below and split_open_above
     assert superlum <= 1e-12
     assert abs(p4_mean - 0.6) < 5e-3
 
