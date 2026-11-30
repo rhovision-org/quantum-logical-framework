@@ -4,7 +4,7 @@ import QLF_CooperativeClosure
 /-!
 # QLF_SocialPrinciples — five social principles from requisite variety, abstraction and closure
 
-Registry: [`Principles.md`](../Principles.md) C34–C38; ladder rung 8a
+Registry: [`Principles.md`](../Principles.md) C34–C39; ladder rung 8a
 ([`Principle_Ladder.md`](../Principle_Ladder.md)); write-up
 [`Social_Principles.md`](../Social_Principles.md). No axiom.
 
@@ -38,6 +38,17 @@ particular society until a model of that society is encoded and compared.
   single twist answers it, yet a composition of twists does (`synthesis_exceeds_fixed_alternatives`):
   choosing among fixed single contributions fails where composing them succeeds. This changes the
   problem Arrow's theorem is about (aggregation over fixed alternatives); it does not contradict it.
+
+* **§6 Voluntary collective intelligence (C39).** Anchored ideation, where every submission is
+  computed from the first, adds no information however many members submit
+  (`anchored_ideation_adds_no_information`). A fork that keeps the dissent beside the official record
+  predicts the dissent with no loss, while the official record alone loses it whenever two live
+  histories share it and differ in dissent (`forks_preserve_dissent`). Overriding consent admits only
+  options someone objected to (`coercion_admits_only_objected_options`). Scoped delegation is never
+  worse than one delegate for everything, strictly better on the agency witness, and revocable
+  delegation is never worse than representing oneself (`scoped_delegation_dominates`,
+  `scoped_delegation_strict`, `revocable_delegation_never_worse_than_self`). Elementary corollaries
+  of §3–§4 and `QLF_Agency`.
 
 **Not proved here** (registered as conjectures in `Social_Principles.md`): comparative advantage,
 social capital, fairness, freedom and power, institutional persistence beyond the tradition models,
@@ -287,5 +298,74 @@ theorem synthesis_example :
       ¬ countBalanced ([Twist.up, Twist.right] ++ [Twist.left]) ∧
       countBalanced ([Twist.up, Twist.right] ++ [Twist.down, Twist.left]) := by
   decide
+
+-- ============================================================================
+-- §6  Voluntary collective intelligence
+-- ============================================================================
+
+section Voluntary
+
+variable {H R S V : Type*} [Fintype H] [Fintype R] [Fintype S] [Fintype V]
+  [DecidableEq R] [DecidableEq S] [DecidableEq V]
+
+/-- **Anchored ideation adds no information.** If every member's submission is computed from what
+    the first submission said (anchoring, conformity), the pooled record of `n` members predicts every
+    fact exactly as well as the first submission alone. This is the case blind ideation avoids. -/
+theorem anchored_ideation_adds_no_information {n : ℕ} (D : H → R) (g : Fin n → R → S)
+    (O : H → V) (p : H → ℝ) :
+    predictiveLoss (fun x => (D x, fun i => g i (D x))) O p = predictiveLoss D O p :=
+  replication_adds_no_information D (fun r i => g i r) O p
+
+/-- **An official record that drops dissent loses it; a fork keeps it.** For any measure, the record
+    that keeps the dissenting position beside the official one predicts the dissent with no loss.
+    The official record alone loses information exactly when two live histories share the official
+    record and differ in the dissent. -/
+theorem forks_preserve_dissent (official : H → R) (dissent : H → V) {p : H → ℝ}
+    (hp : ∀ h, 0 ≤ p h) :
+    predictiveLoss (fun x => (official x, dissent x)) dissent p = 0 ∧
+      (predictiveLoss official dissent p = 0 ↔
+        ∀ x y, 0 < p x → 0 < p y → official x = official y → dissent x = dissent y) :=
+  ⟨invariant_preserves_predictive_information _ _ hp (fun _ _ h => congrArg Prod.snd h),
+    abstraction_preserves_predictive_information_iff _ _ hp⟩
+
+end Voluntary
+
+section Consent
+
+variable {α κ : Type*} [DecidableEq α] [DecidableEq κ] (sat : κ → α → Prop)
+  [∀ k a, Decidable (sat k a)]
+
+/-- **Overriding consent admits exactly what someone objected to.** With each member's objection as a
+    constraint, a decision that drops the objections of the members outside `C'` gains exactly the
+    options one of those members rejected. Coercion adds no option nobody objected to. -/
+theorem coercion_admits_only_objected_options (C C' : Finset κ) (X : Finset α)
+    (x : α) (hx : x ∈ admissible sat C' X) (hnew : x ∉ admissible sat C X) :
+    ∃ k ∈ C \ C', ¬ sat k x :=
+  ((released_options_were_excluded sat C C' X x).1 (Finset.mem_sdiff.2 ⟨hx, hnew⟩)).2
+
+end Consent
+
+/-- **Scoped delegation is never worse than one delegate for everything.** If `W d a` scores how well
+    delegate `a` represents a member in domain `d`, choosing per domain does at least as well as any
+    single global delegate. Elementary (it is `adaptive_closure_advantage`). -/
+theorem scoped_delegation_dominates {Dom A : Type*} [Fintype Dom] [Fintype A]
+    (W : Dom → A → ℕ) (a : A) :
+    ∑ d, W d a ≤ ∑ d, QLF.Agency.best W d :=
+  QLF.Agency.adaptive_closure_advantage W a
+
+/-- **Revocable delegation keeps self-representation available.** If the member can always take the
+    vote back (`self` is an option), the best choice in each domain is never worse than representing
+    oneself. -/
+theorem revocable_delegation_never_worse_than_self {Dom A : Type*} [Fintype A]
+    (W : Dom → A → ℕ) (self : A) (d : Dom) :
+    W d self ≤ QLF.Agency.best W d :=
+  Finset.le_sup (f := W d) (Finset.mem_univ self)
+
+/-- The gain can be strict: on the agency witness, per-context choice scores 4 and any fixed choice 3. -/
+theorem scoped_delegation_strict :
+    ∀ a : Bool, ∑ x : Bool, QLF.Agency.witnessW x a < ∑ x : Bool, QLF.Agency.best QLF.Agency.witnessW x :=
+  fun a => by
+    obtain ⟨h3, h4⟩ := QLF.Agency.fixed_operation_suboptimal
+    rw [h3 a, h4]; norm_num
 
 end QLF.SocialPrinciples

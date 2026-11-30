@@ -10,7 +10,7 @@ Each principle below is a theorem in a stated model, derived from ZFA through
 inquiry), the abstraction principle P26, and the cooperative-closure stack in
 [`Cooperative_Intelligence.md`](Cooperative_Intelligence.md). Each has its exception proved beside it.
 The Lean module is [`QLF_SocialPrinciples`](lean/QLF_SocialPrinciples.lean), with no axioms. The
-registry rows are C34–C38 in [`Principles.md`](Principles.md), and the ladder rung is §8a of
+registry rows are C34–C39 in [`Principles.md`](Principles.md), and the ladder rung is §8a of
 [`Principle_Ladder.md`](Principle_Ladder.md).
 
 **Scope, stated once.** A theorem here is about the model: members as repertoires of closing
@@ -42,6 +42,31 @@ The survey Jim posted listed these as addressed. Checked against the repository:
 | C36 | **Forgiveness is constraint release** | Dropping remembered constraints on a fixed candidate set never shrinks the cooperative options, and strictly expands them exactly when some option was blocked only by the released constraints | `constraint_release_expands_cooperation`, `forgiveness_enables_new_option` | What a release admits is exactly what a released constraint excluded (`released_options_were_excluded`). If that constraint guarded against exploitation, the release admits the exploitation (`unsafe_forgetting_admits`). Forgiveness that keeps accountability releases the grudge and keeps the safeguard | Proved, elementary; social reading a conjecture |
 | C37 | **Replication adds no information** | Extending a collective record by any function of itself (repetition, summary, re-broadcast) leaves the uncertainty about every fact unchanged: `H(Y \| R, f R) = H(Y \| R)` | `replication_adds_no_information`, the Shannon form of `copy_adds_no_support` | One independent observation can remove what no volume of repetition can (`independent_evidence_can_resolve`). Measures of unresolved obligations, wasted effort and lost cooperation, which a full social entropy would need, are not defined | Proved; social reading a conjecture |
 | C38 | **Synthesis exceeds selection among fixed alternatives** | If an obligation's ledger has ℓ¹ norm at least 2, no single contribution closes it, yet a composition does | `synthesis_exceeds_fixed_alternatives`, `synthesis_example` (`^>` is closed by neither `v` nor `<` alone, and by `v<`) | This changes the question Arrow's theorem (1951) answers, aggregating preferences over fixed alternatives, into constructing a new one. It does not contradict Arrow. Whether synthesis is available depends on the contributions: it is not guaranteed | Proved; governance reading a conjecture |
+
+## Voluntary collective intelligence (C39)
+
+Jim (2026-11-30) asked for this charter principle to be part of the rung:
+
+> *Collective intelligence is the emergent property of free, independent minds voluntarily
+> synthesizing diverse perspectives, never the enforced uniformity of a crowd. No protocol, governance
+> gate, or AI agent may compel labor, restrict the right to fork or exit, or bind an individual without
+> explicit, revocable consent. Shared truth and coordinated action earn legitimacy only through
+> transparent deliberation, preserved dissent, and voluntary alignment.*
+
+The charter is a commitment, not a theorem. Some of its parts follow from what is proved above, in
+the same models, and those parts are listed below.
+
+| Charter clause | What is proved | Theorem | Exception or limit |
+|---|---|---|---|
+| Blind ideation before seeing others' inputs | If every submission is computed from the first one (anchoring), `n` members predict no fact better than the first alone | `anchored_ideation_adds_no_information` (C37 applied to `n` members) | Blindness is not independence: two blind members observing the same thing agree in every world (`separate_not_independent`). Blindness avoids anchoring, but it does not create evidence |
+| Preserved dissent: minority views kept as first-class forks | A record that keeps the dissent beside the official record loses nothing about it; the official record alone loses it whenever two live histories share it and differ in dissent | `forks_preserve_dissent` (P28) | A fork keeps the record of the dissent, not its truth; whether the dissent was right is a separate question |
+| Consent over coercion | Overriding objections admits only options someone objected to; no option nobody objected to is gained | `coercion_admits_only_objected_options` (C36) | When the overridden objection was itself a guard against exploitation of others, overriding admits that harm too (`unsafe_forgetting_admits`). Which objections are reasoned is not decided by the theorem |
+| Scoped, revocable delegation | Per-domain delegation is never worse than one delegate for everything, and it is strictly better on the agency witness (4 against 3). If taking the vote back is always an option, delegation is never worse than self-representation | `scoped_delegation_dominates`, `scoped_delegation_strict`, `revocable_delegation_never_worse_than_self` | Elementary: a sum of maxima dominates any fixed choice. It assumes the member can score delegates per domain; calibration, Sybil resistance and web-of-trust are not modelled |
+| Exit and fork as rights; no compelled labor | Not a theorem here | — | This is a norm. What follows from it is that the clauses above stay available. C34 shows the cost of exit: losing a member can drop the pool below the ledgers it must cover, which is the resilience question (C21) |
+
+**Status.** Each row is proved in its model; the charter as a whole is a commitment, and its claim
+that voluntary synthesis outperforms coercion in real groups is a **conjecture supported by these
+theorems**. The test is the [`QuantumOS.md`](QuantumOS.md) room experiment below, pre-registered.
 
 ## How they fit together
 

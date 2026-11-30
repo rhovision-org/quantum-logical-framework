@@ -4268,12 +4268,22 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SocialPrinciples.anchored_ideation_adds_no_information": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SocialPrinciples.clone_collective_bound": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "QLF.SocialPrinciples.clones_add_no_variety": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.coercion_admits_only_objected_options": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -4289,6 +4299,11 @@
     "propext"
   ],
   "QLF.SocialPrinciples.forgiveness_enables_new_option": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.forks_preserve_dissent": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -4324,6 +4339,21 @@
     "propext"
   ],
   "QLF.SocialPrinciples.requisite_variety_cooperation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.revocable_delegation_never_worse_than_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.scoped_delegation_dominates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.scoped_delegation_strict": [
     "Classical.choice",
     "Quot.sound",
     "propext"

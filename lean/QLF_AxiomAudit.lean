@@ -1605,6 +1605,12 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SocialPrinciples.independent_evidence_can_resolve
 #print axioms QLF.SocialPrinciples.synthesis_exceeds_fixed_alternatives
 #print axioms QLF.SocialPrinciples.synthesis_example
+#print axioms QLF.SocialPrinciples.anchored_ideation_adds_no_information
+#print axioms QLF.SocialPrinciples.forks_preserve_dissent
+#print axioms QLF.SocialPrinciples.coercion_admits_only_objected_options
+#print axioms QLF.SocialPrinciples.scoped_delegation_dominates
+#print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
+#print axioms QLF.SocialPrinciples.scoped_delegation_strict
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
