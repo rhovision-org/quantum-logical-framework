@@ -15,7 +15,9 @@ lattice-Einstein representational result ([Einstein_Equations.md](Einstein_Equat
 PR #226 adds [Manifestation.md](Manifestation.md) (orientation, isolation-is-closure,
 unbounded closures, `distance_eq_delay`, and the proton as the simplest isolated
 imbalance). Both are formal `F` results in the reviewed exact-footprint baseline ([`lean/axiom_footprints.expected.json`](lean/axiom_footprints.expected.json)).
-Their physical readings remain `B-OPEN`; the map is still not evidence.
+Where a substrate result meets an agreeing comparator it is a promoted principle for that domain,
+with its exceptions listed ([Principles.md](Principles.md) §D, [Framing.md](Framing.md) §2a); the map
+itself is still not evidence.
 
 **The thesis** (Jim Whitescarver, 2026-11-11):
 

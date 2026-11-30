@@ -29,8 +29,10 @@ Four rules keep the taxonomy honest:
 1. **One row per principle, every rung in the same schema.** A new principle joins a rung as a
    row; a new family becomes a rung.
 2. **No row without its exception column.** If no exception has been found, the cell says
-   `unknown`: the boundary is open, not absent. Progress is finding exceptions (P12), and each one
-   carves the domain ([#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)).
+   `unknown`: the boundary is open, not absent. A physical row is promoted by its substrate theorem
+   plus one agreement ([`Framing.md`](Framing.md) §2a); after that, progress is finding exceptions
+   (P12), and each one restricts the domain
+   ([#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)).
 3. **Prove what we can; the verdict stays a judgement.** Rows are proved or not on their own. Whether
    a rung's breadth earns its name (*intelligent*, *physical*, *alive*) is a verdict relative to
    stated conditions ([`Framing.md`](Framing.md) §4), not a theorem.

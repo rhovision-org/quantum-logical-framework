@@ -451,6 +451,25 @@ Avoid framings that contradict the above:
 
 ---
 
+### Promotion by agreement, progress by exceptions (binding — Jim, 2026-11-29, issue #359)
+
+A substrate theorem (Lean or exact computation) plus **one** empirical agreement promotes a statement
+to a **physical principle** for the comparator's domain ([`Framing.md`](Framing.md) §2a,
+[`Principles.md`](Principles.md) §D). Retrospective and pre-registered agreements both promote; the
+row records which, as a note on the evidence. A continuum limit is a rendering (A10), never a gate.
+When reviewing or writing:
+
+1. **Do not flag a physical principle as an "unbridged `B-OPEN` violation."** `B-OPEN` is a status
+   (what the operational map has not yet derived), not a quarantine.
+2. **Verify the substrate anchor** exists and says what is claimed.
+3. **Check for at least one empirical agreement**, and record whether it was retrospective.
+4. **Hunt for exceptions.** Every principle carries a *Domain and known exceptions* field, `unknown`
+   until one is found. An exception restricts the domain; it does not refute the principle (P12).
+   Finding one is progress, and it goes in the field and in [`Principle_Ladder.md`](Principle_Ladder.md).
+
+"Numerical agreement is not a proof" still holds: promotion makes a principle physical, it does not
+make it proved.
+
 ## Review notes for every agent (DeepSeek and Claude alike)
 
 From the 2026-09-28 review of the ZFA-DNA / Mandelbrot / α-selection thread (`816001f..817ebb0`, fixed
