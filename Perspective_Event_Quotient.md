@@ -67,3 +67,39 @@ finer than the access signature here. This equivalence preserves only
 Boolean access, not terminal phase, multiplicity, identity or any other
 observable unless it is separately included and tested. The physical
 event quotient and causal access relation remain B-OPEN.
+
+## Abstraction and refinement (review follow-up)
+
+Lost information leaves an abstraction: a perspective's record denotes
+the fiber of histories compatible with it, not a selected history.
+Objective closures are not removed by their indistinguishability.
+For a family A of Boolean queries, write s_A(e) for the tuple of their
+answers and E_A for its image. Any record q sufficient for those queries
+factors onto E_A: the map q(e) -> s_A(e) is well-defined, unique on the
+image and surjective. Thus the fibers of s_A are the coarsest sufficient
+partition relative to A. For A contained in B, restriction defines a
+surjection E_B -> E_A, and for A contained in B contained in C the two
+successive restrictions equal the direct restriction E_C -> E_A.
+
+This is a finite model of the abstraction left by restricted access, not
+a derivation of irreversible loss, a universal half-information law, or
+a Bennett–Landauer cost. It preserves Boolean access only; phase,
+multiplicity and interference-sensitive observables need separate
+sufficiency conditions. No measurement changes the objective event set.
+
+### Review follow-up protocol
+
+The independent census in Jim's review of #354 is already known; this
+is a retrospective replication, not a blind prediction. Preserve the
+original frozen result and test unchanged. Enumerate the same first
+closures and construct signatures directly from the continuation
+enumerator. Count phase-mixed fibers of the access and prefix/suffix-set
+partitions and refine access by terminal phase. Retain the two explicit
+words from the review and check equality of their access signatures and
+inequality of their phases. For a richer query family, add each leaf's
+penultimate prefix with full mask and one-step horizon. Check that the
+direct enumeration returns precisely the corresponding leaf, and that
+the augmented signatures separate all leaves. Check restriction
+surjectivity and composition for the nested families of full-mask
+queries, original queries, and augmented queries. These are finite
+checks, not general Lean proofs or physical access derivations.
