@@ -26,6 +26,15 @@ is the choice of `C` as the closure-compatible completions.
   certain, `n log 2` when the compatible mass is `2⁻ⁿ` (`closure_information_gain`). `n = 1` recovers
   the magnitude `log 2` of `QLF_FreeEnergy` (`binary_closure_information_special_case`).
 
+* **§5 Experiments as queries.** A prepared configuration `q` is answered by `r` iff `q ++ r` closes
+  iff `A(r) = −A(q)` (`query_answer_iff_closure`); the answers are one class of the action
+  abstraction, so a query fixes the class and never the route (`query_answers_form_abstraction`);
+  a further record refines what can be told apart, strictly when it splits a class
+  (`query_refinement_distinguishes_models`, elementary); answers compose (`query_composition`).
+  That an apparatus is organized closures, with no observer variable, is A06 and holds by
+  construction here (nothing in `countBalanced` names an observer); an experiment run entirely
+  inside one closure network, query, computation and answer, is open.
+
 **Exceptions and scope.** Certainty gives no information (`p(C) = 1`). The prior is an input: which
 measure the substrate supplies, and whether its dynamics realize this conditioning, including
 phases, is the open bridge (the measure question of #318). This is the minimum-relative-entropy
@@ -230,5 +239,57 @@ theorem binary_closure_information_special_case : -log ((1 : ℝ) / 2) = log 2 :
   have := (closure_information_gain 1).2
   simp only [pow_one, Nat.cast_one, one_mul] at this
   exact this
+
+-- ============================================================================
+-- §5  Experiments as queries
+-- ============================================================================
+
+/-- The signed action of a history, axis by axis: `(y, x, z, gauge)`. -/
+def netAction (h : List Twist) : ℤ × ℤ × ℤ × ℤ :=
+  ((h.count Twist.up : ℤ) - h.count Twist.down,
+   (h.count Twist.left : ℤ) - h.count Twist.right,
+   (h.count Twist.slash : ℤ) - h.count Twist.backslash,
+   (h.count Twist.plus : ℤ) - h.count Twist.minus)
+
+/-- **An answer is exactly a completion of the query's obligation.** A query `q` (a prepared
+    configuration) is answered by `r` iff `q ++ r` closes iff `A(r) = −A(q)`. -/
+theorem query_answer_iff_closure (q r : List Twist) :
+    countBalanced (q ++ r) ↔ netAction r = -netAction q := by
+  unfold countBalanced netAction
+  simp only [List.count_append, Prod.neg_mk, Prod.mk.injEq]
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩; refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨h1, h2, h3, h4⟩; refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- **A query's answers are one class of the action abstraction.** Given one answer `r₀`, the
+    answers are exactly the histories the signed-action record cannot tell from it: the query
+    fixes the class, never the route. -/
+theorem query_answers_form_abstraction {q r₀ : List Twist} (h₀ : countBalanced (q ++ r₀))
+    (r : List Twist) :
+    countBalanced (q ++ r) ↔
+      QLF.Abstraction.abstract netAction r = QLF.Abstraction.abstract netAction r₀ := by
+  rw [QLF.Abstraction.abstraction_iff, query_answer_iff_closure,
+    (query_answer_iff_closure q r₀).1 h₀]
+
+/-- **Asking more refines what can be told apart.** Joining a second record to the first never
+    merges histories the first separated; it separates more exactly when the second record splits
+    a class of the first. Elementary. -/
+theorem query_refinement_distinguishes_models {H R S : Type*} (D₁ : H → R) (D₂ : H → S) :
+    QLF.Abstraction.indistinguishable (fun x => (D₁ x, D₂ x)) ≤
+        QLF.Abstraction.indistinguishable D₁ ∧
+    ((∃ x y, D₁ x = D₁ y ∧ D₂ x ≠ D₂ y) →
+      ¬ QLF.Abstraction.indistinguishable D₁ ≤
+        QLF.Abstraction.indistinguishable (fun x => (D₁ x, D₂ x))) := by
+  refine ⟨fun x y h => congrArg Prod.fst h, ?_⟩
+  rintro ⟨x, y, h1, h2⟩ hle
+  exact h2 (congrArg Prod.snd (hle h1))
+
+/-- **Answers compose.** If `r` answers `q` and `r'` answers `q'`, then `r ++ r'` answers
+    `q ++ q'`: two experiments run together are one experiment. -/
+theorem query_composition {q r q' r' : List Twist} (h : countBalanced (q ++ r))
+    (h' : countBalanced (q' ++ r')) : countBalanced ((q ++ q') ++ (r ++ r')) := by
+  unfold countBalanced at *
+  simp only [List.count_append] at *
+  omega
 
 end QLF.ClosureInference

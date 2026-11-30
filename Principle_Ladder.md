@@ -176,6 +176,7 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Self-knowledge | A conservative return of a system to itself | Toy forms (`conservative_return`) | Self-knowledge as bisimulation not started | Conjecture (C22) |
 | Inference | A history specifies what its completion must supply; learning compatibility revises a prior | `closure_infers_complement`; `closure_conditioning_minimizes_kl` (unique minimum-relative-entropy revision), `closure_information_gain`, `inference_composes` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)) | The route is not fixed (`completion_not_unique`); certainty gives no information; the prior is an input, and whether the dynamics realize the conditioning, phases included, is open (#318). `QLF_FreeEnergy` proves the binary identity only; this is not variational free energy | Proved (finite) |
 | Agency | Changing the multiplicity of accessible closures | `organization_changes_closure_multiplicity`, `context_reverses_advantage`, `adaptive_closure_advantage`, `fixed_operation_suboptimal` ([`QLF_Agency`](lean/QLF_Agency.lean)) | Holds under the runtime successor rule (no twist followed by its conjugate); without it both orders have three completions (`unrestricted_no_advantage`). The policy is external; an endogenous controller is open | Partial (C17) |
+| Querying | An experiment is a query; an answer closes it | `query_answer_iff_closure`, `query_answers_form_abstraction`, `query_refinement_distinguishes_models`, `query_composition` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5) | A query fixes the class of its answers, never the route; an experiment run inside one closure network (query, computation, answer) is open; *science is the universe querying itself* is a reading | Proved (structure) |
 | Abstract agency | Acting optimally from an abstraction of the context | `abstract_optimal_iff_common_optimizer`, `agency_preserved_by_abstraction`: perfect memory is not needed when the response descends | Forgetting an action-relevant distinction loses agency (`forgetting_context_loses_agency`) | Proved, elementary |
 | Repertoire | More operations never lower the best multiplicity | `operation_repertoire_monotone` | Elementary; strict only when a new operation beats the old best | Proved, elementary |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
@@ -190,9 +191,9 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Every closure performs elementary inference | A history fixes what closes it, and closure verifies it | `closure_infers_complement`, `closure_conditioning_minimizes_kl` | Calling this *intelligence* is a reading, not a theorem (rule 3); the route stays open | Proved structure; reading |
 | Authorship is indistinguishable | No closure observable separates accounts of who authored a closure | `attribution_indistinguishable` | Definitional; neither proves nor excludes a God | Equivalent relative to closures |
 
-Statements elsewhere that call matching constants "the measurement that the universe is
-intelligence" ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9) go beyond this status; plan
-item 4 lists them for correction.
+[`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9 is restated to this status: facets proved one
+by one, matching constants as promoted statements about those quantities only, and the whole as a
+reading.
 
 ---
 
@@ -229,8 +230,8 @@ Pre-registered here, before any of it is run.
    histories with `D x = D y` and different invariant values. That is how
    `binary_abstraction_forgets_colour` was found, and the same test fails the phase, length and
    ledger quotients in #354.
-4. **Status audit.** Restate statements that exceed their row, starting with
-   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9.
+4. **Status audit.** Restate statements that exceed their row. Done for
+   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9; continue with the docs that cite it.
 5. **Abstraction enables higher synthesis.** Find, or rule out, a closure on a quotient that the
    histories cannot make. Kill condition: every closure on the quotient lifts to one on the
    histories, which makes the line bookkeeping.

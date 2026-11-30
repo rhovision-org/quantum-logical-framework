@@ -629,6 +629,21 @@ system can jointly close with — so querying it is not simulating an experiment
 experiment's own definition. An observer contributes only capacity, and capacity is one of the
 inventory's own axes.
 
+**An experiment is a query, and that much is proved** ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5).
+A preparation `q` is an open obligation; `r` answers it exactly when `A(r) = −A(q)`
+(`query_answer_iff_closure`). The answers form one class of the signed-action abstraction
+(`query_answers_form_abstraction`): repeating an experiment reproduces the class, never the
+microscopic route, which is why a law is an invariant of the record (P26). A second record refines
+what can be told apart, strictly when it splits a class (`query_refinement_distinguishes_models`),
+which is what a discriminating experiment between two models does. Two experiments run together are
+one experiment (`query_composition`), and conditioning a prior on the compatible answers is the unique
+minimum-relative-entropy update (`closure_conditioning_minimizes_kl`). The apparatus contributes
+organization, not potency (A06): it changes which answers can close (C17, `QLF_Agency`), not
+whether a closure is real. Two things stay open: an experiment represented entirely inside one
+closure network, query, computation and answer together, and the faithfulness of any particular
+encoding of an apparatus. *The universe computes; science queries* is the reading these theorems
+support, not a further theorem.
+
 ---
 
 ## 9. The role of formal proof

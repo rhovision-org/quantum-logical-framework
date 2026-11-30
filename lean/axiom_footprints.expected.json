@@ -1275,6 +1275,20 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ClosureInference.query_answer_iff_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_answers_form_abstraction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_composition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_refinement_distinguishes_models": [],
   "QLF.ClosureInference.sum_cond": [
     "Classical.choice",
     "Quot.sound",

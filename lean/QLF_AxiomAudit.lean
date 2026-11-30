@@ -1556,6 +1556,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ClosureInference.inference_composes
 #print axioms QLF.ClosureInference.closure_information_gain
 #print axioms QLF.ClosureInference.binary_closure_information_special_case
+#print axioms QLF.ClosureInference.query_answer_iff_closure
+#print axioms QLF.ClosureInference.query_answers_form_abstraction
+#print axioms QLF.ClosureInference.query_refinement_distinguishes_models
+#print axioms QLF.ClosureInference.query_composition
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
