@@ -93,7 +93,7 @@ Integrated Information Theory measures as integration.
 
 The skeleton verifies the graduation for a bound pair: `bind a b = min a b` (phase-lock to the faster),
 and the bound closure's frequency is **at least each constituent's** (`freq_bind_ge_left`,
-`freq_bind_ge_right`). Both are true by definition, since `bind := min`, so it fixes a convention for the bound period rather than deriving promotion ([Morphogenesis.md](Morphogenesis.md) §2). Iterating up the hierarchy, the most coherent binding sits at the top — the
+`freq_bind_ge_right`). Both are true by definition, since `bind := min`, so it fixes a convention for the bound period rather than deriving promotion ([Morphogenesis.md](Morphogenesis.md) §2). Counting firings settles when the convention holds ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean), [`Principle_Ladder.md`](Principle_Ladder.md) §11): a binding that fires when **either** constituent fires fires at least as often as `min` predicts (`or_binding_ge_bind`), exactly when one period divides the other, and more often otherwise (periods 2 and 3: 4 firings in 6 steps, `two_three_or`); a binding that needs **both** fires at the least common multiple and is demoted (once in 6, `two_three_and`). So binding raises frequency for OR binding only, and which rule the closure race realizes is open. Iterating up the hierarchy, the most coherent binding sits at the top — the
 conscious closure.
 
 **Conscious content = the highest-frequency available closure** (`consciousPeriod = min`,

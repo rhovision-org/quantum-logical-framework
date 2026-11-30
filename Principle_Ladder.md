@@ -4,7 +4,7 @@
 > opposite quantum logical action with zero free energy, the principle of QLF.
 
 This page rebuilds QLF's principles from the bottom up, from the founding principle to the claim
-that the universe is intelligence, and maps where each proved principle and each proved exception
+that the universe is intelligence and on to consciousness, and maps where each proved principle and each proved exception
 applies. It is a map over [`Principles.md`](Principles.md), which stays the registry: the IDs (A, P,
 C, B) are that page's, and a status here is never stronger than the row there. The abstraction
 principle (P26, new in [`QLF_Abstraction`](lean/QLF_Abstraction.lean)) is placed on the rung where
@@ -173,7 +173,7 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Strategy | Choosing against other perspectives | `nash_iff_closure`, `welfare_game_potential` | Matching pennies | Proved for potential games |
 | Cooperation | Closing what no part closes alone | `closure_is_cooperative`, `parity_resolves_iff` | Echo chamber; consensus without observation | Proved |
 | Creativity | Composing a closure neither part makes alone | `complementary_composition_creates_novel_closure` (C07) | The most diverse completions cancel (`diverse_completions_cancel`) | Proved (witnesses) |
-| Self-knowledge | A conservative return of a system to itself | Toy forms (`conservative_return`) | Self-knowledge as bisimulation not started | Conjecture (C22) |
+| Self-knowledge | A model that tracks the system's own closure-relevant behavior | Toy forms (`conservative_return`); for deterministic systems a faithful self-model is an abstraction of the dynamics and refines listener equivalence (`abstract_dynamics_iff`, `faithful_model_refines_listener`, rung 11) | The model is supplied, not derived from the system's own closures | Partial (C22) |
 | Agency | Changing the multiplicity of accessible closures | None | `unknown` | Conjecture (C17) |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
 
@@ -190,9 +190,50 @@ Statements elsewhere that call matching constants "the measurement that the univ
 intelligence" ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9) go beyond this status; plan
 item 4 lists them for correction.
 
+## 11. Consciousness: a taxonomy of facets
+
+Jim (2026-11-30), from a ChatGPT proposal he posted: consciousness is not the origin of
+intelligence. If every closure performs elementary inference (proposed in
+[#364](https://github.com/rhovision-org/quantum-logical-framework/pull/364)), consciousness is investigated
+as a **recursive organization of intelligence into a perspective**: one that integrates, models
+itself, and interrogates its own activity. Thoughts are things: a thought is a closure in the one
+closure network, and its content can be an open question to it. As with intelligence, the facets
+are proved or not one at a time, they accumulate without a fixed order, and whether a breadth of
+them deserves the word *conscious* is the judgement of rule 3. Phenomenal consciousness and qualia
+stay the hypothesis of [`Consciousness.md`](Consciousness.md) §6. The new theorems are in
+[`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean), with no axioms.
+
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
+|---|---|---|---|---|
+| Perspective | A perspective is what its horizon can hear | P17 (`closedAtHorizon_iff_maxExcursion_le`), P21 (`no_signalling`) | Capacity-relative; that a perspective is a *self* is a reading | Proved (listening) |
+| Perception | Shared closures carry information across perspectives | C11, C13 (`shared_iff_overlap`, `forced_sharing`) | Global ZFA does not follow from pairs (`global_zfa_not_from_pair`) | Partial |
+| Integration | The whole resolves what no part resolves, and every part is uninformative about it | `parity_irreducible`; `proper_part_uninformative`, `irreducible_integration`: with any part's values fixed, both results are equally many, the counting form of `I(Q; part) = 0` | A parity circuit has it too: integration alone is not consciousness. A question one part decides is not integrated (`dictator_not_irreducible`) | Proved |
+| Binding frequency | When binding promotes and when it demotes | An OR binding (either constituent fires it) fires at least as often as `bind = min` predicts (`or_binding_ge_bind`), exactly as often when one period divides the other (`or_binding_exact_of_dvd`); an AND binding (coincidence) fires at `lcm` (`and_binding_count`) and never more often than either constituent (`and_binding_le_left`); `or_add_and` is inclusion–exclusion | Periods 2 and 3: OR fires 4 times in 6 steps, not the 3 of the min rule (`two_three_or`); AND fires once (`two_three_and`). So `bind = min` ([`QLF_Consciousness`](lean/QLF_Consciousness.lean)) is the OR lower bound, not a derivation, and "binding raises frequency" holds for OR binding only. Which rule the closure race realizes is open | Proved (counting) |
+| Attention | Organization changes which closure comes next | The next expression is the least remaining distance (D2, [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md)); quieting moves it to the external closure (`quieting_shifts_to_external`, `reset_threshold`) | The update rule is supplied; both update rules give the same mode (`independent_mode`) | Finite model |
+| Self-modeling (C22) | A model `D` with an update `U` such that `D ∘ T = U ∘ D` | Exists exactly when `D` is faithful (`abstract_dynamics_iff`), which is P26b for `D ∘ T` (`faithful_iff_descends`); then it tracks every run (`self_model_preserves_continuations`) and predicts every observation that descends (`self_model_predicts`). Listener equivalence is the greatest bisimulation (`bisim_le_listenerEq`) and every faithful model keeping the observation refines it (`faithful_model_refines_listener`): gates L1, L2, L5 of [`Listener_Equivalence_QLF.md`](Listener_Equivalence_QLF.md) for deterministic systems | A model that forgets an action-relevant distinction has no update (`perceive_act`). The model is supplied; nondeterministic and phase-sensitive systems are open | Proved (deterministic) |
+| Embedded self-model | The model is part of the system and changes what happens | A model has consequences exactly when no world-only abstraction tracks the system (`world_abstraction_faithful_iff`, `effective_model_not_forgettable`); `perceive_act` is a witness | A model with no consequences can be dropped without loss. A query arising from the network's own closures, not the modeller's, is open | Proved (definition level) |
+| Reflection and metacognition | A system revises how it revises | None | `unknown` | Conjecture |
+| Thought (C31) | A thought is a closure; its content can be an open question | A query's record closes whatever the query (`thought_closure_not_content_closure`, generalizing CE0); a closed thought leaves which continuations close unchanged (`closed_thought_invisible`); a thought changes them exactly when it is open (`thought_changes_continuations_iff_open`) | A closed thought acts only as a global phase (`closed_insertion_is_phase`): the effect of a thought is its outstanding obligation, not a command (A06) | Proved on twist histories |
+| Imagination | Representing a possibility without realizing it | The record of any query closes, realized or not (as in Thought) | The record does not tell possible content from impossible content; that test is a later closure | Proved (as Thought) |
+| Feeling (C33) | A deep closure whose words lose what it does next | `^v` and `^<` share one binary record, with 8 and 2 closing two-twist continuations (`words_forget_completions`), so the completion count does not descend to the words (`feeling_not_reconstructible_from_words`) | A toy record, not a measured feeling; words can partly report a feeling. The felt quality is the qualia hypothesis | Proved (witness); reading beyond it |
+| Continuity of self | The self is an abstraction that survives the renewal of its events | An invariant of every step is an invariant of every run (`invariant_survives_renewals`); the ledger is maintained by renewal with closures (`ledger_renewal`, `self_survives_renewal`) and renewal forgets the history (`renewal_forgets_history`); CE4 (`tradition_survives_turnover`) is the same pattern | Phase is not a renewal invariant: a closed insertion is a Pauli phase and can be `−I` (`same_inventory_opposite_phase`). Which invariant is a person's identity is open | Proved (ledger) |
+| Wish realization (C32) | A wish enables a deeper closure, not a command | The receiver regime (`conscious_external`) | No measured rate above baseline; pre-registration required | Conjecture |
+| Functional consciousness | Integrated, self-relative, recurrent access | The rows above, one by one | The conjunction is a verdict, not a theorem; a parity circuit with a counter has several rows | Reading |
+| Phenomenal consciousness | The inside of that organization | None | [`Consciousness.md`](Consciousness.md) §6 | Hypothesis |
+
+**Thought as experiment.** An experiment is a query of the one closure network, and so is a thought:
+perception asks what closes beyond the perspective, memory what has closed, imagination what could
+close, agency what the perspective can enable, self-awareness what closes as itself, and
+metacognition how it closes. The query reading of experiments is proposed in
+[#364](https://github.com/rhovision-org/quantum-logical-framework/pull/364); the
+inward-directed queries add nothing to it except a model that is part of the system it asks about,
+which is the Embedded self-model row. *Reality computes, intelligence synthesizes, thought
+interrogates, experience informs, abstraction preserves, self-awareness reflects* is the reading
+that orders these rows; the rows are what is proved.
+
 ---
 
-## 11. The application map
+## 12. The application map
 
 The same taxonomy read across domains: a principle **applies** in a domain when there is a theorem
 about that domain's own objects, and is a **reading** otherwise.
@@ -208,9 +249,9 @@ about that domain's own objects, and is a **reading** otherwise.
 | Entropy | P26d, C06, C30 | `chain_rule`, `record_partition` | Ledger conserved, route not | Proved; physical bridges open |
 | Game theory | C18 | `nash_iff_closure`, `welfare_game_potential` | Matching pennies | Proved for potential games |
 | Collective intelligence | Rung 8 | CC0–CC9 | Echo chamber; consensus without observation | Proved |
-| Consciousness | Architecture | [`Consciousness.md`](Consciousness.md) skeleton | Qualia hypothesis, not a theorem | Reading |
+| Consciousness | Rung 11 | Self-model as abstraction of dynamics, integration, binding frequency, thought, feeling, renewal ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)); architecture in [`Consciousness.md`](Consciousness.md) | `bind = min` is only a lower bound for OR binding, and coincidence demotes; qualia hypothesis, not a theorem | Facets proved; consciousness a reading |
 
-## 12. The plan
+## 13. The plan
 
 Pre-registered here, before any of it is run.
 
@@ -235,6 +276,14 @@ Pre-registered here, before any of it is run.
 7. **History selection.** Its wider implications are issue
    [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); rung 3 stays the
    proved core.
+8. **Consciousness (rung 11).** Four gates, pre-registered:
+   (a) derive the binding rule from the closure race instead of choosing it (kill condition: the
+   race binds by coincidence, which withdraws "binding raises frequency" for that model);
+   (b) an endogenous self-model, one built from the system's own closures (kill condition: every
+   faithful model needs a record the system does not produce);
+   (c) self-modeling for nondeterministic and phase-sensitive systems, where the quotient is a
+   bisimulation of a relation and amplitudes can cancel;
+   (d) metacognition: an update that changes the update rule and is tracked by a faithful model.
 
 Related: [`Principles.md`](Principles.md) · [`Framing.md`](Framing.md) ·
 [`Theory_Of_Everything.md`](Theory_Of_Everything.md) · [`Entropy.md`](Entropy.md) ·
