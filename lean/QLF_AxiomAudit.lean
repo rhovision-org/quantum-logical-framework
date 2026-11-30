@@ -214,6 +214,7 @@ import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_SantaClosure
 import QLF_CulturalExistence
+import QLF_ConsciousFacets
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1633,3 +1634,37 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+#print axioms QLF.ConsciousFacets.abstract_dynamics_iff
+#print axioms QLF.ConsciousFacets.faithful_iff_descends
+#print axioms QLF.ConsciousFacets.faithful_family_iff
+#print axioms QLF.ConsciousFacets.self_model_preserves_continuations
+#print axioms QLF.ConsciousFacets.self_model_predicts
+#print axioms QLF.ConsciousFacets.listenerEq_equivalence
+#print axioms QLF.ConsciousFacets.listenerEq_congr
+#print axioms QLF.ConsciousFacets.listenerEq_isBisim
+#print axioms QLF.ConsciousFacets.bisim_le_listenerEq
+#print axioms QLF.ConsciousFacets.faithful_model_refines_listener
+#print axioms QLF.ConsciousFacets.world_abstraction_faithful_iff
+#print axioms QLF.ConsciousFacets.effective_model_not_forgettable
+#print axioms QLF.ConsciousFacets.perceive_act
+#print axioms QLF.ConsciousFacets.proper_part_uninformative
+#print axioms QLF.ConsciousFacets.irreducible_integration
+#print axioms QLF.ConsciousFacets.and_binding_count
+#print axioms QLF.ConsciousFacets.and_binding_le_left
+#print axioms QLF.ConsciousFacets.and_binding_le_right
+#print axioms QLF.ConsciousFacets.or_binding_ge_left
+#print axioms QLF.ConsciousFacets.or_binding_ge_right
+#print axioms QLF.ConsciousFacets.or_add_and
+#print axioms QLF.ConsciousFacets.or_binding_ge_bind
+#print axioms QLF.ConsciousFacets.or_binding_exact_of_dvd
+#print axioms QLF.ConsciousFacets.two_three_or
+#print axioms QLF.ConsciousFacets.two_three_and
+#print axioms QLF.ConsciousFacets.thought_closure_not_content_closure
+#print axioms QLF.ConsciousFacets.closed_thought_invisible
+#print axioms QLF.ConsciousFacets.thought_changes_continuations_iff_open
+#print axioms QLF.ConsciousFacets.words_forget_completions
+#print axioms QLF.ConsciousFacets.feeling_not_reconstructible_from_words
+#print axioms QLF.ConsciousFacets.invariant_survives_renewals
+#print axioms QLF.ConsciousFacets.ledger_renewal
+#print axioms QLF.ConsciousFacets.self_survives_renewal
+#print axioms QLF.ConsciousFacets.renewal_forgets_history
