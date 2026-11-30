@@ -32,8 +32,9 @@ is the choice of `C` as the closure-compatible completions.
   a further record refines what can be told apart, strictly when it splits a class
   (`query_refinement_distinguishes_models`, elementary); answers compose (`query_composition`).
   That an apparatus is organized closures, with no observer variable, is A06 and holds by
-  construction here (nothing in `countBalanced` names an observer); an experiment run entirely
-  inside one closure network, query, computation and answer, is open.
+  construction here (nothing in `countBalanced` names an observer). There is one closure network:
+  query and answer are parts of it, never placed inside it. Open: a faithful encoding of a given
+  apparatus, and a query arising from the network's own closures rather than from the modeller.
 
 **Exceptions and scope.** Certainty gives no information (`p(C) = 1`). The prior is an input: which
 measure the substrate supplies, and whether its dynamics realize this conditioning, including

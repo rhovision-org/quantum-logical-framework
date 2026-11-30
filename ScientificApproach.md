@@ -639,9 +639,12 @@ which is what a discriminating experiment between two models does. Two experimen
 one experiment (`query_composition`), and conditioning a prior on the compatible answers is the unique
 minimum-relative-entropy update (`closure_conditioning_minimizes_kl`). The apparatus contributes
 organization, not potency (A06): it changes which answers can close (C17, `QLF_Agency`), not
-whether a closure is real. Two things stay open: an experiment represented entirely inside one
-closure network, query, computation and answer together, and the faithfulness of any particular
-encoding of an apparatus. *The universe computes; science queries* is the reading these theorems
+whether a closure is real. There is one closure network (Jim, 2026-11-30), so an experiment is
+never placed inside it: query, computation and answer are already parts of it, and `query_composition`
+is that statement for answers. What stays open is narrower: the faithfulness of any particular
+encoding of an apparatus as closures, and a query that comes from the network's own closures rather
+than being written down by the modeller (the endogenous controller of
+[`Principle_Ladder.md`](Principle_Ladder.md) plan item 8). *The universe computes; science queries* is the reading these theorems
 support, not a further theorem.
 
 ---

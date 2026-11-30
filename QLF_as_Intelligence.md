@@ -535,8 +535,10 @@ further record refines what can be told apart (`query_refinement_distinguishes_m
 compose (`query_composition`). No observer variable appears, and the apparatus contributes
 organization, not potency (A06). Read together: a scientist builds a query, a closure answers it, the
 answer is abstracted into a law, and the law shapes the next query. That this loop is *the universe
-investigating itself* is a reading. An experiment represented entirely inside one closure network is
-open.
+investigating itself* is a reading. There is one closure network (Jim, 2026-11-30), so the scientist,
+the apparatus and the answer are all parts of it; nothing is outside to place inside. What is open is a
+faithful encoding of a given apparatus, and a query that arises from the network's own closures
+rather than from the modeller.
 
 ### The agreements
 
