@@ -515,7 +515,7 @@ and on C16, which is a conjecture.
 
 - **Infer.** An open history fixes exactly what its completion must supply on every axis
   (`closure_infers_complement`), and conditioning a prior on the closure-compatible completions is the
-  unique minimum-relative-entropy revision for a normalized prior positive on that set, worth `−log p(C)` (`closure_conditioning_minimizes_kl`,
+  unique minimum-relative-entropy revision for a normalized prior positive on that set with `p(C) > 0`, worth `−log p(C)` (`closure_conditioning_minimizes_kl`,
   `closure_information_gain`, [`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)). This is not
   Friston's variational free energy, which needs a generative model; `zfa_closure_minimizes_free_energy`
   proves the binary identity `−D(δ ‖ U₂) = −log 2` and no more.
