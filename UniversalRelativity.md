@@ -794,6 +794,7 @@ Quantum mechanics is interpreted as the microscopic dynamics of the same event p
 - Superposition is represented by parallel admissible histories.
 - Entanglement is shared closure structure across histories.
 - Measurement is the realization of a ZFA-closed history.
+- A perspective's laws are abstractions of what it can record. Any record `D` of closures induces an abstraction that keeps exactly what is invariant under the distinctions `D` loses (`invariant_descends_iff`, [`lean/QLF_Abstraction.lean`](lean/QLF_Abstraction.lean)), and a further record refines it (`query_refinement_distinguishes_models`). Two perspectives with different records can therefore hold different effective laws of one computation. That this is the frame dependence of physical law is a reading.
 - Pauli exclusion is antisymmetric closure for fermionic histories.
 
 In RhoQuCalc notation, parallel quantum-logical composition is represented by:

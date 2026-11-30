@@ -69,6 +69,47 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Agency.abstract_optimal_iff_common_optimizer": [
+    "Classical.choice"
+  ],
+  "QLF.Agency.adaptive_closure_advantage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.agency_preserved_by_abstraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.context_reverses_advantage": [
+    "propext"
+  ],
+  "QLF.Agency.exists_optimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.fixed_operation_suboptimal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.forgetting_context_loses_agency": [],
+  "QLF.Agency.operation_repertoire_monotone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.organization_changes_closure_multiplicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Agency.unrestricted_no_advantage": [],
+  "QLF.Agency.witnessW_eq": [
+    "propext"
+  ],
   "QLF.AlphaBound.censusTail_eq": [
     "Classical.choice",
     "Quot.sound",
@@ -1186,6 +1227,79 @@
     "propext"
   ],
   "QLF.ClosureDepthTime.same_census_different_latency": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.binary_closure_information_special_case": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.closure_conditioning_minimizes_kl": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.closure_infers_complement": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.closure_information_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.cond_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.inference_composes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.kl_cond_decomp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.kl_eq_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.kl_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_answer_iff_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_answers_form_abstraction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_composition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.query_refinement_distinguishes_models": [],
+  "QLF.ClosureInference.sum_cond": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.term_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClosureInference.term_ge": [
     "Classical.choice",
     "Quot.sound",
     "propext"

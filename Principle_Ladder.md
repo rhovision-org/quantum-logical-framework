@@ -111,7 +111,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | P26e Closure is an abstraction | The closed histories are one class of the ZFA filter | `closed_iff_vacuum_class`, `closure_forgets_route`, `closure_not_injective` | The route is lost: `[+,−]` and `[−,+]` both close | Proved, derived from A01 |
 | P26f The ledger survives closure | The net count descends to the closure abstraction (C06) | `ledger_survives_closure`, `closureSetoid_is_abstraction` | On balanced histories a function of the fold carries one bit (`class_function_factors`) | Proved |
 | Synthesis produces diversity | First line of Jim's summary | P11 (`closures_exponential`), C07 (`complementary_composition_creates_novel_closure`) | The most diverse completions cancel once phases count (`diverse_completions_cancel`) | Partial |
-| Abstraction enables higher synthesis | Third line of Jim's summary | None | No closure on a quotient is yet shown that the histories cannot make | Conjecture |
+| Abstraction enables higher synthesis | Third line of Jim's summary | None | No closure on a quotient is yet shown that the histories cannot make; a faithful abstraction cannot make one, so the gain may be search cost instead (plan item 9) | Conjecture |
 | Abstraction in other domains | Holography, relativity, thermodynamics, mind, AI, emergence | Bounded word-level event quotient audited in [#354](https://github.com/rhovision-org/quantum-logical-framework/pull/354) (open) | Phase, length and ledger quotients fail there | Reading until each record is derived |
 
 ## 5. Capacity and time
@@ -174,7 +174,11 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Cooperation | Closing what no part closes alone | `closure_is_cooperative`, `parity_resolves_iff` | Echo chamber; consensus without observation | Proved |
 | Creativity | Composing a closure neither part makes alone | `complementary_composition_creates_novel_closure` (C07) | The most diverse completions cancel (`diverse_completions_cancel`) | Proved (witnesses) |
 | Self-knowledge | A conservative return of a system to itself | Toy forms (`conservative_return`) | Self-knowledge as bisimulation not started | Conjecture (C22) |
-| Agency | Changing the multiplicity of accessible closures | None | `unknown` | Conjecture (C17) |
+| Inference | A history specifies what its completion must supply; learning compatibility revises a prior | `closure_infers_complement`; `closure_conditioning_minimizes_kl` (unique minimum-relative-entropy revision), `closure_information_gain`, `inference_composes` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)) | The route is not fixed (`completion_not_unique`); certainty gives no information; the prior is an input, and whether the dynamics realize the conditioning, phases included, is open (#318). `QLF_FreeEnergy` proves the binary identity only; this is not variational free energy | Proved (finite) |
+| Agency | Changing the multiplicity of accessible closures | `organization_changes_closure_multiplicity`, `context_reverses_advantage`, `adaptive_closure_advantage`, `fixed_operation_suboptimal` ([`QLF_Agency`](lean/QLF_Agency.lean)) | Holds under the runtime successor rule (no twist followed by its conjugate); without it both orders have three completions (`unrestricted_no_advantage`). The policy is external; an endogenous controller is open | Partial (C17) |
+| Querying | An experiment is a query; an answer closes it | `query_answer_iff_closure`, `query_answers_form_abstraction`, `query_refinement_distinguishes_models`, `query_composition` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5) | A query fixes the class of its answers, never the route; there is one closure network, so the experiment is already part of it; open are a faithful encoding of a given apparatus and a query arising from the network's own closures rather than the modeller; *science is the universe querying itself* is a reading | Proved (structure) |
+| Abstract agency | Acting optimally from an abstraction of the context | `abstract_optimal_iff_common_optimizer`, `agency_preserved_by_abstraction`: perfect memory is not needed when the response descends | Forgetting an action-relevant distinction loses agency (`forgetting_context_loses_agency`) | Proved, elementary |
+| Repertoire | More operations never lower the best multiplicity | `operation_repertoire_monotone` | Elementary; strict only when a new operation beats the old best | Proved, elementary |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
 
 ## 10. The universe is intelligence
@@ -184,11 +188,12 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Every closure is cooperative, quantum and an abstraction | Rungs 2, 4, 8 | `closure_is_cooperative`, `count_balanced_pauli_closed`, `closed_iff_vacuum_class` | Complementary sides need not be distinct origins | Proved |
 | The universe has the proved facets | The facets of rung 9 marked proved hold of the substrate | As in rung 9 | As in rung 9 | Proved, facet by facet |
 | The universe is a collective intelligence | From the thesis (rung 0) and C16 | Conditional on both | C16 is unproved | Conjecture |
+| Every closure performs elementary inference | A history fixes what closes it, and closure verifies it | `closure_infers_complement`, `closure_conditioning_minimizes_kl` | Calling this *intelligence* is a reading, not a theorem (rule 3); the route stays open | Proved structure; reading |
 | Authorship is indistinguishable | No closure observable separates accounts of who authored a closure | `attribution_indistinguishable` | Definitional; neither proves nor excludes a God | Equivalent relative to closures |
 
-Statements elsewhere that call matching constants "the measurement that the universe is
-intelligence" ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9) go beyond this status; plan
-item 4 lists them for correction.
+[`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9 is restated to this status: facets proved one
+by one, matching constants as promoted statements about those quantities only, and the whole as a
+reading.
 
 ---
 
@@ -225,14 +230,24 @@ Pre-registered here, before any of it is run.
    histories with `D x = D y` and different invariant values. That is how
    `binary_abstraction_forgets_colour` was found, and the same test fails the phase, length and
    ledger quotients in #354.
-4. **Status audit.** Restate statements that exceed their row, starting with
-   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9.
+4. **Status audit.** Restate statements that exceed their row. Done for
+   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9; continue with the docs that cite it.
 5. **Abstraction enables higher synthesis.** Find, or rule out, a closure on a quotient that the
    histories cannot make. Kill condition: every closure on the quotient lifts to one on the
    histories, which makes the line bookkeeping.
 6. **Facets.** Perception, attention and prediction are the next candidates for rung 9. The open
    step is C16's unification; the verdict stays a judgement.
-7. **History selection.** Its wider implications are issue
+8. **Agency (C17).** Three gates, pre-registered:
+   (a) derive the policy from a conservative closure network instead of supplying it (kill
+   condition: every network realizing it needs an external choice);
+   (b) a phase-sensitive version, where signed amplitudes rather than counts decide (kill
+   condition: the advantage cancels once phases count, as in `diverse_completions_cancel`);
+   (c) the successor rule's status: derive it or state it as a structural choice.
+9. **Higher synthesis as a resource advantage.** Abstraction cannot make an impossible closure if it
+   is faithful; its gain may be search cost. Using `selection_closes_iff` and `reachable_card_le`,
+   prove abstract search sound and complete with witness reconstruction, then a budget at which it
+   finds a closure that subset enumeration cannot (algorithm-relative, not a lower bound).
+10. **History selection.** Its wider implications are issue
    [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); rung 3 stays the
    proved core.
 
