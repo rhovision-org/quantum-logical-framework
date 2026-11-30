@@ -168,7 +168,7 @@ private lemma signs_agree (v : List Twist) (h : ColourBlind v) (t : Twist) :
   intro k hk
   exact sub_eq_zero.mp (this k hk)
 
-private lemma gauge_of_signs (v : List Twist)
+theorem gauge_of_signs (v : List Twist)
     (h : ∀ k ≤ v.length, sg Twist.up v k = sg Twist.right v k ∧
       sg Twist.slash v k = sg Twist.up v k) : ∀ t ∈ v, axisOf t = 3 := by
   induction v with

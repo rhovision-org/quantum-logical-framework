@@ -1,0 +1,155 @@
+import QLF_ColourBlindCoupling
+
+/-!
+# QLF_RogueFocusing — CH6 as a rogue wave: when the ways of a coupling arrive in phase
+
+A rogue wave is many small components arriving in phase at one place, so that the crest grows like
+the number of components rather than its square root. In the chemical coupling of
+[`QLF_ChemicalRepresentation`](QLF_ChemicalRepresentation.lean) the components are the
+`C(n+m, n)` interleavings of a nuclear word `u` with a chemical word `v`, each with a sign, and
+their sum is the weight `w(u, v)`. The tests were registered in
+[`Chemical_Fusion.md`](../Chemical_Fusion.md) §16 before this module was written.
+
+* **RW1 `perfect_focus_iff_gauge`.** `|w(u, v)| = C(n+m, n)` for every nuclear word `u` (every way
+  arrives in phase) if and only if `v` is gauge-only. So perfect focusing, colour-blindness
+  (`colour_blind_iff_gauge`) and gauge-only are one condition.
+* **RW2 `closed_block_position_blind`, `closed_block_focuses`.** A count-balanced chemical word
+  folds to a Pauli scalar, so inserted unbroken at any of the `n+1` positions of `u` it gives the
+  same fold: a closed cycle that couples as a block focuses perfectly, whatever its letters.
+* **RW3 `gauge_organization_blind`.** Gauge-only words of equal length have equal weights on every
+  nuclear word: colour-blind chemistry sees how many gauge twists take part, not how they are
+  organized.
+* **RW4 `gauge_length_reweighting`.** For gauge-only `v`, `w(u′, v)·(n+1) = w(u, v)·(n+m+1)` when
+  `|u′| = n+1` and `|u| = n`: a larger coherent environment multiplies the ways of a longer nuclear
+  history faster than those of a shorter one.
+
+No axioms.
+-/
+
+set_option linter.unusedSectionVars false
+
+namespace QLF.RogueFocusing
+
+open QLF QLF.CrossCoupling QLF.ChemicalRepresentation QLF.ColourBlindCoupling
+
+/-! ## RW1: perfect focusing iff gauge-only -/
+
+theorem sg_pm (t : Twist) (v : List Twist) (k : ℕ) : sg t v k = 1 ∨ sg t v k = -1 := by
+  induction v generalizing k with
+  | nil => left; simp [sg]
+  | cons b v ih =>
+    cases k with
+    | zero => left; simp
+    | succ k =>
+      rw [sg_succ]
+      have he : eps t b = 1 ∨ eps t b = -1 := by unfold eps; split <;> simp
+      rcases he with h | h <;> rcases ih k with h' | h' <;> simp [h, h']
+
+theorem weight_single (t : Twist) (v : List Twist) :
+    weight [t] v = ∑ k ∈ Finset.range (v.length + 1), sg t v k := by
+  have := weight_closed t v 0
+  simpa using this
+
+private lemma signs_all_one (t : Twist) (v : List Twist)
+    (h : |weight [t] v| = (v.length + 1 : ℤ)) : ∀ k ≤ v.length, sg t v k = 1 := by
+  rw [weight_single] at h
+  set m := v.length
+  have hlow : (1 : ℤ) - m ≤ ∑ k ∈ Finset.range (m + 1), sg t v k := by
+    rw [Finset.sum_range_succ', sg_zero]
+    have : ∑ k ∈ Finset.range m, (-1 : ℤ) ≤ ∑ k ∈ Finset.range m, sg t v (k + 1) :=
+      Finset.sum_le_sum (fun k _ => by rcases sg_pm t v (k + 1) with h | h <;> rw [h] <;> norm_num)
+    simp at this
+    linarith
+  have hS : ∑ k ∈ Finset.range (m + 1), sg t v k = m + 1 := by
+    rcases abs_eq (by positivity : (0 : ℤ) ≤ m + 1) |>.mp h with h | h
+    · exact h
+    · linarith
+  have hz : ∑ k ∈ Finset.range (m + 1), (1 - sg t v k) = 0 := by
+    rw [Finset.sum_sub_distrib, hS]
+    simp
+  have hnn : ∀ k ∈ Finset.range (m + 1), 0 ≤ 1 - sg t v k := fun k _ => by
+    rcases sg_pm t v k with h | h <;> rw [h] <;> norm_num
+  intro k hk
+  have := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hz k (by simp; omega)
+  linarith
+
+/-- **RW1: every way arrives in phase iff the chemical word is gauge-only.** -/
+theorem perfect_focus_iff_gauge (v : List Twist) :
+    (∀ u : List Twist, |weight u v| = (Nat.choose (u.length + v.length) u.length : ℤ)) ↔
+      ∀ t ∈ v, axisOf t = 3 := by
+  constructor
+  · intro h
+    have key : ∀ t, ∀ k ≤ v.length, sg t v k = 1 := by
+      intro t
+      apply signs_all_one
+      have := h [t]
+      simp only [List.length_singleton] at this
+      rw [this, add_comm 1 v.length, Nat.choose_one_right]
+      push_cast
+      ring
+    apply gauge_of_signs
+    intro k hk
+    exact ⟨by rw [key Twist.up k hk, key Twist.right k hk],
+      by rw [key Twist.slash k hk, key Twist.up k hk]⟩
+  · intro hv u
+    rw [gauge_weight_eq_choose u v hv]
+    simp
+
+/-! ## RW2: a closed block focuses -/
+
+private lemma scalar_comm (p : PauliScalar) (A : M) :
+    A * pauliScalarToMatrix p = pauliScalarToMatrix p * A := by
+  cases p <;> simp [pauliScalarToMatrix]
+
+/-- **A closed block folds to its scalar times the rest, wherever it is inserted.** -/
+theorem closed_block_fold (c : List Twist) (hc : countBalanced c) :
+    ∃ p : PauliScalar, ∀ u₁ u₂ : List Twist,
+      fold (u₁ ++ c ++ u₂) = pauliScalarToMatrix p * fold (u₁ ++ u₂) := by
+  obtain ⟨p, hp⟩ := count_balanced_pauli_closed hc
+  refine ⟨p, fun u₁ u₂ => ?_⟩
+  have hp' : fold c = pauliScalarToMatrix p := hp
+  rw [fold_append, fold_append, fold_append, hp', scalar_comm, Matrix.mul_assoc]
+
+/-- **RW2: a closed block is position-blind.** -/
+theorem closed_block_position_blind (c : List Twist) (hc : countBalanced c)
+    (u₁ u₂ u₁' u₂' : List Twist) (h : u₁ ++ u₂ = u₁' ++ u₂') :
+    fold (u₁ ++ c ++ u₂) = fold (u₁' ++ c ++ u₂') := by
+  obtain ⟨p, hp⟩ := closed_block_fold c hc
+  rw [hp, hp, h]
+
+/-- **RW2: all `n+1` insertions of a closed block arrive in phase.** -/
+theorem closed_block_focuses (c u : List Twist) (hc : countBalanced c) :
+    ((List.range (u.length + 1)).map (fun i => fold (u.take i ++ c ++ u.drop i))).sum =
+      ((u.length + 1 : ℕ) : ℂ) • (fold c * fold u) := by
+  obtain ⟨p, hp⟩ := closed_block_fold c hc
+  have hc' : fold c * fold u = pauliScalarToMatrix p * fold u := by
+    have := hp [] u
+    simpa [fold_append] using this
+  have : (fun i => fold (u.take i ++ c ++ u.drop i)) = fun _ => pauliScalarToMatrix p * fold u := by
+    funext i
+    rw [hp, List.take_append_drop]
+  rw [this, List.map_const', List.sum_replicate, List.length_range, hc', Nat.cast_smul_eq_nsmul]
+
+/-! ## RW3 and RW4: what a coherent environment sees -/
+
+/-- **RW3: colour-blind chemistry does not see its own organization.** -/
+theorem gauge_organization_blind (u v v' : List Twist) (hv : ∀ t ∈ v, axisOf t = 3)
+    (hv' : ∀ t ∈ v', axisOf t = 3) (hlen : v.length = v'.length) :
+    weight u v = weight u v' := by
+  rw [gauge_weight_eq_choose u v hv, gauge_weight_eq_choose u v' hv', hlen]
+
+/-- **RW4: a coherent environment reweights nuclear histories by length.** -/
+theorem gauge_length_reweighting (u u' v : List Twist) (n : ℕ) (hv : ∀ t ∈ v, axisOf t = 3)
+    (hu : u.length = n) (hu' : u'.length = n + 1) :
+    weight u' v * (n + 1) = weight u v * (n + v.length + 1) := by
+  rw [gauge_weight_eq_choose u' v hv, gauge_weight_eq_choose u v hv, hu, hu']
+  have key := Nat.add_one_mul_choose_eq (n + v.length) n
+  rw [show n + 1 + v.length = n + v.length + 1 by omega]
+  have key' : ((n + v.length + 1).choose (n + 1) : ℤ) * (n + 1) =
+      ((n + v.length).choose n : ℤ) * (n + v.length + 1) := by
+    have := congrArg (fun x : ℕ => (x : ℤ)) key
+    push_cast at this
+    linarith
+  exact key'
+
+end QLF.RogueFocusing

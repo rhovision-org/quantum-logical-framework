@@ -7,8 +7,10 @@
 theorems in [`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean); CH4, the coupling the
 twist algebra gives two strands, is derived in [`lean/QLF_CrossCoupling.lean`](lean/QLF_CrossCoupling.lean)
 (§8). CH3 is evaluated on the representations the repository already has, and stops at one named gap
-([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean), §9). All three
-modules have no axioms. CH5–CH8, which carry the physics, are open. No fusion-enabling chemistry is claimed, and no fusion number is registered.
+([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean), §9). Colour-blind
+coupling is proved gauge-only ([`lean/QLF_ColourBlindCoupling.lean`](lean/QLF_ColourBlindCoupling.lean),
+§15), and CH6 is worked as a rogue wave ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean),
+§16–§17). None of the modules has an axiom. CH5, CH7 and CH8, which carry the physics, are open; CH6 is decided for colour-blind chemistry (§17). No fusion-enabling chemistry is claimed, and no fusion number is registered.
 
 ## 1. The question
 
@@ -108,7 +110,7 @@ theorems, not a theorem about nuclei.
 | CH3 | Derive chemical and nuclear state representations independently | **Partial** (§9): existing nucleon and electron words evaluated; blocked on a derived ordering of nucleon words |
 | CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
 | CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
-| CH6 | Decide whether the nuclear response distinguishes chemical organizations | Open |
+| CH6 | Decide whether the nuclear response distinguishes chemical organizations | **Decided for colour-blind chemistry** (§17): it sees only its gauge count and reweights nuclear histories by length; non-colour-blind words are distinguished by axis content |
 | CH7 | Recover the conventional limit (screening, lattice recoil) | Open |
 | CH8 | An independently testable materials-dependent prediction, or a no-go | Open |
 
@@ -494,3 +496,50 @@ prediction: `F_L` for `L = 1..5`, the mean of `w²/C` (`1` for independent signs
 `ρ` as `m` grows at fixed `n`. The sign depends only on each twist's axis, so the census runs over
 words in the four axis classes, each class word standing for `2^length` twist words; the fraction
 is unchanged by that.
+
+## 17. Results of the §16 tests
+
+RW1–RW4 are theorems in [`QLF_RogueFocusing`](lean/QLF_RogueFocusing.lean), no axioms. RW5 ran in
+[`rogue_focusing_census.py`](rogue_focusing_census.py) (output in
+[`data/rogue_focusing_census.json`](data/rogue_focusing_census.json)); the recursion is checked
+against the brute-force signed count on 300 random pairs before the census runs.
+
+| Registered | Result |
+|---|---|
+| RW1: perfect focusing iff gauge-only | **Proved** (`perfect_focus_iff_gauge`). Every way of every coupling arrives in phase exactly when the chemical word is gauge-only, so perfect focusing, colour-blindness (§15) and gauge-only are one condition |
+| RW2: a closed block focuses | **Proved** (`closed_block_position_blind`, `closed_block_focuses`). A count-balanced word inserted unbroken at any of the `n+1` positions gives the same fold, so the `n+1` insertions sum to `(n+1)·fold c · fold u`. The electron's cycle `^ < v >` coupling as a block is colour-blind whatever its letters |
+| RW3: no organization is seen | **Proved** (`gauge_organization_blind`) |
+| RW4: longer histories gain | **Proved** (`gauge_length_reweighting`): `w(u′, v)·(n+1) = w(u, v)·(n+m+1)` |
+| RW5: tail heavier than random | **Passes.** `F_5 = 34.6 %` against `4.55 %` |
+
+The census in full (`u` and `v` each with at least one spatial twist):
+
+| `n = m` | `F` (`\|w\| > 2√C`) | mean `w²/C` | median `ρ` | perfectly focused |
+|---|---|---|---|---|
+| 1 | 0 % | 0.67 | 0 | 33.3 % |
+| 2 | 12.0 % | 1.45 | 0.33 | 12.0 % |
+| 3 | 18.4 % | 2.90 | 0.20 | 3.7 % |
+| 4 | 29.9 % | 5.56 | 0.14 | 1.0 % |
+| 5 | 34.6 % | 10.4 | 0.07 | 0.28 % |
+
+At fixed `n = 3`, as the chemical word grows from `m = 1` to `7`, `F` rises from `0` to `34 %` and
+the median `ρ` falls from `0.5` to `0.1`. That is the shape of rogue-wave statistics: the typical
+crest shrinks relative to the number of ways, while the tail of large crests thickens. The mean of
+`w²/C` roughly doubles per step instead of staying at `1`, so the signs are strongly correlated:
+same-axis and gauge letters commute, and neighbouring interleavings differ by one crossing.
+
+**Post hoc, labelled as such (`n = m = 5`).** The large crests concentrate in chemical words close
+to gauge-only. By the number of distinct spatial axes in `v`: one axis `F = 63 %`, two `36 %`, three
+`26 %`. By the number of gauge twists in `v`: none `17 %`, rising to `81 %` with four. The coherent
+limit is the gauge-only word itself, where every crest is the full count (RW1).
+
+**What this means for CH6.** The nuclear response does distinguish chemical organizations, through
+the axis content of the chemical word, but only for words that are not colour-blind. For
+colour-blind chemistry it sees one number, how many gauge twists take part (RW3), and with that
+number it reweights nuclear histories by length (RW4). Reading, in wave language: the perfectly
+coherent environment is the one that cannot lift a zero, because it focuses every nuclear word
+alike (CH1). Lifting needs the ways to focus differently on different nuclear words, which is the
+incoherent part of the coupling, and §15 shows colour-blind chemistry has none. So a rogue crest
+built by colour-blind chemistry grows every channel in proportion; it never opens a closed one.
+RW4's threshold reading (the longer history outweighs the shorter once `m > 7(n+1)`) changes how
+often channels occur, not which closes first.

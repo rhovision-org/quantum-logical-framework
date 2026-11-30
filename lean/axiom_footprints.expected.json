@@ -3730,6 +3730,21 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RogueFocusing.closed_block_focuses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.gauge_length_reweighting": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RogueFocusing.perfect_focus_iff_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SantaClosure.christmas_closes": [
     "Classical.choice",
     "Quot.sound",
