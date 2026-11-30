@@ -76,7 +76,7 @@ not a chain of events in realised history
 ([Philosophy.md §3d](Philosophy.md#3d-only-logic-is-assumed--and-time-loops-live-in-possibility)).
 The formal statement is narrow: `no_time_loops_from_logic` shows that in a world satisfying weakening
 (equivalently, persistence of facts), no chain of fact-acquiring events returns to its start. It is
-not an unconditional theorem against closed timelike curves; worlds without weakening do loop
+not an unconditional theorem against closed timelike curves; worlds without weakening can loop
 (`loopWorld_has_time_loop`).
 
 QLF is also one. Its proofs are checked in Lean and Mathlib, and the substrate then re-derives the
