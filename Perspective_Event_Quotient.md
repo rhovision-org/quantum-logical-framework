@@ -103,3 +103,32 @@ the augmented signatures separate all leaves. Check restriction
 surjectivity and composition for the nested families of full-mask
 queries, original queries, and augmented queries. These are finite
 checks, not general Lean proofs or physical access derivations.
+
+### Follow-up result
+
+Run `python3 perspective_event_abstraction.py`; see the separate
+[retained result](data/perspective_event_abstraction.json) and
+[regression](tests/test_perspective_event_abstraction.py).
+The original 1,248 leaves and 1,824 queries reproduce the review counts.
+
+| Record | Classes | Phase-mixed fibers |
+|---|---:|---:|
+| Full-mask queries only | 432 | not measured |
+| Original access signature | 504 | 240 |
+| Prefix and suffix-token sets | 528 | 216 |
+| Access signature and terminal phase | 744 | 0 |
+| Original queries plus one-step queries | 1248 | 0 (singleton fibers) |
+
+The words `^^<vv>` and `^^<v>v` share the original Boolean signature
+but have phases -1 and +1. The augmented phase record retains both
+observables, not all interference or multiplicity data. The 1,248 added
+one-step queries each isolate one leaf; the augmented family recovers
+word identity on this finite domain. Restriction of the signature images
+is surjective at both steps (1248 -> 504 -> 432), and the direct and
+composed restrictions agree for every augmented signature.
+
+The proposed general Lean gates (sufficiency, refinement, composition,
+phase refinement, complete-prefix injectivity and joint transformation
+of queries and histories) remain a separate formal follow-up.
+The physically derived access relation, metric/horizon reconstruction
+and cosmology remain B-OPEN; #296 is not closed.
