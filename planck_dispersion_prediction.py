@@ -158,17 +158,68 @@ def photon_decay_threshold_gev(q, u):
     return (u * m * m / (q / 6)) ** 0.25 * E_PLANCK_GEV
 
 
-def exact_split_check(q, u, factor):
-    """Unexpanded kinematics at 60 digits: is gamma -> e+e- open at factor * k_th (SR photon)?"""
-    getcontext().prec = 60
+def _dcos(x):
+    term, total, n = Decimal(1), Decimal(1), 0
+    while True:
+        n += 2
+        term = -term * x * x / (n * (n - 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def _dsin(x):
+    term, total, n = x, x, 1
+    while True:
+        n += 2
+        term = -term * x * x / (n * (n - 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def _dasin(x):
+    """arcsin by its Taylor series; fine for the tiny arguments used here."""
+    term, total, n = x, x, 0
+    while True:
+        n += 1
+        term = term * x * x * (2 * n - 1) * (2 * n - 1) / ((2 * n) * (2 * n + 1))
+        if abs(term) < Decimal(10) ** (-getcontext().prec):
+            return total
+        total += term
+
+
+def full_walk_split_check(q, u, factor, photon, grid=2000):
+    """Body diagonal only (q must be 2/3). Full Dirac-walk electron, cos E = cos m * prod cos(n_a p),
+    not the quartic ansatz; photon 'undispersed' (w = k) or 'census' (sin^2 w = sum sin^2(n_a k)).
+    Returns True if gamma -> e+e- is kinematically open at factor * k_th, with k_th from the
+    leading-order constant u. 110-digit arithmetic."""
+    getcontext().prec = 110
     ep = Decimal(repr(E_PLANCK_GEV))
     m = Decimal(repr(M_E_GEV)) / ep
     eta = Decimal(repr(q)) / 6
     k = (Decimal(repr(u)) * m * m / eta).sqrt().sqrt() * Decimal(repr(factor))
-    energy = lambda p: (p * p + m * m - eta * p ** 4).sqrt()
-    n = 4000
-    best = min(energy(k * i / n) + energy(k * (n - i) / n) for i in range(1, n))
-    return best <= k
+    c3 = 1 / Decimal(3).sqrt()
+    cos_m = _dcos(m)
+
+    def electron(p):
+        c = cos_m * _dcos(p * c3) ** 3          # cos E; E = 2 asin(sqrt((1 - cos E)/2))
+        return 2 * _dasin(((1 - c) / 2).sqrt())
+
+    if photon == "undispersed":
+        omega = k
+    else:
+        omega = _dasin((3 * _dsin(k * c3) ** 2).sqrt())
+    best = min(electron(k * i / grid) + electron(k * (grid - i) / grid) for i in range(1, grid // 2 + 1))
+    return best <= omega
+
+
+def allowed_direction_fraction(rng, e_gev, u, samples=200000):
+    """Hypothesis P with the lattice orientation unknown: the fraction of uniformly random arrival
+    directions for which a photon of energy e_gev is still below its own k_th(n), i.e. q(n) < q*."""
+    m, k = M_E_GEV / E_PLANCK_GEV, e_gev / E_PLANCK_GEV
+    q_star = 6 * u * m * m / k ** 4
+    return sum(1 - p4(unit([rng.gauss(0, 1) for _ in range(3)])) < q_star for _ in range(samples)) / samples
 
 
 def main():
@@ -203,21 +254,30 @@ def main():
                   (("body_diagonal", body), ("face_diagonal", face), ("direction_average", avg))}
         for reading, u in (("undispersed_photon", u_sr), ("census_photon", u_cen))
     }
-    split_closed_below = not exact_split_check(body, u_sr, 0.99)
-    split_open_above = exact_split_check(body, u_sr, 1.01)
+    # full walk dispersion (not the quartic ansatz), body diagonal, both non-walk photon readings
+    split_closed_below = (not full_walk_split_check(body, u_sr, 0.99, "undispersed")
+                          and not full_walk_split_check(body, u_cen, 0.99, "census"))
+    split_open_above = (full_walk_split_check(body, u_sr, 1.01, "undispersed")
+                        and full_walk_split_check(body, u_cen, 1.01, "census"))
     # retrospective: the 1.42 PeV LHAASO photon did not decay, so eta <= u m^2 / k^4
     m, k = M_E_GEV / E_PLANCK_GEV, LHAASO_MAX_PHOTON_GEV / E_PLANCK_GEV
     eqg2_bound = {r: 1 / math.sqrt(u * m * m / k ** 4) for r, u in
                   (("undispersed_photon", u_sr), ("census_photon", u_cen))}
 
+    aria_q = photon_decay_threshold_gev(0.01, u_sr) / 1e6   # q = 0.01, near an axis
+    allowed = {f"{e_pev:g}_PeV": allowed_direction_fraction(rng, e_pev * 1e6, u_sr, 50000)
+               for e_pev in (300, 1000, 10000)}
+
     out = {
+        "photon_decay_threshold_PeV_at_q_0.01_undispersed": aria_q,
+        "photon_decay_P_allowed_direction_fraction_undispersed": allowed,
         "photon_decay_constant_undispersed": u_sr,
         "photon_decay_split_undispersed": f_sr,
         "photon_decay_constant_census": u_cen,
         "photon_decay_walk_photon_opens": u_walk is not None,
         "photon_decay_threshold_PeV": thresholds,
-        "photon_decay_exact_check_closed_at_0.99": split_closed_below,
-        "photon_decay_exact_check_open_at_1.01": split_open_above,
+        "photon_decay_full_walk_check_body_closed_at_0.99": split_closed_below,
+        "photon_decay_full_walk_check_body_open_at_1.01": split_open_above,
         "lhaaso_1.42PeV_photon_EQG2_bound_over_EP": eqg2_bound,
         "coefficient_check_max_relative_error": coeff,
         "walk_max_phase_velocity_excess_sampled": superlum,
@@ -254,7 +314,10 @@ def main():
     print(f"  walk photon:        {'opens' if u_walk else 'never opens'}")
     for reading, vals in thresholds.items():
         print(f"  k_th {reading}:", {d: f"{v:.0f} PeV" for d, v in vals.items()})
-    print(f"  unexpanded kinematics: closed at 0.99 k_th {split_closed_below}, open at 1.01 k_th {split_open_above}")
+    print(f"  full walk dispersion, body diagonal, both photon readings: closed at 0.99 k_th {split_closed_below}, open at 1.01 k_th {split_open_above}")
+    print(f"  near an axis (q = 0.01), undispersed photon: k_th = {aria_q:.0f} PeV")
+    print("  Hypothesis P, orientation unknown: fraction of directions still allowed",
+          {k_: round(v, 4) for k_, v in allowed.items()})
     print("  retrospective, 1.42 PeV LHAASO photon: E_QG,2 >",
           {r: f"{v:.1e} E_P" for r, v in eqg2_bound.items()})
 

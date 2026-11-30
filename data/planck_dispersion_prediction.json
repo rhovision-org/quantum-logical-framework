@@ -22,10 +22,15 @@
   "lhaaso_bound_EQG2_over_EP": 6e-08,
   "mean_P4_exact": 0.6,
   "mean_P4_sampled": 0.5993480402240472,
+  "photon_decay_P_allowed_direction_fraction_undispersed": {
+    "10000_PeV": 0.0,
+    "1000_PeV": 0.00196,
+    "300_PeV": 0.33762
+  },
   "photon_decay_constant_census": 1.7777777777777777,
   "photon_decay_constant_undispersed": 12.000000000002611,
-  "photon_decay_exact_check_closed_at_0.99": true,
-  "photon_decay_exact_check_open_at_1.01": true,
+  "photon_decay_full_walk_check_body_closed_at_0.99": true,
+  "photon_decay_full_walk_check_body_open_at_1.01": true,
   "photon_decay_split_undispersed": 0.211325,
   "photon_decay_threshold_PeV": {
     "census_photon": {
@@ -39,6 +44,7 @@
       "face_diagonal": 273.6143654267227
     }
   },
+  "photon_decay_threshold_PeV_at_q_0.01_undispersed": 727.5810784970729,
   "photon_decay_walk_photon_opens": false,
   "walk_EQG2_over_EP": {
     "body_diagonal": 2.9999999999999996,
