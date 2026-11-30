@@ -195,7 +195,9 @@ generating-function input is a **theorem** (`central_binom_genfun`/`censusTail_e
 `(1+x)^a` binomial series — `QLF_AlphaBound` carries no axiom), and the equal-weight prediction
 `137.032` is now structural. The one open piece is the residual *within* the window — the exact
 `137.036`, which by the Dyson identity is a **specific partial resummation** of the prime-closure series
-(§4a; [`Alpha_Residual.md`](Alpha_Residual.md) §4).
+(§4a; [`Alpha_Residual.md`](Alpha_Residual.md) §4). A proposed proper-velocity correction (`α⁻¹ = √(α_u⁻² + 1)`, giving `137.035651`) is checked in
+[`Alpha_Proper_Velocity.md`](Alpha_Proper_Velocity.md): the shift is the census-independent `≈ α/2`, so it is recorded as a
+way, not a derivation.
 
 **Existence is proven; the multiplicity is the open number — and that is where CODATA legitimately
 enters.** QLF normally refuses CODATA as a target (fitting a substrate number to the answer is
