@@ -1,0 +1,129 @@
+{
+  "registered": "Chemical_Fusion.md \u00a716 RW5, commit 70e9920",
+  "gaussian_reference": 0.0455,
+  "diagonal": [
+    {
+      "n": 1,
+      "m": 1,
+      "C": 2,
+      "pairs": 9,
+      "rogue_fraction": 0.0,
+      "mean_w2_over_C": 0.6666666666666666,
+      "median_rho": 0.0,
+      "perfect_focus_fraction": 0.3333333333333333
+    },
+    {
+      "n": 2,
+      "m": 2,
+      "C": 6,
+      "pairs": 225,
+      "rogue_fraction": 0.12,
+      "mean_w2_over_C": 1.448888888888889,
+      "median_rho": 0.3333333333333333,
+      "perfect_focus_fraction": 0.12
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "C": 20,
+      "pairs": 3969,
+      "rogue_fraction": 0.1836734693877551,
+      "mean_w2_over_C": 2.8994708994708995,
+      "median_rho": 0.2,
+      "perfect_focus_fraction": 0.037037037037037035
+    },
+    {
+      "n": 4,
+      "m": 4,
+      "C": 70,
+      "pairs": 65025,
+      "rogue_fraction": 0.298638985005767,
+      "mean_w2_over_C": 5.559033778217169,
+      "median_rho": 0.14285714285714285,
+      "perfect_focus_fraction": 0.010380622837370242
+    },
+    {
+      "n": 5,
+      "m": 5,
+      "C": 252,
+      "pairs": 1046529,
+      "rogue_fraction": 0.3463764501509275,
+      "mean_w2_over_C": 10.416221897065714,
+      "median_rho": 0.07142857142857142,
+      "perfect_focus_fraction": 0.0027548209366391185
+    }
+  ],
+  "fixed_n3": [
+    {
+      "n": 3,
+      "m": 1,
+      "C": 4,
+      "pairs": 189,
+      "rogue_fraction": 0.0,
+      "mean_w2_over_C": 0.9523809523809523,
+      "median_rho": 0.5,
+      "perfect_focus_fraction": 0.1111111111111111
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "C": 10,
+      "pairs": 945,
+      "rogue_fraction": 0.13015873015873017,
+      "mean_w2_over_C": 1.9136507936507936,
+      "median_rho": 0.2,
+      "perfect_focus_fraction": 0.06666666666666667
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "C": 20,
+      "pairs": 3969,
+      "rogue_fraction": 0.1836734693877551,
+      "mean_w2_over_C": 2.8994708994708995,
+      "median_rho": 0.2,
+      "perfect_focus_fraction": 0.037037037037037035
+    },
+    {
+      "n": 3,
+      "m": 4,
+      "C": 35,
+      "pairs": 16065,
+      "rogue_fraction": 0.2534080298786181,
+      "mean_w2_over_C": 3.852479658530079,
+      "median_rho": 0.2,
+      "perfect_focus_fraction": 0.0196078431372549
+    },
+    {
+      "n": 3,
+      "m": 5,
+      "C": 56,
+      "pairs": 64449,
+      "rogue_fraction": 0.2753339850114044,
+      "mean_w2_over_C": 4.7986381258270665,
+      "median_rho": 0.14285714285714285,
+      "perfect_focus_fraction": 0.010101010101010102
+    },
+    {
+      "n": 3,
+      "m": 6,
+      "C": 84,
+      "pairs": 257985,
+      "rogue_fraction": 0.279562765277051,
+      "mean_w2_over_C": 5.774552784076594,
+      "median_rho": 0.11904761904761904,
+      "perfect_focus_fraction": 0.005128205128205128
+    },
+    {
+      "n": 3,
+      "m": 7,
+      "C": 120,
+      "pairs": 1032129,
+      "rogue_fraction": 0.34141953186084295,
+      "mean_w2_over_C": 6.8042021879048065,
+      "median_rho": 0.1,
+      "perfect_focus_fraction": 0.002583979328165375
+    }
+  ],
+  "verdict_RW5": "pass"
+}
