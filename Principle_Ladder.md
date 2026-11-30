@@ -113,6 +113,8 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | Synthesis produces diversity | First line of Jim's summary | P11 (`closures_exponential`), C07 (`complementary_composition_creates_novel_closure`) | The most diverse completions cancel once phases count (`diverse_completions_cancel`) | Partial |
 | Abstraction enables higher synthesis | Third line of Jim's summary | None | No closure on a quotient is yet shown that the histories cannot make; a faithful abstraction cannot make one, so the gain may be search cost instead (plan item 9) | Conjecture |
 | Abstraction in other domains | Holography, relativity, thermodynamics, mind, AI, emergence | Bounded word-level event quotient audited in [#354](https://github.com/rhovision-org/quantum-logical-framework/pull/354) (open) | Phase, length and ledger quotients fail there | Reading until each record is derived |
+| P27 Requisite variety | A response absorbs a disturbance iff their ledgers cancel; only ledger variety absorbs ledger variety | `ashby_law`, `ashby_on_closures`, `requisite_variety_from_balance`, `requisite_variety_tight` ([`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean)) | Disturbances with one ledger take one response (`one_response_absorbs_two_disturbances`); composition supplies variety at a cost in length (`response_length_ge`); phase goals not treated; unrestricted words, so C17's successor rule is not enforced (`^v` closes here but violates it) | Proved |
+| P28 Sufficient abstraction | A record keeps all predictive information about `O` iff `O` descends through it; the ledger is the minimal sufficient record for closure | `abstraction_preserves_predictive_information_iff`, `ledger_sufficient_for_closure`, `ledger_minimal_sufficient` | Minimality needs full support (otherwise refinement only on positive-mass histories); relevance is relative to `O`; deterministic records only (no stochastic bottleneck) | Proved |
 
 ## 5. Capacity and time
 
@@ -155,6 +157,23 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | CC5 Free action and free energy | Magnitudes match Friston's free energy | [`QLF_CooperativeLimits`](lean/QLF_CooperativeLimits.lean) | No identity (`no_constant_identity`) | Proved (limit) |
 | C18 Active inference | Nash equilibrium is closure | `nash_iff_closure` | Matching pennies has no free-action functional | Partial |
 
+## 8a. Social principles
+
+Jim (2026-11-30): *"the aim is humanity acting with collective intelligence rather than collective
+stupidity."* The social rung is built on rungs 4, 8 and 9 and adds no law. Each row is a theorem in a
+stated model whose social reading is a conjecture until a society is encoded and compared. Write-up:
+[`Social_Principles.md`](Social_Principles.md); module [`QLF_SocialPrinciples`](lean/QLF_SocialPrinciples.lean).
+
+| Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
+|---|---|---|---|---|
+| C34 Diversity is necessary for collective regulation | Pooled responses must cover the disturbance ledgers | `requisite_variety_cooperation`, `clones_add_no_variety`, `diversity_regulates_what_no_member_can` | Variety counts ledgers, not members; necessary, not sufficient | Proved in the model |
+| C35 Subsidiarity | Every capable coalition contains a minimal capable one | `minimal_capable_coalition` | Parity needs everyone (`irreducible_obligation_needs_everyone`); minimal coalitions not unique; minimal is not cheapest | Proved (existence) |
+| C36 Forgiveness | Releasing remembered constraints never shrinks the options | `constraint_release_expands_cooperation`, `forgiveness_enables_new_option` | Releases admit exactly what the released constraints excluded (`released_options_were_excluded`), exploitation included (`unsafe_forgetting_admits`) | Proved, elementary |
+| C37 Replication adds no information | `H(Y \| R, f R) = H(Y \| R)` | `replication_adds_no_information` | One independent record can resolve what repetition cannot (`independent_evidence_can_resolve`); social entropy beyond Shannon undefined | Proved |
+| C38 Synthesis beyond fixed alternatives | No single contribution closes a ledger of norm ≥ 2; a composition does | `synthesis_exceeds_fixed_alternatives` | Reframes Arrow's aggregation problem, does not contradict it; synthesis not guaranteed | Proved |
+| C39 Voluntary collective intelligence | Free, independent minds voluntarily synthesizing; never enforced uniformity | `anchored_ideation_adds_no_information`, `forks_preserve_dissent`, `coercion_admits_only_objected_options`, `scoped_delegation_dominates`, `revocable_delegation_never_worse_than_self` | Blindness is not independence; overriding a safeguard admits harm; exit is a norm, not a theorem | Parts proved; charter a commitment |
+| A society grows more intelligent by synthesizing its differences | C34 and C38 together | Clones add no variety; composition closes what selection cannot | Not yet compared with any society | Conjecture supported by theorems |
+
 ## 9. Intelligence: a taxonomy of facets
 
 Jim (2026-11-29): *"intelligence can be many things, each adding the breadth of intelligence.
@@ -177,6 +196,7 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Inference | A history specifies what its completion must supply; learning compatibility revises a prior | `closure_infers_complement`; `closure_conditioning_minimizes_kl` (unique minimum-relative-entropy revision), `closure_information_gain`, `inference_composes` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)) | The route is not fixed (`completion_not_unique`); certainty gives no information; the prior is an input, and whether the dynamics realize the conditioning, phases included, is open (#318). `QLF_FreeEnergy` proves the binary identity only; this is not variational free energy | Proved (finite) |
 | Agency | Changing the multiplicity of accessible closures | `organization_changes_closure_multiplicity`, `context_reverses_advantage`, `adaptive_closure_advantage`, `fixed_operation_suboptimal` ([`QLF_Agency`](lean/QLF_Agency.lean)) | Holds under the runtime successor rule (no twist followed by its conjugate); without it both orders have three completions (`unrestricted_no_advantage`). The policy is external; an endogenous controller is open | Partial (C17) |
 | Querying | An experiment is a query; an answer closes it | `query_answer_iff_closure`, `query_answers_form_abstraction`, `query_refinement_distinguishes_models`, `query_composition` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5) | A query fixes the class of its answers, never the route; there is one closure network, so the experiment is already part of it; open are a faithful encoding of a given apparatus and a query arising from the network's own closures rather than the modeller; *science is the universe querying itself* is a reading | Proved (structure) |
+| P29 Limits of inquiry | Closure queries see exactly the ledger; depth `k` separates at most `2^k` models | `closure_queries_see_exactly_ledger`, `Inquiry.inquiry_bound`, `Inquiry.identification_needs_depth` ([`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean)) | Phase-sensitive tests see more (`phase_is_needed`); models equal on every admissible query stay undetermined | Proved |
 | Abstract agency | Acting optimally from an abstraction of the context | `abstract_optimal_iff_common_optimizer`, `agency_preserved_by_abstraction`: perfect memory is not needed when the response descends | Forgetting an action-relevant distinction loses agency (`forgetting_context_loses_agency`) | Proved, elementary |
 | Repertoire | More operations never lower the best multiplicity | `operation_repertoire_monotone` | Elementary; strict only when a new operation beats the old best | Proved, elementary |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
@@ -252,6 +272,7 @@ about that domain's own objects, and is a **reading** otherwise.
 | Entropy | P26d, C06, C30 | `chain_rule`, `record_partition` | Ledger conserved, route not | Proved; physical bridges open |
 | Game theory | C18 | `nash_iff_closure`, `welfare_game_potential` | Matching pennies | Proved for potential games |
 | Collective intelligence | Rung 8 | CC0–CC9 | Echo chamber; consensus without observation | Proved |
+| Social organization | P27, C34–C38 | `requisite_variety_cooperation`, `minimal_capable_coalition`, `replication_adds_no_information`, `synthesis_exceeds_fixed_alternatives` | Parity needs everyone; unsafe forgetting; clones add nothing | Proved in the model; reading for societies |
 | Consciousness | Rung 11 | Self-model as abstraction of dynamics, integration, binding frequency, thought, feeling, renewal ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)); architecture in [`Consciousness.md`](Consciousness.md) | `bind = min` is only a lower bound for OR binding, and coincidence demotes; qualia hypothesis, not a theorem | Facets proved; consciousness a reading |
 
 ## 13. The plan
@@ -289,7 +310,12 @@ Pre-registered here, before any of it is run.
 10. **History selection.** Its wider implications are issue
    [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); rung 3 stays the
    proved core.
-11. **Consciousness (rung 11).** Four gates, pre-registered:
+11. **Social principles.** Next rows of §8a, each with its gate in
+   [`Social_Principles.md`](Social_Principles.md): comparative advantage, social capital, fairness,
+   freedom and power, institutional persistence, resilience, incentive compatibility,
+   self-governance. Kill condition for each: the property holds for a collective of clones, which
+   would make it independent of diversity. Pre-register any QuantumOS room test before reading data.
+12. **Consciousness (rung 11).** Four gates, pre-registered:
    (a) derive the binding rule from the closure race instead of choosing it (kill condition: the
    race binds by coincidence, which withdraws "binding raises frequency" for that model);
    (b) an endogenous self-model, one built from the system's own closures (kill condition: every

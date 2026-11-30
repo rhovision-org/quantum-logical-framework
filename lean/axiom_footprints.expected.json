@@ -4021,6 +4021,136 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RequisiteVariety.Inquiry.identification_needs_depth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.Inquiry.inquiry_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.abstraction_preserves_predictive_information_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.ashby_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.ashby_on_closures": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.closure_queries_see_exactly_ledger": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.condEntropy_eq_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.entropy_pushforward_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.forgetting_relevant_distinction_costs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.invariant_preserves_predictive_information": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.l1_netAction_le_length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.ledger_minimal_sufficient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.ledger_regulator_closes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.ledger_sufficient_for_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.negMulLog_pos_of": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.netAction_wordOf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.one_response_absorbs_two_disturbances": [],
+  "QLF.RequisiteVariety.perfect_regulation_needs_variety": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.predictiveLoss_eq_condEntropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.predictive_loss_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.pushforward_comp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.pushforward_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.pushforward_pos_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.regulation_iff_closure": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.requisite_variety_from_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.requisite_variety_tight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.response_length_ge": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RequisiteVariety.variety_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Resonance.resonance_balance": [
     "Classical.choice",
     "Quot.sound",
@@ -4256,6 +4386,106 @@
     "propext"
   ],
   "QLF.SharedReality.zfa_not_from_one_body": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.anchored_ideation_adds_no_information": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.clone_collective_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.clones_add_no_variety": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.coercion_admits_only_objected_options": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.constraint_release_expands_cooperation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.diversity_regulates_what_no_member_can": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.forgiveness_enables_new_option": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.forks_preserve_dissent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.independent_evidence_can_resolve": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.irreducible_obligation_needs_everyone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.minimal_capable_coalition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.minimal_coalition_not_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.released_options_were_excluded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.replication_adds_no_information": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.requisite_variety_cooperation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.revocable_delegation_never_worse_than_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.scoped_delegation_dominates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.scoped_delegation_strict": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.synthesis_example": [],
+  "QLF.SocialPrinciples.synthesis_exceeds_fixed_alternatives": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SocialPrinciples.unsafe_forgetting_admits": [
     "Classical.choice",
     "Quot.sound",
     "propext"

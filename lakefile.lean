@@ -406,5 +406,6 @@ lean_lib QLF where
     `QLF_CooperativeClosure,
     `QLF_AnalogicalListener, `QLF_CooperativeBridge, `QLF_CooperativeLimits,
     `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
-    `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_ConsciousFacets
+    `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples,
+    `QLF_ConsciousFacets
   ]
