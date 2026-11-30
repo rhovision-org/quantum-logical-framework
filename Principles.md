@@ -383,6 +383,48 @@ physical law by association.
   until then.
 - **Status.** Proved; *Internal*.
 
+### P27 · Requisite variety
+- **Statement.** Only variety absorbs variety (Ashby 1956). A response absorbs a disturbance iff the
+  two ledgers cancel, so for any regulator `|ledgers| ≤ |residuals| · |responses|`; a regulator that
+  closes every disturbance needs at least as many responses as there are disturbance ledgers, and one
+  with exactly that many exists.
+- **Anchors.** `ashby_law`, `variety_bound`, `perfect_regulation_needs_variety`,
+  `regulation_iff_closure`, `ashby_on_closures`, `requisite_variety_from_balance`,
+  `requisite_variety_tight`, `response_length_ge`
+  ([`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean); [`Requisite_Variety.md`](Requisite_Variety.md) §1).
+- **Exceptions.** The variety that counts is the ledger, not the disturbance: `^>` and `>^` take one
+  response (`one_response_absorbs_two_disturbances`). Eight primitives regulate every ledger by
+  composition, paid in length (`response_length_ge`).
+- **Limits.** Count balance only; a phase goal asks for more (P24). The counting is Ashby's; the QLF
+  content is that regulation is equal and opposite action.
+- **Status.** Proved; *Internal*.
+
+### P28 · Sufficient abstraction
+- **Statement.** A record keeps all information about an observable exactly when the observable
+  descends through it on the support; otherwise forgetting costs. The signed ledger is the minimal
+  sufficient record for closure: it predicts every closure query losslessly, and a record does so iff
+  it refines the ledger.
+- **Anchors.** `predictive_loss_nonneg`, `abstraction_preserves_predictive_information_iff`,
+  `forgetting_relevant_distinction_costs`, `ledger_sufficient_for_closure`,
+  `ledger_minimal_sufficient`, `entropy_pushforward_injective`
+  ([`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean) §3; [`Requisite_Variety.md`](Requisite_Variety.md) §2).
+- **Exceptions.** Relevance is relative to the observable; the same record can be lossy for another.
+- **Limits.** Deterministic records only; the stochastic information bottleneck is not formalized.
+- **Status.** Proved; extends P26.
+
+### P29 · The limits of inquiry
+- **Statement.** Phase-blind closure queries separate two histories exactly when their ledgers
+  differ, and an adaptive yes/no inquiry of depth `k` separates at most `2^k` classes, so identifying
+  `N` models needs depth `log₂ N`.
+- **Anchors.** `closure_queries_see_exactly_ledger`, `Inquiry.inquiry_bound`,
+  `Inquiry.identification_needs_depth` ([`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean) §4);
+  builds on `query_refinement_distinguishes_models` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)).
+- **Exceptions.** Phase-sensitive tests see more than the ledger (`phase_is_needed`,
+  [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)); models equal on every
+  admissible query stay undetermined.
+- **Limits.** Optimal design in expected information is not formalized.
+- **Status.** Proved; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -424,6 +466,11 @@ Each row says what is already proved, what is not, and the gate.
 | **C31** | **A thought is a closure with consequences, not a command** (Jim, 2026-11-28: *"thoughts are things... the closure exists and has effect but likely not the effect you intended"*). *A thought is real in the listener's record and changes the subsequent race, but it does not directly select an external closure; the effect need not match the intention.* | The finite dynamic model updates `B_{t+1}=U(B_t,i_next)` and makes the next expression a listener-relative `argmin d`; a thought closure is an actual entry in `B`. A06 forbids observer potency: no observer appears in A01. Gate D11 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1b separates a thought's real consequences from intention-control. | No theorem that a specific thought causes a specific physical outcome; no psychokinesis, no direct external actualization. The bridge from thought to action through a physical implementation is open. | **Finite dynamic shadow + absence of observer potency; physical action awaiting comparator.** |
 | **C32** | **Apparent wish realization may indicate an enabled deeper closure, not a command** (Jim, 2026-11-28: *"we get the feeling of cosmic consciousness and the wish most often is realized suggesting a deeper closure enabled"*). *The report is compatible with the quieted receiver regime coupling to a slower joint closure that makes an already-admissible outcome more accessible; the wish itself does not select the outcome.* | The receiver regime is already modeled (`quieting_shifts_to_external`, `conscious_external`): quieting moves the conscious channel to a lower-frequency external joint closure. C31/D11 fix what a thought can and cannot do. A06 forbids observer potency. | No measured rate that wishes are realized more often than baseline; no theorem that a wish raises an outcome's probability; no mechanism of a "deeper closure" beyond the receiver-regime analogy ([`Consciousness.md`](Consciousness.md) §4). Ordinary action/attention and selection/reporting bias are explicit rivals. **Kill condition:** pre-register the wish and window, estimate the base rate, and control for action and attention; if the realized rate is not above baseline, reject the reading for that dataset. | **Conjecture; pre-registration required.** |
 | **C33** | **A feeling is a deep closure not exhausted by words** (Jim, 2026-11-28: *"feelings are equivalent to deep closures beyond words"*). *The functional role of a feeling is a deep, integrated, self-relevant closure; its verbal report is a lower-dimensional record, so the word need not carry the whole closure.* | The architecture is modeled: `f = 1/T` with deeper integration and listener-relative access; D8 already makes feeling a listener context that changes memory accessibility. The record partition `H(F)=H(R_W)+L_W` is the standard identity behind "beyond words" ([`Entropy.md`](Entropy.md) §3); D12 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1c fixes the scope. | No theorem that the verbal record is lossy for a specific feeling; no theorem that every deep closure is felt; no theory of qualia. The inside view—the felt quality of the closure—remains the §6 qualia hypothesis. Words can evoke or partially report a feeling; no total ineffability is claimed. | **Functional/architectural reading + standard record identity; qualia hypothesis.** |
+| **C34** | **Diversity is necessary for collective regulation.** *A collective that closes every disturbance from its members' pooled repertoires needs as many distinct responses as there are disturbance ledgers.* | `requisite_variety_cooperation`, `clones_add_no_variety`, `clone_collective_bound`, `diversity_regulates_what_no_member_can` ([`QLF_SocialPrinciples`](lean/QLF_SocialPrinciples.lean); [`Social_Principles.md`](Social_Principles.md)), from P27. | Variety counts ledgers, not members; diversity is necessary, not sufficient. A real collective encoded as repertoires and compared. | Proved in the model; social reading a conjecture. |
+| **C35** | **Subsidiarity.** *Every capable coalition contains an inclusion-minimal capable one.* | `minimal_capable_coalition`; exceptions `irreducible_obligation_needs_everyone` (parity needs everyone, from `parity_resolves_iff`), `minimal_coalition_not_unique`. | Minimal membership is not minimal cost; a coordination-cost theorem is open. | Proved (existence); social reading a conjecture. |
+| **C36** | **Forgiveness is constraint release.** *Releasing remembered constraints never shrinks the cooperative options, and admits exactly what they excluded.* | `constraint_release_expands_cooperation`, `forgiveness_enables_new_option`, `released_options_were_excluded`, `unsafe_forgetting_admits`. | Elementary. Releasing a safeguard admits the exploitation it excluded; which constraints are grudges and which are safeguards is not decided by the theorem. | Proved; social reading a conjecture. |
+| **C37** | **Replication adds no information.** *`H(Y \| R, f R) = H(Y \| R)` for any function `f` of the record.* | `replication_adds_no_information` (Shannon form of CC3's `copy_adds_no_support`); `independent_evidence_can_resolve`. | Social entropy beyond Shannon (unresolved obligations, lost cooperation) is undefined. | Proved; social reading a conjecture. |
+| **C38** | **Synthesis exceeds selection among fixed alternatives.** *An obligation of ledger norm at least 2 is closed by no single contribution, but by a composition.* | `synthesis_exceeds_fixed_alternatives`, `synthesis_example`. | Changes Arrow's aggregation problem; does not contradict it. Synthesis is not guaranteed for given contributions. | Proved; governance reading a conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a
