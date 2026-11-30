@@ -111,7 +111,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | P26e Closure is an abstraction | The closed histories are one class of the ZFA filter | `closed_iff_vacuum_class`, `closure_forgets_route`, `closure_not_injective` | The route is lost: `[+,−]` and `[−,+]` both close | Proved, derived from A01 |
 | P26f The ledger survives closure | The net count descends to the closure abstraction (C06) | `ledger_survives_closure`, `closureSetoid_is_abstraction` | On balanced histories a function of the fold carries one bit (`class_function_factors`) | Proved |
 | Synthesis produces diversity | First line of Jim's summary | P11 (`closures_exponential`), C07 (`complementary_composition_creates_novel_closure`) | The most diverse completions cancel once phases count (`diverse_completions_cancel`) | Partial |
-| Abstraction enables higher synthesis | Third line of Jim's summary | None | No closure on a quotient is yet shown that the histories cannot make | Conjecture |
+| Abstraction enables higher synthesis | Third line of Jim's summary | None | No closure on a quotient is yet shown that the histories cannot make; a faithful abstraction cannot make one, so the gain may be search cost instead (plan item 9) | Conjecture |
 | Abstraction in other domains | Holography, relativity, thermodynamics, mind, AI, emergence | Bounded word-level event quotient audited in [#354](https://github.com/rhovision-org/quantum-logical-framework/pull/354) (open) | Phase, length and ledger quotients fail there | Reading until each record is derived |
 
 ## 5. Capacity and time
@@ -174,7 +174,11 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Cooperation | Closing what no part closes alone | `closure_is_cooperative`, `parity_resolves_iff` | Echo chamber; consensus without observation | Proved |
 | Creativity | Composing a closure neither part makes alone | `complementary_composition_creates_novel_closure` (C07) | The most diverse completions cancel (`diverse_completions_cancel`) | Proved (witnesses) |
 | Self-knowledge | A model that tracks the system's own closure-relevant behavior | Toy forms (`conservative_return`); for deterministic systems a faithful self-model is an abstraction of the dynamics and refines listener equivalence (`abstract_dynamics_iff`, `faithful_model_refines_listener`, rung 11) | The model is supplied, not derived from the system's own closures | Partial (C22) |
-| Agency | Changing the multiplicity of accessible closures | None | `unknown` | Conjecture (C17) |
+| Inference | A history specifies what its completion must supply; learning compatibility revises a prior | `closure_infers_complement`; `closure_conditioning_minimizes_kl` (unique minimum-relative-entropy revision), `closure_information_gain`, `inference_composes` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)) | The route is not fixed (`completion_not_unique`); certainty gives no information; the prior is an input, and whether the dynamics realize the conditioning, phases included, is open (#318). `QLF_FreeEnergy` proves the binary identity only; this is not variational free energy | Proved (finite) |
+| Agency | Changing the multiplicity of accessible closures | `organization_changes_closure_multiplicity`, `context_reverses_advantage`, `adaptive_closure_advantage`, `fixed_operation_suboptimal` ([`QLF_Agency`](lean/QLF_Agency.lean)) | Holds under the runtime successor rule (no twist followed by its conjugate); without it both orders have three completions (`unrestricted_no_advantage`). The policy is external; an endogenous controller is open | Partial (C17) |
+| Querying | An experiment is a query; an answer closes it | `query_answer_iff_closure`, `query_answers_form_abstraction`, `query_refinement_distinguishes_models`, `query_composition` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5) | A query fixes the class of its answers, never the route; there is one closure network, so the experiment is already part of it; open are a faithful encoding of a given apparatus and a query arising from the network's own closures rather than the modeller; *science is the universe querying itself* is a reading | Proved (structure) |
+| Abstract agency | Acting optimally from an abstraction of the context | `abstract_optimal_iff_common_optimizer`, `agency_preserved_by_abstraction`: perfect memory is not needed when the response descends | Forgetting an action-relevant distinction loses agency (`forgetting_context_loses_agency`) | Proved, elementary |
+| Repertoire | More operations never lower the best multiplicity | `operation_repertoire_monotone` | Elementary; strict only when a new operation beats the old best | Proved, elementary |
 | C16 The umbrella | The facets are kinds of one operation, closure synthesis | Each facet row stands without it | The unification is unproved | Conjecture |
 
 ## 10. The universe is intelligence
@@ -184,17 +188,17 @@ system has; whether a breadth deserves the word *intelligent* is the judgement o
 | Every closure is cooperative, quantum and an abstraction | Rungs 2, 4, 8 | `closure_is_cooperative`, `count_balanced_pauli_closed`, `closed_iff_vacuum_class` | Complementary sides need not be distinct origins | Proved |
 | The universe has the proved facets | The facets of rung 9 marked proved hold of the substrate | As in rung 9 | As in rung 9 | Proved, facet by facet |
 | The universe is a collective intelligence | From the thesis (rung 0) and C16 | Conditional on both | C16 is unproved | Conjecture |
+| Every closure performs elementary inference | A history fixes what closes it, and closure verifies it | `closure_infers_complement`, `closure_conditioning_minimizes_kl` | Calling this *intelligence* is a reading, not a theorem (rule 3); the route stays open | Proved structure; reading |
 | Authorship is indistinguishable | No closure observable separates accounts of who authored a closure | `attribution_indistinguishable` | Definitional; neither proves nor excludes a God | Equivalent relative to closures |
 
-Statements elsewhere that call matching constants "the measurement that the universe is
-intelligence" ([`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9) go beyond this status; plan
-item 4 lists them for correction.
+[`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9 is restated to this status: facets proved one
+by one, matching constants as promoted statements about those quantities only, and the whole as a
+reading.
 
 ## 11. Consciousness: a taxonomy of facets
 
 Jim (2026-11-30), from a ChatGPT proposal he posted: consciousness is not the origin of
-intelligence. If every closure performs elementary inference (proposed in
-[#364](https://github.com/rhovision-org/quantum-logical-framework/pull/364)), consciousness is investigated
+intelligence. With elementary inference in every closure (rung 10), consciousness is investigated
 as a **recursive organization of intelligence into a perspective**: one that integrates, models
 itself, and interrogates its own activity. Thoughts are things: a thought is a closure in the one
 closure network, and its content can be an open question to it. As with intelligence, the facets
@@ -213,7 +217,7 @@ stay the hypothesis of [`Consciousness.md`](Consciousness.md) §6. The new theor
 | Self-modeling (C22) | A model `D` with an update `U` such that `D ∘ T = U ∘ D` | Exists exactly when `D` is faithful (`abstract_dynamics_iff`), which is P26b for `D ∘ T` (`faithful_iff_descends`); then it tracks every run (`self_model_preserves_continuations`) and predicts every observation that descends (`self_model_predicts`). Listener equivalence is the greatest bisimulation (`bisim_le_listenerEq`) and every faithful model keeping the observation refines it (`faithful_model_refines_listener`): gates L1, L2, L5 of [`Listener_Equivalence_QLF.md`](Listener_Equivalence_QLF.md) for deterministic systems | A model that forgets an action-relevant distinction has no update (`perceive_act`). The model is supplied; nondeterministic and phase-sensitive systems are open | Proved (deterministic) |
 | Embedded self-model | The model is part of the system and changes what happens | A model has consequences exactly when no world-only abstraction tracks the system (`world_abstraction_faithful_iff`, `effective_model_not_forgettable`); `perceive_act` is a witness | A model with no consequences can be dropped without loss. A query arising from the network's own closures, not the modeller's, is open | Proved (definition level) |
 | Reflection and metacognition | A system revises how it revises | None | `unknown` | Conjecture |
-| Thought (C31) | A thought is a closure; its content can be an open question | A query's record closes whatever the query (`thought_closure_not_content_closure`, generalizing CE0); a closed thought leaves which continuations close unchanged (`closed_thought_invisible`); a thought changes them exactly when it is open (`thought_changes_continuations_iff_open`) | A closed thought acts only as a global phase (`closed_insertion_is_phase`): the effect of a thought is its outstanding obligation, not a command (A06). Count balance only: the no-reversal successor rule of #364 and phase-sensitive continuations are not modelled | Proved on twist histories |
+| Thought (C31) | A thought is a closure; its content can be an open question | A query's record closes whatever the query (`thought_closure_not_content_closure`, generalizing CE0); a closed thought leaves which continuations close unchanged (`closed_thought_invisible`); a thought changes them exactly when it is open (`thought_changes_continuations_iff_open`) | A closed thought acts only as a global phase (`closed_insertion_is_phase`): the effect of a thought is its outstanding obligation, not a command (A06). Count balance only: the no-reversal successor rule of the Agency row (rung 9) and phase-sensitive continuations are not modelled | Proved on twist histories |
 | Imagination | Representing a possibility without realizing it | The record of any query closes, realized or not (as in Thought) | The record does not tell possible content from impossible content; that test is a later closure | Proved (as Thought) |
 | Feeling (C33) | A deep closure whose words lose what it does next | `^v` and `^<` share one binary record, with 8 and 2 closing two-twist continuations (`words_forget_completions`), so the completion count does not descend to the words (`feeling_not_reconstructible_from_words`) | Count balance only, as in Thought. A toy record, not a measured feeling; words can partly report a feeling. The felt quality is the qualia hypothesis | Proved (witness); reading beyond it |
 | Continuity of self | The self is an abstraction that survives the renewal of its events | An invariant of every step is an invariant of every run (`invariant_survives_renewals`); the ledger is maintained by renewal with closures (`ledger_renewal`, `self_survives_renewal`) and renewal forgets the history (`renewal_forgets_history`); CE4 (`tradition_survives_turnover`) is the same pattern | Phase is not a renewal invariant: a closed insertion is a Pauli phase and can be `−I` (`same_inventory_opposite_phase`). Which invariant is a person's identity is open | Proved (ledger) |
@@ -224,8 +228,7 @@ stay the hypothesis of [`Consciousness.md`](Consciousness.md) §6. The new theor
 **Thought as experiment.** An experiment is a query of the one closure network, and so is a thought:
 perception asks what closes beyond the perspective, memory what has closed, imagination what could
 close, agency what the perspective can enable, self-awareness what closes as itself, and
-metacognition how it closes. The query reading of experiments is proposed in
-[#364](https://github.com/rhovision-org/quantum-logical-framework/pull/364); the
+metacognition how it closes. The query reading of experiments is the Querying row of rung 9; the
 inward-directed queries add nothing to it except a model that is part of the system it asks about,
 which is the Embedded self-model row. *Reality computes, intelligence synthesizes, thought
 interrogates, experience informs, abstraction preserves, self-awareness reflects* is the reading
@@ -266,17 +269,27 @@ Pre-registered here, before any of it is run.
    histories with `D x = D y` and different invariant values. That is how
    `binary_abstraction_forgets_colour` was found, and the same test fails the phase, length and
    ledger quotients in #354.
-4. **Status audit.** Restate statements that exceed their row, starting with
-   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9.
+4. **Status audit.** Restate statements that exceed their row. Done for
+   [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md) §9; continue with the docs that cite it.
 5. **Abstraction enables higher synthesis.** Find, or rule out, a closure on a quotient that the
    histories cannot make. Kill condition: every closure on the quotient lifts to one on the
    histories, which makes the line bookkeeping.
 6. **Facets.** Perception, attention and prediction are the next candidates for rung 9. The open
    step is C16's unification; the verdict stays a judgement.
-7. **History selection.** Its wider implications are issue
+8. **Agency (C17).** Three gates, pre-registered:
+   (a) derive the policy from a conservative closure network instead of supplying it (kill
+   condition: every network realizing it needs an external choice);
+   (b) a phase-sensitive version, where signed amplitudes rather than counts decide (kill
+   condition: the advantage cancels once phases count, as in `diverse_completions_cancel`);
+   (c) the successor rule's status: derive it or state it as a structural choice.
+9. **Higher synthesis as a resource advantage.** Abstraction cannot make an impossible closure if it
+   is faithful; its gain may be search cost. Using `selection_closes_iff` and `reachable_card_le`,
+   prove abstract search sound and complete with witness reconstruction, then a budget at which it
+   finds a closure that subset enumeration cannot (algorithm-relative, not a lower bound).
+10. **History selection.** Its wider implications are issue
    [#358](https://github.com/rhovision-org/quantum-logical-framework/issues/358); rung 3 stays the
    proved core.
-8. **Consciousness (rung 11).** Four gates, pre-registered:
+11. **Consciousness (rung 11).** Four gates, pre-registered:
    (a) derive the binding rule from the closure race instead of choosing it (kill condition: the
    race binds by coincidence, which withdraws "binding raises frequency" for that model);
    (b) an endogenous self-model, one built from the system's own closures (kill condition: every
