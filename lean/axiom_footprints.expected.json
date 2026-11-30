@@ -4194,6 +4194,54 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.TargetRecovery.fresh_witness_not_local": [],
+  "QLF.TargetRecovery.horizon_family_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.joint_redundancy_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.pairwise_not_joint_independence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.prune_add": [
+    "propext"
+  ],
+  "QLF.TargetRecovery.record_local_iff_factors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.record_local_preserves_collision": [],
+  "QLF.TargetRecovery.redundant_pool_same_fibers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.refinement_not_target": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.residual_permanent_for_pruning": [
+    "propext"
+  ],
+  "QLF.TargetRecovery.shallow_verdict_not_permanent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.target_recovery_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.TensorConservativeReturn.F_injective": [
     "Classical.choice",
     "Quot.sound",

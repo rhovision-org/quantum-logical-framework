@@ -181,18 +181,3 @@ theorem shallow_verdict_not_permanent :
 
 end Horizon
 end QLF.TargetRecovery
-
--- Print observed footprints during the first build; register them in the
--- central exact-footprint manifest only after a successful kernel run.
-#print axioms QLF.TargetRecovery.record_local_preserves_collision
-#print axioms QLF.TargetRecovery.record_local_iff_factors
-#print axioms QLF.TargetRecovery.fresh_witness_not_local
-#print axioms QLF.TargetRecovery.target_recovery_iff
-#print axioms QLF.TargetRecovery.joint_redundancy_iff
-#print axioms QLF.TargetRecovery.redundant_pool_same_fibers
-#print axioms QLF.TargetRecovery.refinement_not_target
-#print axioms QLF.TargetRecovery.pairwise_not_joint_independence
-#print axioms QLF.TargetRecovery.prune_add
-#print axioms QLF.TargetRecovery.residual_permanent_for_pruning
-#print axioms QLF.TargetRecovery.horizon_family_iff
-#print axioms QLF.TargetRecovery.shallow_verdict_not_permanent

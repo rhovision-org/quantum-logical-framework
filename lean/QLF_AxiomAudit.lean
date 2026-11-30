@@ -206,6 +206,7 @@ import QLF_CooperativeClosure
 import QLF_AnalogicalListener
 import QLF_CooperativeBridge
 import QLF_CooperativeLimits
+import QLF_TargetRecovery
 import QLF_RecordForgetting
 import QLF_SantaClosure
 import QLF_CulturalExistence
@@ -1535,3 +1536,17 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+
+-- Target-relative recovery (#349); observed on successful CI 65203fc7.
+#print axioms QLF.TargetRecovery.record_local_preserves_collision
+#print axioms QLF.TargetRecovery.record_local_iff_factors
+#print axioms QLF.TargetRecovery.fresh_witness_not_local
+#print axioms QLF.TargetRecovery.target_recovery_iff
+#print axioms QLF.TargetRecovery.joint_redundancy_iff
+#print axioms QLF.TargetRecovery.redundant_pool_same_fibers
+#print axioms QLF.TargetRecovery.refinement_not_target
+#print axioms QLF.TargetRecovery.pairwise_not_joint_independence
+#print axioms QLF.TargetRecovery.prune_add
+#print axioms QLF.TargetRecovery.residual_permanent_for_pruning
+#print axioms QLF.TargetRecovery.horizon_family_iff
+#print axioms QLF.TargetRecovery.shallow_verdict_not_permanent
