@@ -48,11 +48,16 @@ agent by closing. C40 counts the other side, the closures that act opens for oth
 only for the joint part of a closure, which is the model's `r`. No identity with Friston's free
 energy is claimed (CC5: magnitudes match, `no_constant_identity`).
 
-Every closure is inference (`closure_infers_complement`); not every closure is *active* inference.
-Active means a choice changes the multiplicity of accessible closures (C17). A forced closure, with
-one admissible completion, carries no information gain; without the successor rule organization
-changes nothing (`unrestricted_no_advantage`); and where agency exists the policy is still supplied
-from outside ([`QLF_Agency`](lean/QLF_Agency.lean)).
+Every closure is inference (`closure_infers_complement`). There is no chooser (Jim, 2026-11-30:
+*"there is never a choice. Active inference is foundational"*): *active* means only that a history's
+own organization changes the multiplicity of the closures it can reach, as `^+^` and `^^+` carry the
+same twists and reach one and two completions (`organization_changes_closure_multiplicity`, C17). Read
+this way active inference is ZFA's own action, every closure selecting its complement, so it is
+foundational as a reading of the one conjecture, not a second premise. A forced closure, with one
+admissible completion, selects nothing and gains no information, so it is not active inference.
+Without the successor rule organization changes nothing (`unrestricted_no_advantage`), and the policy
+in [`QLF_Agency`](lean/QLF_Agency.lean) is still supplied by the modeller; deriving it from the
+network's own closures is open.
 
 ## 2. The joint-closure model
 
