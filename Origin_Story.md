@@ -59,8 +59,9 @@ QLF does not quantize a given stage and then place events on it; it counts event
 
 - **Newton's law**, Verlinde-style, from a holographic event count, `log 2` per event and equipartition ([`Gravity_From_Delay.md`](Gravity_From_Delay.md), [`lean/QLF_GravityFromDelay.lean`](lean/QLF_GravityFromDelay.lean)). The `1/r²` is the signature of three spatial axes (`newton_exponent_only_3d_matches`).
 - **The form of the Einstein equations** as each local clock's equation of state, by Jacobson's local route ([`Einstein_Equations.md`](Einstein_Equations.md), [`lean/QLF_EinsteinEquations.lean`](lean/QLF_EinsteinEquations.lean), [`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.2).
+- **Linearized general relativity**: `G_ab + Λ g_ab = 8πG T_ab` on the substrate lattice from equilibrium (`δQ = T δS`) at every cell horizon, taken as a premise, with the clock delay `Φ = h_tt/2` obeying Poisson's equation as the Newtonian potential. No axioms ([PR #373](https://github.com/rhovision-org/quantum-logical-framework/pull/373), `QLF_LatticeRaychaudhuri`).
 
-The continuum metric itself is a bridge, not a postulate: the order-to-metric and curvature limits are the named boundaries `order_metric_continuum_limit` and `benincasa_dowker_limit` (see the axiom inventory in [`Open_Problems.md`](Open_Problems.md)). "General relativity emerges from constructing delay" is therefore a well-supported conjecture with these derived pieces, not a theorem.
+The continuum metric itself is a bridge, not a postulate: the order-to-metric and curvature limits are the named boundaries `order_metric_continuum_limit` and `benincasa_dowker_limit` (see the axiom inventory in [`Open_Problems.md`](Open_Problems.md)). General relativity emerging from constructing delay is therefore derived at linear order and a well-supported conjecture beyond it: the nonlinear theory, Clausius at the horizon derived from closures, and the other metric components read off delays are the open steps.
 
 ### Step 7. The Law of Exceptions
 

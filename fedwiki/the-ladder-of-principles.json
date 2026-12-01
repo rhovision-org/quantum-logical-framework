@@ -34,7 +34,7 @@
     {
       "type": "markdown",
       "id": "ae2fc2308f599c1d",
-      "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. The continuum metric is a named bridge, so *general relativity from delay* is a well-supported conjecture, not yet a theorem."
+      "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. Linearized general relativity follows from equilibrium at every cell horizon, so *general relativity from delay* is derived at linear order and a well-supported conjecture beyond it."
     },
     {
       "type": "markdown",
@@ -122,7 +122,7 @@
       "item": {
         "type": "markdown",
         "id": "ae2fc2308f599c1d",
-        "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. The continuum metric is a named bridge, so *general relativity from delay* is a well-supported conjecture, not yet a theorem."
+        "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. Linearized general relativity follows from equilibrium at every cell horizon, so *general relativity from delay* is derived at linear order and a well-supported conjecture beyond it."
       },
       "date": 1796083327000,
       "after": "489e0ea5dcbc9908"

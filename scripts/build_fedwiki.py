@@ -93,8 +93,9 @@ PAGES = [
             "exp(−4.7 × 10²⁹). See [[Why Space Is Not a Planck Lattice]]."),
         (M, "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law "
             "is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local "
-            "route, one local clock at a time. The continuum metric is a named bridge, so "
-            "*general relativity from delay* is a well-supported conjecture, not yet a theorem."),
+            "route, one local clock at a time. Linearized general relativity follows from equilibrium "
+            "at every cell horizon, so *general relativity from delay* is derived at linear order "
+            "and a well-supported conjecture beyond it."),
         (M, "### 7. The Law of Exceptions\n*No Planck-localized closure in ordinary space* is a "
             "restrictive law, so it has exceptions at greater capacity: near the Planck temperature, "
             "and at the point where a closure's Compton radius meets its Schwarzschild radius, the "
@@ -120,7 +121,8 @@ PAGES = [
             "closure (" + ref("Frequency_Synchronization.md") + ").\n"
             "* **Gravity.** Newton's law from a holographic event count "
             "(" + ref("Gravity_From_Delay.md") + "), and the Einstein equations as each local "
-            "clock's equation of state (Jacobson). The continuum limit is a named bridge."),
+            "clock's equation of state (Jacobson), derived at linear order from equilibrium at every "
+            "cell horizon. The nonlinear theory is open."),
         (P, "Because energy is inverse size, low-energy closures span large regions and high-energy "
             "closures compress inward, which leads to [[Why Space Is Not a Planck Lattice]]."),
     ]),
