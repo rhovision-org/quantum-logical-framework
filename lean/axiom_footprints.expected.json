@@ -2446,6 +2446,82 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InformationSelection.advantage_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.creators_outpersist_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.forgetting_untested_keeps_options": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.free_rider_keeps_pace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.joint_closure_defeats_targeted_harm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.listener_horizon_twists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.mass_vanishes_of_weight_lt_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_creation_grows": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_destruction_exhausts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_destruction_extinct": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.noGauge_twist_projection": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.no_uniform_horizon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.stronger_share_tendsto_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.targeted_harm_wins_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.targeted_harm_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.useful_forgetting_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InteractingKinematics.char_unique": [
     "Classical.choice",
     "Quot.sound",
