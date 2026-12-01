@@ -756,6 +756,10 @@ import QLF_ConsciousFacets
 #print axioms QLF.CommonManifestation.gravity_relative_delay_same_distinctions
 #print axioms QLF.CommonManifestation.uniform_delay_no_gravity
 #print axioms QLF.CommonManifestation.curvature_without_delay
+#print axioms QLF.CommonManifestation.frequency_period_same_distinctions
+#print axioms QLF.CommonManifestation.energy_frequency_same_distinctions
+#print axioms QLF.CommonManifestation.clock_energy_one_class
+#print axioms QLF.CommonManifestation.gravity_is_frequency_gradient
 
 
 /-! ## Paper I v0.3 — MO2 / QuantumLogic G1 anchors

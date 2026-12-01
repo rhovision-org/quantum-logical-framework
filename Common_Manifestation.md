@@ -70,6 +70,19 @@ the Poisson equation (`delay_poisson`, [`GR_From_Delay.md`](GR_From_Delay.md)). 
 `Φ` directly, and gravity reads its differences. So the correspondence is a common derivation, not
 an added law connecting two phenomena.
 
+## 2a. Frequency is the inverse clock
+
+A clock's frequency is its inverse period, and `x ↦ 1/x` is one-to-one on positive periods, so period
+and frequency keep the same distinctions (`frequency_period_same_distinctions`). With the
+Planck–Einstein relation `E = hf`, energy joins the class (`energy_frequency_same_distinctions`), and by
+transitivity **period, frequency and energy are one abstraction** (`clock_energy_one_class`). The
+correspondence is exact, not a correlation.
+
+In those terms gravity is the gradient of clock frequency. A static clock of proper frequency `f₀` runs
+at `f = f₀(1 + Φ)` in coordinate time, so `g_i = −Δ_i f / f₀` (`gravity_is_frequency_gradient`): a clock
+lower in the field has a lower frequency, which is the gravitational redshift. The exception of §3 carries
+over: only frequency *differences* pull.
+
 ## 3. The exceptions
 
 | Exception | Theorem | What it shows |
@@ -95,7 +108,7 @@ its exceptions found.
 | Closure and the ledger | The signed count | Proved as P28 (`ledger_minimal_sufficient`) |
 | Space and time | Relational completion distance | Candidate |
 | Mass and internal recurrence | Persistent closure | Candidate (B07) |
-| Energy and frequency | Rate of closure | Candidate |
+| Energy, frequency and clock period | The clock, read inversely | **Proved** given `E = hf`, §2a; that a clock is a closure rate is the reading |
 | Active inference and closure | Resolution of open distinctions | Candidate |
 
 ## References

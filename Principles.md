@@ -440,7 +440,9 @@ physical law by association.
   ([`QLF_CommonManifestation`](lean/QLF_CommonManifestation.lean); [`Common_Manifestation.md`](Common_Manifestation.md)).
 - **Derived instance.** Static gravity and differential clock delay keep the same distinctions
   (`gravity_iff_differential_delay`, `gravity_relative_delay_same_distinctions`), and gravity is the
-  clock-rate gradient (`gravity_is_clock_rate_gradient`).
+  clock-rate gradient (`gravity_is_clock_rate_gradient`). Frequency is the inverse clock: period,
+  frequency and energy (`E = hf`) are one class (`clock_energy_one_class`), and gravity is the
+  fractional frequency gradient (`gravity_is_frequency_gradient`).
 - **Exceptions.** A uniform delay is invisible to gravity (`uniform_delay_no_gravity`); curvature can
   exist with no clock delay (`curvature_without_delay`, `h_xx = t²` gives `R_tt = 1`).
 - **Limits.** §1 is elementary mathematics, true of any pair of functions; physical content comes only

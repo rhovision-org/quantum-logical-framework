@@ -221,6 +221,47 @@ theorem curvature_without_delay :
   simp [ricC, D, htr, tidalWave, Fin.sum_univ_four, step]
   ring
 
+/-! ## 3. Frequency is the inverse clock -/
+
+/-- A positive period `T` (one clock tick). -/
+abbrev Period : Type := {T : ℝ // 0 < T}
+
+/-- **Frequency is the inverse clock**: period and frequency `1/T` keep the same distinctions. -/
+theorem frequency_period_same_distinctions :
+    SameDistinctions (fun T : Period => T.1) (fun T : Period => 1 / T.1) := by
+  intro T₁ T₂
+  simp only
+  constructor
+  · intro h; rw [h]
+  · intro h
+    have h1 : T₁.1 ≠ 0 := T₁.2.ne'
+    have h2 : T₂.1 ≠ 0 := T₂.2.ne'
+    field_simp at h
+    linarith
+
+/-- **Energy and frequency** (`E = h f`, Planck–Einstein, `h ≠ 0`) keep the same distinctions. -/
+theorem energy_frequency_same_distinctions (hP : ℝ) (hne : hP ≠ 0) :
+    SameDistinctions (fun T : Period => 1 / T.1) (fun T : Period => hP * (1 / T.1)) :=
+  proportional_observables_equivalent _ hP hne
+
+/-- **One class: period, frequency, energy.** A clock's period and its energy keep the same
+    distinctions. -/
+theorem clock_energy_one_class (hP : ℝ) (hne : hP ≠ 0) :
+    SameDistinctions (fun T : Period => T.1) (fun T : Period => hP * (1 / T.1)) :=
+  manifestation_equivalence_transitive frequency_period_same_distinctions
+    (energy_frequency_same_distinctions hP hne)
+
+/-- The frequency of a static clock of proper frequency `f₀`, seen in coordinate time:
+    `f = f₀ (1 + Φ)` at linear order. -/
+def clockFrequency (f₀ : ℝ) (Φ : StaticField) : Site → ℝ := fun q => f₀ * clockRate Φ q
+
+/-- **Gravity is the fractional frequency gradient**: `g_i = −Δ_i f / f₀`. -/
+theorem gravity_is_frequency_gradient (f₀ : ℝ) (hf : f₀ ≠ 0) (Φ : StaticField) (q : Site)
+    (i : Fin 3) : gravityField Φ q i = -D i.succ (clockFrequency f₀ Φ) q / f₀ := by
+  simp only [gravityField, clockFrequency, clockRate, D]
+  field_simp
+  ring
+
 /-- **Established constructively, no axioms:** the general principle (§1) and its test on gravity
     and delay (§2): gravity is one abstraction with differential delay, not with absolute delay, and
     clock delay alone misses curvature carried by the spatial components. -/
