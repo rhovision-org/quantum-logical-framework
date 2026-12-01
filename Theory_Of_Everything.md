@@ -39,6 +39,7 @@ interaction; the logical complexity inside them is far larger.
 | Topic | Read |
 |---|---|
 | The one conjecture (equal and opposite logical action); QLF as the quantum computer that tests models, equivalent to any solution | [Framing.md](Framing.md), [Principles.md](Principles.md) §A |
+| Where QLF came from (events, inverse size, clocks) and the reader's seven-step path to local time, the Planck scale and gravity; the same story as Federated Wiki pages | [Origin_Story.md](Origin_Story.md), [fedwiki/](fedwiki/README.md) |
 | The principles rebuilt bottom-up, from equal and opposite action on the eight twists to intelligence, with every proved exception and where each principle applies; abstraction (lost information leaves an abstraction) is proved and placed | [Principle_Ladder.md](Principle_Ladder.md), `QLF_Abstraction` |
 | Possibilist ontology; ZFA first, then every way | [Philosophy.md](Philosophy.md) §3a, [possibilist-ontology.md](possibilist-ontology.md) |
 | The four ideas together: a priori database, native active inference, strange loops, history selection | [The_Quantum.md](The_Quantum.md) |

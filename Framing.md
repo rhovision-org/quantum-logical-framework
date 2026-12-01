@@ -123,6 +123,14 @@ a necessity proof:
 | Cylinder measure = physical probability | Every frequency claim | Bridge B09 |
 | Logical free action = physical free energy | The `log 2` per closure, thermodynamic readings | Bridge (B08, B14) |
 
+**Action is granular; localization is priced.** The quantum of action belongs to a closure, one per
+closure at every depth and with no temperature in it; the walk's step is the Planck tick. Spatial and
+temporal size are not inputs: a closure of energy `E` spans its Compton radius `ħc/E`, a bridge, and
+squeezing one inside the Planck length costs the Planck energy. So QLF is granular in action and in
+its step, and has no background grid of space (issue
+[#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)). The reader's
+path through this is [`Origin_Story.md`](Origin_Story.md).
+
 ---
 
 ---
