@@ -1,0 +1,94 @@
+{
+  "title": "My Dad's Physics",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "7cacb6cbc040019d",
+      "text": "When I was a child, my dad taught me three rules about how the physical world works:"
+    },
+    {
+      "type": "markdown",
+      "id": "cc617ff637788cae",
+      "text": "1. **The only thing happening is quantum events.**\n2. **Energy is inverse size.**\n3. **Everything waves like a clock.**"
+    },
+    {
+      "type": "paragraph",
+      "id": "ea7b211c292f2851",
+      "text": "Take those three seriously and quantizing gravity by chopping empty space into Planck-length pixels looks backwards. If energy is inverse size (E·R = ħc) and every system carries its own clock (E·τ = ħ), everyday low-energy reality is not tiled out of Planck-scale bricks."
+    },
+    {
+      "type": "markdown",
+      "id": "0a8da5a7f502838d",
+      "text": "### What the rules became in QLF\n\n* **Quantum events** → closures. ZFA, equal and opposite quantum logical action with zero free energy, is QLF's one conjecture, and the histories it balances are the events.\n* **Energy is inverse size** → a closure of depth R has energy 1/R and is localized within its Compton radius. This is a bridge: an identification, stated and used, not derived.\n* **Everything waves like a clock** → a closure of depth R is a local clock with period R ticks, after Hitoshi Kitada's local times. See [[Kitada Local Time and Electrodynamic Closure]]."
+    },
+    {
+      "type": "paragraph",
+      "id": "3774ca3b0d842338",
+      "text": "It took years to see how many steps someone trained in continuum physics needs to follow that leap. Those steps are [[The Ladder of Principles]]. The full write-up is [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Origin_Story.md Origin_Story.md]."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "My Dad's Physics",
+        "story": []
+      },
+      "date": 1796083260000
+    },
+    {
+      "type": "add",
+      "id": "7cacb6cbc040019d",
+      "item": {
+        "type": "paragraph",
+        "id": "7cacb6cbc040019d",
+        "text": "When I was a child, my dad taught me three rules about how the physical world works:"
+      },
+      "date": 1796083261000
+    },
+    {
+      "type": "add",
+      "id": "cc617ff637788cae",
+      "item": {
+        "type": "markdown",
+        "id": "cc617ff637788cae",
+        "text": "1. **The only thing happening is quantum events.**\n2. **Energy is inverse size.**\n3. **Everything waves like a clock.**"
+      },
+      "date": 1796083262000,
+      "after": "7cacb6cbc040019d"
+    },
+    {
+      "type": "add",
+      "id": "ea7b211c292f2851",
+      "item": {
+        "type": "paragraph",
+        "id": "ea7b211c292f2851",
+        "text": "Take those three seriously and quantizing gravity by chopping empty space into Planck-length pixels looks backwards. If energy is inverse size (E·R = ħc) and every system carries its own clock (E·τ = ħ), everyday low-energy reality is not tiled out of Planck-scale bricks."
+      },
+      "date": 1796083263000,
+      "after": "cc617ff637788cae"
+    },
+    {
+      "type": "add",
+      "id": "0a8da5a7f502838d",
+      "item": {
+        "type": "markdown",
+        "id": "0a8da5a7f502838d",
+        "text": "### What the rules became in QLF\n\n* **Quantum events** → closures. ZFA, equal and opposite quantum logical action with zero free energy, is QLF's one conjecture, and the histories it balances are the events.\n* **Energy is inverse size** → a closure of depth R has energy 1/R and is localized within its Compton radius. This is a bridge: an identification, stated and used, not derived.\n* **Everything waves like a clock** → a closure of depth R is a local clock with period R ticks, after Hitoshi Kitada's local times. See [[Kitada Local Time and Electrodynamic Closure]]."
+      },
+      "date": 1796083264000,
+      "after": "ea7b211c292f2851"
+    },
+    {
+      "type": "add",
+      "id": "3774ca3b0d842338",
+      "item": {
+        "type": "paragraph",
+        "id": "3774ca3b0d842338",
+        "text": "It took years to see how many steps someone trained in continuum physics needs to follow that leap. Those steps are [[The Ladder of Principles]]. The full write-up is [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Origin_Story.md Origin_Story.md]."
+      },
+      "date": 1796083265000,
+      "after": "0a8da5a7f502838d"
+    }
+  ]
+}

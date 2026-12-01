@@ -1,0 +1,62 @@
+{
+  "title": "From Quantum Logic to Collective Intelligence",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "6db6c8946d7bcc2d",
+      "text": "The pattern that gives nature no central clock also lets people and AI agents coordinate without central servers."
+    },
+    {
+      "type": "markdown",
+      "id": "a4bbc9f92eb35979",
+      "text": "### One pattern in physics and software\n\nIn [[My Dad's Physics]] and [[The Ladder of Principles]], shared order comes from local clocks sharing balanced closures, not from a master controller. The same pattern runs these tools:\n\n* **[https://github.com/rhovision-org/quantum-os QuantumOS]**: peer-to-peer rooms in the browser, a ZFA kernel in Rust/WASM, WebRTC transport, and capability tokens in place of accounts and servers.\n* **[https://github.com/rhovision-org/rhogov RhoGov]** and liquid democracy: authority delegated through verifiable local relationships.\n* **Federated Wiki**: a forkable knowledge commons where every reader can fork and remix a page. QuantumOS rooms keep fedWiki pages with every voice side by side (`/wiki`)."
+    },
+    {
+      "type": "paragraph",
+      "id": "bbaf559f4cccded3",
+      "text": "In QLF a closure is a shared event ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Game_Theory_QLF.md game theory from QLF]), and the aim is humanity acting with collective intelligence. Return to [[Welcome Visitors]]."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "From Quantum Logic to Collective Intelligence",
+        "story": []
+      },
+      "date": 1796083500000
+    },
+    {
+      "type": "add",
+      "id": "6db6c8946d7bcc2d",
+      "item": {
+        "type": "paragraph",
+        "id": "6db6c8946d7bcc2d",
+        "text": "The pattern that gives nature no central clock also lets people and AI agents coordinate without central servers."
+      },
+      "date": 1796083501000
+    },
+    {
+      "type": "add",
+      "id": "a4bbc9f92eb35979",
+      "item": {
+        "type": "markdown",
+        "id": "a4bbc9f92eb35979",
+        "text": "### One pattern in physics and software\n\nIn [[My Dad's Physics]] and [[The Ladder of Principles]], shared order comes from local clocks sharing balanced closures, not from a master controller. The same pattern runs these tools:\n\n* **[https://github.com/rhovision-org/quantum-os QuantumOS]**: peer-to-peer rooms in the browser, a ZFA kernel in Rust/WASM, WebRTC transport, and capability tokens in place of accounts and servers.\n* **[https://github.com/rhovision-org/rhogov RhoGov]** and liquid democracy: authority delegated through verifiable local relationships.\n* **Federated Wiki**: a forkable knowledge commons where every reader can fork and remix a page. QuantumOS rooms keep fedWiki pages with every voice side by side (`/wiki`)."
+      },
+      "date": 1796083502000,
+      "after": "6db6c8946d7bcc2d"
+    },
+    {
+      "type": "add",
+      "id": "bbaf559f4cccded3",
+      "item": {
+        "type": "paragraph",
+        "id": "bbaf559f4cccded3",
+        "text": "In QLF a closure is a shared event ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Game_Theory_QLF.md game theory from QLF]), and the aim is humanity acting with collective intelligence. Return to [[Welcome Visitors]]."
+      },
+      "date": 1796083503000,
+      "after": "a4bbc9f92eb35979"
+    }
+  ]
+}

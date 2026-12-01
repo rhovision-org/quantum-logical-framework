@@ -1,0 +1,78 @@
+{
+  "title": "Kitada Local Time and Electrodynamic Closure",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "d092a42e8c6477dd",
+      "text": "Steps 2 and 3 of [[The Ladder of Principles]]: how separate rhythms become one shared, measurable world without a background clock."
+    },
+    {
+      "type": "markdown",
+      "id": "903962013b668ec2",
+      "text": "### Kitada's local time\n\nStandard physics often treats time as one parameter ticking everywhere. Hitoshi Kitada's theory of local times ([https://arxiv.org/abs/gr-qc/9612043 gr-qc/9612043]) gives each local system its own proper time from its own dynamics, much closer to [[My Dad's Physics]]. QLF names the matching identity: a closure of depth R is a clock with period R ticks. [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Kitada_Local_Time_GR.md Kitada_Local_Time_GR.md] §3."
+    },
+    {
+      "type": "markdown",
+      "id": "d7da299276db579d",
+      "text": "### Closure\n\nA clock alone is not a universe. Clocks share a world through closures where equal and opposite action balances:\n\n* **Shared closures.** A joint closure is entanglement; pairs, relays and phase transfer are proved in [https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_SharedReality.lean QLF_SharedReality].\n* **Electrodynamics.** The electron is a closed periodic mode, charge is the residue of non-closure, no event is ever charged, and Coulomb's law is read as a count of joint closures ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_ElectronClosure.lean QLF_ElectronClosure]).\n* **Constructing delay.** Two clocks of different frequency take Δt = R/f to share a closure ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Frequency_Synchronization.md Frequency_Synchronization.md]).\n* **Gravity.** Newton's law from a holographic event count ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Gravity_From_Delay.md Gravity_From_Delay.md]), and the Einstein equations as each local clock's equation of state (Jacobson). The continuum limit is a named bridge."
+    },
+    {
+      "type": "paragraph",
+      "id": "d3b3f607456a6f7d",
+      "text": "Because energy is inverse size, low-energy closures span large regions and high-energy closures compress inward, which leads to [[Why Space Is Not a Planck Lattice]]."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "Kitada Local Time and Electrodynamic Closure",
+        "story": []
+      },
+      "date": 1796083380000
+    },
+    {
+      "type": "add",
+      "id": "d092a42e8c6477dd",
+      "item": {
+        "type": "paragraph",
+        "id": "d092a42e8c6477dd",
+        "text": "Steps 2 and 3 of [[The Ladder of Principles]]: how separate rhythms become one shared, measurable world without a background clock."
+      },
+      "date": 1796083381000
+    },
+    {
+      "type": "add",
+      "id": "903962013b668ec2",
+      "item": {
+        "type": "markdown",
+        "id": "903962013b668ec2",
+        "text": "### Kitada's local time\n\nStandard physics often treats time as one parameter ticking everywhere. Hitoshi Kitada's theory of local times ([https://arxiv.org/abs/gr-qc/9612043 gr-qc/9612043]) gives each local system its own proper time from its own dynamics, much closer to [[My Dad's Physics]]. QLF names the matching identity: a closure of depth R is a clock with period R ticks. [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Kitada_Local_Time_GR.md Kitada_Local_Time_GR.md] §3."
+      },
+      "date": 1796083382000,
+      "after": "d092a42e8c6477dd"
+    },
+    {
+      "type": "add",
+      "id": "d7da299276db579d",
+      "item": {
+        "type": "markdown",
+        "id": "d7da299276db579d",
+        "text": "### Closure\n\nA clock alone is not a universe. Clocks share a world through closures where equal and opposite action balances:\n\n* **Shared closures.** A joint closure is entanglement; pairs, relays and phase transfer are proved in [https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_SharedReality.lean QLF_SharedReality].\n* **Electrodynamics.** The electron is a closed periodic mode, charge is the residue of non-closure, no event is ever charged, and Coulomb's law is read as a count of joint closures ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_ElectronClosure.lean QLF_ElectronClosure]).\n* **Constructing delay.** Two clocks of different frequency take Δt = R/f to share a closure ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Frequency_Synchronization.md Frequency_Synchronization.md]).\n* **Gravity.** Newton's law from a holographic event count ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Gravity_From_Delay.md Gravity_From_Delay.md]), and the Einstein equations as each local clock's equation of state (Jacobson). The continuum limit is a named bridge."
+      },
+      "date": 1796083383000,
+      "after": "903962013b668ec2"
+    },
+    {
+      "type": "add",
+      "id": "d3b3f607456a6f7d",
+      "item": {
+        "type": "paragraph",
+        "id": "d3b3f607456a6f7d",
+        "text": "Because energy is inverse size, low-energy closures span large regions and high-energy closures compress inward, which leads to [[Why Space Is Not a Planck Lattice]]."
+      },
+      "date": 1796083384000,
+      "after": "d7da299276db579d"
+    }
+  ]
+}
