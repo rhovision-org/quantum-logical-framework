@@ -72,3 +72,5 @@ the self-dual point of the quantum/gravity length duality, machine-verified on t
 Compton–Schwarzschild crossing. The substrate is granular at the Planck scale *because nothing smaller
 can close*. The only residuals are a unit convention (not a flaw) and the already-logged few-percent
 hierarchy calibration.
+
+The floor is a statement about *localization*, not about the action quantum: every closure carries one quantum of action at every depth, and only squeezing it to the floor costs the Planck energy. See [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) ([`lean/QLF_ActionLocalization.lean`](lean/QLF_ActionLocalization.lean)).
