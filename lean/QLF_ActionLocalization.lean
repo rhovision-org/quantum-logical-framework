@@ -1,4 +1,5 @@
 import QLF_PlanckScale
+import QLF_CensusTemperature
 
 /-!
 # QLF_ActionLocalization — the action quantum is universal; Planck localization is not
@@ -21,14 +22,22 @@ Two statements that are often run together are separated here. Planck units thro
   (`planck_localization_needs_planck_energy`).
 * **A3 · Closed contexts: an energy budget below `1/r` forbids it outright** (`budget_forbids_localization`).
 * **A4 · Coherence pins the tightest localization.** With `QLF_PlanckScale.planck_length_floor`, a
-  coherent localized closure needs `r > √2` (`coherent_localization_floor`), and every `r > √2` admits
-  one (`coherent_localization_exists`).
-* **A5 · Thermal baths: suppression.** Any closure localized within `r` has Boltzmann factor at most
-  `exp(−1/(rT))` (`boltzmann_localized_le`). Over `N > 1` independent tries the expected count is below
-  one iff `T < 1/log N` (`expected_count_lt_one_iff`). With `N = 10²⁴⁶` (a generous count of Planck
-  4-cells in the observable universe's history, a numerical input), any `T < 1/2214` gives fewer than one
-  Planck-localized thermal event in total (`cosmic_count_lt_one`); room temperature, `T ≈ 1/(4.72·10²⁹)`,
-  is far below (`room_temperature_count_lt_one`).
+  coherent localized closure needs `r > √2` (`coherent_localization_floor`), and for every `r > √2` the
+  inequalities have a real solution (`coherent_localization_exists`). That is algebraic: no ZFA history
+  with that mass is constructed.
+* **A5 · Thermal baths: suppression of the expected count.** Any closure localized within `r` has
+  Boltzmann factor at most `exp(−1/(rT))` (`boltzmann_localized_le`). Over `N > 1` tries, each with
+  probability at most that factor, the expected count is below one iff `T < 1/log N`
+  (`expected_count_lt_one_iff`); an expected count below one is not absence. With `N = 10²⁴⁶` (an
+  illustrative estimate in Planck 4-cells, not a derived bound) any `T < 1/2214` suffices
+  (`cosmic_count_lt_one`), room temperature included (`room_temperature_count_lt_one`).
+* **A6 · The action quantum leaves the tick free.** The action identity holds for any physical length
+  of a logical step (`action_does_not_fix_tick`).
+* **A7 · Macroscopic exclusion.** With additive energies, `N` structures costing `≥ e₀` number at most
+  `E/e₀` (`planck_structure_count_bounded`); Planck-localized structures fill at most a fraction `ρ` of
+  the Planck cells (`planck_occupation_fraction_bounded`), so below the Planck density they cannot fill
+  space (`subplanck_density_excludes_full_occupation`).
+* **A8 · Relative thermometry.** On one census, `T/T_W = ε/ε_W` (`relative_census_temperature`).
 
 **Status.** All proved, no axioms. A1–A3 are short algebra on the existing readings, and the doc says
 so. What is *not* derived here: the Boltzmann weight itself (borrowed from equilibrium
@@ -96,7 +105,8 @@ theorem coherent_localization_floor (μ r : ℝ) (hμ : 0 < μ)
   have hc : 0 < compton_radius μ := by unfold compton_radius; positivity
   nlinarith [hf, hc, hloc]
 
-/-- **Every radius above the floor admits a coherent localized closure**: `μ = 1/r` works. -/
+/-- **Above the floor the inequalities are satisfiable**: `μ = 1/r` is coherent and localized within `r`.
+    A real-valued solution only; it does not construct a ZFA history with that mass. -/
 theorem coherent_localization_exists (r : ℝ) (hr : 0 < r) (h2 : 2 < r ^ 2) :
     ∃ μ : ℝ, 0 < μ ∧ schwarzschild_radius μ < compton_radius μ ∧ compton_radius μ ≤ r := by
   refine ⟨1 / r, by positivity, ?_, ?_⟩
@@ -136,7 +146,7 @@ theorem log_cosmic_le : Real.log ((10 : ℝ) ^ 246) ≤ 2214 := by
   push_cast
   linarith
 
-/-- **Cosmic history: fewer than one Planck-localized thermal event below `T_P/2214`.** -/
+/-- **Expected count below one in `10²⁴⁶` tries whenever `T < T_P/2214`.** -/
 theorem cosmic_count_lt_one (T : ℝ) (hT : 0 < T) (hlow : T < 1 / 2214) :
     (10 : ℝ) ^ 246 * Real.exp (-(1 / T)) < 1 := by
   have hN : (1 : ℝ) < 10 ^ 246 := by norm_num
@@ -147,9 +157,60 @@ theorem cosmic_count_lt_one (T : ℝ) (hT : 0 < T) (hlow : T < 1 / 2214) :
         one_div_le_one_div_of_le hlog log_cosmic_le
 
 /-- **Room temperature.** `T = 1/(4.7·10²⁹)` in Planck units (300 K is `1/(4.72·10²⁹)`, colder still):
-    fewer than one Planck-localized thermal event in `10²⁴⁶` tries. -/
+    the expected number of Planck-localized thermal events in `10²⁴⁶` tries is below one. -/
 theorem room_temperature_count_lt_one :
     (10 : ℝ) ^ 246 * Real.exp (-(1 / (1 / (4.7e29 : ℝ)))) < 1 :=
   cosmic_count_lt_one _ (by norm_num) (by norm_num)
+
+/-! ### A6 · The action quantum does not fix the physical tick -/
+
+/-- **The action identity holds for every tick length.** If one logical step is rendered as a physical
+    interval `τ > 0`, a depth-`R` closure lasts `R·τ` and carries energy `1/(R·τ)`; its action is `1`
+    whatever `τ` is. So the action quantum does not determine how long a step physically lasts: a
+    fixed Planck tick is a further reading, not a consequence of `ħ`. -/
+theorem action_does_not_fix_tick (R τ : ℝ) (hR : R ≠ 0) (hτ : τ ≠ 0) :
+    (1 / (R * τ)) * (R * τ) = 1 := by
+  have h : R * τ ≠ 0 := mul_ne_zero hR hτ
+  field_simp
+
+/-! ### A7 · Macroscopic exclusion by energy accounting -/
+
+/-- **Count bound.** `N` structures each costing at least `e₀ > 0`, with additive energies summing to at
+    most `E`, number at most `E/e₀`. For Planck-localized structures `e₀ = 1` (A2). -/
+theorem planck_structure_count_bounded (N : ℕ) (e : Fin N → ℝ) (e₀ E : ℝ) (he₀ : 0 < e₀)
+    (hmin : ∀ i, e₀ ≤ e i) (hsum : ∑ i, e i ≤ E) : (N : ℝ) ≤ E / e₀ := by
+  have h1 : (Finset.univ : Finset (Fin N)).card • e₀ ≤ ∑ i, e i :=
+    Finset.card_nsmul_le_sum _ _ _ (fun i _ => hmin i)
+  rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
+  rw [le_div_iff₀ he₀]
+  linarith
+
+/-- **Occupation bound.** In a region of `V > 0` Planck volumes with energy density `ρ` (Planck units),
+    `N ≤ ρ V` Planck-localized structures (from the count bound with `E = ρ V`) occupy a fraction
+    `N / V ≤ ρ` of the cells: `η_P ≤ ρ/ρ_P` in physical units. -/
+theorem planck_occupation_fraction_bounded (N V ρ : ℝ) (hV : 0 < V) (hN : N ≤ ρ * V) :
+    N / V ≤ ρ := by
+  rw [div_le_iff₀ hV]; linarith
+
+/-- **Sub-Planck density excludes full occupation.** If `ρ < 1` (below the Planck density), fewer
+    structures than cells: space cannot be filled with independently energetic Planck-localized
+    structures. Water is `ρ ≈ 10⁻⁹⁴`, nuclear matter `≈ 10⁻⁸⁰`, the cosmic mean `≈ 10⁻¹²³`. -/
+theorem subplanck_density_excludes_full_occupation (N V ρ : ℝ) (hV : 0 < V) (hρ : ρ < 1)
+    (hN : N ≤ ρ * V) : N < V := by
+  have := planck_occupation_fraction_bounded N V ρ hV hN
+  have h2 : N / V < 1 := lt_of_le_of_lt this hρ
+  rwa [div_lt_one hV] at h2
+
+/-! ### A8 · Relative thermometry -/
+
+/-- **Relative census temperature.** Two ensembles on the same `K`-letter census have temperatures in
+    the ratio of their step energies, `T/T_W = ε/ε_W`, with no Planck unit needed: a reference
+    ensemble (water, say) calibrates the scale. -/
+theorem relative_census_temperature (K ε ε_W : ℝ) (hK : 1 < K) (hW : ε_W ≠ 0) :
+    QLF.CensusTemperature.censusTemperature K ε / QLF.CensusTemperature.censusTemperature K ε_W
+      = ε / ε_W := by
+  unfold QLF.CensusTemperature.censusTemperature
+  have hlog : Real.log K ≠ 0 := ne_of_gt (Real.log_pos hK)
+  field_simp
 
 end QLF.ActionLocalization
