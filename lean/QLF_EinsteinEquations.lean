@@ -30,9 +30,10 @@ over the entropy density**:
   `8πG = 2π / η = 2π · 4G`   (`einstein_coupling_from_thermodynamics`),
 
 and the same `8π` is QLF's `8π = 4π·2` (`QLF_EinsteinGeometricFactor`). The integration constant of
-Jacobson's derivation is the cosmological constant `Λ` — which QLF fixes independently as
-`Ω_Λ = log 2` (`QLF_CosmologicalConstant`). So the Einstein equations are the equation of state of
-the substrate, with every coefficient assembled from QLF's own thermodynamics.
+Jacobson's derivation is the cosmological constant `Λ`, multiplying the metric. Reading it as the
+dimensionless `Ω_Λ = log 2` (`QLF_CosmologicalConstant`) is a proposed identification that needs
+independent normalization and justification. So the coupling `8πG` of the Einstein equations is
+assembled from QLF's own thermodynamics.
 
 The **algebraic** rung of the tensor derivation is separately closed in
 `QLF_NullTensorReconstruction`: a symmetric tensor annihilating the null cone is a multiple of the
@@ -79,8 +80,9 @@ theorem einstein_coupling_geometric (G : ℝ) :
 /-- **Established constructively:** the Einstein-equation coefficient `8πG` is the Unruh `2π`
     over the Bekenstein–Hawking entropy density `η = 1/4G` (`einstein_coupling_from_thermodynamics`)
     — reproducing Jacobson's "Einstein equation of state," with **both** inputs (the area law and
-    the Unruh temperature) QLF's own substrate results, and `Λ = `Jacobson's integration constant
-    `= Ω_Λ = log 2` (a separate identification needing its own normalization). The linearized
+    the Unruh temperature) QLF's own substrate results. `Λ` is Jacobson's integration constant,
+    multiplying the metric; reading it as the dimensionless `Ω_Λ = log 2` is a proposed
+    identification that needs independent normalization and justification. The linearized
     Raychaudhuri focusing identity is proved on the lattice (`QLF_LatticeRaychaudhuri`); from it
     the linearized field equations follow conditionally on a pointwise cell Clausius law and
     conservation. **Open:** the bridge from Jacobson's local Rindler construction (affine null

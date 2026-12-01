@@ -163,7 +163,7 @@ Two consequences follow (derived in [`Einstein_Equations.md`](Einstein_Equations
 field-equation coefficient is the **Unruh `2π` over the entropy density** `η = 1/4G`,
 `8πG = 2π/η` (`einstein_coupling_from_thermodynamics`) — a ratio of two *local-clock* quantities,
 Kitada's interior/exterior rate comparison in thermodynamic dress; and Jacobson's undetermined
-integration constant, the cosmological constant, is `Λ = Ω_Λ = log 2`, *the same `log 2`* as every
+integration constant, the cosmological constant, is read as `Ω_Λ = log 2` (a proposed identification needing independent normalization and justification), *the same `log 2`* as every
 local clock's per-tick quantum (`local_clock_tick_is_log_two`) — so **the cosmological constant is
 the local clock's own tick**, the irreducible `log 2` each ZFA closure advances, read at cosmic
 scale.

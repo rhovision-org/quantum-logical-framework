@@ -1,7 +1,7 @@
 # The Einstein equations as the substrate's equation of state
 
 **Module:** [`lean/QLF_EinsteinEquations.lean`](lean/QLF_EinsteinEquations.lean) (#68)
-**Companions:** [`GR_Schwarzschild.md`](GR_Schwarzschild.md) (the metric), [`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.2 (the local-time reading), [`Gravity_From_Delay.md`](Gravity_From_Delay.md) (the area law), [`QLF_HorizonTemperature.lean`](lean/QLF_HorizonTemperature.lean) (the Unruh temperature), [`Cosmological_Constant.md`](Cosmological_Constant.md) (`Λ = Ω_Λ = log 2`), [`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md) §3b (**gravity as the fourth force** — the geometry of the same closures whose gauge-twist vertex gives EM/weak/strong; mass = constructing delay is the hinge).
+**Companions:** [`GR_Schwarzschild.md`](GR_Schwarzschild.md) (the metric), [`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.2 (the local-time reading), [`Gravity_From_Delay.md`](Gravity_From_Delay.md) (the area law), [`QLF_HorizonTemperature.lean`](lean/QLF_HorizonTemperature.lean) (the Unruh temperature), [`Cosmological_Constant.md`](Cosmological_Constant.md) (the proposed `Ω_Λ = log 2` reading of `Λ`), [`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md) §3b (**gravity as the fourth force** — the geometry of the same closures whose gauge-twist vertex gives EM/weak/strong; mass = constructing delay is the hinge).
 
 ---
 
@@ -92,10 +92,13 @@ density. The Einstein coupling is the **ratio of these two local-horizon quantit
 ## §5 The integration constant is the local-clock tick
 
 Jacobson's derivation leaves an undetermined integration constant — the cosmological constant `Λ`.
-QLF fixes it independently as `Ω_Λ = log 2` ([`QLF_CosmologicalConstant`](lean/QLF_CosmologicalConstant.lean),
+In the field equations it multiplies the metric. QLF proposes reading it as the dimensionless
+`Ω_Λ = log 2` ([`QLF_CosmologicalConstant`](lean/QLF_CosmologicalConstant.lean),
 [`Cosmological_Constant.md`](Cosmological_Constant.md)), which is *the same* `log 2` as the per-tick
 quantum of every local clock ([`local_clock_tick_is_log_two`](lean/QLF_LocalClock.lean)) and the
-per-event free-energy quantum ([`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)). So
+per-event free-energy quantum ([`QLF_FreeEnergy`](lean/QLF_FreeEnergy.lean)). That identification
+needs independent normalization and justification; it is not derived from the field equations. Read
+that way,
 
 > **the cosmological constant is the local clock's own tick** — the irreducible `log 2` each ZFA
 > closure advances, read at cosmic scale.
@@ -124,7 +127,7 @@ local-time reading is developed in [`Kitada_Local_Time_GR.md`](Kitada_Local_Time
 
 ## §6a The curvature side: from the causal order (Sorkin / Benincasa–Dowker)
 
-Jacobson's route fixes the **coefficient** (`8πG = 2π/η`) and the constant (`Λ = log 2`). QLF supplies
+Jacobson's route fixes the **coefficient** (`8πG = 2π/η`) and proposes the constant (`Λ` read as `log 2`). QLF supplies
 the *other* half of the field equations — the **curvature** side, `G_μν = R_μν − ½ g_μν R` — from the
 **same substrate** by a second, independent route: the causal-set order → metric program.
 
@@ -148,7 +151,7 @@ causal links in the dense limit — [`TheContinuum.md`](TheContinuum.md) — the
 mechanism.)
 
 So the Einstein field equations sit on **two substrate legs that meet**: the **coefficient +
-thermodynamics** (Jacobson, §§2–5: `8πG = 2π/η`, `Λ = log 2`) and the **curvature from causal order**
+thermodynamics** (Jacobson, §§2–5: `8πG = 2π/η`, with `Λ` read as `log 2` as a proposed identification) and the **curvature from causal order**
 (Sorkin / Benincasa–Dowker, here: `∫R` as the continuum limit of the closure-graph action). Both are
 the *same* local object — the Markov-blanket / Kitada clock, which is at once the thermodynamic horizon
 *and* a node of the causal set. The field equations are the statement that this one network is
@@ -301,7 +304,7 @@ G_ab + Λ g_ab = κ T_ab
 ```
 
 machine-checked as [`einstein_field_equations`](lean/QLF_BianchiClosure.lean). `Λ` is Jacobson's
-integration constant — the one QLF fixes independently as `Ω_Λ = log 2` (§5), and `κ = 8πG` is §4's
+integration constant (its `Ω_Λ = log 2` reading, §5, is a proposed identification needing independent normalization), and `κ = 8πG` is §4's
 coefficient. [`metric_form_from_null_probes`](lean/QLF_BianchiClosure.lean) chains §6b directly into
 it, so **arrows two and three compose with nothing left between them**.
 

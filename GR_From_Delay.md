@@ -129,7 +129,7 @@ Lean's own `propext`, `Classical.choice`, `Quot.sound`, no QLF axiom.
 | Conservation `∇^a T_ab = 0` | Hypothesis, as in GR (equivalent to a constant `Λ`, `conservation_iff_constant_lambda`). Conservation of a source counted from closures is not derived |
 | Metric potential obeys the forward-stencil Poisson equation | **Proved** (`delay_poisson`) |
 | Forward-stencil Poisson ⟹ Newton's `∇²Φ = 4πGρ` | **Open**: needs a continuum limit or admissibility rule (bounded vacuum mode above) |
-| Cosmological term | `Λ` times the flat metric, free constant; `Λ = Ω_Λ = log 2` needs separate normalization |
+| Cosmological term | `Λ` times the flat metric, free constant; the `Ω_Λ = log 2` reading is a proposed identification needing independent normalization and justification |
 | `h_ab` is the substrate's own delay field | Reading. Only `h_tt` is identified with clock delay; the other nine components are not yet read off closures |
 | Nonlinear (strong-field) GR | **Open.** The lattice theory here is linear; a nonlinear lattice Ricci tensor (Regge) satisfies Bianchi only approximately |
 | Lattice ⟹ smooth metric | Bridge `order_metric_continuum_limit` ([`QLF_OrderMetric`](lean/QLF_OrderMetric.lean)) |

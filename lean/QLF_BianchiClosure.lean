@@ -44,7 +44,8 @@ From `R_ab = κ T_ab + f g_ab`, take the divergence: `½ ∂_b R = 0 + ∂_b f`,
   `R_ab − ½ R g_ab + Λ g_ab = κ T_ab`,
 
 which is `G_ab + Λ g_ab = κ T_ab` (`einstein_field_equations`). `Λ` is Jacobson's integration
-constant — the one QLF fixes independently as `Ω_Λ = log 2` (`QLF_CosmologicalConstant`).
+constant; reading it as the dimensionless `Ω_Λ = log 2` (`QLF_CosmologicalConstant`) is a proposed
+identification that needs independent normalization and justification.
 
 ## Honest scope
 
@@ -273,8 +274,9 @@ theorem scalar_multiple_is_curvature
 
       `G_ab + Λ g_ab = κ T_ab`
 
-    with `Λ` the integration constant — fixed independently in QLF as `Ω_Λ = log 2`
-    (`QLF_CosmologicalConstant`). With `κ = 8πG` from `einstein_coupling_from_thermodynamics`, this
+    with `Λ` the integration constant (reading it as the dimensionless `Ω_Λ = log 2`,
+    `QLF_CosmologicalConstant`, is a proposed identification needing independent normalization and
+    justification). With `κ = 8πG` from `einstein_coupling_from_thermodynamics`, this
     is the field equation. -/
 theorem einstein_field_equations
     (C : DivergenceCalculus M) (κ : ℝ) (Ric T : TensorField M) (f : ScalarField M)
