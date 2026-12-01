@@ -515,7 +515,7 @@ and on C16, which is a conjecture.
 
 - **Infer.** An open history fixes exactly what its completion must supply on every axis
   (`closure_infers_complement`), and conditioning a prior on the closure-compatible completions is the
-  unique minimum-relative-entropy revision, worth `−log p(C)` (`closure_conditioning_minimizes_kl`,
+  unique minimum-relative-entropy revision for a normalized prior positive on that set with `p(C) > 0`, worth `−log p(C)` (`closure_conditioning_minimizes_kl`,
   `closure_information_gain`, [`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)). This is not
   Friston's variational free energy, which needs a generative model; `zfa_closure_minimizes_free_energy`
   proves the binary identity `−D(δ ‖ U₂) = −log 2` and no more.
@@ -532,7 +532,7 @@ An experiment is a query in the language the universe computes in. A preparation
 `r` exactly when `A(r) = −A(q)` (`query_answer_iff_closure`); the answers form one class of the action
 abstraction, so a query fixes the class and never the route (`query_answers_form_abstraction`); a
 further record refines what can be told apart (`query_refinement_distinguishes_models`); experiments
-compose (`query_composition`). No observer variable appears, and the apparatus contributes
+compose (`query_composition`), one way only: a combined history can close without each pair closing, and composition preserves neither the successor rule nor phases. No observer variable appears, and the apparatus contributes
 organization, not potency (A06). Read together: a scientist builds a query, a closure answers it, the
 answer is abstracted into a law, and the law shapes the next query. That this loop is *the universe
 investigating itself* is a reading. There is one closure network (Jim, 2026-11-30), so the scientist,

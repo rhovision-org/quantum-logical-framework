@@ -662,7 +662,12 @@ Self-knowledge is **not** `M = S`:
 
 The listener-relative form `S|_c = S/~_B`, the separation of `W_micro` from `W_B`, and the finite
 commuting-square check are in [`Listener_Equivalence_QLF.md`](Listener_Equivalence_QLF.md). That
-document is a finite pre-registration; it does not close the general self-model theorem.
+document is a finite pre-registration; it does not close the general self-model theorem. For
+deterministic systems the square is now proved: a model has an update with `D ∘ T = U ∘ D` exactly
+when it is faithful, and every faithful model keeping the observation refines listener equivalence,
+which is the greatest bisimulation (`abstract_dynamics_iff`, `faithful_model_refines_listener`,
+`bisim_le_listenerEq`, [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)). The embedding and
+self-quote clauses above remain open.
 
 ### 3B.3 The update must preserve the bisimulation
 

@@ -637,7 +637,7 @@ microscopic route, which is why a law is an invariant of the record (P26). A sec
 what can be told apart, strictly when it splits a class (`query_refinement_distinguishes_models`),
 which is what a discriminating experiment between two models does. Two experiments run together are
 one experiment (`query_composition`), and conditioning a prior on the compatible answers is the unique
-minimum-relative-entropy update (`closure_conditioning_minimizes_kl`). The apparatus contributes
+minimum-relative-entropy update (`closure_conditioning_minimizes_kl`) (for a normalized prior that is positive on every compatible candidate, with positive total mass `p(C) > 0` there; a prior with zero weight inside the compatible set is outside the theorem, and the prior itself is an input, not derived). Composition runs one way: the combined history can close without each pair closing (`[+]` answered by `[+]` and `[−]` by `[−]` close only together), and it preserves neither the successor rule nor phases. The apparatus contributes
 organization, not potency (A06): it changes which answers can close (C17, `QLF_Agency`), not
 whether a closure is real. There is one closure network (Jim, 2026-11-30), so an experiment is
 never placed inside it: query, computation and answer are already parts of it, and `query_composition`

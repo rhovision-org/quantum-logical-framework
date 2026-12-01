@@ -121,6 +121,7 @@ lean_lib QLF where
     `QLF_GaugeUnification,
     `QLF_PhysicalPi,
     `QLF_PlanckScale,
+    `QLF_ActionLocalization,
     `QLF_LoopQuantumGravity,
     `QLF_GaugeHolonomy,
     `QLF_WeakChirality,
@@ -406,5 +407,6 @@ lean_lib QLF where
     `QLF_CooperativeClosure,
     `QLF_AnalogicalListener, `QLF_CooperativeBridge, `QLF_CooperativeLimits,
     `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
-    `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples, `QLF_InformationSelection
+    `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples,
+    `QLF_ConsciousFacets, `QLF_InformationSelection
   ]

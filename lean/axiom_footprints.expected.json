@@ -1473,6 +1473,128 @@
     "propext"
   ],
   "QLF.ConformalComparison.local_dilation_breaks_balance": [],
+  "QLF.ConsciousFacets.abstract_dynamics_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.and_binding_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.and_binding_le_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.and_binding_le_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.bisim_le_listenerEq": [],
+  "QLF.ConsciousFacets.closed_thought_invisible": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.effective_model_not_forgettable": [
+    "propext"
+  ],
+  "QLF.ConsciousFacets.faithful_family_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.faithful_iff_descends": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.faithful_model_refines_listener": [],
+  "QLF.ConsciousFacets.feeling_not_reconstructible_from_words": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.invariant_survives_renewals": [],
+  "QLF.ConsciousFacets.irreducible_integration": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.ledger_renewal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.listenerEq_congr": [],
+  "QLF.ConsciousFacets.listenerEq_equivalence": [],
+  "QLF.ConsciousFacets.listenerEq_isBisim": [],
+  "QLF.ConsciousFacets.or_add_and": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.or_binding_exact_of_dvd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.or_binding_ge_bind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.or_binding_ge_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.or_binding_ge_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.perceive_act": [
+    "propext"
+  ],
+  "QLF.ConsciousFacets.proper_part_uninformative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.renewal_forgets_history": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.self_model_predicts": [],
+  "QLF.ConsciousFacets.self_model_preserves_continuations": [],
+  "QLF.ConsciousFacets.self_survives_renewal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.thought_changes_continuations_iff_open": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.thought_closure_not_content_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.two_three_and": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.two_three_or": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ConsciousFacets.words_forget_completions": [
+    "propext"
+  ],
+  "QLF.ConsciousFacets.world_abstraction_faithful_iff": [],
   "QLF.ConsciousUpdateRule.independent_count": [
     "Classical.choice",
     "Quot.sound",

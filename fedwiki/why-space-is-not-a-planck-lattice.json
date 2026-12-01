@@ -1,0 +1,110 @@
+{
+  "title": "Why Space Is Not a Planck Lattice",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "a676952de0d3e6ef",
+      "text": "A common assumption is that because action comes in quanta of ħ, space must be tiled with Planck-length cells (ℓ_P ≈ 1.6 × 10⁻³⁵ m). QLF separates the two."
+    },
+    {
+      "type": "markdown",
+      "id": "4d371e819a3519bf",
+      "text": "### What is granular\n\nThe step of QLF's walk is the Planck tick, and the smallest coherent closure sits at √2 Planck lengths, where its Compton radius meets its Schwarzschild radius ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Planck_Scale.md Planck_Scale.md]). What QLF does not have is a background grid that space is made of: space is read off closures."
+    },
+    {
+      "type": "markdown",
+      "id": "4b731f8179425163",
+      "text": "### 1. Action is fixed, size is free\n\nEvery closure carries one quantum of action whatever its depth or temperature. Since E·τ = ħ and E·R = ħc, a low-energy closure simply spans a long period and a large region. Counting events needs no Planck cells. Proved without axioms in QLF_ActionLocalization ([https://github.com/rhovision-org/quantum-logical-framework/issues/369 issue #369])."
+    },
+    {
+      "type": "markdown",
+      "id": "341b8e688564b6c3",
+      "text": "### 2. Energy\n\nConfining a closure within one Planck length costs the Planck energy (E_P ≈ 1.96 × 10⁹ J); the Planck energy density is ρ_P ≈ 4.6 × 10¹¹³ J/m³. Plain arithmetic on measured densities:\n\n* cosmic mean, about 8 × 10⁻¹⁰ J/m³: 123 orders of magnitude below;\n* water, about 9 × 10¹⁹ J/m³: 94 orders below;\n* nuclear matter, about 2 × 10³⁴ J/m³: 79 orders below."
+    },
+    {
+      "type": "markdown",
+      "id": "c0e92831bf75531c",
+      "text": "### 3. Temperature\n\nOn the boiling-water scale θ = T / 373.15 K, the Planck temperature is θ_P ≈ 3.8 × 10²⁹. At 300 K a Planck-energy closure has Boltzmann weight exp(−4.7 × 10²⁹). Over all ~10²⁴⁶ Planck 4-cells in the observable universe's history, fewer than one is expected at any temperature below about T_P/566. The Boltzmann weight is borrowed physics, not yet derived from the census."
+    },
+    {
+      "type": "paragraph",
+      "id": "3fd12b80eea3ba8a",
+      "text": "By the Law of Exceptions ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Law_Of_Exceptions.md Law_Of_Exceptions.md]), the Planck scale still matters where capacity reaches it: the early universe and the floor of horizons. See [[The Ladder of Principles]] and [[From Quantum Logic to Collective Intelligence]]."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "Why Space Is Not a Planck Lattice",
+        "story": []
+      },
+      "date": 1796083440000
+    },
+    {
+      "type": "add",
+      "id": "a676952de0d3e6ef",
+      "item": {
+        "type": "paragraph",
+        "id": "a676952de0d3e6ef",
+        "text": "A common assumption is that because action comes in quanta of ħ, space must be tiled with Planck-length cells (ℓ_P ≈ 1.6 × 10⁻³⁵ m). QLF separates the two."
+      },
+      "date": 1796083441000
+    },
+    {
+      "type": "add",
+      "id": "4d371e819a3519bf",
+      "item": {
+        "type": "markdown",
+        "id": "4d371e819a3519bf",
+        "text": "### What is granular\n\nThe step of QLF's walk is the Planck tick, and the smallest coherent closure sits at √2 Planck lengths, where its Compton radius meets its Schwarzschild radius ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Planck_Scale.md Planck_Scale.md]). What QLF does not have is a background grid that space is made of: space is read off closures."
+      },
+      "date": 1796083442000,
+      "after": "a676952de0d3e6ef"
+    },
+    {
+      "type": "add",
+      "id": "4b731f8179425163",
+      "item": {
+        "type": "markdown",
+        "id": "4b731f8179425163",
+        "text": "### 1. Action is fixed, size is free\n\nEvery closure carries one quantum of action whatever its depth or temperature. Since E·τ = ħ and E·R = ħc, a low-energy closure simply spans a long period and a large region. Counting events needs no Planck cells. Proved without axioms in QLF_ActionLocalization ([https://github.com/rhovision-org/quantum-logical-framework/issues/369 issue #369])."
+      },
+      "date": 1796083443000,
+      "after": "4d371e819a3519bf"
+    },
+    {
+      "type": "add",
+      "id": "341b8e688564b6c3",
+      "item": {
+        "type": "markdown",
+        "id": "341b8e688564b6c3",
+        "text": "### 2. Energy\n\nConfining a closure within one Planck length costs the Planck energy (E_P ≈ 1.96 × 10⁹ J); the Planck energy density is ρ_P ≈ 4.6 × 10¹¹³ J/m³. Plain arithmetic on measured densities:\n\n* cosmic mean, about 8 × 10⁻¹⁰ J/m³: 123 orders of magnitude below;\n* water, about 9 × 10¹⁹ J/m³: 94 orders below;\n* nuclear matter, about 2 × 10³⁴ J/m³: 79 orders below."
+      },
+      "date": 1796083444000,
+      "after": "4b731f8179425163"
+    },
+    {
+      "type": "add",
+      "id": "c0e92831bf75531c",
+      "item": {
+        "type": "markdown",
+        "id": "c0e92831bf75531c",
+        "text": "### 3. Temperature\n\nOn the boiling-water scale θ = T / 373.15 K, the Planck temperature is θ_P ≈ 3.8 × 10²⁹. At 300 K a Planck-energy closure has Boltzmann weight exp(−4.7 × 10²⁹). Over all ~10²⁴⁶ Planck 4-cells in the observable universe's history, fewer than one is expected at any temperature below about T_P/566. The Boltzmann weight is borrowed physics, not yet derived from the census."
+      },
+      "date": 1796083445000,
+      "after": "341b8e688564b6c3"
+    },
+    {
+      "type": "add",
+      "id": "3fd12b80eea3ba8a",
+      "item": {
+        "type": "paragraph",
+        "id": "3fd12b80eea3ba8a",
+        "text": "By the Law of Exceptions ([https://github.com/rhovision-org/quantum-logical-framework/blob/main/Law_Of_Exceptions.md Law_Of_Exceptions.md]), the Planck scale still matters where capacity reaches it: the early universe and the floor of horizons. See [[The Ladder of Principles]] and [[From Quantum Logic to Collective Intelligence]]."
+      },
+      "date": 1796083446000,
+      "after": "c0e92831bf75531c"
+    }
+  ]
+}
