@@ -318,9 +318,8 @@ conservation, are likewise explicit hypotheses of the main theorem.
 
 **What this leaves.** The interface is now inhabited, first in one dimension
 ([`QLF_LatticeCalculus`](lean/QLF_LatticeCalculus.lean)) and then on the full `ℤ⁴` lattice with the
-Minkowski signature (§6e). One arrow remains: `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, needing the local Rindler
-construction and Raychaudhuri focusing. That is now the *single* remaining substrate question for the
-field equations, rather than the **full dynamical Einstein-tensor derivation** as a whole. The
+Minkowski signature (§6e). The remaining arrow, `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, is proved
+for the linearized theory in §6g. The
 composition tensor product is derived in [`QLF_TensorFromClosure`](lean/QLF_TensorFromClosure.lean);
 it is not the open object here.
 
@@ -353,7 +352,7 @@ unique state every shared strong pair fixes). Read together, the metric is the s
 null directions are the unshared product states. **Scope:** the algebraic statement is proved; the
 stronger claim that this rank-2 Hilbert/tensor representation is exactly the GR metric because its
 return is the physically selected closure class remains a bridge. The tensor quotient proof changes
-the *reading* of the middle arrow, not the count of open arrows. The first arrow (local Rindler + Raychaudhuri) remains open
+the *reading* of the middle arrow, not the count of open arrows. The first arrow (local Rindler + Raychaudhuri) is proved for the linearized theory in §6g
 (an instance of `DivergenceCalculus` is now built, §6e), and that `R_ab − κT_ab` is a two-body observable is a reading of the
 proven isomorphism, not a derivation of curvature.
 
@@ -421,7 +420,29 @@ derivation and adds **no new bridge**.
 
 **Scope.** Linearized only: a nonlinear lattice Ricci tensor (Regge calculus, for example) satisfies
 Bianchi only approximately, and nothing here touches it. Conservation of a source counted from the
-substrate's closures is not derived. The first arrow (local Rindler + Raychaudhuri) is still open.
+substrate's closures is not derived. The first arrow (local Rindler + Raychaudhuri) is proved for the linearized theory in §6g.
+
+## §6g The first arrow, proved (linearized)
+
+[`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean) (no axioms) proves arrow 1 in the same
+linearized lattice theory, and composes the three arrows. The full account, with every link's status,
+is [`GR_From_Delay.md`](GR_From_Delay.md).
+
+* **Raychaudhuri focusing, exact** (`raychaudhuri_identity`): for each of the nine probes, with its
+  transverse frame `e₁, e₂`, the linearized expansion `θ = −½ D_k h_⊥ + Σ_A D_{e_A} h(e_A,k)` obeys
+  `R_ab k^a k^b = −D_k θ + ½ Σ_A D_{e_A}² h(k,k)` at every site, for every `h`.
+* **The horizon's own gauge** (`horizon_raychaudhuri`): a discrete gauge transformation makes the
+  generators null on the slice through `p`, and there the focusing is `R_kk`; any such gauge gives the
+  same value (`focusing_eq_ricci_of_null_generators`).
+* **Clausius ⟹ null equation** (`first_arrow`): heat `κ_s T_kk` equal to Unruh `κ_s/2π` times `η` times
+  the focusing, on every cell horizon, gives `(R_ab − (2π/η) T_ab) k^a k^b = 0` on the nine probes.
+* **Composed** (`einstein_from_clausius`, `einstein_from_clausius_8piG`): with conservation,
+  `G_ab + Λ g_ab = 8πG T_ab` at `η = 1/(4G)`, one `Λ` for the lattice.
+* **Delay is the potential** (`delay_poisson`): static field, dust source ⟹ `Σ_i Δ_iΔ_i Φ = (κ/2)ρ + Λ`
+  for the clock delay `Φ = h_tt/2`.
+
+**Scope.** Clausius at the horizon is a hypothesis (Jacobson's equilibrium premise; QLF's reading is
+zero free energy at the horizon). Linearized only. Conservation stays a hypothesis.
 
 ---
 
@@ -456,8 +477,9 @@ The arrow *out* of it is closed too (§6c): contracted Bianchi plus conservation
 with `Λ` constant, giving `G_ab + Λ g_ab = κ T_ab` — and with **zero new axioms**, the calculus being an
 interface (`DivergenceCalculus`) discharged by construction rather than posited, and now constructed on
 the substrate lattice `ℤ⁴` (§6e). The middle arrow also has a two-body reading: the metric is the
-singlet and the null directions are product states (§6d). What is left is the
-arrow *into* the metric form: local Rindler + Raychaudhuri focusing.
+singlet and the null directions are product states (§6d). The arrow *into* the metric form is proved
+for the linearized theory (§6g), with Clausius at each cell horizon as its premise; what is left is the
+nonlinear theory and Clausius derived rather than assumed.
 
 The remaining open step is *concrete and named*, not "differential geometry QLF lacks": it is the
 **causal-set order → metric** program
@@ -521,6 +543,11 @@ characterisation. Logic fixes no local term: `G`, `Λ` and `T` still come from t
 | `linRicci_gauge_invariant` | `h_ab ↦ h_ab + Δ_a ξ_b + Δ_b ξ_a` leaves the linearized Ricci tensor unchanged |
 | `no_time_loops_from_logic` | ([`QLF_LogicalPersistence`](lean/QLF_LogicalPersistence.lean)) from the law of weakening alone, no event lies in its own strict past; `loopWorld_has_time_loop` shows the law is needed |
 | `logical_world_globally_hyperbolic` | no time loops + finite causal intervals: the discrete global hyperbolicity the field equations need as a global condition (§7) |
+| `raychaudhuri_identity` | ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean)) `R_kk = −D_kθ + ½Σ_A D_{e_A}² h(k,k)` exactly on `ℤ⁴`, nine probes (§6g) |
+| `horizon_raychaudhuri` | in each horizon's own gauge the focusing is `R_kk` |
+| `first_arrow` | Clausius on every cell horizon ⟹ `(R_ab − (2π/η)T_ab)k^ak^b = 0` on the nine probes |
+| `einstein_from_clausius` | the three arrows composed: `G_ab + Λ g_ab = (2π/η) T_ab`; `_8piG` gives `8πG` at `η = 1/(4G)` |
+| `delay_poisson` | static field + dust ⟹ the clock delay `Φ = h_tt/2` obeys the lattice Poisson equation |
 | `rotation_without_time_loops` | ([`QLF_NoTimeLoops`](lean/QLF_NoTimeLoops.lean)) unbounded circulation coexists with no time loops: Gödel's rotation allowed, his closed timelike curves excluded |
 
 ---

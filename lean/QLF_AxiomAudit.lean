@@ -133,6 +133,7 @@ import QLF_LocalAreaLaw
 import QLF_MetricSinglet
 import QLF_LatticeDivergence
 import QLF_LatticeBianchi
+import QLF_LatticeRaychaudhuri
 import QLF_Manifestation
 import QLF_StrangeLoop
 import QLF_StrangeLoopBorn
@@ -735,6 +736,14 @@ import QLF_ConsciousFacets
 #print axioms QLF.LatticeDivergence.conservation_iff_constant_lambda
 #print axioms QLF.LatticeDivergence.linearized_lattice_einstein_field_equations
 #print axioms QLF.LatticeDivergence.linRicci_gauge_invariant
+#print axioms QLF.LatticeRaychaudhuri.raychaudhuri_identity
+#print axioms QLF.LatticeRaychaudhuri.horizonGauge_null_on_slice
+#print axioms QLF.LatticeRaychaudhuri.focusing_eq_ricci_of_null_generators
+#print axioms QLF.LatticeRaychaudhuri.horizon_raychaudhuri
+#print axioms QLF.LatticeRaychaudhuri.first_arrow
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius_8piG
+#print axioms QLF.LatticeRaychaudhuri.delay_poisson
 
 
 /-! ## Paper I v0.3 — MO2 / QuantumLogic G1 anchors

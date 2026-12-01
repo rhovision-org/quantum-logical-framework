@@ -2606,6 +2606,46 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.LatticeRaychaudhuri.delay_poisson": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.einstein_from_clausius": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.einstein_from_clausius_8piG": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.first_arrow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.focusing_eq_ricci_of_null_generators": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.horizonGauge_null_on_slice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.horizon_raychaudhuri": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatticeRaychaudhuri.raychaudhuri_identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.LawOfExceptions.law_of_exceptions": [
     "Quot.sound",
     "propext"
