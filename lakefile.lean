@@ -121,6 +121,7 @@ lean_lib QLF where
     `QLF_GaugeUnification,
     `QLF_PhysicalPi,
     `QLF_PlanckScale,
+    `QLF_ActionLocalization,
     `QLF_LoopQuantumGravity,
     `QLF_GaugeHolonomy,
     `QLF_WeakChirality,
