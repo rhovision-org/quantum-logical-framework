@@ -170,9 +170,9 @@ scale.
 
 **Honest scoping.** This Lean-anchors the **coefficient and the thermodynamic skeleton** and
 identifies the integration constant with the local-clock tick. It does **not** carry out the full
-tensor derivation in the nonlinear theory. At linear order on the substrate lattice the local horizon
-construction and Raychaudhuri focusing are now proved, and Clausius at every cell horizon yields the
-field equations ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)); general
+tensor derivation in the nonlinear theory. At linear order on the substrate lattice the Raychaudhuri
+focusing identity is now proved, and a pointwise cell Clausius law (a premise) with conservation yields
+the field equations; the local Rindler construction itself is not built ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)); general
 covariance and the nonlinear theory remain (`einstein_equations_in_progress`), the same dynamical-metric step still open for the Schwarzschild
 metric and gravitational waves (whose *linearized* wave equation `□_d δρ = 0` is now anchored via the
 density-perturbation route, `QLF_GravitationalWaves`); see [`GR_Schwarzschild.md`](GR_Schwarzschild.md). What is new is the

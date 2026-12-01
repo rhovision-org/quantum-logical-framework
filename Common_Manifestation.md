@@ -54,8 +54,9 @@ to the principle itself.
 
 In the weak, static field the clock rate is `dτ/dt ≈ 1 + Φ` and the acceleration is `g = −∇Φ`,
 so `g = −∇(dτ/dt)`: gravity is the spatial variation of clock rates. On the lattice of
-[`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), with `Φ = h_tt/2` the clock delay of
-a static field:
+[`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), with the metric potential `Φ = h_tt/2`
+of a static field read as its clock delay. Gravity here is the **modeled observable** `g_i = −Δ_iΦ`,
+the weak-field acceleration, not an independently constructed one:
 
 * **Gravity is the clock-rate gradient** (`gravity_is_clock_rate_gradient`): `g_i = −Δ_i(dτ/dt)`.
 * **Gravity keeps exactly the distinctions of differential delay**
@@ -65,10 +66,13 @@ a static field:
 * **Gravity and relative delay are one abstraction** (`gravity_relative_delay_same_distinctions`):
   with delay measured against a reference clock, the two observables keep the same distinctions.
 
-Both observables are also derived from one substrate field. The field equations fix `Φ` through
-the Poisson equation (`delay_poisson`, [`GR_From_Delay.md`](GR_From_Delay.md)). The clock rate reads
-`Φ` directly, and gravity reads its differences. So the correspondence is a common derivation, not
-an added law connecting two phenomena.
+Both observables read one field, the metric potential `Φ`. The conditional linearized field
+equations constrain `Φ` through a forward-stencil Poisson equation (`delay_poisson`,
+[`GR_From_Delay.md`](GR_From_Delay.md)); the clock rate reads `Φ` directly, and the modeled gravity
+reads its differences. So within this model the correspondence is a common derivation. What stays
+open is identifying `Φ` with a **closure delay constructed independently** from the substrate's
+closure counts; until that is proved, the result is about the metric potential, not about closure
+delay as such.
 
 ## 2a. Frequency is the inverse clock
 
@@ -88,11 +92,11 @@ over: only frequency *differences* pull.
 | Exception | Theorem | What it shows |
 |---|---|---|
 | Uniform delay | `uniform_delay_no_gravity` | Absolute clock rate and gravity do **not** keep the same distinctions: `Φ = 0` and `Φ = 1` run clocks at different rates and pull identically. The missing distinction is the reference clock |
-| Curvature without delay | `curvature_without_delay` | The perturbation `h_xx = t²` has no clock delay anywhere yet `R_tt = 1` at every site. Clock delay is the static, scalar part of gravity; tidal and wave curvature live in the spatial components |
+| Curvature without delay | `curvature_without_delay` | The perturbation `h_xx = t²` has no clock delay anywhere yet `R_tt = 1` at every site. It is an arbitrary perturbation, not a vacuum solution, so it shows only that curvature can exist without clock delay. Reading this as gravitational waves would need its own vacuum example |
 
 So the supported statement is narrower than "gravity is time delay": **static gravity is
-differential clock delay**. Gravitational waves and tidal curvature need the other components of
-the metric, which [`GR_From_Delay.md`](GR_From_Delay.md) §5 lists as open to reading off closure
+differential metric potential**, read as differential clock delay. Curvature outside `h_tt`, such as
+tidal or wave curvature, needs the other components of the metric, which [`GR_From_Delay.md`](GR_From_Delay.md) §5 lists as open to reading off closure
 delays.
 
 ## 4. Candidate applications
@@ -103,7 +107,7 @@ its exceptions found.
 
 | Apparently separate | Candidate common quantity | Status |
 |---|---|---|
-| Gravity and differential delay | Closure delay | **Proved (static, linear order)**, §2 |
+| Gravity and differential delay | Metric potential `Φ = h_tt/2` (closure delay: open) | **Proved for the modeled observable (static, linear order)**, §2 |
 | Entropy and forgetting | Distinctions a record loses | Proved as P26d (`chain_rule`) for deterministic records |
 | Closure and the ledger | The signed count | Proved as P28 (`ledger_minimal_sufficient`) |
 | Space and time | Relational completion distance | Candidate |

@@ -5,7 +5,7 @@ import Mathlib
 set_option linter.unusedVariables false
 
 /-!
-# QLF_LatticeRaychaudhuri — the first arrow: horizon focusing and Clausius on the substrate lattice
+# QLF_LatticeRaychaudhuri — horizon focusing on the substrate lattice, and a conditional cell law
 
 Jacobson (1995) derives the Einstein equations in three arrows:
 
@@ -16,8 +16,9 @@ horizon thermodynamics  →  (R_ab − κ T_ab) k^a k^b = 0  →  metric form  �
 
 The second arrow is `QLF_NullTensorReconstruction` (nine integer null probes) and the third is
 `QLF_BianchiClosure` / `QLF_LatticeBianchi` (contracted Bianchi proved exactly on `ℤ⁴` for the
-linearized curvature). This module proves the **first arrow** for the same linearized theory on the
-same lattice, with no axioms, and composes all three.
+linearized curvature). This module proves the **focusing identity** that the first arrow uses, for
+the same linearized theory on the same lattice, with no axioms. It then composes the three arrows
+**conditionally**: a pointwise cell Clausius law and conservation are hypotheses.
 
 * **Raychaudhuri focusing, exactly** (`raychaudhuri_identity`). For each of the nine integer null
   probes `k`, with two spacelike unit vectors `e₁, e₂` transverse to it, the linearized horizon
@@ -29,19 +30,23 @@ same lattice, with no axioms, and composes all three.
   time slice through `p`, and then the focusing `−D_k θ` **is** `R_kk`
   (`horizon_raychaudhuri`). Any gauge with null generators on the slice gives the same value
   (`focusing_eq_ricci_of_null_generators`), so the horizon focusing is well defined.
-* **Clausius on every cell horizon ⟹ the null equation** (`first_arrow`): if the heat across each
+* **Cell Clausius law ⟹ the null equation** (`first_arrow`, conditional): if the heat across each
   one-cell local horizon equals the Unruh temperature times the area-entropy change,
   `κ_s T_kk = (κ_s/2π) · η · (focusing)`, then `(R_ab − (2π/η) T_ab) k^a k^b = 0` on all nine probes.
-* **All three arrows composed** (`einstein_from_clausius`): with conservation, the linearized
-  field equations `G_ab + Λ g_ab = (2π/η) T_ab` hold on the lattice with one `Λ`; with the
+* **All three arrows composed** (`einstein_from_clausius`): with the cell law and conservation
+  `∇^a T_ab = 0` as hypotheses, `G_ab + Λ η_ab = (2π/η) T_ab` holds on the lattice with one free
+  constant `Λ` multiplying the **flat** metric (`metricMultiple Λ`); with the
   Bekenstein–Hawking density `η = 1/(4G)` the coupling is `8πG` (`einstein_from_clausius_8piG`).
-* **The clock delay is the Newtonian potential** (`delay_poisson`): for a static perturbation and a
-  dust source, the field equations make `Φ = h_tt/2` — the fractional delay of a static clock,
-  `dτ/dt ≈ 1 + Φ` — satisfy the lattice Poisson equation `Σ_i Δ_i Δ_i Φ = (κ/2) ρ + Λ`.
+* **Forward-stencil Poisson** (`delay_poisson`): for a static perturbation and a dust source, the
+  field equations make `Φ = h_tt/2` — the fractional delay of a static clock, `dτ/dt ≈ 1 + Φ` —
+  satisfy `L₊Φ = Σ_i (E_i − 1)² Φ = (κ/2) ρ + Λ` with the forward stencil. `L₊` has a bounded,
+  nonconstant vacuum mode (`cos(π(x − y)/2)`), so Newton's equation needs a continuum limit or an
+  admissibility rule; that is not done here.
 
-**Scope (stated, not hidden).** Linearized theory only. Clausius at each horizon is Jacobson's
-equilibrium premise, taken here as a hypothesis (QLF's reading: zero free energy, ZFA, at the
-horizon). The Unruh temperature and the entropy density enter as the constants `κ_s/2π` and `η`.
+**Scope (stated, not hidden).** Linearized theory only. The cell Clausius law is a hypothesis
+(QLF's reading: zero free energy, ZFA, at the horizon). Jacobson's local Rindler construction (an
+affinely parametrized null congruence, the boost-energy flux, its area variation) is not built; its
+identification with the cell law on the lattice is an open bridge. The Unruh temperature and the entropy density enter as the constants `κ_s/2π` and `η`.
 Conservation `∇^a T_ab = 0` is a hypothesis, as in GR. The nonlinear theory and the continuum
 limit are not touched. See `GR_From_Delay.md`.
 -/
@@ -184,7 +189,7 @@ theorem horizonGauge_null_on_slice (F : NullFrame) (h : TensorField Site) (p : S
     simp [horizonChi, step_slice q 3 (by decide), hne]
   have ct : horizonChi F h p (q + step 0) = -(hb h F.k F.k q) / (2 * F.k.t ^ 2) := by
     have hc : (q + step 0) 0 = p 0 + 1 := by rw [step_zero_slice, hq]
-    simp only [horizonChi, hc, if_true, add_sub_cancel_right]
+    simp only [horizonChi, hc, ite_true, add_sub_cancel_right]
   simp only [Dv, D, c0, c1, c2, c3, ct]
   field_simp
   ring
@@ -276,10 +281,12 @@ theorem metric_form_from_probes (Ric T : TensorField Site) (κ : ℝ)
   rw [← h]
   apply SymTensor4.ext' <;> simp
 
-/-- **All three arrows composed: the linearized Einstein equations from horizon equilibrium.**
-    Clausius at every cell horizon (first arrow, this module), nine integer null probes (second),
-    and the exact lattice Bianchi identity with conservation (third) give
-    `G_ab + Λ g_ab = (2π/η) T_ab` with one `Λ` for the whole lattice. -/
+/-- **All three arrows composed, conditionally.** The cell Clausius law `hclausius` (with the
+    focusing identity of this module), nine integer null probes, and the exact lattice Bianchi
+    identity with conservation `hcons` give `G_ab + Λ η_ab = (2π/η) T_ab`, with one free constant
+    `Λ` times the flat metric for the whole lattice. Both hypotheses are needed: with `h = 0` and a
+    varying pure-trace `T = f(p) η`, every null contraction in `hclausius` vanishes while
+    conservation fails. -/
 theorem einstein_from_clausius (h T : TensorField Site) (η κs : ℝ) (hη : η ≠ 0) (hκs : κs ≠ 0)
     (hclausius : ∀ p (P : Probe),
       κs * contract (T p) P.frame.k = κs / (2 * Real.pi) * (η * horizonFocusing P h p))
@@ -326,10 +333,11 @@ theorem ricC_tt_static (h : TensorField Site) (hstatic : ∀ q, h (q + step 0) =
   simp only [D, delayPotential, hc_00, etaL_1, etaL_2, etaL_3]
   ring
 
-/-- **Delay is Newtonian gravity at linear order.** If a static perturbation satisfies the
-    field equations `G_ab + Λ g_ab = κ T_ab` at `p` with a dust source, the delay potential obeys
-    the lattice Poisson equation `Σ_i Δ_i Δ_i Φ = (κ/2) ρ + Λ`. With `κ = 8πG` and `Λ = 0` this
-    is `∇²Φ = 4πGρ`. -/
+/-- **Forward-stencil Poisson equation for the metric potential.** If a static perturbation
+    satisfies `G_ab + Λ η_ab = κ T_ab` at `p` with a dust source, `Φ = h_tt/2` obeys
+    `Σ_i (E_i − 1)² Φ = (κ/2) ρ + Λ` with the forward stencil. This is not yet Newton's
+    `∇²Φ = 4πGρ`: the forward stencil has a bounded, nonconstant vacuum mode, so the Newtonian
+    recovery needs a continuum limit or an admissibility rule. -/
 theorem delay_poisson (h : TensorField Site) (κ Λ ρ : ℝ) (p : Site)
     (hstatic : ∀ q, h (q + step 0) = h q)
     (hfe : einsteinTensor (linRicci h) p + metricMultiple Λ = κ • dust ρ) :
@@ -348,9 +356,10 @@ theorem delay_poisson (h : TensorField Site) (κ Λ ρ : ℝ) (p : Site)
 
 /-- **Established constructively, no axioms:** the first arrow of Jacobson's derivation on the
     substrate lattice (linearized), composed with the second and third into
-    `einstein_from_clausius`; and the clock delay obeying Poisson (`delay_poisson`). Open: the
-    nonlinear theory, the continuum limit, Clausius as a derived (not assumed) horizon property,
-    and conservation of a source counted from closures. -/
+    `einstein_from_clausius` conditionally on a cell Clausius law and conservation; and the
+    forward-stencil Poisson equation (`delay_poisson`). Open: the Rindler-to-cell-law bridge, the
+    Newtonian limit, the nonlinear theory, Clausius as a derived horizon property, and
+    conservation of a source counted from closures. -/
 theorem lattice_raychaudhuri_complete : True := trivial
 
 end QLF.LatticeRaychaudhuri

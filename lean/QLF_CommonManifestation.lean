@@ -20,6 +20,9 @@ keep the same distinctions).
 §2 tests the motivating case, gravity and time delay, on the static lattice field of
 `QLF_LatticeRaychaudhuri`, and the test corrects the claim:
 
+Gravity here is the **modeled observable** `g_i = −Δ_i Φ` of the metric potential `Φ = h_tt/2`
+(read as clock delay). Identifying `Φ` with an independently constructed closure delay is open.
+
 * **Gravity is the clock-rate gradient** (`gravity_is_clock_rate_gradient`): `g_i = −Δ_i (dτ/dt)`.
 * **Gravity keeps exactly the distinctions of *differential* delay**
   (`gravity_iff_differential_delay`, `gravity_relative_delay_same_distinctions`): two static fields
@@ -27,8 +30,8 @@ keep the same distinctions).
 * **Exception: uniform delay** (`uniform_delay_no_gravity`): absolute clock rate and gravity do *not*
   keep the same distinctions; a uniform delay is invisible to gravity.
 * **Exception: curvature without delay** (`curvature_without_delay`): a perturbation with no clock
-  delay anywhere still has `R_tt = 1`, so clock delay is not all of gravity (the gravitational-wave
-  sector lives in the spatial components).
+  delay anywhere still has `R_tt = 1`, so clock delay is not all of curvature. The witness is an
+  arbitrary perturbation, not a vacuum solution; a gravitational-wave reading needs its own example.
 
 No axioms. See `Common_Manifestation.md`.
 -/
@@ -131,13 +134,15 @@ end General
 
 /-! ## 2. Gravity and time delay on the static lattice -/
 
-/-- A static scalar field on `ℤ⁴`: the delay potential `Φ` of a static configuration. -/
+/-- A static scalar field on `ℤ⁴`: the metric potential `Φ = h_tt/2` of a static configuration,
+    read as clock delay. -/
 abbrev StaticField : Type := {Φ : Site → ℝ // ∀ q, Φ (q + step 0) = Φ q}
 
 /-- The static clock rate `dτ/dt = 1 + Φ` (linear order). -/
 def clockRate (Φ : StaticField) : Site → ℝ := fun q => 1 + Φ.1 q
 
-/-- The gravitational field `g_i = −Δ_i Φ`, `i = x, y, z`. -/
+/-- The modeled gravitational observable `g_i = −Δ_i Φ`, `i = x, y, z` (weak-field acceleration of
+    the metric potential, not an independently constructed observable). -/
 def gravityField (Φ : StaticField) : Site → Fin 3 → ℝ := fun q i => -D i.succ Φ.1 q
 
 /-- The delay relative to a reference clock at the origin. -/
@@ -208,13 +213,14 @@ theorem uniform_delay_no_gravity : ¬ SameDistinctions clockRate gravityField :=
   simp [clockRate, constField] at this
 
 /-- A perturbation with no clock delay whose curvature is nonzero: `h_xx = t²`, every other
-    component zero. -/
+    component zero. An arbitrary perturbation, not a vacuum solution (the name is historical). -/
 noncomputable def tidalWave : TensorField Site := fun p =>
   { tt := 0, tx := 0, ty := 0, tz := 0, xx := ((p 0 : ℤ) : ℝ) ^ 2, xy := 0, xz := 0,
     yy := 0, yz := 0, zz := 0 }
 
 /-- **Exception: curvature without delay.** `tidalWave` has no clock delay anywhere
-    (`delayPotential = 0`) yet `R_tt = 1` at every site. Clock delay is not all of gravity. -/
+    (`delayPotential = 0`) yet `R_tt = 1` at every site. Clock delay is not all of curvature. This is
+    an arbitrary perturbation, not a vacuum wave. -/
 theorem curvature_without_delay :
     (∀ q, delayPotential tidalWave q = 0) ∧ ∀ p, ricC tidalWave 0 0 p = 1 := by
   refine ⟨fun q => by simp [delayPotential, tidalWave], fun p => ?_⟩
@@ -263,8 +269,10 @@ theorem gravity_is_frequency_gradient (f₀ : ℝ) (hf : f₀ ≠ 0) (Φ : Stati
   ring
 
 /-- **Established constructively, no axioms:** the general principle (§1) and its test on gravity
-    and delay (§2): gravity is one abstraction with differential delay, not with absolute delay, and
-    clock delay alone misses curvature carried by the spatial components. -/
+    and delay (§2): the modeled gravity `−ΔΦ` is one abstraction with differential metric potential,
+    not with absolute potential, and an arbitrary perturbation with no clock delay still curves.
+    **Open:** identifying `Φ` with an independently constructed closure delay, and any vacuum-wave
+    example. -/
 theorem common_manifestation_complete : True := trivial
 
 end QLF.CommonManifestation

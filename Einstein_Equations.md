@@ -318,8 +318,9 @@ conservation, are likewise explicit hypotheses of the main theorem.
 
 **What this leaves.** The interface is now inhabited, first in one dimension
 ([`QLF_LatticeCalculus`](lean/QLF_LatticeCalculus.lean)) and then on the full `ℤ⁴` lattice with the
-Minkowski signature (§6e). The remaining arrow, `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, is proved
-for the linearized theory in §6g. The
+Minkowski signature (§6e). For the remaining arrow, `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, §6g proves
+the linearized focusing identity and derives the null equation from a cell Clausius law taken as a
+premise; the bridge from the Rindler construction to that law is open. The
 composition tensor product is derived in [`QLF_TensorFromClosure`](lean/QLF_TensorFromClosure.lean);
 it is not the open object here.
 
@@ -352,7 +353,7 @@ unique state every shared strong pair fixes). Read together, the metric is the s
 null directions are the unshared product states. **Scope:** the algebraic statement is proved; the
 stronger claim that this rank-2 Hilbert/tensor representation is exactly the GR metric because its
 return is the physically selected closure class remains a bridge. The tensor quotient proof changes
-the *reading* of the middle arrow, not the count of open arrows. The first arrow (local Rindler + Raychaudhuri) is proved for the linearized theory in §6g
+the *reading* of the middle arrow, not the count of open arrows. The first arrow's focusing identity is proved for the linearized theory in §6g, with the cell law a premise
 (an instance of `DivergenceCalculus` is now built, §6e), and that `R_ab − κT_ab` is a two-body observable is a reading of the
 proven isomorphism, not a derivation of curvature.
 
@@ -420,29 +421,35 @@ derivation and adds **no new bridge**.
 
 **Scope.** Linearized only: a nonlinear lattice Ricci tensor (Regge calculus, for example) satisfies
 Bianchi only approximately, and nothing here touches it. Conservation of a source counted from the
-substrate's closures is not derived. The first arrow (local Rindler + Raychaudhuri) is proved for the linearized theory in §6g.
+substrate's closures is not derived. The first arrow's focusing identity is proved for the linearized theory in §6g; the cell law it needs is a premise.
 
-## §6g The first arrow, proved (linearized)
+## §6g The first arrow on the lattice: focusing proved, cell law conditional
 
-[`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean) (no axioms) proves arrow 1 in the same
-linearized lattice theory, and composes the three arrows. The full account, with every link's status,
-is [`GR_From_Delay.md`](GR_From_Delay.md).
+[`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean) (no axioms) proves the linearized
+focusing identity that the first arrow uses, and composes the three arrows conditionally. The full
+account, with every link's status, is [`GR_From_Delay.md`](GR_From_Delay.md).
 
 * **Raychaudhuri focusing, exact** (`raychaudhuri_identity`): for each of the nine probes, with its
   transverse frame `e₁, e₂`, the linearized expansion `θ = −½ D_k h_⊥ + Σ_A D_{e_A} h(e_A,k)` obeys
   `R_ab k^a k^b = −D_k θ + ½ Σ_A D_{e_A}² h(k,k)` at every site, for every `h`.
 * **The horizon's own gauge** (`horizon_raychaudhuri`): a discrete gauge transformation makes the
-  generators null on the slice through `p`, and there the focusing is `R_kk`; any such gauge gives the
-  same value (`focusing_eq_ricci_of_null_generators`).
-* **Clausius ⟹ null equation** (`first_arrow`): heat `κ_s T_kk` equal to Unruh `κ_s/2π` times `η` times
-  the focusing, on every cell horizon, gives `(R_ab − (2π/η) T_ab) k^a k^b = 0` on the nine probes.
-* **Composed** (`einstein_from_clausius`, `einstein_from_clausius_8piG`): with conservation,
-  `G_ab + Λ g_ab = 8πG T_ab` at `η = 1/(4G)`, one `Λ` for the lattice.
-* **Delay is the potential** (`delay_poisson`): static field, dust source ⟹ `Σ_i Δ_iΔ_i Φ = (κ/2)ρ + Λ`
-  for the clock delay `Φ = h_tt/2`.
+  fixed probe null on the slice through `p`, which removes the leakage term there, and the focusing
+  is `R_kk`; any such gauge gives the same value (`focusing_eq_ricci_of_null_generators`).
+* **Cell Clausius law ⟹ null equation** (`first_arrow`, conditional): if heat `κ_s T_kk` equals Unruh
+  `κ_s/2π` times `η` times the focusing at every cell (hypothesis `hclausius`), then
+  `(R_ab − (2π/η) T_ab) k^a k^b = 0` on the nine probes.
+* **Composed** (`einstein_from_clausius`, `einstein_from_clausius_8piG`): with conservation
+  `ldiv T = 0` also a hypothesis, `G_ab + Λ η_ab = 8πG T_ab` at `η = 1/(4G)`, one free constant `Λ`
+  times the flat metric. Both hypotheses are needed: `h = 0` with a varying pure-trace `T = f(p) η`
+  satisfies the cell law and violates conservation.
+* **Forward-stencil Poisson** (`delay_poisson`): static field, dust source ⟹
+  `Σ_i (E_i − 1)² Φ = (κ/2)ρ + Λ` for `Φ = h_tt/2`. The forward stencil has a bounded, nonconstant
+  vacuum mode, so Newton's equation needs a continuum limit or admissibility rule.
 
-**Scope.** Clausius at the horizon is a hypothesis (Jacobson's equilibrium premise; QLF's reading is
-zero free energy at the horizon). Linearized only. Conservation stays a hypothesis.
+**Scope.** The cell law is a premise (QLF's reading: zero free energy at the horizon). Jacobson's
+local Rindler construction (affine null congruence, boost-energy flux, area variation) is not built
+on the lattice, and its identification with the cell law is an open bridge. Linearized only.
+Identifying `Λ` with `Ω_Λ = log 2` (§5) needs its own normalization.
 
 ---
 
@@ -477,9 +484,10 @@ The arrow *out* of it is closed too (§6c): contracted Bianchi plus conservation
 with `Λ` constant, giving `G_ab + Λ g_ab = κ T_ab` — and with **zero new axioms**, the calculus being an
 interface (`DivergenceCalculus`) discharged by construction rather than posited, and now constructed on
 the substrate lattice `ℤ⁴` (§6e). The middle arrow also has a two-body reading: the metric is the
-singlet and the null directions are product states (§6d). The arrow *into* the metric form is proved
-for the linearized theory (§6g), with Clausius at each cell horizon as its premise; what is left is the
-nonlinear theory and Clausius derived rather than assumed.
+singlet and the null directions are product states (§6d). For the arrow *into* the metric form,
+the linearized focusing identity is proved (§6g) and the null equation follows from a cell Clausius
+law taken as a premise; what is left is the bridge from the Rindler construction to that law, Clausius
+derived rather than assumed, and the nonlinear theory.
 
 The remaining open step is *concrete and named*, not "differential geometry QLF lacks": it is the
 **causal-set order → metric** program
@@ -545,9 +553,9 @@ characterisation. Logic fixes no local term: `G`, `Λ` and `T` still come from t
 | `logical_world_globally_hyperbolic` | no time loops + finite causal intervals: the discrete global hyperbolicity the field equations need as a global condition (§7) |
 | `raychaudhuri_identity` | ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean)) `R_kk = −D_kθ + ½Σ_A D_{e_A}² h(k,k)` exactly on `ℤ⁴`, nine probes (§6g) |
 | `horizon_raychaudhuri` | in each horizon's own gauge the focusing is `R_kk` |
-| `first_arrow` | Clausius on every cell horizon ⟹ `(R_ab − (2π/η)T_ab)k^ak^b = 0` on the nine probes |
-| `einstein_from_clausius` | the three arrows composed: `G_ab + Λ g_ab = (2π/η) T_ab`; `_8piG` gives `8πG` at `η = 1/(4G)` |
-| `delay_poisson` | static field + dust ⟹ the clock delay `Φ = h_tt/2` obeys the lattice Poisson equation |
+| `first_arrow` | cell Clausius law (hypothesis) ⟹ `(R_ab − (2π/η)T_ab)k^ak^b = 0` on the nine probes |
+| `einstein_from_clausius` | the three arrows composed, given the cell law and `ldiv T = 0`: `G_ab + Λ η_ab = (2π/η) T_ab`, `Λ` times the flat metric; `_8piG` gives `8πG` at `η = 1/(4G)` |
+| `delay_poisson` | static field + dust ⟹ `Φ = h_tt/2` obeys the forward-stencil Poisson equation (Newtonian limit open) |
 | `rotation_without_time_loops` | ([`QLF_NoTimeLoops`](lean/QLF_NoTimeLoops.lean)) unbounded circulation coexists with no time loops: Gödel's rotation allowed, his closed timelike curves excluded |
 
 ---

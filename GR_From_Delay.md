@@ -6,12 +6,15 @@ Part of [Quantum Logical Framework (QLF)](README.md). Lean module:
 [`Gravity_From_Delay.md`](Gravity_From_Delay.md) (Newton from the area law),
 [`Universe_Quantum_Computer.md`](Universe_Quantum_Computer.md) (the premise).
 
-**Result.** At linear order (weak fields and gravitational waves), the Einstein equations
-`G_ab + Λ g_ab = 8πG T_ab` now follow on the substrate lattice `ℤ⁴` from one physical premise:
-every one-cell local horizon is in equilibrium, `δQ = T δS`. Every other step is a Lean theorem
-with no axioms. The clock delay `Φ = h_tt/2` then obeys Poisson's equation `∇²Φ = 4πGρ`, so the
-delay is Newtonian gravity. Full nonlinear general relativity is not derived; §4 names exactly
-which steps remain.
+**Result.** The linearized focusing identity (Raychaudhuri) is proved exactly on the substrate
+lattice `ℤ⁴`. From it, two premises give the linearized field equations
+`G_ab + Λ η_ab = 8πG T_ab`, with `η` the flat metric and `Λ` a free integration constant: a
+**cell Clausius law** (heat = Unruh temperature × entropy change at every one-cell horizon) and
+**conservation** `∇^a T_ab = 0`. Both are hypotheses of the theorem, and both are needed:
+with `h = 0` and a varying pure-trace source `T = f(p) η`, every null contraction in the Clausius
+premise vanishes while conservation fails. For a static field and dust, the clock delay `Φ = h_tt/2`
+obeys the **forward-stencil** lattice Poisson equation. Newtonian gravity, the bridge from Jacobson's
+Rindler construction to the cell law, and the nonlinear theory are not derived; §4 names each step.
 
 ---
 
@@ -41,7 +44,7 @@ Bianchi identity holds exactly on `ℤ⁴` for the linearized curvature
 step where **expansion and contraction** enter: a horizon's cross-section expands or contracts, and
 the rate of contraction (focusing) is what curvature measures.
 
-## 2. Arrow 1, proved on the lattice
+## 2. Arrow 1 on the lattice: the focusing identity, and a conditional cell law
 
 [`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean) works in the same linearized theory
 as `QLF_LatticeBianchi`: a metric perturbation `h_ab` on `ℤ⁴`, forward differences along the twist
@@ -73,7 +76,8 @@ which the generators are null on the whole slice through `p`. There the focusing
 (`focusing_eq_ricci_of_null_generators`), because the linearized curvature is gauge invariant
 (`linRicci_gauge_invariant`). So "the focusing of the horizon at `p`" is well defined.
 
-**Clausius ⟹ the null equation** (`first_arrow`). Suppose each one-cell horizon is in equilibrium:
+**Clausius ⟹ the null equation** (`first_arrow`), conditional. Suppose each one-cell horizon is in
+equilibrium in the following pointwise sense, taken as the hypothesis `hclausius`:
 the heat crossing it, `κ_s T_kk`, equals the Unruh temperature `κ_s/2π` times the entropy change,
 the entropy density `η` times the focusing. The surface gravity `κ_s` cancels and
 
@@ -81,20 +85,31 @@ the entropy density `η` times the focusing. The surface gravity `κ_s` cancels 
 (R_ab − (2π/η) T_ab) k^a k^b = 0     on all nine probes.
 ```
 
-On the lattice the smallest horizon is one cell, so Clausius per cell is already the pointwise
-statement Jacobson reaches by shrinking the pencil.
+This cell law is a premise, not a derivation of Jacobson's step. His local Rindler construction
+uses an affinely parametrized null congruence, the boost-energy flux across it, and its area
+variation. The module proves the focusing identity those ingredients feed and makes the probe null
+on the slice through the site (`horizonGauge_null_on_slice`), which removes the transverse leakage
+term there. Identifying the cell law's heat, temperature and entropy terms with Jacobson's
+boost-energy flux and area variation on the lattice is an open bridge.
 
 ## 3. The three arrows composed
 
-* `einstein_from_clausius`: Clausius on every cell horizon plus conservation `∇^a T_ab = 0` give
-  `G_ab + Λ g_ab = (2π/η) T_ab` with **one** `Λ` for the whole lattice.
+* `einstein_from_clausius`: the cell Clausius law plus conservation `∇^a T_ab = 0` give
+  `G_ab + Λ η_ab = (2π/η) T_ab` with **one** `Λ` for the whole lattice. In the Lean statement the
+  cosmological term is `metricMultiple Λ`, i.e. `Λ` times the **flat** metric; writing `Λ g_ab` with
+  `g = η + h` would add `Λ h_ab`, which is second order when `Λ` is itself counted as small. `Λ` is
+  a free integration constant here; identifying it with the dimensionless `Ω_Λ = log 2`
+  ([`Cosmological_Constant.md`](Cosmological_Constant.md)) needs its own normalization and argument.
 * `einstein_from_clausius_8piG`: with the Bekenstein–Hawking density `η = 1/(4G)`, the coupling is
   `8πG` (`einstein_coupling_from_thermodynamics`).
 * `delay_poisson`: for a static perturbation and a dust source of density `ρ`, the field equations
-  make the delay potential `Φ = h_tt/2` satisfy the lattice Poisson equation
-  `Σ_i Δ_i Δ_i Φ = (κ/2) ρ + Λ`. A static clock runs at `dτ/dt = √(1 + h_tt) ≈ 1 + Φ`, so `Φ` is its
-  fractional delay; with `κ = 8πG` and `Λ = 0` this is `∇²Φ = 4πGρ`. **Time delay is the Newtonian
-  potential**, which is how general relativity ties delay to gravity.
+  make the metric potential `Φ = h_tt/2` satisfy the **forward-stencil** Poisson equation
+  `L₊Φ = Σ_i (E_i − 1)² Φ = (κ/2) ρ + Λ`, with `E_i` the unit shift. A static clock runs at
+  `dτ/dt = √(1 + h_tt) ≈ 1 + Φ`, so `Φ` is its fractional delay. This is not yet Newton's equation:
+  `L₊` has a bounded, nonconstant vacuum mode, `Φ = cos(π(x − y)/2)`, with `L₊Φ = 0` and, for
+  `h_aa = 2Φ`, every Ricci component zero, while the centered Laplacian gives `−4Φ` (found in review
+  of PR #373). Recovering `∇²Φ = 4πGρ` needs an explicit continuum limit or an admissibility rule that
+  selects the physical solutions.
 
 All eight anchors are in [`lean/QLF_AxiomAudit.lean`](lean/QLF_AxiomAudit.lean); each consumes only
 Lean's own `propext`, `Classical.choice`, `Quot.sound`, no QLF axiom.
@@ -104,31 +119,35 @@ Lean's own `propext`, `Classical.choice`, `Quot.sound`, no QLF axiom.
 | Link | Status |
 |---|---|
 | The universe computes (Fredkin gates, native universality) | Proved; the premise of [`Universe_Quantum_Computer.md`](Universe_Quantum_Computer.md) |
-| Raychaudhuri focusing on `ℤ⁴`, nine probes, any gauge with null generators | **Proved** (this module) |
-| Clausius `δQ = T δS` at each cell horizon | **Hypothesis** (Jacobson's equilibrium premise). QLF's reading: zero free energy, ZFA, at the horizon. Not derived from closure counts |
+| Raychaudhuri focusing on `ℤ⁴`, nine probes, any gauge with null generators on the slice | **Proved** (this module) |
+| Cell Clausius law (heat = Unruh `T` × `η` × focusing, pointwise) | **Hypothesis** (`hclausius`). QLF's reading: zero free energy, ZFA, at the horizon. Not derived from closure counts |
+| Jacobson's Rindler construction (affine null congruence, boost-energy flux, area variation) ⟹ the cell law | **Open bridge** |
 | Unruh temperature `κ_s/2π` | Known fact (Unruh 1976); QLF reads the `2π` as the loop phase ([`QLF_HorizonTemperature`](lean/QLF_HorizonTemperature.lean)) |
 | Entropy density `η = 1/(4G)` | Bekenstein–Hawking; the substrate gives `log 2` per cell, and the coarse-graining factor between them is open ([`Gravity_From_Delay.md`](Gravity_From_Delay.md)) |
 | Null-cone equation ⟹ metric form | Proved ([`QLF_NullTensorReconstruction`](lean/QLF_NullTensorReconstruction.lean)) |
 | Contracted Bianchi, linearized | Proved ([`QLF_LatticeBianchi`](lean/QLF_LatticeBianchi.lean)) |
 | Conservation `∇^a T_ab = 0` | Hypothesis, as in GR (equivalent to a constant `Λ`, `conservation_iff_constant_lambda`). Conservation of a source counted from closures is not derived |
-| Clock delay obeys Poisson | **Proved** (`delay_poisson`) |
+| Metric potential obeys the forward-stencil Poisson equation | **Proved** (`delay_poisson`) |
+| Forward-stencil Poisson ⟹ Newton's `∇²Φ = 4πGρ` | **Open**: needs a continuum limit or admissibility rule (bounded vacuum mode above) |
+| Cosmological term | `Λ` times the flat metric, free constant; `Λ = Ω_Λ = log 2` needs separate normalization |
 | `h_ab` is the substrate's own delay field | Reading. Only `h_tt` is identified with clock delay; the other nine components are not yet read off closures |
 | Nonlinear (strong-field) GR | **Open.** The lattice theory here is linear; a nonlinear lattice Ricci tensor (Regge) satisfies Bianchi only approximately |
 | Lattice ⟹ smooth metric | Bridge `order_metric_continuum_limit` ([`QLF_OrderMetric`](lean/QLF_OrderMetric.lean)) |
 
-So the honest label is: **linearized general relativity is derived on the substrate lattice from
-horizon equilibrium, with no axioms; "general relativity emerges from constructing delay" in full
-remains a well-supported conjecture.** The three named gaps are the nonlinear theory, Clausius as
-a consequence of closure counting rather than a premise, and reading all ten components of the
-metric off closure delays.
+So the honest label is: **the linearized focusing identity is proved on the substrate lattice, and
+the linearized field equations follow from it conditionally on a cell Clausius law and
+conservation, with no axioms; "general relativity emerges from constructing delay" remains a
+well-supported conjecture.** The named gaps are the Rindler-to-cell-law bridge, Clausius from
+closure counting, the Newtonian limit of the forward stencil, the nonlinear theory, and reading all
+ten metric components off closure delays.
 
 ## 4a. Gravity is differential delay, not delay
 
 [`Common_Manifestation.md`](Common_Manifestation.md) (P30) tests "gravity and time delay are one
-phenomenon" exactly. Static gravity keeps the same distinctions as **differential** delay
-(`gravity_iff_differential_delay`), a uniform delay is invisible to gravity
-(`uniform_delay_no_gravity`), and curvature can exist with no clock delay at all
-(`curvature_without_delay`).
+phenomenon" for the modeled observable `g = −ΔΦ`. It keeps the same distinctions as **differential**
+metric potential (`gravity_iff_differential_delay`), a uniform potential is invisible to it
+(`uniform_delay_no_gravity`), and a perturbation can carry curvature with no clock delay
+(`curvature_without_delay`). Identifying `Φ` with independently constructed closure delay is open.
 
 ## 5. What would close the rest
 
