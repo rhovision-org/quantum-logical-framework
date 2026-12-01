@@ -122,6 +122,14 @@ remains a well-supported conjecture.** The three named gaps are the nonlinear th
 a consequence of closure counting rather than a premise, and reading all ten components of the
 metric off closure delays.
 
+## 4a. Gravity is differential delay, not delay
+
+[`Common_Manifestation.md`](Common_Manifestation.md) (P30) tests "gravity and time delay are one
+phenomenon" exactly. Static gravity keeps the same distinctions as **differential** delay
+(`gravity_iff_differential_delay`), a uniform delay is invisible to gravity
+(`uniform_delay_no_gravity`), and curvature can exist with no clock delay at all
+(`curvature_without_delay`).
+
 ## 5. What would close the rest
 
 1. **Clausius from ZFA.** A horizon cell is a Markov blanket and a Kitada local clock

@@ -134,6 +134,7 @@ import QLF_MetricSinglet
 import QLF_LatticeDivergence
 import QLF_LatticeBianchi
 import QLF_LatticeRaychaudhuri
+import QLF_CommonManifestation
 import QLF_Manifestation
 import QLF_StrangeLoop
 import QLF_StrangeLoopBorn
@@ -744,6 +745,17 @@ import QLF_ConsciousFacets
 #print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius
 #print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius_8piG
 #print axioms QLF.LatticeRaychaudhuri.delay_poisson
+#print axioms QLF.CommonManifestation.same_distinctions_iff_equivalent_abstractions
+#print axioms QLF.CommonManifestation.common_manifestation_unique
+#print axioms QLF.CommonManifestation.manifestation_equivalence_transitive
+#print axioms QLF.CommonManifestation.proportional_observables_equivalent
+#print axioms QLF.CommonManifestation.independent_derivation_common_substrate
+#print axioms QLF.CommonManifestation.manifestation_exception
+#print axioms QLF.CommonManifestation.gravity_is_clock_rate_gradient
+#print axioms QLF.CommonManifestation.gravity_iff_differential_delay
+#print axioms QLF.CommonManifestation.gravity_relative_delay_same_distinctions
+#print axioms QLF.CommonManifestation.uniform_delay_no_gravity
+#print axioms QLF.CommonManifestation.curvature_without_delay
 
 
 /-! ## Paper I v0.3 — MO2 / QuantumLogic G1 anchors

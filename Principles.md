@@ -429,6 +429,24 @@ physical law by association.
 - **Limits.** Optimal design in expected information is not formalized.
 - **Status.** Proved; *Internal*.
 
+### P30 · Common manifestation
+- **Statement.** Two observables of the same histories that keep exactly the same distinctions
+  (`A h₁ = A h₂ ⟺ B h₁ = B h₂`) are equivalent abstractions: a unique bijection between their realized
+  values carries one to the other. When both are injective readings of one substrate quantity they are
+  manifestations of it within the proved domain.
+- **Anchors.** `same_distinctions_iff_equivalent_abstractions`, `common_manifestation_unique`,
+  `proportional_observables_equivalent`, `manifestation_equivalence_transitive`,
+  `independent_derivation_common_substrate`, `manifestation_exception`
+  ([`QLF_CommonManifestation`](lean/QLF_CommonManifestation.lean); [`Common_Manifestation.md`](Common_Manifestation.md)).
+- **Derived instance.** Static gravity and differential clock delay keep the same distinctions
+  (`gravity_iff_differential_delay`, `gravity_relative_delay_same_distinctions`), and gravity is the
+  clock-rate gradient (`gravity_is_clock_rate_gradient`).
+- **Exceptions.** A uniform delay is invisible to gravity (`uniform_delay_no_gravity`); curvature can
+  exist with no clock delay (`curvature_without_delay`, `h_xx = t²` gives `R_tt = 1`).
+- **Limits.** §1 is elementary mathematics, true of any pair of functions; physical content comes only
+  from derived instances. The gravity instance is static and linear order.
+- **Status.** Proved; extends P26.
+
 ---
 
 ## C. Candidate principles

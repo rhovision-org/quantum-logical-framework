@@ -1416,6 +1416,46 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CommonManifestation.common_manifestation_unique": [
+    "Quot.sound"
+  ],
+  "QLF.CommonManifestation.curvature_without_delay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonManifestation.gravity_iff_differential_delay": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonManifestation.gravity_is_clock_rate_gradient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonManifestation.gravity_relative_delay_same_distinctions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonManifestation.independent_derivation_common_substrate": [],
+  "QLF.CommonManifestation.manifestation_equivalence_transitive": [],
+  "QLF.CommonManifestation.manifestation_exception": [],
+  "QLF.CommonManifestation.proportional_observables_equivalent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonManifestation.same_distinctions_iff_equivalent_abstractions": [
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "QLF.CommonManifestation.uniform_delay_no_gravity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CompactBound.A_bound": [
     "Classical.choice",
     "Quot.sound",
