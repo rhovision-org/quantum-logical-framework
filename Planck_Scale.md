@@ -72,3 +72,5 @@ the self-dual point of the quantum/gravity length duality, machine-verified on t
 Compton–Schwarzschild crossing. The substrate is granular at the Planck scale *because nothing smaller
 can close*. The only residuals are a unit convention (not a flaw) and the already-logged few-percent
 hierarchy calibration.
+
+The floor is a statement about *localization*: no coherent closure is smaller. Every closure carries one quantum of action at every depth, and only squeezing it to the floor costs the Planck energy. Reading each event as creating one Planck length and one Planck tick is a further step: the action identity holds for any physical tick length (`action_does_not_fix_tick`), and energy accounting limits Planck-localized structures to a fraction `ρ/ρ_P` of space. Whether space has Planck-scale geometric structure at all is open ([#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)). See [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) ([`lean/QLF_ActionLocalization.lean`](lean/QLF_ActionLocalization.lean)).
