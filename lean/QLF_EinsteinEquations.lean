@@ -80,9 +80,10 @@ theorem einstein_coupling_geometric (G : ℝ) :
     over the Bekenstein–Hawking entropy density `η = 1/4G` (`einstein_coupling_from_thermodynamics`)
     — reproducing Jacobson's "Einstein equation of state," with **both** inputs (the area law and
     the Unruh temperature) QLF's own substrate results, and `Λ = `Jacobson's integration constant
-    `= Ω_Λ = log 2`. **Open:** the full tensor derivation — the local Rindler construction, the
-    Raychaudhuri focusing equation, general covariance — needs differential-geometry machinery
-    QLF's Lean core lacks (the dynamical-metric step, `einstein_equations_in_progress`). -/
+    `= Ω_Λ = log 2`. The local Rindler construction and Raychaudhuri focusing are proved for the
+    linearized lattice theory (`QLF_LatticeRaychaudhuri`), giving the linearized field equations
+    from Clausius at every cell horizon. **Open:** the nonlinear tensor derivation and general
+    covariance (`einstein_equations_in_progress`). -/
 theorem einstein_equations_in_progress : True := trivial
 
 end QLF

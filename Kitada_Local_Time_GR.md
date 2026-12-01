@@ -170,9 +170,10 @@ scale.
 
 **Honest scoping.** This Lean-anchors the **coefficient and the thermodynamic skeleton** and
 identifies the integration constant with the local-clock tick. It does **not** carry out the full
-tensor derivation — the local Rindler construction, the Raychaudhuri focusing equation, and general
-covariance need differential-geometry machinery QLF's Lean core does not have
-(`einstein_equations_in_progress`), the same dynamical-metric step still open for the Schwarzschild
+tensor derivation in the nonlinear theory. At linear order on the substrate lattice the local horizon
+construction and Raychaudhuri focusing are now proved, and Clausius at every cell horizon yields the
+field equations ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)); general
+covariance and the nonlinear theory remain (`einstein_equations_in_progress`), the same dynamical-metric step still open for the Schwarzschild
 metric and gravitational waves (whose *linearized* wave equation `□_d δρ = 0` is now anchored via the
 density-perturbation route, `QLF_GravitationalWaves`); see [`GR_Schwarzschild.md`](GR_Schwarzschild.md). What is new is the
 **identification** — Jacobson's *local* horizon thermodynamics is QLF's Markov-blanket / Kitada

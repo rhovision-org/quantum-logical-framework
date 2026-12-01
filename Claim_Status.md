@@ -110,8 +110,9 @@ rows in the physical-claims table and do not have physical `E` status:
 - **Metric singlet / lattice Einstein equations** (PR #225; 5 anchors; three
   `QLF.MetricSinglet`, two `QLF.LatticeDivergence`). The exact statements are `F`
   under the stated premises. The physical reading of the metric, spacetime and
-  gravity remains `B-OPEN`; the local Rindler/Raychaudhuri arrow and the
-  substrate curvature are still open.
+  gravity remains `B-OPEN`. The local Rindler/Raychaudhuri arrow is `F` for the
+  linearized lattice theory (`QLF_LatticeRaychaudhuri`, PR #373), with Clausius at
+  each horizon as a premise; the nonlinear theory and substrate curvature are open.
 - **Manifestation** (PR #226; 12 anchors). Orientation, isolation-is-closure,
   unbounded closures, `distance_eq_delay`, and the proton as the simplest
   isolated imbalance are `F` as formal statements. Physical selection, a

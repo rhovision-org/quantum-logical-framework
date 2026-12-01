@@ -342,7 +342,7 @@ flowchart TD
   S --> ST["String theory"]
   S --> SU["Supersymmetry"]
   S --> PL["Planck scale"]
-  S --> MSM["Metric singlet / lattice Einstein (F under premises; physical gravity B-OPEN)"]
+  S --> MSM["Metric singlet / lattice Einstein; linearized GR from horizon equilibrium (F under premises; nonlinear GR B-OPEN)"]
   S --> MNF["Manifestation (F formal; physical selection B-OPEN)"]
   S --> OGRAV["Gravity from balanced orientation: B-OPEN; return NOT_STARTED; long-range order open (#207)"]
   MSM --> TOE["ToE claim map"]
@@ -566,7 +566,7 @@ flowchart TD
   MUQ --> MUD["Open directions: first-closure absorbing measure, depth weights, MRE priority of half-spin atoms, interacting histories"]
   MTH --> AL["alpha = 1/137 leading (first-order F+N established; return incomplete)"]
   AL --> SP["SPARC RAR (first-order N established; return incomplete; G5 incomplete)"]
-  MTH --> MSM["Metric singlet / lattice Einstein (F under premises; physical gravity B-OPEN)"]
+  MTH --> MSM["Metric singlet / lattice Einstein; linearized GR from horizon equilibrium (F under premises; nonlinear GR B-OPEN)"]
   MTH --> MNF["Manifestation (F formal; physical selection B-OPEN)"]
   MTH --> OGRAV
   MSM --> TOE["ToE claim map"]

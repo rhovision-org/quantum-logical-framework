@@ -313,9 +313,9 @@ theorem metric_form_from_null_probes
     (`einstein_field_equations`) via contracted Bianchi + conservation over the
     `DivergenceCalculus` interface. The differential-geometry boundary is a **hypothesis in the
     signature**, not a posit, so a concrete construction discharges it by building an instance.
-    **Open:** the first arrow — `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, needing the local Rindler
-    construction and Raychaudhuri focusing (`einstein_equations_in_progress`). That is now the single
-    remaining substrate question for the field equations. -/
+    The first arrow — `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0` — is proved for the linearized
+    lattice theory in `QLF_LatticeRaychaudhuri`, with Clausius at each cell horizon as its premise;
+    the nonlinear theory stays open (`einstein_equations_in_progress`). -/
 theorem bianchi_closure_complete : True := trivial
 
 end QLF.Bianchi
