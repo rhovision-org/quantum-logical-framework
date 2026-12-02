@@ -163,6 +163,8 @@ theorem rho_process_always_zfa (p : RhoProcess) : achieves_ZFA (toTopoString p)
 
 There is **no way to build a ZFA-unbalanced process** in the calculus. The type system prevents unmatched kets. This is the topological encoding of bra-ket well-typedness.
 
+**Preparation and outcome as query and answer.** On twist histories the same pairing reads as an experiment: a prepared ket-side history `q` is an open obligation, and an outcome `r` completes it exactly when its signed action is the opposite of `q`'s (`query_answer_iff_closure`, [`lean/QLF_ClosureInference.lean`](lean/QLF_ClosureInference.lean)). The outcome is fixed up to its class, never its route (`query_answers_form_abstraction`). Identifying `r` with a bra `⟨R|` is a reading of this correspondence, not a further theorem.
+
 ---
 
 ## sequence = Matrix Multiplication = Composition

@@ -286,6 +286,19 @@ Two rules govern the labels:
 > **Construction proves possibility, not uniqueness** — exhibiting a way something *can* happen never
 > shows it is the only way ([`Law_Of_Exceptions.md`](Law_Of_Exceptions.md)).
 
+**Promotion and exceptions** (issue [#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359),
+[`Framing.md`](Framing.md) §2a). Agreement is not a proof, but it is what promotes a proved substrate statement to a
+physical principle: one substrate theorem plus one empirical agreement makes it a principle for the
+domain the comparator covers. Whether the agreement was retrospective or pre-registered is recorded
+on the row as a note on the evidence, not as a gate. The row keeps three layers apart: the formal
+theorem, the supported statement (exactly what the comparison agrees with, in its domain), and the
+extrapolation (the broader identification, reused elsewhere as a working hypothesis and never
+credited with the agreement). From then on, progress is finding exceptions:
+each one restricts the domain (P12), and a principle with none found carries `unknown` as its
+exception field. A continuum limit is a rendering (A10), not a precondition. The bridge protocol of
+§5 still types each arrow from substrate to observable; it describes the domain, it does not
+quarantine the principle.
+
 ---
 
 ## 4. Core methodological rules
@@ -615,6 +628,24 @@ By §1 this is not a convenience. **The inventory is what an apparatus is** — 
 system can jointly close with — so querying it is not simulating an experiment, it is reading the
 experiment's own definition. An observer contributes only capacity, and capacity is one of the
 inventory's own axes.
+
+**An experiment is a query, and that much is proved** ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean) §5).
+A preparation `q` is an open obligation; `r` answers it exactly when `A(r) = −A(q)`
+(`query_answer_iff_closure`). The answers form one class of the signed-action abstraction
+(`query_answers_form_abstraction`): repeating an experiment reproduces the class, never the
+microscopic route, which is why a law is an invariant of the record (P26). A second record refines
+what can be told apart, strictly when it splits a class (`query_refinement_distinguishes_models`),
+which is what a discriminating experiment between two models does. Two experiments run together are
+one experiment (`query_composition`), and conditioning a prior on the compatible answers is the unique
+minimum-relative-entropy update (`closure_conditioning_minimizes_kl`) (for a normalized prior that is positive on every compatible candidate, with positive total mass `p(C) > 0` there; a prior with zero weight inside the compatible set is outside the theorem, and the prior itself is an input, not derived). Composition runs one way: the combined history can close without each pair closing (`[+]` answered by `[+]` and `[−]` by `[−]` close only together), and it preserves neither the successor rule nor phases. The apparatus contributes
+organization, not potency (A06): it changes which answers can close (C17, `QLF_Agency`), not
+whether a closure is real. There is one closure network (Jim, 2026-11-30), so an experiment is
+never placed inside it: query, computation and answer are already parts of it, and `query_composition`
+is that statement for answers. What stays open is narrower: the faithfulness of any particular
+encoding of an apparatus as closures, and a query that comes from the network's own closures rather
+than being written down by the modeller (the endogenous controller of
+[`Principle_Ladder.md`](Principle_Ladder.md) plan item 8). *The universe computes; science queries* is the reading these theorems
+support, not a further theorem.
 
 ---
 

@@ -59,7 +59,9 @@ The repository already proves:
 - `freq R = 1/R` and `freq_lt_of_lt` — a shorter period is a higher frequency
   ([`QLF_Consciousness`](lean/QLF_Consciousness.lean));
 - `higher_freq_dominates`, `freq_bind_ge_left`, `freq_bind_ge_right` — binding raises frequency
-  ([`QLF_HarmonicClosure`](lean/QLF_HarmonicClosure.lean));
+  ([`QLF_HarmonicClosure`](lean/QLF_HarmonicClosure.lean)), under the definition `bind = min`. That
+  definition is the lower bound for OR binding and does not describe coincidence (AND) binding, which fires
+  at `lcm` (`or_binding_ge_bind`, `two_three_and`, [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean));
 - `consciousPeriod`, `conscious_internal`, `conscious_external`,
   `quieting_shifts_to_external` — the highest-frequency available closure and the meditative shift
   ([`Consciousness.md`](Consciousness.md) §3–§4).

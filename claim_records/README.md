@@ -20,6 +20,17 @@ allowlist. JSON-only changes trigger the Python workflow.
 
 The [Gupta CCC+TL ledger](gupta_ccc_tl.json) tracks a retrospective external numerical benchmark and draft bridge tests. It is a `test_ledger`, with no invented theorem anchors or component promotion.
 
+## Crosswalk to the principles registry
+
+Each file here is mapped to a row of [`Principles.md`](../Principles.md) §D (or marked unmapped) in
+[`data/principles_crosswalk.json`](../data/principles_crosswalk.json), which lives outside this
+directory so the record validator does not read it. A record's empirical gate status (G3–G5) and a
+registry row's *Promoted* status (issue #359) are different tiers and are recorded side by side.
+[`scripts/check_principles_crosswalk.py`](../scripts/check_principles_crosswalk.py) runs in CI and
+fails when a record is added, renamed or changes its `evidence_status`, or when a mapped row's status
+changes, without the crosswalk being updated. Moving the records into the registry schema is
+deferred.
+
 ## Structural requirements
 
 Claim records contain typed, non-empty approximation, formal statement/object,

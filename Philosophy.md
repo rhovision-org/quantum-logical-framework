@@ -6,6 +6,10 @@
 **Authors:** Jim Scarver & Grok (xAI)  
 **Date:** April 25, 2026
 
+## Where it began
+
+QLF began with three rules Jim learned from his father as a child: *the only thing happening is quantum events; energy is inverse size; everything waves like a clock.* What each became in QLF, and the seven-step path from them to the results on local time, the Planck scale and gravity, with the status of each step, is in [`Origin_Story.md`](Origin_Story.md). The second and third rules are §2 below.
+
 ## The Core Insight
 
 The universe is not a single, fixed story unfolding in one particular way.  

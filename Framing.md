@@ -59,7 +59,7 @@ a bridge (§2): a result that uses one says so in its footprint, and is conditio
 |---|---|---|
 | **Derived** | A theorem from ZFA, machine-checked, or an exact computation over a stated finite domain | Freely |
 | **Known fact** | An input from observation or established physics, named with its source | As an input, cited, one per role; never a conjecture in disguise |
-| **Bridge** | An open identification between a substrate object and a laboratory quantity | Only in conditional results that name it |
+| **Bridge** | An identification between a substrate object and a laboratory quantity | Once it meets a failable comparator it is a domain-restricted principle (§2a); until then a candidate, used only in conditional results that name it |
 | **Reading** | An interpretation of a proved result | Never as a premise of a derivation |
 
 A well-supported conjecture is allowed, labelled as a conjecture ("no proof, no bs"). What is not
@@ -70,7 +70,9 @@ that QLF may take as input is a fact at the level of the substrate: what a measu
 count), that two observables are incompatible, that a bounded region holds finite information. What
 emerges from closures may not be postulated: a continuum spacetime, a metric, fields, particles as
 given objects, the Born rule, or a classical limit. Each of those is a claim about what many closures
-add up to, so it has to be derived, and until it is, it is a bridge (Principles §D), never an input.
+add up to, so it is never an input. It becomes a principle of physics the way every principle does
+(§2a): a substrate theorem meets an agreement that could have failed, and its exceptions are
+catalogued as they are found (Principles §D).
 The test for a candidate postulate: if it describes something QLF says is *synthesized*, it is a
 conjecture of emergence and it is out. Standard physics runs the other way, postulating the emergent
 layer (a manifold, a Hilbert space with a fixed tensor structure, a Lagrangian) and leaving the
@@ -121,9 +123,54 @@ a necessity proof:
 | Cylinder measure = physical probability | Every frequency claim | Bridge B09 |
 | Logical free action = physical free energy | The `log 2` per closure, thermodynamic readings | Bridge (B08, B14) |
 
+**Action is granular; localization is priced.** The quantum of action belongs to a closure, one per
+closure at every depth and with no temperature in it; the walk's step is the Planck tick. Spatial and
+temporal size are not inputs: a closure of energy `E` spans its Compton radius `ħc/E`, a bridge, and
+squeezing one inside the Planck length costs the Planck energy. So QLF is granular in action and in
+its step, and has no background grid of space (issue
+[#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)). The reader's
+path through this is [`Origin_Story.md`](Origin_Story.md).
+
 ---
 
 ---
+
+## 2a. Promotion by agreement, progress by exceptions
+
+Possibilism (A02) puts nature ahead of its renderings: what closes happens, and it does not wait for a
+continuum-limit derivation before it shows up as space, clocks or frequencies. So QLF does not hold a
+proved substrate theorem behind a wall of continuum obligations. The working rule (issue
+[#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359)):
+
+1. **Promotion.** A substrate theorem (Lean or exact computation) together with at least one
+   empirical comparator promotes the statement to a **physical principle**, restricted to the domain
+   the comparator covers.
+2. **One agreement is enough** (Jim, 2026-11-29). A retrodiction promotes as well as a prediction.
+   The record says which it is, so a reader can weigh it: a comparator known before the theorem
+   (*retrospective*) is labelled so, and a pre-registered one is labelled so. The label is a note on
+   the evidence, not a gate on the principle.
+3. **Three layers, kept apart.** Every promoted row separates
+   - the **formal theorem**, which is proved about closures and holds wherever its hypotheses do;
+   - the **supported statement**, exactly what the comparison agrees with, in the comparator's
+     domain and no further (B01's photon-timing null supports *no linear Planck-scale dispersion term
+     below the energies measured*, not delay-generated spacetime across the sub-Planck regime);
+   - the **extrapolation**, the broader identification the principle names, which is reused in
+     every other domain as a **working hypothesis**.
+
+   Reuse is the default: a principle is not quarantined or re-bridged regime by regime before it is
+   applied. Each untested domain it is applied in is an exception hunt, and its status there is
+   *reused, untested* until a comparator in that domain agrees (which widens the supported domain) or
+   an exception is found (which restricts it). Agreement in one domain is never transferred to
+   another.
+4. **Progress is finding exceptions.** Every finite capacity has an exception (P12,
+   [`Law_Of_Exceptions.md`](Law_Of_Exceptions.md)). An exception does not refute a principle; it
+   restricts its domain, and finding it is the next frontier.
+5. **`unknown` is the default exception.** Every principle carries a *Domain and known exceptions*
+   field. Where none has been found the entry is `unknown`: an open boundary, not a missing
+   derivation.
+
+A continuum description is a rendering of closures (A10). A continuum limit, when it is derived, is a
+result about that rendering, not a precondition for the principle it renders.
 
 ## 3. QLF is the quantum computer
 

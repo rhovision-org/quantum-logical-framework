@@ -13,7 +13,9 @@ The gauge-folding rule makes this precise: nuclei containing accessible `+`–`�
 
 Fusion is therefore an **active-inference event** at the nuclear scale: two hadronic history strings anticipate and resolve each other’s topological deficits, producing a more compact, stable ZFA attractor. All behavior is native to the QuCalc rewrite rules and requires no additional forces or fine-tuned potentials.
 
-**Lean anchor.** The first fusion step's keystone — that joining two Markov blankets needs distinguishability, so `p + p → ²H + e⁺ + ν_e` must be a fusion *and* a β⁺ decay — is machine-verified in [`lean/QLF_Fusion.lean`](lean/QLF_Fusion.lean) (`pp_join_requires_distinguishability`, packaging `diproton_pauli_blocked` and `deuteron_channel_closes`; see §4 below and [`lean/QLF_Nucleosynthesis.lean`](lean/QLF_Nucleosynthesis.lean)).
+Part of the [Quantum Logical Framework (QLF)](README.md). **ZFA** (Zero Free Action) is equal and opposite quantum logical action with zero free energy, the principle of QLF.
+
+**Lean anchor.** [`lean/QLF_Fusion.lean`](lean/QLF_Fusion.lean) proves the two facts packaged as `pp_join_requires_distinguishability` (`diproton_pauli_blocked`, `deuteron_channel_closes`). §3a states what they do and do not establish: two protons form a deuteron only by weak flavour conversion (β⁺ or electron capture), a reading that rests on measured nuclear physics. See also [`lean/QLF_Nucleosynthesis.lean`](lean/QLF_Nucleosynthesis.lean).
 
 ## 1. The Topological Picture of a Nucleus
 
@@ -42,55 +44,48 @@ The process is **immediate once the topological pathway opens** — no tunneling
 - Nuclei with mostly spatial folds (e.g., heavy nuclei) have tighter blankets → higher barrier, lower fusion probability.  
 - This explains why D-T fusion is easiest and why stellar nucleosynthesis follows a specific sequence: light elements with gauge-rich topologies fuse first.
 
-## 3a. The β⁺ keystone: breaking Pauli insulation to join two identical blankets
+## 3a. The weak keystone: two protons reach the deuteron only by flavour conversion
 
-The blanket-merger picture of §2 has a hidden precondition that the *first* fusion step in the
-universe — and in every hydrogen-burning star — cannot skip. The proton–proton chain opens with
+The proton–proton chain opens by forming a deuteron from two protons, in one of two ways:
 
 $$
-p + p \;\longrightarrow\; {}^2\mathrm{H} \;+\; e^{+} \;+\; \nu_e,
+p + p \;\longrightarrow\; {}^2\mathrm{H} + e^{+} + \nu_e \quad(\text{pp}),\qquad
+p + e^{-} + p \;\longrightarrow\; {}^2\mathrm{H} + \nu_e \quad(\text{pep}).
 $$
 
-which is **simultaneously a fusion (two blankets join) and a β⁺ decay (one proton → neutron).** It
-has to be both, and the reason is the insulator proof.
+Both convert one proton to a neutron by the weak interaction. The pep branch does it by electron
+capture, with no positron, so the necessity is **weak flavour conversion** (`u→d`), not β⁺ emission
+as such.
 
-**Two identical blankets are Pauli-insulated.** Two protons are *identical* closures. The gauge-fold
-handshake of §2 requires the two blankets to share a single bound ZFA closure — and identical
-fermionic closures **cannot**: `pauli_exclusion` proves `fermi_antisym p p = 0`
-([`lean/PauliExclusion.lean`](lean/PauliExclusion.lean); reused as `like_spin_excludes` in
-[`lean/QLF_Spin.lean`](lean/QLF_Spin.lean)) — an identical pair commutes with itself, so it has **no
-antisymmetric bound state**. There is no diproton; ²He is unbound. So the §2 merger pathway is
-**closed for two protons**: the obstruction is not (only) the Coulomb barrier — it is a *logical*
-barrier behind it, the Pauli insulation between identical blankets.
+**Why a conversion is needed.** The only bound two-nucleon state is the deuteron, in the `³S₁`
+channel (spin 1, isospin `T = 0`). A `T = 0` state needs one proton and one neutron, so two protons
+cannot be in it: in an `s` wave, Pauli antisymmetry forces the pp pair into the spin singlet `¹S₀`
+(`T = 1`). That singlet exists and is antisymmetric; it does not bind. Its failure to bind is a fact
+about the spin dependence of the nuclear force, not a consequence of Pauli: the `np` pair in `¹S₀` is
+unbound too. So the chain is gated by the weak interaction because Pauli excludes two protons from
+the one channel the nuclear force binds.
 
-**β⁺ is what breaks the insulation.** The only way to open the joint closure is to make the two
-blankets **distinguishable** — and that is exactly a β⁺ conversion: one proton's `u→d` flavour step,
-emitting `e⁺ + ν_e`, turns the pair into `p + n`. Now distinguishable, they bind in the spin-triplet
-`L=0` channel — the **deuteron** — the same distinguishability requirement proved for the static
-deuteron in [`SEX.md`](SEX.md) (pp/nn Pauli-blocked, np binds) and closing on
-`opposite_spin_singlet_closes` ([`lean/QLF_Spin.lean`](lean/QLF_Spin.lean)). β⁺ is the
-**symmetry-breaking step that the join requires**, not an accident that happens to accompany it:
+**What the Lean module proves, and what it does not.** [`lean/QLF_Fusion.lean`](lean/QLF_Fusion.lean)
+packages two facts as `pp_join_requires_distinguishability`:
 
-> **The weak force is the precondition for the first Markov-blanket join.** Two identical proton
-> blankets are insulated from each other by `pauli_exclusion`; the only key that opens the joint
-> closure is a β⁺ flavour step that makes them distinguishable. No β⁺ → no deuteron → no chain.
+- `diproton_pauli_blocked` is `fermi_antisym p p = 0` ([`lean/PauliExclusion.lean`](lean/PauliExclusion.lean)):
+  a closure commutes with itself, so a pair in the **same complete state** has no antisymmetric
+  combination. It does not say two protons have no joint antisymmetric state; the `¹S₀` singlet is
+  one, its members differing in spin.
+- `deuteron_channel_closes` is the Hermitian-pair fold `(s s†)(t t†) = I`
+  ([`lean/QLF_Spin.lean`](lean/QLF_Spin.lean)). It holds for every `s, t`, including `s = t`
+  (`deuteron_channel_closes_identical`), so it does not witness distinguishability.
 
-**This is why the Sun is slow.** The β⁺ step is weak-mediated and therefore rare — it is the
-rate-limiting step of the entire pp-chain. The Pauli insulation between identical proton blankets is
-precisely what makes stellar fusion wait on the weak interaction, so hydrogen burns over billions
-of years instead of detonating. The "insulator" reading is exact: just as identical fermions are
-blocked from a shared conducting state in a band/Mott insulator, two identical proton blankets are
-blocked from a shared *bound* state; β⁺ is the symmetry-breaking "dopant" that opens it. The deeper
-chain — `pauli_exclusion` insulates → β⁺ makes distinguishable → deuteron closes → every surviving
-neutron is swept into ⁴He — is what sets the quarter-helium universe of §7a
-([`lean/QLF_Nucleosynthesis.lean`](lean/QLF_Nucleosynthesis.lean)).
+The conjunction is proved; the reading above (Pauli excludes `T = 0` for pp, and only `³S₁` binds)
+rests on measured nuclear physics that neither fact encodes. Deriving the spin dependence that leaves
+`¹S₀` unbound is open, and so is the rate.
 
-**Honest scope.** What QLF *owns* here is the **necessity**: the insulator proof makes β⁺ a logical
-precondition for the first join, unifying fusion + the weak force + the deuteron condition under one
-already-verified theorem. What stays **open** is the *rate* — the actual β⁺ cross-section / the
-weak-coupling `G_F` that fixes how slow the pp-chain is — the same open weak-rate sector flagged in
-§7a and [`Weak_Force.md`](Weak_Force.md) §5e/§6. The β-decay-as-blanket-restructuring mechanism is
-developed in [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md).
+**This is why the Sun is slow.** The weak conversion is rare and rate-limiting for the whole pp
+chain, so hydrogen burns over billions of years. The rate (`G_F`, the pp cross-section) is open, the
+same weak-rate sector flagged in §7a and [`Weak_Force.md`](Weak_Force.md) §5e/§6. The β-decay as
+blanket restructuring reading is developed in
+[`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md); the static deuteron condition is
+in [`SEX.md`](SEX.md).
 
 ## 3b. Catalyzing the keystone: lepton-catalyzed fusion is QLF cold fusion
 
@@ -117,13 +112,13 @@ temperature**. Hot fusion raises `ρ` thermally; muon injection raises it by dep
 what "cold" means here: closure density attained by a tighter blanket, no heat.
 
 **Scope — D-T, not p-p.** Muon catalysis collapses the *Coulomb* barrier, so it accelerates
-**strong-force fusion (D-T, D-D)** — no weak step. For **p-p** the weak β⁺ vertex (`∝ G_F²`) remains
+**strong-force fusion (D-T, D-D)** — no weak step. For **p-p** the weak conversion (`∝ G_F²`) remains
 the bottleneck: catalysis boosts the *overlap* prefactor, **not** `G_F`, so catalyzed p-p is still
-Sun-slow. **Cold fusion via muons is a D-T path.** The §3a keystone stands intact and even sharpens:
-**catalysis touches the rate (overlap/density), never the β⁺ necessity** — Lean-anchored as
-`catalyzed_join_still_requires_beta` ([`lean/QLF_MuonCatalysis.lean`](lean/QLF_MuonCatalysis.lean)):
-the identical-pair Pauli block is independent of any completer, so no catalyst makes two protons
-distinguishable; only a real `u→d` does.
+Sun-slow. **Cold fusion via muons is a D-T path.** A lepton completer changes the overlap, not the
+flavour of the nuclei, so it cannot replace the weak `u→d` conversion of §3a.
+`catalyzed_join_still_requires_beta` ([`lean/QLF_MuonCatalysis.lean`](lean/QLF_MuonCatalysis.lean))
+restates the §3a conjunction with a catalyst argument that does not occur in it; that invariance is
+bookkeeping, and the statement it labels is the reading in this paragraph.
 
 **Why it is not net-energy (the muon economy).** μCF works but does not yet break even:
 
@@ -136,6 +131,8 @@ product) plus the muon lifetime (2.2 µs). **α-sticking has a clean QLF reading
 captured into the deep, doubly-magic ⁴He closure (muonic helium, [`Magic_numbers.md`](Magic_numbers.md))
 — a blanket-capture into a *deeper attractor*. The very depth that makes the muon a good catalyst is
 what lets ⁴He swallow it.
+
+**Why not an antimuon.** A `μ⁺` has the nuclei's sign of charge, so it is repelled by them and binds an electron instead (muonium, electron-sized). In the twist algebra every closure is neutral, so positive nuclei and a positive catalyst never close among themselves (`no_dd_antimuon_closure`, [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean); [`Chemical_Fusion.md`](Chemical_Fusion.md) §11).
 
 **Why the muon and not a tau — the generation depth/lifetime trade-off.**
 
@@ -155,7 +152,7 @@ formation take ≈10⁻¹²–10⁻⁹ s and the tau lives 2.9×10⁻¹³ s — 
 muon-catalyzed cold fusion and adds three readings — "cold" = crossing the density threshold by
 **generation-depth** rather than temperature; **α-sticking** = muon-blanket capture into the deep ⁴He
 closure; and the **rate-vs-necessity separation** (catalysis accelerates the gated step but cannot
-bypass the β⁺ keystone, Lean-anchored). What QLF does **not** change is the **energetics** — the muon
+bypass the weak conversion). What QLF does **not** change is the **energetics** — the muon
 production cost and α-sticking that keep μCF ≈2× energy-negative are SM/engineering limits, not QLF
 gaps (`muon_catalysis_in_progress`). Net-energy cold fusion this way needs cheaper muons or lower
 α-sticking.
@@ -171,37 +168,35 @@ The same resonant prime-phase mechanism that governs muonium ([`Decay.md`](Decay
   **~880 s** vacuum lifetime (`vacuum_limit_constant_hazard`); inside a dense turbulent cascade (supernova
   core) it can only *shorten* (`resonant_enhances`, `Γ ≥ Γ₀`), never lengthen — accelerated neutronization
   ([`Decay.md`](Decay.md) §2.3).
-- **Bound neutrons are stabilized by the Markov-blanket / Pauli block.** Inside a nucleus the extra `pn`
-  closures supply the distinguishability that keeps the net free action zero — the same §3a insulation read
-  the other way: the decay is *gated* until that binding is removed or overcome. This is why a neutron
-  lives ~15 min free but effectively forever when bound.
+- **Bound neutrons are stabilized.** Inside a stable nucleus the decay `n → p` would leave a nucleus of
+  lower binding, so it is energetically closed (Pauli blocking of the proton levels is part of that
+  accounting). This is why a neutron lives ~15 min free but effectively forever in a stable nucleus.
 
-This places the cold-fusion question precisely. QLF's fusion rule is restrictive — two *identical* proton
-blankets are Pauli-insulated, so **pp fusion always requires the weak β⁺ step** (§3a): obligatory, not
-optional. So the status of the candidate channels is fixed:
+This places the cold-fusion question precisely. Two protons reach the deuteron only by weak flavour
+conversion (§3a): obligatory, not optional. So the status of the candidate channels is fixed:
 
 | Process | QLF status | Key point |
 |---|---|---|
 | Free-neutron β-decay | unstable ZFA closure | ~880 s vacuum lifetime; resonantly *enhanceable* by prime flux (`resonant_enhances`), never lengthened |
-| Bound neutron | stabilized closure | Pauli / Markov-blanket block (§3a insulation) — decay gated |
-| pp fusion (stellar) | **requires weak β⁺** | two identical proton blankets cannot join by the strong sector alone (§3a keystone) |
-| Muon-catalyzed fusion | **legitimate cold fusion** | rate enhanced (deeper-generation blanket, §3b); a D–T / D–D path with no weak step; for p-p the weak β⁺ step is *still required* |
+| Bound neutron | stabilized closure | decay energetically closed in a stable nucleus |
+| pp fusion (stellar) | **requires weak flavour conversion** | β⁺ (pp) or electron capture (pep); two protons are excluded from the bound `T = 0` channel (§3a) |
+| Muon-catalyzed fusion | **legitimate cold fusion** | rate enhanced (deeper-generation blanket, §3b); a D–T / D–D path with no weak step; for p-p the weak conversion is *still required* |
 | Electrolytic D–D fusion in metals | **no QLF no-go; no QLF prediction** | deuterons already contain neutrons, so the p-p keystone does not apply (§3d). Enhanced beam-driven D–D rates in loaded metals are measured; reproducible net energy is not |
 
-For **p-p**, catalysis accelerates tunneling but never removes the weak β⁺ keystone: no mechanism fuses
-two identical protons without the `u→d` conversion. That keystone says nothing about **D–D**, which is
+For **p-p**, catalysis accelerates tunneling but never removes the weak conversion: no mechanism forms a
+deuteron from two protons without `u→d`. That keystone says nothing about **D–D**, which is
 the Fleischmann–Pons claim: deuterons are already distinguishable `pn` closures, and D–D fusion needs no
 weak step. So QLF has no no-go against electrolytic D–D fusion. It has no positive prediction either;
 §3d records what is measured and what QLF would have to derive. **Honest scope:** the neutron
 *resonant-enhancement* is the phenomenological decay-chain model ([`prime_cascade_decay.py`](prime_cascade_decay.py),
-couplings `Γ_p, S` open); the β⁺ *necessity* and the Pauli insulation are the Lean-anchored keystones
-(§3a); the ~880 s value and the muon economy are SM/experimental inputs, not QLF derivations.
+couplings `Γ_p, S` open); the weak-conversion necessity is a reading resting on measured nuclear
+physics (§3a); the ~880 s value and the muon economy are SM/experimental inputs, not QLF derivations.
 
 ## 3d. Low-energy D–D fusion in metals: the 2025–2026 data and what QLF has not derived
 
-**Scope of the keystone.** The weak β⁺ keystone concerns two identical protons. The Fleischmann–Pons
-claim concerns deuterium, whose nuclei already contain neutrons, so the keystone does not apply, and the
-Pauli insulation of identical blankets does not either (two deuterons are bosons). Neither argument
+**Scope of the keystone.** The weak keystone concerns two protons. The Fleischmann–Pons claim concerns
+deuterium, whose nuclei already contain neutrons, so the keystone does not apply (and two deuterons are
+bosons). Neither argument
 fixes nuclear binding energies or excludes any D–D channel. The status of electrochemical fusion is an
 empirical question.
 
@@ -210,7 +205,7 @@ empirical question.
 | Result | Source | What it is |
 |---|---|---|
 | Electrochemical deuterium loading of a Pd target raises beam-driven D–D fusion rates by 15(2) % | [Chen et al., *Nature* 644, 640 (2025)](https://doi.org/10.1038/s41586-025-09042-7) | Rate enhancement in an accelerator experiment; no net energy claimed |
-| D–D yield in Pd and Ti hydrides shows a finite plateau below 2 keV instead of exponential suppression, over 10¹⁸ above bare-nucleus expectations at the lowest energies | [Karahadian et al., *Nat. Commun.* 17 (2026)](https://doi.org/10.1038/s41467-026-74421-1) | Low-energy yield floor in metal foils |
+| D–D yield in Pd and Ti hydrides shows a finite plateau below about 2.5 keV instead of exponential suppression, over 10¹⁸ above bare-nucleus expectations at the lowest energies | [Karahadian et al., *Nat. Commun.* 17 (2026)](https://doi.org/10.1038/s41467-026-74421-1) ([arXiv:2512.06212](https://arxiv.org/abs/2512.06212)) | Low-energy yield floor in metal foils, beam-driven, with electrochemical loading; the Szczecin group reports a similar plateau and reads it as thermal D–D fusion rather than screening |
 | High-energy electrons and positrons from very-low-energy D–D, read as internal pair creation from a ⁴He threshold resonance, whose e⁺e⁻ width the authors' model puts at least 10× the proton channel | [Dubey et al., *Phys. Rev. X* (2025)](https://journals.aps.org/prx/abstract/10.1103/chlp-b215) ([arXiv:2408.07567](https://arxiv.org/abs/2408.07567)) | A new channel signature; the width ratio is a model expectation, not a measurement |
 
 Internal pair creation and screening enhancements are within conventional nuclear physics, so none of
@@ -235,48 +230,38 @@ would select, and predict its nuclear response before measuring it. That needs t
 chemical-scale relationships and nuclear-scale closures, which nothing in QLF yet derives; #327 gives
 the vocabulary (proximity is not enough, `delay_colour_blind`; joint closures no pair can make,
 `irreducible_three_way_closure`; channels that cancel, `diverse_completions_cancel`), not the coupling.
+[`Chemical_Fusion.md`](Chemical_Fusion.md) states the program as a ladder CH0–CH8 and proves its
+algebraic gates CH0–CH2 ([`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean)): the
+effective nuclear kernel with a chemical sector is `N + zV(1 − zC)⁻¹W`; a dressing that is the same on
+every history lifts no cancellation; and a cancellation enforced by a symmetry is lifted only by a
+dressing, or a coupling, that breaks that symmetry. That sharpens CF4 without settling it.
 
 The CF7 observable is well posed and accessible to existing laboratories, which makes this a stronger
 experimental route than Planck-scale dispersion *if* CF2–CF6 can be derived. None is derived yet, so no
 fusion number is registered. The registered prediction for issue #11 remains
 [`Planck_Dispersion_Prediction.md`](Planck_Dispersion_Prediction.md).
 
-## 4. Computational Demonstration (`fusion_sim.py`)
+## 4. The simulator (`fusion_sim.py`) is illustrative, not predictive
 
-Fusion is fully simulatable with the new `fusion_sim.py` module, which reuses the exact `IntuitionisticEngine` from `particles.py` v2.2.
+[`fusion_sim.py`](fusion_sim.py) runs the `IntuitionisticEngine` of [`particles.py`](particles.py) on
+the concatenated seed topologies of two nuclei. What it computes, read from the code:
 
-Run example:
-```bash
-python fusion_sim.py --reaction D-T --temperature 15 --verbose
-```
+- **Temperature does not enter the closure search.** `compute_logical_density` maps temperature to
+  `ρ = 1 + T/10` ("arbitrary but monotonic"), and `ρ` only sets the frequency label on the emitted
+  radiation. The merged topology and the Q-value printed at 1 keV, 15 keV and 1000 keV are identical
+  (checked 2026-11-29), so the script derives no temperature-dependent threshold.
+- **The Q-value is a scaling.** `q_value = (r_before − r_after) × 1.5` ("arbitrary scaling to MeV
+  range for illustration"). The measured Q-values are a lookup table printed alongside.
+- **The nucleus seeds are assigned, not derived.** `NUCLEI_TOPOLOGIES` gives each nucleus a short
+  twist string by hand.
+- **The sample output previously shown here is not what the script prints.** It listed the merged
+  topology `^>v<^+^-^+^-` and 18.0 MeV; the script prints `^>v<^+^>v<^+^-vvv-` and 15.0 MeV, and
+  `^>v<^+^-^+^-` is not a ZFA closure (`twist_core.is_zfa` returns `False`; it has three `+` and two
+  `−`).
 
-### Sample Output (D-T fusion at 15 keV)
-
-```text
-=== QLF Fusion Simulation: D + T @ 15.0 keV ===
-Logical density ρ = 2.50 | Vacuum frequency f = 1.50
-Nucleus 1 topology: ^>v<^+
-Nucleus 2 topology: ^>v<^+^-
-Initial barrier (free-action deficit): 12 units
-
-✅ Merged topology: ^>v<^+^-^+^-
-Classification: primordial_BH
-Constructing delay: 6 cycles
-Creates local: time
-Logical density note: HIGH → time is the local axis
-Topological Q-value (simulated): 18.0 MeV
-Realistic Q-value: 17.6 MeV
-Emitted radiation (Hawking-style): +-
-
-=== Final Fusion Outcome ===
-Reaction D+T succeeded!
-Merged topology: ^>v<^+^-^+^-
-Q-value (simulated): 18.0 MeV
-Realistic Q-value: 17.6 MeV
-Radiation emitted: +-
-```
-
-This output demonstrates the full QLF narrative in action: gauge-fold handshake, constructing delay, space/time role swap, ZFA closure, and unitary Hawking-style radiation — all from the same engine that generates particles and primordial black holes.
+So the script illustrates the blanket-merger narrative of §2; it is not evidence for it and gives no
+fusion number. A chemical census should not inherit these choices: [`Chemical_Fusion.md`](Chemical_Fusion.md)
+§5 puts a derived coupling (CH4) before any simulation.
 
 ## 5. Summary Table
 
@@ -290,7 +275,8 @@ This output demonstrates the full QLF narrative in action: gauge-fold handshake,
 
 ## 6. Ties to Other Documents
 
-- `SEX.md` & `lean/PauliExclusion.lean`: the **β⁺ keystone** (§3a) — two identical proton blankets are Pauli-insulated, so the first join needs a β⁺ distinguishability step (the dynamic face of the deuteron condition).  
+- [`SEX.md`](SEX.md) & [`lean/PauliExclusion.lean`](lean/PauliExclusion.lean): the weak keystone (§3a) and what `fermi_antisym p p = 0` does and does not exclude.  
+- [`Chemical_Fusion.md`](Chemical_Fusion.md) & [`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean): the chemical-to-nuclear coupling ladder CH0–CH8; CH0–CH2 proved.  
 - `Beta_Decay_Neutrino_Nature.md`: β decay as blanket restructuring — the same `u→d` step read here as the fusion-enabling key.  
 - `Decay.md` & `lean/QLF_PrimeCascadeDecay.lean`: the turbulence-forced decay chain (neutrino → muon → **neutron** → supernova); §3c's neutron resonant-enhancement is the neutron stage (`Decay.md` §2.3), the *same* `resonantRate` as muonium — vacuum recovers the ~880 s lifetime, a dense cascade only shortens it.  
 - `Hadrons_Markov_Blankets.md`: Fusion = blanket merger + active inference.  
@@ -335,6 +321,6 @@ Nuclear fusion in QLF is the elegant, inevitable next step in constructive topol
 
 No separate strong force or ad-hoc potentials are required. Fusion is simply **what happens when two hadronic history strings decide, through active inference, to become one**.
 
-Run the engine. Simulate the merger. The same QuCalc rules that birth particles and primordial black holes also power the stars — and soon, perhaps, clean energy on Earth.
+Whether the same QuCalc rules that generate particles also fix fusion channels and rates is open: CF0–CF7 (§3d) and CH3–CH8 ([`Chemical_Fusion.md`](Chemical_Fusion.md)) are the gates.
 
-*This document is fully aligned with repo state 22 April 2026. `fusion_sim.py` provides live, reproducible demonstrations. Contributions and pull requests welcome.*
+*`fusion_sim.py` is an illustration (§4), not a demonstration.*
