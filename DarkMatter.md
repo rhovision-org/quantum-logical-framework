@@ -2,16 +2,17 @@
 
 **Repository:** `quantum-logical-framework`
 **Document:** `DarkMatter.md`
-**Document version:** 3.1 — radial-acceleration law derived + blind SPARC benchmark
+**Document version:** 3.1 — radial-acceleration law derived + retrospective SPARC benchmark
 **Author:** Jim / Grok / Claude (Synthesized from QLF core axioms, QuCalc engine, the Logical-Density picture, and the curvature / quantum-black-hole / Mercury machinery)
 **Lean:** [`lean/QLF_DarkMatter.lean`](lean/QLF_DarkMatter.lean)
 
 ---
 
-## 🎯 Headline result — blind, parameter-free, at the observational floor
+## 🎯 Headline result — parameter-free, retrospective, at the observational floor
 
 **QLF reproduces the galactic Radial Acceleration Relation on the real SPARC database with *zero free
-parameters*** — a genuine before-data prediction, not a fit. On **147 curated galaxies** (2696 points), the
+parameters*** — a retrospective public-data benchmark, not a blinded test: the SPARC data were public
+before the formula, and the seal below does not establish that they were unseen ([`SPARC.md`](SPARC.md)). On **147 curated galaxies** (2696 points), the
 rotation curve `V(r)` is predicted from **baryonic inputs only** and **SHA-256-sealed before `Vobs` is
 revealed** (no per-galaxy tuning):
 
@@ -28,7 +29,7 @@ dark-matter halo (NFW)** for the same data. The scale `a₀ = cH₀/2π` is **de
 loop phase, §5); the dense↔sparse interpolation is the closure-balance **RAR** (§7.5, machine-verified Lean).
 Fit in QLF's own form, the SPARC data prefers `a₀ = cH₀/2π` at **H₀ = 72.9** — the local Hubble constant — so
 the `1/2π` prefactor is **confirmed to < 1%** (the old "~13%" was a comparison to a different-form fit); the
-only residual is the **Hubble tension** itself (§5). Full benchmark, blind protocol, and verification
+only residual is the **Hubble tension** itself (§5). Full benchmark, sealing protocol, and verification
 receipt: [`SPARC.md`](SPARC.md).
 
 ---
@@ -178,7 +179,7 @@ Can QLF say anything significant about the Hubble tension (early/CMB `H₀ ≈ 6
    bound, and the event-horizon alternative is excluded by full CMB + DESI + SN fits
    ([`Cosmological_Constant.md`](Cosmological_Constant.md) §5.7). The early-dark-energy models that ease
    the tension carry a few percent for a short window, not a permanent share.
-2. **The late-time dark sector votes *local*, on the expansion clock.** The blind, parameter-free SPARC
+2. **The late-time dark sector votes *local*, on the expansion clock.** The parameter-free, retrospective SPARC
    RAR fit (`a₀ = cH₀/2π`, the `2π` *derived* as the ZFA closure-loop period) lands at
    **`H₀ = 72.9 ± 3`**, the SH0ES local value (§5, [`SPARC.md`](SPARC.md)): an independent, non-supernova,
    late-time estimator. The vote holds if `a₀` is set by the expansion clock `H`. If it were set by the
@@ -511,7 +512,7 @@ a *parameter-free* prediction of the measured **radial acceleration relation** (
   prefers `a₀ = 1.127×10⁻¹⁰` (zero offset) = **`cH₀/2π` at the local `H₀ = 72.9`** — so the `1/2π` prefactor
   is confirmed to **< 1 %** (§5); zero free parameters.
 - **Shape:** the closure-balance curve tracks the empirical RAR to **< 5 %** across the entire range, and
-  the full blind benchmark (§headline, [`SPARC.md`](SPARC.md)) hits the observational floor (`0.133 dex`).
+  the full retrospective benchmark (§headline, [`SPARC.md`](SPARC.md)) hits the observational floor (`0.133 dex`).
 
 So QLF reproduces the RAR — *shape and scale* — with **no per-galaxy fitting**, against MOND (`a₀`
 fitted) and NFW (two halo parameters per galaxy).
@@ -520,7 +521,7 @@ fitted) and NFW (two halo parameters per galaxy).
 > confirmed by the SPARC fit at the local `H₀` (§5). The closure-balance *interpolation form* is
 > substrate-**motivated** (the conjunction self-consistency) and hits the observational floor, but is not
 > yet proven the *unique* forced `ν`-function — other interpolations also fit at this level. The full
-> blind per-galaxy benchmark is **done** ([`SPARC.md`](SPARC.md), #77 closed).
+> retrospective per-galaxy benchmark is **done** ([`SPARC.md`](SPARC.md), #77 closed).
 
 ---
 
@@ -559,7 +560,7 @@ logical density around mass.
 | baryonic Tully–Fisher `v⁴ = GM a₀` | **Lean** ✓ | `tully_fisher_flat` |
 | Gaussian MRE bump, densest at the mass | **Lean** ✓ | `gaussian_logic_density`, `gaussian_denser_near_center` |
 | **RAR interpolation** `g_obs² = g_bar·(g_obs+a₀)` (closure-balance) + both limits | **Lean** ✓ | `radialAccel_self_consistent`, `radialAccel_newtonian`, `radialAccel_ge_geometric_mean`, `radialAccel_ge_baryonic` (§7.5) |
-| blind SPARC benchmark — parameter-free at the observational floor (0.133 dex, 147 galaxies) | **tested ✓** | §headline, `SPARC.md`, #77 |
+| retrospective SPARC benchmark — parameter-free at the observational floor (0.133 dex, 147 galaxies) | **tested ✓** | §headline, `SPARC.md`, #77 |
 | `1/2π` prefactor confirmed by the SPARC fit at the local `H₀` (`a₀=cH₀/2π` at `H₀=72.9`, `<1%`) | **confirmed ✓** | §5, `SPARC.md` |
 | a *first-principles* `2π` (vs the loop-phase identification); the form as the *unique* forced `ν` | **open** | §5, §7.5 |
 | logical density as a derived `ρ_logic(r)` from event counting | **open** | §2–§3 (prose) |

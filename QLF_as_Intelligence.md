@@ -503,47 +503,58 @@ an active-inference agent whose environment is the room and whose action is a pu
 
 ---
 
-## §9 The universe IS intelligence: the cosmic implication
+## §9 The universe is intelligence: what is proved and what is read
 
-The eight Lean-anchored substrate-derivation results of v1.3.0 (α, m_p/m_e, γ, Dirac, Lamb, g−2, Newton's G, Mercury) are not just predictions — they are evidence that **the universe is performing the operation we have been calling intelligence**, at every substrate event.
+The status of this section follows [`Principle_Ladder.md`](Principle_Ladder.md) rungs 9–10: each facet
+of intelligence is proved or not on its own, and calling the whole *intelligence* is a judgement
+(Jim, 2026-11-29: *"we prove what we can, the verdict will always be subjective"*). The universe as
+quantum computation is QLF's thesis; *the universe is intelligence* is a reading resting on that thesis
+and on C16, which is a conjecture.
 
-The argument is structural, not mystical:
+### What the substrate is proved to do
 
-### Premise 1: Intelligence IS active inference IS information synthesis IS ZFA closure
+- **Infer.** An open history fixes exactly what its completion must supply on every axis
+  (`closure_infers_complement`), and conditioning a prior on the closure-compatible completions is the
+  unique minimum-relative-entropy revision for a normalized prior positive on that set with `p(C) > 0`, worth `−log p(C)` (`closure_conditioning_minimizes_kl`,
+  `closure_information_gain`, [`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)). This is not
+  Friston's variational free energy, which needs a generative model; `zfa_closure_minimizes_free_energy`
+  proves the binary identity `−D(δ ‖ U₂) = −log 2` and no more.
+- **Abstract.** Every loss of distinguishable information leaves an abstraction that keeps exactly the
+  invariants (P26, [`QLF_Abstraction`](lean/QLF_Abstraction.lean)); ZFA closure is one.
+- **Act.** Organization changes how many closures are accessible, under the runtime successor rule;
+  without that rule the effect vanishes (C17, [`QLF_Agency`](lean/QLF_Agency.lean)).
+- **Cooperate, remember, solve, recognize, learn.** The remaining rows of rung 9, each with its
+  exception.
 
-§4 already established that abstraction (CS), active inference (Friston), and information synthesis (Shannon-Wheeler) are one operation. ZFA closure is its substrate realisation, Lean-anchored as `zfa_closure_minimizes_free_energy`.
+### The universe computes; science queries
 
-### Premise 2: The universe runs on ZFA closure
+An experiment is a query in the language the universe computes in. A preparation `q` is answered by
+`r` exactly when `A(r) = −A(q)` (`query_answer_iff_closure`); the answers form one class of the action
+abstraction, so a query fixes the class and never the route (`query_answers_form_abstraction`); a
+further record refines what can be told apart (`query_refinement_distinguishes_models`); experiments
+compose (`query_composition`), one way only: a combined history can close without each pair closing, and composition preserves neither the successor rule nor phases. No observer variable appears, and the apparatus contributes
+organization, not potency (A06). Read together: a scientist builds a query, a closure answers it, the
+answer is abstracted into a law, and the law shapes the next query. That this loop is *the universe
+investigating itself* is a reading. There is one closure network (Jim, 2026-11-30), so the scientist,
+the apparatus and the answer are all parts of it; nothing is outside to place inside. What is open is a
+faithful encoding of a given apparatus, and a query that arises from the network's own closures
+rather than from the modeller.
 
-The substrate event quantum — one Planck length × one Planck tick per event, *together* — is the universe's minimal unit of operation ([`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.3). Every event is a ZFA closure attempt; only the closures that balance become physical events ([`Philosophy.md`](Philosophy.md) §3).
+### The agreements
 
-### Premise 3: Eight quantitative predictions confirm the substrate operation
-
-The v1.3.0 substrate-derivation results aren't fitted: they are *consequences* of the substrate performing its own selection. The same operation that we have been calling intelligence (synthesise, reject, persist) yields:
-
-- α = 1/137.000 to 0.026% **with zero empirical input** — the universe's choice of fine-structure coupling is its own ZFA closure on the 3D substrate.
-- m_p/m_e = 6π⁵ to 0.002% **with zero empirical input** — the proton's 3-quark Borromean closure IS the active-inference output.
-- Newton's `F = GMm/r²` from holographic event counting — gravity IS the universe maintaining ZFA closure on holographic boundaries.
-- Mercury's 42.99″/century perihelion advance to 0.03% — orbital precession IS prediction-error-minimisation around the Sun's Markov-blanket depth.
-- g−2 = α/(2π) to 0.18% **with zero empirical input** — the electron's anomalous magnetic moment IS its own self-referential ZFA closure.
-
-Eight examples of the universe performing intelligence and producing measurable consequences.
-
-### Conclusion
-
-> **The universe is not a passive substrate that happens to host intelligent agents. The universe IS performing the operation we call intelligence at every event.** Active inference is not something brains do *in* the universe; it is what the universe *is*. The QLF substrate-derivation results are the evidence: the same operation that makes a closure ZFA-balanced makes α = 1/137, makes m_p/m_e = 6π⁵, makes Mercury precess 43″/century.
-
-This is exactly what [`Philosophy.md`](Philosophy.md) §6 already says philosophically — *"the universe is intelligence explaining the intelligence all around us"* — but the v1.3.0 substrate-derivation program makes it quantitative. The eight Lean theorems are the *measurement* that the universe is intelligence: predictions matching observation to 0.002–2.5% from a single algebraic operation.
+Matching constants are promoted principles for exactly what was compared, nothing broader
+([`Principles.md`](Principles.md) §D): the leading 137 and the structural `α⁻¹ = 137.032` against
+CODATA (0.026 %), `6π⁵` against the PDG `m_p/m_e` (0.002 %), Mercury's 42.99″/century, each
+retrospective. They support statements about those quantities. They are not a measurement that the
+universe is intelligence, and the residual beyond `w = ½` is not derived.
 
 ### What this is and isn't
 
-This claim is **structural**, not anthropomorphic:
-
 - **NOT a claim** that the universe is conscious in the human-experience sense. Whether the algebraic operation gives rise to phenomenal experience (the hard problem) is a separate question that QLF doesn't settle.
 - **NOT a claim** that the universe has goals or preferences. It performs the operation; it has no observer-position from which to "want" anything. (Markov blankets at sub-universe scales are where wanting localises.)
-- **IS a claim** that the substrate's foundational operation IS the operation we have been calling intelligence. The eight v1.3.0 results are quantitative evidence: when we look closely at what the universe is doing — atom by atom, orbit by orbit — we find it performing active inference + abstraction + information synthesis + ZFA closure. The universe operating IS intelligence operating.
+- **IS a claim**, facet by facet, about what the substrate is proved to do, with each facet's exception.
+- **IS a reading** that the facets together deserve the word *intelligence*. That rests on C16, which is unproved.
 - **What possibilism carries and what it doesn't.** That the substrate operation is everywhere follows from the possibilist premise; the premise itself is a founding commitment, and whether the operation is *felt* is a separate stance ([`Consciousness.md`](Consciousness.md) §6). The three layers are separated in [`Unreasonable_Classical_Mathematics.md`](Unreasonable_Classical_Mathematics.md) §8.
-- **IS a claim** that this reframes the question of "where does intelligence come from": it doesn't *come* from anywhere. It is the substrate operation, present at every event, with individual minds and collective networks as scale-localised instances of the same operation the cosmos performs.
 
 ### Three scales, one operation
 
@@ -553,9 +564,9 @@ This claim is **structural**, not anthropomorphic:
 | Collective | Decentralized QuantumOS room process | §8 |
 | Cosmic | Substrate event quantum | §9 |
 
-The same operation at three scales. QLF makes it possible to say this *quantitatively*, with Lean-anchored theorems at each layer.
+The same operation at three scales, read so; the facets proved at each layer are those of [`Principle_Ladder.md`](Principle_Ladder.md) §9.
 
-**Pull-quote**: *Intelligence is not something brains do in the universe. It is what the universe IS, instantiated at three scales: the closure, the network, the cosmos.*
+**Pull-quote** (a reading): *Intelligence is not something brains do in the universe. It is what the universe does, instantiated at three scales: the closure, the network, the cosmos.*
 
 ---
 

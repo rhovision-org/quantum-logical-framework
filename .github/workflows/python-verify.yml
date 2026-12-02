@@ -6,6 +6,8 @@ on:
     paths:
       - "**/*.py"
       - "claim_records/**"
+      - "data/principles_crosswalk.json"
+      - "Principles.md"
       - "verification/paper-i-v0.3/**"
       - "sparc/**"
       - ".github/workflows/python-verify.yml"
@@ -14,6 +16,8 @@ on:
     paths:
       - "**/*.py"
       - "claim_records/**"
+      - "data/principles_crosswalk.json"
+      - "Principles.md"
       - "verification/paper-i-v0.3/**"
       - "sparc/**"
       - ".github/workflows/python-verify.yml"
@@ -36,6 +40,9 @@ jobs:
 
       - name: Validate every typed claim record
         run: python3 scripts/validate_claim_records.py
+
+      - name: Check the claim-ledger / principles-registry crosswalk
+        run: python3 scripts/check_principles_crosswalk.py
 
       - name: Install Python test dependencies
         run: python3 -m pip install --upgrade numpy matplotlib

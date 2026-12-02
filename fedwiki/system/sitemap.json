@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "welcome-visitors",
+    "title": "Welcome Visitors",
+    "date": 1796083204000,
+    "synopsis": "Welcome to a working notebook on foundational physics, machine-checked proof, and collective intelligence, built on the Quantum Logical Framework (QLF)."
+  },
+  {
+    "slug": "my-dads-physics",
+    "title": "My Dad's Physics",
+    "date": 1796083265000,
+    "synopsis": "When I was a child, my dad taught me three rules about how the physical world works:"
+  },
+  {
+    "slug": "the-ladder-of-principles",
+    "title": "The Ladder of Principles",
+    "date": 1796083328000,
+    "synopsis": "Seven steps from My Dad's Physics to QLF's results on spacetime, with no continuum or Planck grid smuggled in. Each step says what is proved. The formal, bottom-up order of QLF's principles is Principle_Ladder.md."
+  },
+  {
+    "slug": "kitada-local-time-and-electrodynamic-closure",
+    "title": "Kitada Local Time and Electrodynamic Closure",
+    "date": 1796083384000,
+    "synopsis": "Steps 2 and 3 of The Ladder of Principles: how separate rhythms become one shared, measurable world without a background clock."
+  },
+  {
+    "slug": "why-space-is-not-a-planck-lattice",
+    "title": "Why Space Is Not a Planck Lattice",
+    "date": 1796083446000,
+    "synopsis": "A common assumption is that because action comes in quanta of ħ, space must be tiled with Planck-length cells (ℓ_P ≈ 1.6 × 10⁻³⁵ m). QLF separates the two."
+  },
+  {
+    "slug": "from-quantum-logic-to-collective-intelligence",
+    "title": "From Quantum Logic to Collective Intelligence",
+    "date": 1796083503000,
+    "synopsis": "The pattern that gives nature no central clock also lets people and AI agents coordinate without central servers."
+  }
+]

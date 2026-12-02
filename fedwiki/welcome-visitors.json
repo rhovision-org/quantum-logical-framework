@@ -1,0 +1,78 @@
+{
+  "title": "Welcome Visitors",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "2b3da4a7f4e32555",
+      "text": "Welcome to a working notebook on foundational physics, machine-checked proof, and collective intelligence, built on the [https://github.com/rhovision-org/quantum-logical-framework/blob/main/README.md Quantum Logical Framework (QLF)]."
+    },
+    {
+      "type": "paragraph",
+      "id": "a3a2c86b2c07c96d",
+      "text": "The thread through all of it began in childhood with [[My Dad's Physics]]: no tiny geometric blocks, only quantum events, energy as inverse size, and everything waving like a clock."
+    },
+    {
+      "type": "paragraph",
+      "id": "41ef510e335397a7",
+      "text": "Turning that intuition into proofs meant climbing [[The Ladder of Principles]]: keep the quantum of action fixed, let size and period scale with energy, and say at every step what is proved and what is still a bridge."
+    },
+    {
+      "type": "markdown",
+      "id": "3d6c05a3886620da",
+      "text": "### Start exploring\n\n* [[My Dad's Physics]]: the seed, three rules learned as a child.\n* [[The Ladder of Principles]]: seven steps from events to gravity.\n* [[Kitada Local Time and Electrodynamic Closure]]: how local clocks come to share a world.\n* [[Why Space Is Not a Planck Lattice]]: what is granular in QLF, and what is priced out.\n* [[From Quantum Logic to Collective Intelligence]]: the same pattern in peer-to-peer tools."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "Welcome Visitors",
+        "story": []
+      },
+      "date": 1796083200000
+    },
+    {
+      "type": "add",
+      "id": "2b3da4a7f4e32555",
+      "item": {
+        "type": "paragraph",
+        "id": "2b3da4a7f4e32555",
+        "text": "Welcome to a working notebook on foundational physics, machine-checked proof, and collective intelligence, built on the [https://github.com/rhovision-org/quantum-logical-framework/blob/main/README.md Quantum Logical Framework (QLF)]."
+      },
+      "date": 1796083201000
+    },
+    {
+      "type": "add",
+      "id": "a3a2c86b2c07c96d",
+      "item": {
+        "type": "paragraph",
+        "id": "a3a2c86b2c07c96d",
+        "text": "The thread through all of it began in childhood with [[My Dad's Physics]]: no tiny geometric blocks, only quantum events, energy as inverse size, and everything waving like a clock."
+      },
+      "date": 1796083202000,
+      "after": "2b3da4a7f4e32555"
+    },
+    {
+      "type": "add",
+      "id": "41ef510e335397a7",
+      "item": {
+        "type": "paragraph",
+        "id": "41ef510e335397a7",
+        "text": "Turning that intuition into proofs meant climbing [[The Ladder of Principles]]: keep the quantum of action fixed, let size and period scale with energy, and say at every step what is proved and what is still a bridge."
+      },
+      "date": 1796083203000,
+      "after": "a3a2c86b2c07c96d"
+    },
+    {
+      "type": "add",
+      "id": "3d6c05a3886620da",
+      "item": {
+        "type": "markdown",
+        "id": "3d6c05a3886620da",
+        "text": "### Start exploring\n\n* [[My Dad's Physics]]: the seed, three rules learned as a child.\n* [[The Ladder of Principles]]: seven steps from events to gravity.\n* [[Kitada Local Time and Electrodynamic Closure]]: how local clocks come to share a world.\n* [[Why Space Is Not a Planck Lattice]]: what is granular in QLF, and what is priced out.\n* [[From Quantum Logic to Collective Intelligence]]: the same pattern in peer-to-peer tools."
+      },
+      "date": 1796083204000,
+      "after": "41ef510e335397a7"
+    }
+  ]
+}
