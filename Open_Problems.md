@@ -489,6 +489,56 @@ enforces) — see [`Active_Inference_Mathematics.md`](Active_Inference_Mathemati
 
 ## Open — quantitative (the hard front)
 
+### QM-DIS — density-dependent hadron unfolding (issue #377)
+
+**Gate:** decide whether ordinary-energy hadrons are **simple completed ZFA closures** with no
+pre-existing free quarks or free colour-charged junctions, and whether raising the logical density
+`ρ` (parameterized by `Q²` or collision energy) makes complementary action accessible and induces the
+three-axis Borromean partonic form. On this reading, high-energy collisions **synthesize** partonic
+and massive complexity rather than revealing partons that were already free inside the low-energy
+hadron. The partonic description is an **effective high-`ρ` phase**, not an always-present internal
+structure. Free quarks remain impossible as standalone closures.
+
+**Status:** 🔵 **Open — framing and protocol only.** PR 1 adds no Lean code and no numerical claim.
+The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
+[`Experimental_Consistency.md`](Experimental_Consistency.md) §9b. Related fronts:
+[#376](https://github.com/rhovision-org/quantum-logical-framework/issues/376) (perspective-indexed
+free action) and [#286](https://github.com/rhovision-org/quantum-logical-framework/issues/286)
+(gluon closure dynamics).
+
+**Existing anchors that the high-`ρ` phase must preserve:**
+
+- `quark_not_closed` — a bare quark is not a closure.
+- `closure_is_colour_singlet` — every count-balanced history has total colour zero.
+- `baryon_needs_all_three_axes` — a non-zero baryon needs all three axes.
+- `charged_not_closed` — a net charge is not closed.
+- the β⁺ fusion keystone (`pp_join_requires_distinguishability`) and the charge-quantisation results.
+
+**Non-circularity (binding):** `ρ_c` and its scaling must be derived from existing QLF invariants
+*before* any comparison with DIS data — the `b₀ = 7` closure-depth scale, the Planck-scale
+Markov-blanket radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the logical-density
+threshold in [`Fusion.md`](Fusion.md) §2. Fitting `ρ_c` or its scaling to Bjorken scaling, `F₂`
+moments, or any DIS observable is forbidden. The derivation is locked in PR 3; the comparison is
+pre-registered in PR 6 only after that lock.
+
+**Kill conditions:**
+
+1. `ρ_c` or its scaling is defined or adjusted using the DIS observables it is meant to explain.
+2. Any existing Lean theorem is violated (`quark_not_closed`, `closure_is_colour_singlet`,
+   `baryon_needs_all_three_axes`, charge neutrality, or the β⁺ keystone).
+3. Low-`Q²` elastic form factors or high-`Q²` leading structure-function behaviour cannot be
+   recovered without free parameters that reproduce the data by construction.
+4. Any claim of net free-energy extraction at `ρ < ρ_c`.
+5. `effective_embeds_in_singlet` or `unfolding_preserves_baryon_charge` is missing or fails.
+6. The fusion necessity statements are altered.
+
+**Gated sequence:** PR 1 (this entry) → PR 2 `QLF_EffectiveHadron.lean` Part 1
+(`simple_hadron_zfa`, `effective_embeds_in_singlet`) → PR 3 `ρ(Q²)`/`ρ_c` derivation → PR 4
+`high_rho_unfolds_borromean` with `unfolding_preserves_baryon_charge` → PR 5
+`probe_emission_conserves_zfa` and the #376 ledger bridge → PR 6 pre-registered DIS/elastic
+comparison in `simulations/dis_unfolding_census.py`. PR 1 is docs-only; it does not close the
+gate and establishes no result.
+
 **Frontier consolidation — the remaining value-open targets collapse to *three* numbers, not a dozen**
 (and, with #121 resolved and the QED running structure census-complete, effectively toward *one input +
 one classification*).

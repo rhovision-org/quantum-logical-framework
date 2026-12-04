@@ -701,6 +701,29 @@ For forty years the dominant expectation was that a *fundamental scalar* Higgs a
 
 **Honest scope.** This is a **predicted-absent** result (a falsifiable null), and a genuine one: a discovery of SUSY partners, a second Higgs, or Higgs compositeness would refute QLF's composite-radial-Higgs / no-doubling picture. The QLF Higgs being **SM-like** (couplings measured within ~10 %, no exotic/invisible decays beyond SM) is the companion consistency point — it is the *one* radial mode, so it should look exactly like the SM Higgs, as observed. The one caveat, stated plainly: these nulls are **shared with the plain Standard Model** (which also predicts no SUSY), so they do *not* uniquely select QLF; their QLF value is that QLF supplies the **mechanism** (hierarchy absent, Higgs composite) that makes the null *expected* rather than a crisis, and it placed the no-superpartner call as a definite structural prediction the data has confirmed. The naturalness-motivated BSM programs made *positive* predictions that failed; QLF's structure never required them.
 
+### §9b The QM-DIS pre-registered target — not a result
+
+PR 1 of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377) frames a
+**density-dependent hadron-unfolding** test and intentionally adds **no row to §1.1 and no
+numerical claim**. The gate and its kill conditions are in
+[`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
+physics framing is in [`Quarks.md`](Quarks.md) §4b.
+
+The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
+scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket
+radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the density threshold in
+[`Fusion.md`](Fusion.md) §2). PR 6 will then test, before looking at the result:
+
+- **Low `Q²`:** elastic form factors (charge radius and magnetic moment).
+- **High `Q²`:** DIS `F₂(x,Q²)` moments and the Callan–Gross relation.
+- **No fitting:** `ρ_c` and the scaling rule may not be adjusted to Bjorken scaling, `F₂`, or any
+  other DIS observable.
+
+The future script is `simulations/dis_unfolding_census.py`. A match would support the unfolding
+reading; a mismatch would constrain or refute it. Neither outcome can alter the existing anchors
+(`quark_not_closed`, `closure_is_colour_singlet`, `baryon_needs_all_three_axes`, `charged_not_closed`,
+or the β⁺ keystone), and no claim of net free-energy extraction at `ρ < ρ_c` is made.
+
 ---
 
 ## §10 Falsifiability — Where QLF Could Be Wrong
