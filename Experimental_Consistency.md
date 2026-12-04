@@ -704,20 +704,29 @@ For forty years the dominant expectation was that a *fundamental scalar* Higgs a
 ### §9b The QM-DIS pre-registered target — not a result
 
 PR 1 of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377) frames a
-**density-dependent hadron-unfolding** test and intentionally adds **no row to §1.1 and no
+**density-dependent nucleon-unfolding** test and intentionally adds **no row to §1.1 and no
 numerical claim**. The gate and its kill conditions are in
 [`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
-physics framing is in [`Quarks.md`](Quarks.md) §4b.
+physics framing is in [`Quarks.md`](Quarks.md) §4b. The sequence is scoped to nucleons/baryons;
+meson structure functions are not part of PR 6.
 
 The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
 scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket
 radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the density threshold in
-[`Fusion.md`](Fusion.md) §2). PR 6 will then test, before looking at the result:
+[`Fusion.md`](Fusion.md) §2), and after PR 4 supplies the unfolded phase. `ρ` is the joint map
+`ρ(Q²,x)` (equivalently `ρ(Q²,W²)`): `Q²` sets resolution and `W² = M² + Q²(1−x)/x` sets
+inelastic phase space. High-`Q²` elastic scattering has `W² = M²` and is a **low-`ρ` control**,
+not an automatic unfolding. PR 6 will then test, before looking at the result:
 
-- **Low `Q²`:** elastic form factors (charge radius and magnetic moment).
-- **High `Q²`:** DIS `F₂(x,Q²)` moments and the Callan–Gross relation.
-- **No fitting:** `ρ_c` and the scaling rule may not be adjusted to Bjorken scaling, `F₂`, or any
-  other DIS observable.
+- **Low `Q²`:** elastic form factors (charge radius and magnetic moment), including the high-`Q²`
+  elastic control at `W² = M²`.
+- **High `Q²`:** DIS `F₂(x,Q²)` moments, the Callan–Gross relation (`F₂ = 2xF₁`, which requires
+  a stated spin-1/2 carrier), and parity-violating neutrino DIS / `xF₃` valence–sea separation.
+- **No fitting:** `ρ_c` and the scaling rule may not be adjusted to Bjorken scaling, `F₂`, `xF₃`,
+  or any other DIS observable.
+- **Gate:** PR 2 must supply the spin-1/2 representation; if it cannot, the Callan–Gross target is
+  withdrawn. PR 4 must supply `reclosure_below_rho_c` so the high-`ρ` phase returns to
+  colour-neutral asymptotic hadrons/jets without dangling colour.
 
 The future script is `simulations/dis_unfolding_census.py`. A match would support the unfolding
 reading; a mismatch would constrain or refute it. Neither outcome can alter the existing anchors

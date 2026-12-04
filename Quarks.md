@@ -276,7 +276,7 @@ The same edge run the other way is β decay (`d → u + e⁻ + ν̄`), so captur
 pair-flip read in two directions ([`Weak_Force.md`](Weak_Force.md) §4b). Where nature runs this at
 macroscopic scale, and what it leaves, is [`Decay.md`](Decay.md) §2.4a.
 
-### 4b. Low-energy hadrons as simple ZFA closures — an open density gate
+### 4b. Low-energy nucleons as simple ZFA closures — an open density gate
 
 **Status:** proposed framing, not a theorem and not an experimental result. This is PR 1 of
 [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377): documentation only,
@@ -284,27 +284,49 @@ with no Lean module and no numerical claim. The gate and its kill conditions liv
 [`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
 eventual pre-registered comparison is described in [`Experimental_Consistency.md`](Experimental_Consistency.md#9b-the-qm-dis-pre-registered-target--not-a-result).
 
-At ordinary logical density, a hadron is modelled here as a **completed simple ZFA closure**, not as
-a bag containing pre-existing free quarks or free colour-charged junctions. This is an effective
-reading of the closure, not a claim that a different microscopic description is impossible. What is
-already fixed is the closure bookkeeping: a bare quark is not a closure (`quark_not_closed`), every
-count-balanced history has total colour zero (`closure_is_colour_singlet`), a non-zero baryon needs all
-three axes (`baryon_needs_all_three_axes`), and a net charge is not closed (`charged_not_closed`).
+**Scope:** this sequence models **nucleons/baryons** only. Mesons are two-endpoint closures and are
+not covered here; they remain a separate open front, and PR 6 is nucleon DIS rather than meson
+structure functions.
+
+At ordinary logical density, a nucleon/baryon is modelled here as a **completed simple ZFA closure**,
+not as a bag containing pre-existing free quarks or free colour-charged junctions. This is an
+effective reading of the closure, not a claim that a different microscopic description is impossible.
+What is already fixed is the closure bookkeeping: a bare quark is not a closure (`quark_not_closed`),
+every count-balanced history has total colour zero (`closure_is_colour_singlet`), a non-zero baryon
+needs all three axes (`baryon_needs_all_three_axes`), and a net charge is not closed
+(`charged_not_closed`).
 
 The open claim is **density-dependent unfolding**. A high-energy probe raises the logical density
-`ρ` — parameterized by virtuality `Q²` or collision energy — until complementary action becomes
-accessible and the three-axis Borromean form is induced. On this reading, deep-inelastic scattering
-is a **synthesizer** of partonic/massive complexity, not a passive microscope revealing partons that
-were already free inside the low-energy hadron. The low-`ρ` closure is a lossless topological loop in
-the Fredkin/ZFA sense; no net free-energy extraction is claimed below the critical density `ρ_c`.
+`ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) until complementary action becomes accessible and the
+three-axis Borromean form is induced. `Q²` sets spatial resolution and
+`W² = M² + Q²(1−x)/x` sets inelastic phase space, so a high-`Q²` **elastic** event (`W² = M²`) is a
+low-`ρ` control, not an automatic crossing. On this reading, deep-inelastic scattering is a
+**synthesizer** of partonic/massive complexity, not a passive microscope revealing partons that were
+already free inside the low-energy nucleon. The low-`ρ` closure is a lossless topological loop in the
+Fredkin/ZFA sense; no net free-energy extraction is claimed below the critical density `ρ_c`.
 
 **Non-circularity is a condition of the proposal, not a detail.** `ρ_c` and its scaling must be
 derived from invariants already present in QLF before any comparison with data: the `b₀ = 7`
 closure-depth scale used by the strong beta function, the Planck-scale Markov-blanket radius of the
 hadron-as-horizon reading in [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the logical-density
 threshold of [`Fusion.md`](Fusion.md) §2. Fitting `ρ_c` or its scaling to Bjorken scaling, `F₂`
-moments, or any DIS observable is forbidden. PR 3 formalizes the derivation; PR 6 may pre-register
-the comparison only after that derivation is locked.
+moments, or any DIS observable is forbidden. PR 3 formalizes the derivation and, if it uses the
+Markov-blanket radius, imports `QLF_QuantumBlackHole.lean`; PR 6 may pre-register only after PR 3
+locks the threshold and PR 4 supplies the unfolded phase.
+
+**Spin-1/2 is a gate, not an assumption.** Callan–Gross (`F₂ = 2xF₁`) tests spin-1/2 scattering
+centers, so the low-`ρ` closure must carry spin-1/2 and the high-`ρ` phase must produce spin-1/2
+partonic degrees of freedom without hand insertion. PR 2 must tie the representation to
+[`QLF_SpinorInformation`](lean/QLF_SpinorInformation.lean), [`QLF_Minkowski`](lean/QLF_Minkowski.lean),
+[`QLF_LorentzCover`](lean/QLF_LorentzCover.lean), and [`QLF_StabilizerZi`](lean/QLF_StabilizerZi.lean),
+with the octonion/G₂ material ([`Octonion_G2_Unification.md`](Octonion_G2_Unification.md)) as
+applicable. If it cannot, the Callan–Gross target in PR 6 is withdrawn rather than assumed.
+
+**Reverse process.** PR 4 must include `reclosure_below_rho_c`: high-`ρ` unfolded configurations
+cool back to colour-neutral asymptotic hadrons/jets without dangling colour charges. PR 5's ledger
+must account for the emitted action. PR 6 must also include the parity-violating neutrino DIS
+`xF₃` valence/sea check; otherwise it cannot claim to distinguish valence-like asymmetry at
+intermediate `Q²` from sea-dominated pairs at small `x`.
 
 The existing anchors are not replaced by the high-`ρ` phase. The proposed compatibility bridge
 `effective_embeds_in_singlet` (PR 2) must map the minimal low-energy closure homomorphically into the

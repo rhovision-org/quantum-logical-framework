@@ -491,13 +491,18 @@ enforces) — see [`Active_Inference_Mathematics.md`](Active_Inference_Mathemati
 
 ### QM-DIS — density-dependent hadron unfolding (issue #377)
 
-**Gate:** decide whether ordinary-energy hadrons are **simple completed ZFA closures** with no
-pre-existing free quarks or free colour-charged junctions, and whether raising the logical density
-`ρ` (parameterized by `Q²` or collision energy) makes complementary action accessible and induces the
-three-axis Borromean partonic form. On this reading, high-energy collisions **synthesize** partonic
-and massive complexity rather than revealing partons that were already free inside the low-energy
-hadron. The partonic description is an **effective high-`ρ` phase**, not an always-present internal
-structure. Free quarks remain impossible as standalone closures.
+**Gate:** decide whether ordinary-energy **nucleons/baryons** are **simple completed ZFA closures**
+with no pre-existing free quarks or free colour-charged junctions, and whether raising the logical
+density `ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) makes complementary action accessible and induces
+the three-axis Borromean partonic form. `Q²` sets spatial resolution and `W²` sets inelastic phase
+space, so high-`Q²` **elastic** scattering (`W² = M²`) is a low-`ρ` control. On this reading,
+high-energy collisions **synthesize** partonic and massive complexity rather than revealing partons
+that were already free inside the low-energy nucleon. The partonic description is an **effective
+high-`ρ` phase**, not an always-present internal structure. Free quarks remain impossible as
+standalone closures.
+
+**Scope:** PRs 1–6 cover nucleons/baryons only. Mesons (two-endpoint closures) are out of scope and
+remain a separate open front; PR 6 is nucleon DIS, not meson structure functions.
 
 **Status:** 🔵 **Open — framing and protocol only.** PR 1 adds no Lean code and no numerical claim.
 The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
@@ -518,8 +523,24 @@ free action) and [#286](https://github.com/rhovision-org/quantum-logical-framewo
 *before* any comparison with DIS data — the `b₀ = 7` closure-depth scale, the Planck-scale
 Markov-blanket radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the logical-density
 threshold in [`Fusion.md`](Fusion.md) §2. Fitting `ρ_c` or its scaling to Bjorken scaling, `F₂`
-moments, or any DIS observable is forbidden. The derivation is locked in PR 3; the comparison is
-pre-registered in PR 6 only after that lock.
+moments, or any DIS observable is forbidden. PR 3 must derive the joint `ρ(Q²,x)` map from substrate
+invariants, with no fitted `Q²/W²` interpolation; if it uses the Markov-blanket radius it must import
+`QLF_QuantumBlackHole.lean`. The comparison is pre-registered in PR 6 only after PR 3 locks the
+threshold and PR 4 supplies the unfolded phase.
+
+**Spin-1/2 and statistics.** Callan–Gross (`F₂ = 2xF₁`) tests spin-1/2 scattering centers, so the
+low-`ρ` closure must carry spin-1/2 and the high-`ρ` phase must produce spin-1/2 partonic degrees of
+freedom without hand insertion. PR 2 must tie the representation to
+[`QLF_SpinorInformation.lean`](lean/QLF_SpinorInformation.lean),
+[`QLF_Minkowski.lean`](lean/QLF_Minkowski.lean), [`QLF_LorentzCover.lean`](lean/QLF_LorentzCover.lean),
+and [`QLF_StabilizerZi.lean`](lean/QLF_StabilizerZi.lean), with the octonion/G₂ material
+([`Octonion_G2_Unification.md`](Octonion_G2_Unification.md)) as applicable. If the representation
+cannot be supplied, PR 6's Callan–Gross target is withdrawn rather than assumed.
+
+**Reverse process.** PR 4 must include `reclosure_below_rho_c`: high-`ρ` unfolded configurations
+cool back to colour-neutral asymptotic hadrons/jets without dangling colour charges. PR 5's ledger
+must account for the emitted action. PR 6 must also include parity-violating neutrino DIS / `xF₃`,
+or explicitly explain why it cannot test the valence/sea pattern.
 
 **Kill conditions:**
 
@@ -529,15 +550,19 @@ pre-registered in PR 6 only after that lock.
 3. Low-`Q²` elastic form factors or high-`Q²` leading structure-function behaviour cannot be
    recovered without free parameters that reproduce the data by construction.
 4. Any claim of net free-energy extraction at `ρ < ρ_c`.
-5. `effective_embeds_in_singlet` or `unfolding_preserves_baryon_charge` is missing or fails.
+5. `effective_embeds_in_singlet`, `unfolding_preserves_baryon_charge`, or `reclosure_below_rho_c` is missing or fails.
 6. The fusion necessity statements are altered.
+7. The spin-1/2/Callan–Gross carrier or the parity-violating `xF₃` valence/sea explanation is missing or hand-inserted.
 
 **Gated sequence:** PR 1 (this entry) → PR 2 `QLF_EffectiveHadron.lean` Part 1
-(`simple_hadron_zfa`, `effective_embeds_in_singlet`) → PR 3 `ρ(Q²)`/`ρ_c` derivation → PR 4
-`high_rho_unfolds_borromean` with `unfolding_preserves_baryon_charge` → PR 5
-`probe_emission_conserves_zfa` and the #376 ledger bridge → PR 6 pre-registered DIS/elastic
-comparison in `simulations/dis_unfolding_census.py`. PR 1 is docs-only; it does not close the
-gate and establishes no result.
+(`simple_hadron_zfa`, spin-1/2 representation, `effective_embeds_in_singlet`) → PR 3
+`ρ(Q²,x)`/`ρ_c` derivation (importing `QLF_QuantumBlackHole.lean` if the horizon radius is used;
+repository `QLF_Axioms` footprint, not a blanket RCA₀ claim) → PR 4
+`high_rho_unfolds_borromean`, `unfolding_preserves_baryon_charge`, and `reclosure_below_rho_c` →
+PR 5 `probe_emission_conserves_zfa` and the #376 ledger bridge → PR 6 pre-registered DIS/elastic
+comparison in `simulations/dis_unfolding_census.py`, including `F₂`, Callan–Gross and `xF₃`.
+PR 6 depends on PR 4 (and optionally PR 5), not on PR 3 alone. PR 1 is docs-only; it does not
+close the gate and establishes no result.
 
 **Frontier consolidation — the remaining value-open targets collapse to *three* numbers, not a dozen**
 (and, with #121 resolved and the QED running structure census-complete, effectively toward *one input +
