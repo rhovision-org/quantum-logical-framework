@@ -108,6 +108,7 @@ lean_lib QLF where
     `QLF_MuonCatalysis,
     `QLF_LoopClosure,
     `QLF_ReachableEvent,
+    `QLF_AccessQuotient,
     `QLF_SU5,
     `QLF_CausalInterval,
     `QLF_CausalDimension,

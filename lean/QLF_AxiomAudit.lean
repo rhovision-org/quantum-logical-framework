@@ -215,6 +215,7 @@ import QLF_SocialPrinciples
 import QLF_SantaClosure
 import QLF_CulturalExistence
 import QLF_ConsciousFacets
+import QLF_AccessQuotient
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1668,3 +1669,17 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ConsciousFacets.ledger_renewal
 #print axioms QLF.ConsciousFacets.self_survives_renewal
 #print axioms QLF.ConsciousFacets.renewal_forgets_history
+
+-- Access quotient (#296), previously kernel-verified at a6421717.
+#print axioms QLF.AccessQuotient.access_quotient_iff
+#print axioms QLF.AccessQuotient.access_signature_coarsest
+#print axioms QLF.AccessQuotient.query_refinement
+#print axioms QLF.AccessQuotient.forget_point
+#print axioms QLF.AccessQuotient.forget_surjective
+#print axioms QLF.AccessQuotient.forget_comp
+#print axioms QLF.AccessQuotient.phase_access_refinement
+#print axioms QLF.AccessQuotient.perspective_equivariance
+#print axioms QLF.AccessQuotient.singleton_action_injective
+#print axioms QLF.AccessQuotient.completing_twist_unique
+#print axioms QLF.AccessQuotient.one_step_reachable
+#print axioms QLF.AccessQuotient.complete_prefix_access_injective
