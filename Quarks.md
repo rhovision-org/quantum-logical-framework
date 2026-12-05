@@ -294,6 +294,19 @@ closure. A **simple** hadron is short-lived. Stability is not a property of the 
 is an interface/dynamics question — so Part 1 uses the minimal closure only as a short-lived
 simple-closure witness, not as a stability claim.
 
+**Muonium control.** Muonium (`μ⁺e⁻`) is a colour-singlet, `B = 0` joint closure with no
+three-axis colour winding. It has a hydrogen-like charged light-proton **interface** but no
+three-axis Borromean interior, so it is the pure-leptonic control that must remain simple at
+every `ρ`: it has no colour junction to unfold. The anti-neutrino is the separate **neutral
+topological dual** (no Coulomb shell), not a light-proton analog. See [`Particles.md`](Particles.md)
+and [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) §2; the formal muonium
+control is PR B of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
+**Scale-free unfolding cross-link.** The same “no pre-existing microscopic structure” principle
+at the Planck floor is `planck_length_floor` ([`Planck_Scale.md`](Planck_Scale.md)): there is no
+pre-existing Planck lattice or Wheeler foam at macroscopic scales, just as there are no
+pre-existing free partons at low `ρ`.
+
 **Lean Part 1** ([`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean)) anchors that
 minimal witness: `simple_hadron_zfa` (the minimal six-twist closure is ZFA; the same word appears
 as the proton witness in `QLF_Manifestation`, but is not identified with the stable proton),

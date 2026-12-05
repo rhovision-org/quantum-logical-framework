@@ -15,6 +15,11 @@ QLF has the two ingredients this needs — **emergent gravity** (horizons form,
 made of closures). Together they place the granularity, **by construction**, at the minimal coherent
 closure.
 
+**Same principle as density-dependent unfolding.** The Planck floor is not a pre-existing lattice
+or Wheeler foam: structure appears only when a coherent closure exists. That is the same
+“no pre-existing microscopic structure” principle as the low-`ρ` hadron/no-free-parton reading in
+[`Quarks.md`](Quarks.md) §4b and [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 Work in Planck units (`ℏ = c = 1`). A coherent closure of spatial extent `R` confines an energy whose
 Compton radius is `R` — a mass `μ = 1/R`. That energy carries a gravitational horizon of radius
 `r_s = 2μ` (`schwarzschild_radius`, `G = 1`). The closure is a **localized quantum object** — not a
