@@ -352,6 +352,7 @@ lean_lib QLF where
     `QLF_TensorFromClosure,
     `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_CommonManifestation,
     `QLF_Manifestation,
+    `QLF_ManifestationAccess,
     `QLF_StrangeLoop,
     `QLF_StrangeLoopBorn,
     `QLF_ConservativeReturn,
