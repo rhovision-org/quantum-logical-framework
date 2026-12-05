@@ -208,8 +208,13 @@ import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
 import QLF_Abstraction
+import QLF_Agency
+import QLF_ClosureInference
+import QLF_RequisiteVariety
+import QLF_SocialPrinciples
 import QLF_SantaClosure
 import QLF_CulturalExistence
+import QLF_ConsciousFacets
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1531,6 +1536,82 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Abstraction.closureSetoid_is_abstraction
 #print axioms QLF.Abstraction.binary_abstraction_forgets_colour
 #print axioms QLF.Abstraction.octoid_balance_iff_zfa
+#print axioms QLF.Agency.organization_changes_closure_multiplicity
+#print axioms QLF.Agency.unrestricted_no_advantage
+#print axioms QLF.Agency.context_reverses_advantage
+#print axioms QLF.Agency.adaptive_closure_advantage
+#print axioms QLF.Agency.witnessW_eq
+#print axioms QLF.Agency.fixed_operation_suboptimal
+#print axioms QLF.Agency.exists_optimal
+#print axioms QLF.Agency.abstract_optimal_iff_common_optimizer
+#print axioms QLF.Agency.agency_preserved_by_abstraction
+#print axioms QLF.Agency.forgetting_context_loses_agency
+#print axioms QLF.Agency.operation_repertoire_monotone
+#print axioms QLF.ClosureInference.closure_infers_complement
+#print axioms QLF.ClosureInference.term_ge
+#print axioms QLF.ClosureInference.term_eq
+#print axioms QLF.ClosureInference.kl_nonneg
+#print axioms QLF.ClosureInference.kl_eq_zero_iff
+#print axioms QLF.ClosureInference.cond_nonneg
+#print axioms QLF.ClosureInference.sum_cond
+#print axioms QLF.ClosureInference.kl_cond_decomp
+#print axioms QLF.ClosureInference.closure_conditioning_minimizes_kl
+#print axioms QLF.ClosureInference.inference_composes
+#print axioms QLF.ClosureInference.closure_information_gain
+#print axioms QLF.ClosureInference.binary_closure_information_special_case
+#print axioms QLF.ClosureInference.query_answer_iff_closure
+#print axioms QLF.ClosureInference.query_answers_form_abstraction
+#print axioms QLF.ClosureInference.query_refinement_distinguishes_models
+#print axioms QLF.ClosureInference.query_composition
+#print axioms QLF.RequisiteVariety.variety_bound
+#print axioms QLF.RequisiteVariety.ashby_law
+#print axioms QLF.RequisiteVariety.perfect_regulation_needs_variety
+#print axioms QLF.RequisiteVariety.regulation_iff_closure
+#print axioms QLF.RequisiteVariety.ashby_on_closures
+#print axioms QLF.RequisiteVariety.requisite_variety_from_balance
+#print axioms QLF.RequisiteVariety.netAction_wordOf
+#print axioms QLF.RequisiteVariety.ledger_regulator_closes
+#print axioms QLF.RequisiteVariety.requisite_variety_tight
+#print axioms QLF.RequisiteVariety.one_response_absorbs_two_disturbances
+#print axioms QLF.RequisiteVariety.l1_netAction_le_length
+#print axioms QLF.RequisiteVariety.response_length_ge
+#print axioms QLF.RequisiteVariety.pushforward_nonneg
+#print axioms QLF.RequisiteVariety.pushforward_pos_iff
+#print axioms QLF.RequisiteVariety.pushforward_comp
+#print axioms QLF.RequisiteVariety.negMulLog_pos_of
+#print axioms QLF.RequisiteVariety.condEntropy_eq_zero_iff
+#print axioms QLF.RequisiteVariety.entropy_pushforward_injective
+#print axioms QLF.RequisiteVariety.predictiveLoss_eq_condEntropy
+#print axioms QLF.RequisiteVariety.predictive_loss_nonneg
+#print axioms QLF.RequisiteVariety.abstraction_preserves_predictive_information_iff
+#print axioms QLF.RequisiteVariety.invariant_preserves_predictive_information
+#print axioms QLF.RequisiteVariety.forgetting_relevant_distinction_costs
+#print axioms QLF.RequisiteVariety.closure_queries_see_exactly_ledger
+#print axioms QLF.RequisiteVariety.ledger_sufficient_for_closure
+#print axioms QLF.RequisiteVariety.ledger_minimal_sufficient
+#print axioms QLF.RequisiteVariety.Inquiry.inquiry_bound
+#print axioms QLF.RequisiteVariety.Inquiry.identification_needs_depth
+#print axioms QLF.SocialPrinciples.requisite_variety_cooperation
+#print axioms QLF.SocialPrinciples.clones_add_no_variety
+#print axioms QLF.SocialPrinciples.clone_collective_bound
+#print axioms QLF.SocialPrinciples.diversity_regulates_what_no_member_can
+#print axioms QLF.SocialPrinciples.minimal_capable_coalition
+#print axioms QLF.SocialPrinciples.irreducible_obligation_needs_everyone
+#print axioms QLF.SocialPrinciples.minimal_coalition_not_unique
+#print axioms QLF.SocialPrinciples.constraint_release_expands_cooperation
+#print axioms QLF.SocialPrinciples.released_options_were_excluded
+#print axioms QLF.SocialPrinciples.forgiveness_enables_new_option
+#print axioms QLF.SocialPrinciples.unsafe_forgetting_admits
+#print axioms QLF.SocialPrinciples.replication_adds_no_information
+#print axioms QLF.SocialPrinciples.independent_evidence_can_resolve
+#print axioms QLF.SocialPrinciples.synthesis_exceeds_fixed_alternatives
+#print axioms QLF.SocialPrinciples.synthesis_example
+#print axioms QLF.SocialPrinciples.anchored_ideation_adds_no_information
+#print axioms QLF.SocialPrinciples.forks_preserve_dissent
+#print axioms QLF.SocialPrinciples.coercion_admits_only_objected_options
+#print axioms QLF.SocialPrinciples.scoped_delegation_dominates
+#print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
+#print axioms QLF.SocialPrinciples.scoped_delegation_strict
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
@@ -1553,3 +1634,37 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+#print axioms QLF.ConsciousFacets.abstract_dynamics_iff
+#print axioms QLF.ConsciousFacets.faithful_iff_descends
+#print axioms QLF.ConsciousFacets.faithful_family_iff
+#print axioms QLF.ConsciousFacets.self_model_preserves_continuations
+#print axioms QLF.ConsciousFacets.self_model_predicts
+#print axioms QLF.ConsciousFacets.listenerEq_equivalence
+#print axioms QLF.ConsciousFacets.listenerEq_congr
+#print axioms QLF.ConsciousFacets.listenerEq_isBisim
+#print axioms QLF.ConsciousFacets.bisim_le_listenerEq
+#print axioms QLF.ConsciousFacets.faithful_model_refines_listener
+#print axioms QLF.ConsciousFacets.world_abstraction_faithful_iff
+#print axioms QLF.ConsciousFacets.effective_model_not_forgettable
+#print axioms QLF.ConsciousFacets.perceive_act
+#print axioms QLF.ConsciousFacets.proper_part_uninformative
+#print axioms QLF.ConsciousFacets.irreducible_integration
+#print axioms QLF.ConsciousFacets.and_binding_count
+#print axioms QLF.ConsciousFacets.and_binding_le_left
+#print axioms QLF.ConsciousFacets.and_binding_le_right
+#print axioms QLF.ConsciousFacets.or_binding_ge_left
+#print axioms QLF.ConsciousFacets.or_binding_ge_right
+#print axioms QLF.ConsciousFacets.or_add_and
+#print axioms QLF.ConsciousFacets.or_binding_ge_bind
+#print axioms QLF.ConsciousFacets.or_binding_exact_of_dvd
+#print axioms QLF.ConsciousFacets.two_three_or
+#print axioms QLF.ConsciousFacets.two_three_and
+#print axioms QLF.ConsciousFacets.thought_closure_not_content_closure
+#print axioms QLF.ConsciousFacets.closed_thought_invisible
+#print axioms QLF.ConsciousFacets.thought_changes_continuations_iff_open
+#print axioms QLF.ConsciousFacets.words_forget_completions
+#print axioms QLF.ConsciousFacets.feeling_not_reconstructible_from_words
+#print axioms QLF.ConsciousFacets.invariant_survives_renewals
+#print axioms QLF.ConsciousFacets.ledger_renewal
+#print axioms QLF.ConsciousFacets.self_survives_renewal
+#print axioms QLF.ConsciousFacets.renewal_forgets_history

@@ -83,16 +83,17 @@ uncertainty. A non-uniform test is part of the regression suite.
 | gate | requirement | status |
 |---|---|---|
 | **L0** | `S`, `A`, `step`, `obs_B`, `Ω_R`, and the quotient are frozen before applications | **done** in this document |
-| **L1** | `~_B` is an equivalence relation and a right congruence | **finite exact check** in `listener_equivalence.py`; general Lean layer open |
-| **L2** | the quotient is the coarsest lossless listener compression | **finite brute-force check**; the two-body theorem is already `obsEquiv_iff_exists_bisim` in [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean); N-body generalisation open |
+| **L1** | `~_B` is an equivalence relation and a right congruence | **finite exact check** in `listener_equivalence.py`; **proved for deterministic systems**: `listenerEq_equivalence`, `listenerEq_congr` ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)) |
+| **L2** | the quotient is the coarsest lossless listener compression | **finite brute-force check**; the two-body theorem is already `obsEquiv_iff_exists_bisim` in [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean); for deterministic systems listener equivalence is the greatest bisimulation (`listenerEq_isBisim`, `bisim_le_listenerEq`, [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)); N-body joint-closure generalisation open |
 | **L3** | uncertainty factors into microscopic multiplicity and listener classes, with `W_B ≤ W_micro` | **finite exact check**; the uniform default is explicit and `μ(c)` is parameterized; general theorem open |
 | **L4** | QKB concepts can be read over quotient classes without changing the closure gate | **schema proposal + prototype**; QKB storage unchanged |
-| **L5** | a finite self-model can be faithful by bisimulating the quotient, not copying `S` | **toy check**; general theorem open |
+| **L5** | a finite self-model can be faithful by bisimulating the quotient, not copying `S` | **toy check**; **proved for deterministic systems**: a model has an update `D ∘ T = U ∘ D` iff it is faithful (`abstract_dynamics_iff`), and every faithful model keeping the observation refines the quotient (`faithful_model_refines_listener`, [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)); nondeterministic and embedded cases open |
 | **L6** | each checked transition has nondecreasing level; same-level transitions are retained as counterexamples | **finite monotonicity check only**; `no_time_loops_from_logic` is cited separately, and a no-event-loop theorem is **not** claimed |
 
-This is a finite model, complete at that scope. L1/L2 have no general Lean layer and L5 has no
-general statement, so the N-body quotient and self-model theorem remain open obligations rather
-than conditions on the finite result. The finite checks do not upgrade the existing `B-OPEN`
+This is a finite model, complete at that scope. L1, L2 and L5 now have a general Lean layer for
+deterministic systems ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean) §1); the N-body
+joint-closure quotient and the nondeterministic and embedded self-model remain open obligations
+rather than conditions on the finite result. The finite checks do not upgrade the existing `B-OPEN`
 status of the observer/self-model loop. In particular, `bad_model()` contains `m0 -> m0` at a
 constant level and still passes L6; that counterexample is now part of the regression suite.
 
@@ -252,7 +253,7 @@ stabilises. On this reading:
 
 This is a **bridge hypothesis**, not a theory of qualia. It is gated by L5 and by the affect gate C4
 in [`Cooperative_Construction.md`](Cooperative_Construction.md). The “thought = intermediate-frequency
-query” reading is developed as C34/D13 in [`Thought_As_Experiment.md`](Thought_As_Experiment.md).
+query” reading is developed as C42/D13 in [`Thought_As_Experiment.md`](Thought_As_Experiment.md).
 
 ---
 

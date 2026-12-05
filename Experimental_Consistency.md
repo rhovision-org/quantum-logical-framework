@@ -701,6 +701,50 @@ For forty years the dominant expectation was that a *fundamental scalar* Higgs a
 
 **Honest scope.** This is a **predicted-absent** result (a falsifiable null), and a genuine one: a discovery of SUSY partners, a second Higgs, or Higgs compositeness would refute QLF's composite-radial-Higgs / no-doubling picture. The QLF Higgs being **SM-like** (couplings measured within ~10 %, no exotic/invisible decays beyond SM) is the companion consistency point — it is the *one* radial mode, so it should look exactly like the SM Higgs, as observed. The one caveat, stated plainly: these nulls are **shared with the plain Standard Model** (which also predicts no SUSY), so they do *not* uniquely select QLF; their QLF value is that QLF supplies the **mechanism** (hierarchy absent, Higgs composite) that makes the null *expected* rather than a crisis, and it placed the no-superpartner call as a definite structural prediction the data has confirmed. The naturalness-motivated BSM programs made *positive* predictions that failed; QLF's structure never required them.
 
+### §9b The QM-DIS pre-registered target — not a result
+
+PR 1 of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377) frames a
+**density-dependent nucleon-unfolding** test and intentionally adds **no row to §1.1 and no
+numerical claim**. The gate and its kill conditions are in
+[`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
+physics framing is in [`Quarks.md`](Quarks.md) §4b. PR 2 Part 1 now supplies the minimal
+short-lived closure and its odd three-quark spinor carrier in
+[`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean); it does **not** identify that minimal
+object with the stable massive proton. PR 6 probes the stable nucleon, whose simplicity is in the
+electron/neutrino interface; the bridge from the minimal closure to that interface remains open.
+The empirical comparison remains deferred. The sequence is scoped to nucleons/baryons; meson
+structure functions are not part of PR 6.
+
+**Muonium anchors (PR A; not a positive-results row).** Muonium (`μ⁺e⁻`) is the pure-leptonic
+control: a colour-singlet, `B = 0` closure with no three-axis winding. Its spectroscopy is an
+external QED anchor — reduced-mass ratio `μ_Mu/μ_H ≈ 0.9952`, Bohr radius `≈ 0.532 Å`, binding
+energy `≈ 13.54 eV`, free-muon lifetime `2.197 μs` — not a QLF derivation and not evidence for
+partonic unfolding. The anti-neutrino is the neutral topological dual, not a light-proton analog. The Lean control is
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean).
+
+The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
+scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket
+radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the density threshold in
+[`Fusion.md`](Fusion.md) §2), and after PR 4 supplies the unfolded phase. `ρ` is the joint map
+`ρ(Q²,x)` (equivalently `ρ(Q²,W²)`): `Q²` sets resolution and `W² = M² + Q²(1−x)/x` sets
+inelastic phase space. High-`Q²` elastic scattering has `W² = M²` and is a **low-`ρ` control**,
+not an automatic unfolding. PR 6 will then test, before looking at the result:
+
+- **Low `Q²`:** elastic form factors (charge radius and magnetic moment), including the high-`Q²`
+  elastic control at `W² = M²`.
+- **High `Q²`:** DIS `F₂(x,Q²)` moments, the Callan–Gross relation (`F₂ = 2xF₁`, which requires
+  a stated spin-1/2 carrier), and parity-violating neutrino DIS / `xF₃` valence–sea separation.
+- **No fitting:** `ρ_c` and the scaling rule may not be adjusted to Bjorken scaling, `F₂`, `xF₃`,
+  or any other DIS observable.
+- **Gate:** PR 2 must supply the spin-1/2 representation; if it cannot, the Callan–Gross target is
+  withdrawn. PR 4 must supply `reclosure_below_rho_c` so the high-`ρ` phase returns to
+  colour-neutral asymptotic hadrons/jets without dangling colour.
+
+The future script is `simulations/dis_unfolding_census.py`. A match would support the unfolding
+reading; a mismatch would constrain or refute it. Neither outcome can alter the existing anchors
+(`quark_not_closed`, `closure_is_colour_singlet`, `baryon_needs_all_three_axes`, `charged_not_closed`,
+or the β⁺ keystone), and no claim of net free-energy extraction at `ρ < ρ_c` is made.
+
 ---
 
 ## §10 Falsifiability — Where QLF Could Be Wrong

@@ -93,7 +93,7 @@ Integrated Information Theory measures as integration.
 
 The skeleton verifies the graduation for a bound pair: `bind a b = min a b` (phase-lock to the faster),
 and the bound closure's frequency is **at least each constituent's** (`freq_bind_ge_left`,
-`freq_bind_ge_right`). Both are true by definition, since `bind := min`, so it fixes a convention for the bound period rather than deriving promotion ([Morphogenesis.md](Morphogenesis.md) §2). Iterating up the hierarchy, the most coherent binding sits at the top — the
+`freq_bind_ge_right`). Both are true by definition, since `bind := min`, so it fixes a convention for the bound period rather than deriving promotion ([Morphogenesis.md](Morphogenesis.md) §2). Counting firings settles when the convention holds ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean), [`Principle_Ladder.md`](Principle_Ladder.md) §11): a binding that fires when **either** constituent fires fires at least as often as `min` predicts by every horizon (`or_binding_ge_bind`), exactly as often when one period divides the other (`or_binding_exact_of_dvd`, a sufficient condition), and can fire more often (periods 2 and 3: 4 firings in a full 6-step cycle against the min rule's 3, `two_three_or`; at horizon 2 the counts still agree); a binding that needs **both** fires at the least common multiple and never more often than either constituent (once in 6 for periods 2 and 3, `two_three_and`; equal periods give equality). So binding raises frequency for OR binding only, and which rule the closure race realizes is open. Iterating up the hierarchy, the most coherent binding sits at the top — the
 conscious closure.
 
 **Conscious content = the highest-frequency available closure** (`consciousPeriod = min`,
@@ -144,7 +144,7 @@ unresolved: `ZFA(t)` does not imply `Resolved(Q(t))`. The thought can be an answ
 and the introduction of a new query at the same time. If `B' = U(B,t)` changes the accessible class
 `Ω_R(h|B)`, the thought has changed the conditions for subsequent synthesis without directly selecting
 an external closure. The recursive self/environment/interaction cycle is set out in
-[`Thought_As_Experiment.md`](Thought_As_Experiment.md) and C34/D13; the experiential identification
+[`Thought_As_Experiment.md`](Thought_As_Experiment.md) and C42/D13; the experiential identification
 remains the §6 hypothesis.
 
 **The unit of that integrated information is machine-verified — *it from bit*.** What binding integrates,

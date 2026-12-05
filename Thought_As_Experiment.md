@@ -42,7 +42,7 @@ the schema is
 \operatorname{ZFA}(t)\not\Rightarrow\operatorname{Resolved}(Q(t)).
 \]
 
-The thought can close while its content remains an open obligation. A coherent thought can be false;
+The thought can close while its content remains an open obligation. [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean) proves a concrete instance: the record `q ++ mirror(q)` always closes, while the query `[^]` does not (`thought_closure_not_content_closure`). A coherent thought can be false;
 a consistent self-model can misrepresent the world. This is not a defect added to the model. It is
 what distinguishes a **record of a query** from the **resolution of that query**.
 
@@ -133,24 +133,26 @@ hypothesis of [`Consciousness.md`](Consciousness.md) §6. The loop itself is a f
 
 ## 5. Formal shadow
 
-The full proposal's theorem names are targets. The finite model can state their intended content:
+Some facets are already proved in [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean); the table
+separates those from the targets.
 
 | Proposed target | Intended content | Current grade |
 |---|---|---|
-| `thought_is_realized_closure` | a thought is an actual entry in `B` | finite model; Lean target |
-| `thought_closure_not_content_closure` | `ZFA(t)` does not imply `Resolved(Q(t))` | schema; Lean target |
+| `thought_is_realized_closure` | a thought is an actual entry in `B` | finite model; no Lean theorem |
+| `thought_closure_not_content_closure` | `ZFA(t)` does not imply `Resolved(Q(t))` | **proved** (`QLF_ConsciousFacets`) |
 | `thought_opens_logical_obligation` | a thought can introduce a new query | schema; Lean target |
-| `thought_changes_continuations` | `B'=U(B,t)` can change `Ω_R(h\|B)` | finite check when the update changes the class; Lean target |
+| `thought_changes_continuations` | which count-balanced continuations close | **proved with scope**: closed thought invisible, open thought changes continuations (`closed_thought_invisible`, `thought_changes_continuations_iff_open`) |
+| `thought_changes_accessible_class` | `B'=U(B,t)` changes `Ω_R(h\|B)` | finite dynamic shadow; Lean target |
 | `representation_not_realization` | imagination represents without requiring external realization | schema; Lean target |
-| `self_model_is_quotient` | the self-model is an abstraction of a history class | partial: listener quotient; Lean target |
-| `interaction_model_preserves_relations` | the interaction model preserves the relevant relations | open |
+| `self_model_is_quotient` | the self-model is an abstraction of a history class | **proved for deterministic systems** (`abstract_dynamics_iff`, `faithful_model_refines_listener`); general listener target |
+| `interaction_model_preserves_relations` | the interaction model preserves the relevant relations | partial (`faithful_family_iff`); general form open |
 | `experience_updates_model` | an experience can revise the model | finite update shadow; Lean target |
 | `endogenous_self_query` | reflection interrogates internal computation | open |
 | `self_environment_interaction_consistency` | the three models must be jointly consistent | open |
 | `recursive_thought_inference` | conscious intelligence is recursive experimentation | reading; open |
 
-No line in this table is a claimed Lean proof. The point of listing them is to make the proposal
-falsifiable and to prevent a prose bridge from being mistaken for a theorem.
+Each Lean claim is marked; the unmarked rows are not proofs. The table makes the proposal falsifiable
+and prevents a prose bridge from being mistaken for a theorem.
 
 ---
 
@@ -172,7 +174,7 @@ commanding it. The experiment is real; the result is not guaranteed by the hypot
 - **C32** — apparent wish realization is a candidate deeper-closure reading, with a base-rate kill
   condition.
 - **C33** — a feeling is a deep closure not exhausted by words.
-- **C34** — thought is an experiment within the universal quantum computation.
+- **C42** — thought is an experiment within the universal quantum computation.
 
 The sequence is deliberate:
 

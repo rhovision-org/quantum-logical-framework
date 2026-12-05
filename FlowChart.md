@@ -182,6 +182,12 @@ Dark matter is the closure-balance RAR, tested retrospectively on 147 SPARC gala
 
 **Open:** [`Standard_Model.md`](Standard_Model.md) · [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) · [`Per_Qubit_Mass_Quantum.md`](Per_Qubit_Mass_Quantum.md) · [`Spin_QLF.md`](Spin_QLF.md) · [`Higgs.md`](Higgs.md) · [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) · [`Discoveries_2026.md`](Discoveries_2026.md)
 
+**Muonium control (Issue #377).** On the `neutrino → positronium → muonium → atom` fold-depth
+edge, muonium (`μ⁺e⁻`) is the **charged light-proton benchmark**: hydrogen-like atomic interface,
+`B = 0`, colour singlet, no three-axis Borromean quarks. It must remain simple at every `ρ`; the
+anti-neutrino is the separate **neutral topological dual**. See [`Particles.md`](Particles.md) and
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 **2026: baryon number moved to the junction.** QLF's own neutron word `>^+/+` reads `B = 0` on the
 windowed winding, because each down quark's gauge twist breaks the windows beside it. Read on the
 **junction**, the word with its gauge twists removed, both nucleons have `B = 1`, and no gauge-twist

@@ -15,6 +15,11 @@ QLF has the two ingredients this needs — **emergent gravity** (horizons form,
 made of closures). Together they place the granularity, **by construction**, at the minimal coherent
 closure.
 
+**Same principle as density-dependent unfolding.** The Planck floor is not a pre-existing lattice
+or Wheeler foam: structure appears only when a coherent closure exists. That is the same
+“no pre-existing microscopic structure” principle as the low-`ρ` hadron/no-free-parton reading in
+[`Quarks.md`](Quarks.md) §4b and [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 Work in Planck units (`ℏ = c = 1`). A coherent closure of spatial extent `R` confines an energy whose
 Compton radius is `R` — a mass `μ = 1/R`. That energy carries a gravitational horizon of radius
 `r_s = 2μ` (`schwarzschild_radius`, `G = 1`). The closure is a **localized quantum object** — not a
@@ -72,3 +77,5 @@ the self-dual point of the quantum/gravity length duality, machine-verified on t
 Compton–Schwarzschild crossing. The substrate is granular at the Planck scale *because nothing smaller
 can close*. The only residuals are a unit convention (not a flaw) and the already-logged few-percent
 hierarchy calibration.
+
+The floor is a statement about *localization*: no coherent closure is smaller. Every closure carries one quantum of action at every depth, and only squeezing it to the floor costs the Planck energy. Reading each event as creating one Planck length and one Planck tick is a further step: the action identity holds for any physical tick length (`action_does_not_fix_tick`), and energy accounting limits Planck-localized structures to a fraction `ρ/ρ_P` of space. Whether space has Planck-scale geometric structure at all is open ([#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)). See [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) ([`lean/QLF_ActionLocalization.lean`](lean/QLF_ActionLocalization.lean)).
