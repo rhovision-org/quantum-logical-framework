@@ -139,6 +139,14 @@ and conditions. The effect can therefore differ from the intention—the thought
 outcome is selected by closure conditions, not by the wish. This is the finite reading in
 [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1b, gate D11; no psychokinesis is claimed.
 
+**Thought as experiment.** A thought can be a realized closure while the query it expresses is still
+unresolved: `ZFA(t)` does not imply `Resolved(Q(t))`. The thought can be an answer to an earlier query
+and the introduction of a new query at the same time. If `B' = U(B,t)` changes the accessible class
+`Ω_R(h|B)`, the thought has changed the conditions for subsequent synthesis without directly selecting
+an external closure. The recursive self/environment/interaction cycle is set out in
+[`Thought_As_Experiment.md`](Thought_As_Experiment.md) and C42/D13; the experiential identification
+remains the §6 hypothesis.
+
 **The unit of that integrated information is machine-verified — *it from bit*.** What binding integrates,
 and what the frequency-hierarchy carries, is *information* — and its atom is now a theorem. The smallest
 closure is the two-valued **spin-½**, carrying exactly one bit (`binary_kl 1 (1/2) = log 2`) while a
