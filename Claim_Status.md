@@ -20,7 +20,7 @@ The numerical agreements below are as reported by QLF. The claim records in `cla
 - `F` — kernel-checked against declared axioms and a reviewed footprint.
 - `F-CANDIDATE` — claim-scoped formal assurance remains incomplete (for example an absent anchor/baseline, unresolved theorem-to-claim correspondence or missing review receipt). The exact missing obligation must be named; this label does not imply every candidate lacks anchors.
 - `N` — reproducible computation/enumeration with a declared independence tier.
-- `B` / `B-OPEN` — interpretation depends on an explicit bridge; `OPEN` means the bridge is not yet specified/proved.
+- `B` / `B-OPEN` — interpretation depends on an explicit bridge; `OPEN` means the bridge is not yet specified/proved. **Not a gate** (issue [#359](https://github.com/rhovision-org/quantum-logical-framework/issues/359), [`Framing.md`](Framing.md) §2a): a claim whose substrate result is `F` or `N` and whose comparator agrees is a **promoted** principle for the comparator's domain, with its known exceptions listed (`unknown` when none is found). `B-OPEN` then records what the operational map has not yet derived, which is a domain boundary to explore, not a quarantine. The rows above with an agreeing comparator (α leading, `m_p/m_e`, `a_e`, Ω_Λ, SPARC, Mercury) are promoted in [`Principles.md`](Principles.md) §D under B01, B03, B08 and B13, marked *retrospective* where the comparator was known first. Promotion covers the supported statement only, exactly what the comparison agrees with; the broader identification is a working hypothesis. The per-record mapping is [`data/principles_crosswalk.json`](data/principles_crosswalk.json), checked by [`scripts/check_principles_crosswalk.py`](scripts/check_principles_crosswalk.py); the ledger's own empirical gate statuses are unchanged by it.
 - `E` / `E-candidate` — empirical comparison; `candidate` means retrospective/self-sealed or not independently replicated.
 
 **Incomplete vs inconclusive.** `INCOMPLETE` is the right label when the first-order `F`/`N` result and its comparator stand, but the operational map or conservative return has not been constructed. `INCONCLUSIVE` is reserved for a comparator that exists but is ambiguous or fails to discriminate. “First-order established” is therefore not an empty result and not a closed bridge.
@@ -110,8 +110,10 @@ rows in the physical-claims table and do not have physical `E` status:
 - **Metric singlet / lattice Einstein equations** (PR #225; 5 anchors; three
   `QLF.MetricSinglet`, two `QLF.LatticeDivergence`). The exact statements are `F`
   under the stated premises. The physical reading of the metric, spacetime and
-  gravity remains `B-OPEN`; the local Rindler/Raychaudhuri arrow and the
-  substrate curvature are still open.
+  gravity remains `B-OPEN`. The Raychaudhuri focusing identity is `F` for the
+  linearized lattice theory (`QLF_LatticeRaychaudhuri`, PR #373); the field
+  equations follow conditionally on a cell Clausius law and conservation. The
+  Rindler-to-cell-law bridge, the nonlinear theory and substrate curvature are open.
 - **Manifestation** (PR #226; 12 anchors). Orientation, isolation-is-closure,
   unbounded closures, `distance_eq_delay`, and the proton as the simplest
   isolated imbalance are `F` as formal statements. Physical selection, a

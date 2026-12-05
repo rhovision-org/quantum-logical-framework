@@ -59,7 +59,9 @@ The repository already proves:
 - `freq R = 1/R` and `freq_lt_of_lt` — a shorter period is a higher frequency
   ([`QLF_Consciousness`](lean/QLF_Consciousness.lean));
 - `higher_freq_dominates`, `freq_bind_ge_left`, `freq_bind_ge_right` — binding raises frequency
-  ([`QLF_HarmonicClosure`](lean/QLF_HarmonicClosure.lean));
+  ([`QLF_HarmonicClosure`](lean/QLF_HarmonicClosure.lean)), under the definition `bind = min`. That
+  definition is the lower bound for OR binding and does not describe coincidence (AND) binding, which fires
+  at `lcm` (`or_binding_ge_bind`, `two_three_and`, [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean));
 - `consciousPeriod`, `conscious_internal`, `conscious_external`,
   `quieting_shifts_to_external` — the highest-frequency available closure and the meditative shift
   ([`Consciousness.md`](Consciousness.md) §3–§4).
@@ -151,6 +153,16 @@ that the **inside view** of that closure is felt is the qualia hypothesis of
 [`Consciousness.md`](Consciousness.md) §6, not a theorem. No lossless word encoding is proved or
 assumed.
 
+### 1d. Thought as experiment
+
+A thought can be a realized closure while its content remains an unresolved query. Gate D13 separates
+the two: `ZFA(t)` does not imply `Resolved(Q(t))`. The thought can be an answer to a previous query
+and the introduction of a new query at the same time. If `B' = U(B,t)` changes the accessible class
+`Ω_R(h|B)`, the thought has changed the conditions of subsequent synthesis without directly selecting
+an external closure. The count-balance facets are proved in
+[`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean); the accessible-class update is the dynamic
+target. The full synthesis is [`Thought_As_Experiment.md`](Thought_As_Experiment.md), C42.
+
 ---
 
 ## 2. Gates
@@ -170,8 +182,9 @@ assumed.
 | **D10** | forgetting is constrained: discard only distinctions that no declared continuation can recover; retain closure-relevant record; many-to-one closure and its `−log 2` price are cited | **scope gate + cited results**; no new theorem |
 | **D11** | a thought closure updates `B` and future eligibility; it does not directly select an external closure; the intended effect is not a promotion rule | **scope gate**; no observer potency (A06) |
 | **D12** | feeling is a deep integrated closure; its verbal record `R_W` is lossy; no lossless word encoding is assumed; the inside view remains the §6 qualia hypothesis | **scope gate**; no qualia theorem |
+| **D13** | a realized thought `t` does not imply its content query `Q(t)` is resolved; `B'=U(B,t)` may change accessible continuations; no truth or external-realization inference | **scope gate**; dynamic update model; no truth inference; no observer potency |
 
-This is a finite functional model, complete at that scope. D1–D4 and D6–D12 are finite checks or
+This is a finite functional model, complete at that scope. D1–D4 and D6–D13 are finite checks or
 scope gates; D5 and the general dynamic theorem remain open obligations, not conditions on the
 finite model. D3 checks a bounded trace with an external counter; it does **not** prove that the
 transition system excludes a zero-progress event loop. D10 distinguishes disciplined forgetting
@@ -180,7 +193,9 @@ many-to-one closure physically forgets the path and carries the stated free-ener
 distinguishes a thought's real consequences from intention-control: the thought is an actual closure
 in `B`, but the external outcome is not selected by the thought's content. D12 distinguishes a
 feeling's functional depth from its verbal report: the closure can be real and causally relevant
-(D8), while the word record is lossy; the inside view remains the qualia hypothesis.
+(D8), while the word record is lossy; the inside view remains the qualia hypothesis. D13 separates
+the existence of a thought from the resolution of its content: the thought can be an answer to a
+previous query and a new query at the same time.
 
 ---
 

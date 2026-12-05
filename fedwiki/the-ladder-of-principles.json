@@ -1,0 +1,142 @@
+{
+  "title": "The Ladder of Principles",
+  "story": [
+    {
+      "type": "paragraph",
+      "id": "43c39219e64aa7a5",
+      "text": "Seven steps from [[My Dad's Physics]] to QLF's results on spacetime, with no continuum or Planck grid smuggled in. Each step says what is proved. The formal, bottom-up order of QLF's principles is [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Principle_Ladder.md Principle_Ladder.md]."
+    },
+    {
+      "type": "markdown",
+      "id": "98176c51060cb38a",
+      "text": "### 1. Events, not bricks\nThe primitive is the event: a history of twists that closes. Space is read off the closures, not a container they sit in."
+    },
+    {
+      "type": "markdown",
+      "id": "960cf99e8b262ee8",
+      "text": "### 2. Local time\nThere is no universal metronome. Each closure is a local clock whose period is its depth (Kitada's local times). See [[Kitada Local Time and Electrodynamic Closure]]."
+    },
+    {
+      "type": "markdown",
+      "id": "8fa88cc39ca976b4",
+      "text": "### 3. Closure synchronizes clocks\nClocks share a world when they share closures. A joint closure is entanglement, and Coulomb's law is read as a count of joint closures; no event is ever charged."
+    },
+    {
+      "type": "markdown",
+      "id": "d0a438b9bb492826",
+      "text": "### 4. The quantum of action belongs to the closure\nEvery closure carries one quantum of action at every depth, with no temperature in it. A low-energy closure is a deep one: the same quantum over a longer period and a larger region. Squeezing it into radius r costs energy at least ħc/r. Proved, no axioms (C41)."
+    },
+    {
+      "type": "markdown",
+      "id": "489e0ea5dcbc9908",
+      "text": "### 5. Planck-localized closures are priced out\nA closure localized within one Planck length costs the Planck energy. Ordinary matter sits 79 to 123 orders of magnitude below the Planck energy density, and at room temperature the Boltzmann weight is exp(−4.7 × 10²⁹). See [[Why Space Is Not a Planck Lattice]]."
+    },
+    {
+      "type": "markdown",
+      "id": "ae2fc2308f599c1d",
+      "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. Linearized general relativity follows from equilibrium at every cell horizon, so *general relativity from delay* is derived at linear order and a well-supported conjecture beyond it."
+    },
+    {
+      "type": "markdown",
+      "id": "b7a7282ac6a8dd56",
+      "text": "### 7. The Law of Exceptions\n*No Planck-localized closure in ordinary space* is a restrictive law, so it has exceptions at greater capacity: near the Planck temperature, and at the point where a closure's Compton radius meets its Schwarzschild radius, the floor of horizons. They are rare because they are the histories with the fewest ways."
+    }
+  ],
+  "journal": [
+    {
+      "type": "create",
+      "item": {
+        "title": "The Ladder of Principles",
+        "story": []
+      },
+      "date": 1796083320000
+    },
+    {
+      "type": "add",
+      "id": "43c39219e64aa7a5",
+      "item": {
+        "type": "paragraph",
+        "id": "43c39219e64aa7a5",
+        "text": "Seven steps from [[My Dad's Physics]] to QLF's results on spacetime, with no continuum or Planck grid smuggled in. Each step says what is proved. The formal, bottom-up order of QLF's principles is [https://github.com/rhovision-org/quantum-logical-framework/blob/main/Principle_Ladder.md Principle_Ladder.md]."
+      },
+      "date": 1796083321000
+    },
+    {
+      "type": "add",
+      "id": "98176c51060cb38a",
+      "item": {
+        "type": "markdown",
+        "id": "98176c51060cb38a",
+        "text": "### 1. Events, not bricks\nThe primitive is the event: a history of twists that closes. Space is read off the closures, not a container they sit in."
+      },
+      "date": 1796083322000,
+      "after": "43c39219e64aa7a5"
+    },
+    {
+      "type": "add",
+      "id": "960cf99e8b262ee8",
+      "item": {
+        "type": "markdown",
+        "id": "960cf99e8b262ee8",
+        "text": "### 2. Local time\nThere is no universal metronome. Each closure is a local clock whose period is its depth (Kitada's local times). See [[Kitada Local Time and Electrodynamic Closure]]."
+      },
+      "date": 1796083323000,
+      "after": "98176c51060cb38a"
+    },
+    {
+      "type": "add",
+      "id": "8fa88cc39ca976b4",
+      "item": {
+        "type": "markdown",
+        "id": "8fa88cc39ca976b4",
+        "text": "### 3. Closure synchronizes clocks\nClocks share a world when they share closures. A joint closure is entanglement, and Coulomb's law is read as a count of joint closures; no event is ever charged."
+      },
+      "date": 1796083324000,
+      "after": "960cf99e8b262ee8"
+    },
+    {
+      "type": "add",
+      "id": "d0a438b9bb492826",
+      "item": {
+        "type": "markdown",
+        "id": "d0a438b9bb492826",
+        "text": "### 4. The quantum of action belongs to the closure\nEvery closure carries one quantum of action at every depth, with no temperature in it. A low-energy closure is a deep one: the same quantum over a longer period and a larger region. Squeezing it into radius r costs energy at least ħc/r. Proved, no axioms (C41)."
+      },
+      "date": 1796083325000,
+      "after": "8fa88cc39ca976b4"
+    },
+    {
+      "type": "add",
+      "id": "489e0ea5dcbc9908",
+      "item": {
+        "type": "markdown",
+        "id": "489e0ea5dcbc9908",
+        "text": "### 5. Planck-localized closures are priced out\nA closure localized within one Planck length costs the Planck energy. Ordinary matter sits 79 to 123 orders of magnitude below the Planck energy density, and at room temperature the Boltzmann weight is exp(−4.7 × 10²⁹). See [[Why Space Is Not a Planck Lattice]]."
+      },
+      "date": 1796083326000,
+      "after": "d0a438b9bb492826"
+    },
+    {
+      "type": "add",
+      "id": "ae2fc2308f599c1d",
+      "item": {
+        "type": "markdown",
+        "id": "ae2fc2308f599c1d",
+        "text": "### 6. Gravity from delay\nQLF counts events and reads the stage off them. Newton's law is derived Verlinde-style, and the form of Einstein's equations follows Jacobson's local route, one local clock at a time. Linearized general relativity follows from equilibrium at every cell horizon, so *general relativity from delay* is derived at linear order and a well-supported conjecture beyond it."
+      },
+      "date": 1796083327000,
+      "after": "489e0ea5dcbc9908"
+    },
+    {
+      "type": "add",
+      "id": "b7a7282ac6a8dd56",
+      "item": {
+        "type": "markdown",
+        "id": "b7a7282ac6a8dd56",
+        "text": "### 7. The Law of Exceptions\n*No Planck-localized closure in ordinary space* is a restrictive law, so it has exceptions at greater capacity: near the Planck temperature, and at the point where a closure's Compton radius meets its Schwarzschild radius, the floor of horizons. They are rare because they are the histories with the fewest ways."
+      },
+      "date": 1796083328000,
+      "after": "ae2fc2308f599c1d"
+    }
+  ]
+}

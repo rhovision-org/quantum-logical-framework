@@ -479,7 +479,7 @@ backgrounds explain poorly. Reports put it near 2.6σ, implying a WIMP mass of a
 
 **QLF's position.** [`Mysteries_Of_Physics.md`](Mysteries_Of_Physics.md) §6 lists *a fundamental
 dark-matter particle* as **predicted absent**. Dark matter is denser logic near masses, and the radial
-acceleration relation is derived and blind-tested on SPARC ([`DarkMatter.md`](DarkMatter.md)).
+acceleration relation is derived and benchmarked retrospectively on SPARC ([`DarkMatter.md`](DarkMatter.md)).
 
 **Kill condition, stated before the data.** If LZ, XENONnT or PandaX confirm a WIMP-like recoil signal
 at ≥ 5σ, with a spectrum and rate that a single dark-matter mass fits across detectors, the "no

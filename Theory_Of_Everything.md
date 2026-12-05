@@ -15,7 +15,9 @@ lattice-Einstein representational result ([Einstein_Equations.md](Einstein_Equat
 PR #226 adds [Manifestation.md](Manifestation.md) (orientation, isolation-is-closure,
 unbounded closures, `distance_eq_delay`, and the proton as the simplest isolated
 imbalance). Both are formal `F` results in the reviewed exact-footprint baseline ([`lean/axiom_footprints.expected.json`](lean/axiom_footprints.expected.json)).
-Their physical readings remain `B-OPEN`; the map is still not evidence.
+Where a substrate result meets an agreeing comparator it is a promoted principle for that domain,
+with its exceptions listed ([Principles.md](Principles.md) §D, [Framing.md](Framing.md) §2a); the map
+itself is still not evidence.
 
 **The thesis** (Jim Whitescarver, 2026-11-11):
 
@@ -37,7 +39,10 @@ interaction; the logical complexity inside them is far larger.
 | Topic | Read |
 |---|---|
 | The one conjecture (equal and opposite logical action); QLF as the quantum computer that tests models, equivalent to any solution | [Framing.md](Framing.md), [Principles.md](Principles.md) §A |
+| Where QLF came from (events, inverse size, clocks) and the reader's seven-step path to local time, the Planck scale and gravity; the same story as Federated Wiki pages | [Origin_Story.md](Origin_Story.md), [fedwiki/](fedwiki/README.md) |
+| The principles rebuilt bottom-up, from equal and opposite action on the eight twists to intelligence, with every proved exception and where each principle applies; abstraction (lost information leaves an abstraction) is proved and placed | [Principle_Ladder.md](Principle_Ladder.md), `QLF_Abstraction` |
 | Possibilist ontology; ZFA first, then every way | [Philosophy.md](Philosophy.md) §3a, [possibilist-ontology.md](possibilist-ontology.md) |
+| The four ideas together: a priori database, native active inference, strange loops, history selection | [The_Quantum.md](The_Quantum.md) |
 | Only logic is assumed; QLF's construction is one model | [Philosophy.md](Philosophy.md) §3d, [UniversalRelativity.md](UniversalRelativity.md) §4b |
 | The method: status labels, kill conditions, counting ways | [ScientificApproach.md](ScientificApproach.md), [MostWays_First.md](MostWays_First.md) |
 | The eight twists and why eight | [eight-twists-sufficiency.md](eight-twists-sufficiency.md), [HALF-SPIN-ZFA-EMBEDDING.md](HALF-SPIN-ZFA-EMBEDDING.md) |
@@ -96,6 +101,7 @@ interaction; the logical complexity inside them is far larger.
 | Life: generate and select | [Evolution.md](Evolution.md), [Quantum_Biology.md](Quantum_Biology.md), [ZFA_DNA.md](ZFA_DNA.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Does diversity compose into advantage? (program #290: a cross-type witness passes; the advantage screens tested so far fail) | [Diversity_Composition_QLF.md](Diversity_Composition_QLF.md), [Diversity_Novel_Outcome_E1.md](Diversity_Novel_Outcome_E1.md), [Diversity_Interface_D3.md](Diversity_Interface_D3.md), [Diversity_Interface_Census_D3.md](Diversity_Interface_Census_D3.md), [Diversity_Continuation_D8c.md](Diversity_Continuation_D8c.md), [Diversity_Advantage_D8c2a.md](Diversity_Advantage_D8c2a.md), [Diversity_Revision_D8c2b.md](Diversity_Revision_D8c2b.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Minds and collectives | [Consciousness.md](Consciousness.md), [Conscious_Update_Rule.md](Conscious_Update_Rule.md), [QLF_as_Intelligence.md](QLF_as_Intelligence.md), [Game_Theory_QLF.md](Game_Theory_QLF.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
+| Regulation, inquiry and societies: only variety absorbs variety, the ledger is the minimal sufficient record, and the social principles built on them | [Requisite_Variety.md](Requisite_Variety.md), [Social_Principles.md](Social_Principles.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 
 ### 4a. The cooperative-construction spine
 
@@ -123,6 +129,7 @@ promote any of them.
 | Three gauge forces as one substrate interaction | [Forces_From_Three_Axes.md](Forces_From_Three_Axes.md), [Gluon_Abelian_Control.md](Gluon_Abelian_Control.md) (the non-Abelian vertex only lengthens singlet distance) | [3 Forces](FlowChart.md#3-forces) |
 | The relativity principle: what the census proves and what it does not yet | [Relativity_Principle.md](Relativity_Principle.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
 | A registered prediction (issue #11): the walk's light speed is exact on its axes and quadratically slower off them, `E_QG,2 = 3 E_P`; RC0, identical perspective records with different closure clocks | [Planck_Dispersion_Prediction.md](Planck_Dispersion_Prediction.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
+| The action quantum is universal, temperature-free and does not fix the tick; Planck localization costs the Planck energy, Planck structures fill at most `ρ/ρ_P` of space, and their expected thermal count is negligible below about `T_P/566` | [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
 | Locality: local statistics depend only on local information; closures are timelike; Bell's outcome independence fails, no-signalling holds | [Locality.md](Locality.md) | [1 Space and time](FlowChart.md#1-space-time-and-the-continuum) |
 | Substrate measure (issue #318): a census measure on free pairs that does not signal, reaches `2√2` and equals the operator layer's probabilities; single-twist settings are classical; normalization and pair birth are inputs | [Substrate_Measure.md](Substrate_Measure.md) | [Methods and evidence](FlowChart.md#methods-and-evidence-paper-i-v03) |
 | Magnetism from orientation | [Magnetism_Spatial_Dynamics.md](Magnetism_Spatial_Dynamics.md), [Collective_Electrodynamics.md](Collective_Electrodynamics.md) (orientation proofs: [`QLF_MeadTransaction`](lean/QLF_MeadTransaction.lean), [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean)) | [3 Forces](FlowChart.md#3-forces) |
@@ -132,6 +139,7 @@ promote any of them.
 | Accelerating at 1 g: the rocket's own horizon, and leaving Earth's at the redshift limit (about 71 years ship time, when Earth's signals sink into the background) | [Rocket_To_The_Horizon.md](Rocket_To_The_Horizon.md) | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
 | Does binding contract space? Tested with both ledgers derived: the orientation ledger does not predict contraction | [Spatial_Response_Derived.md](Spatial_Response_Derived.md) | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
 | A toy continuum limit, fluxoids to Regge geometry: rejected as an identification | [Continuum_Limit.md](Continuum_Limit.md), [Stationary_Action.md](Stationary_Action.md) | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
+| General relativity from closure delay: linearized focusing proved; linearized field equations conditional on a cell Clausius law and conservation; forward-stencil Poisson for the metric potential; Rindler bridge, Newtonian limit and nonlinear GR open | [GR_From_Delay.md](GR_From_Delay.md), `QLF_LatticeRaychaudhuri` | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
 | **Metric = singlet; lattice divergence/Einstein equations** | [Einstein_Equations.md](Einstein_Equations.md) §6d–§6e, [Conformal_Comparison.md](Conformal_Comparison.md) (no local rescaling among letter substitutions; C1 in general open), `QLF_MetricSinglet`, `QLF_LatticeDivergence` — formal representational result under explicit premises; physical gravity bridge **open** | [5 Gravity](FlowChart.md#5-gravity-and-gr) |
 | Cosmic age/redshift: external CCC+TL benchmark and open QLF clock bridge | [Gupta_CCC_TL.md](Gupta_CCC_TL.md), [Gupta_ClockConventions.md](Gupta_ClockConventions.md), [Gupta_ScaleFree.md](Gupta_ScaleFree.md), [AgeOfUniverse.md](AgeOfUniverse.md) — B-OPEN; substrate tick count N remains open | [6 Cosmology](FlowChart.md#6-cosmology-and-the-dark-sector) |
 | Cosmic expansion by delay; dark energy and dark matter | [Cosmological_Constant.md](Cosmological_Constant.md), [DarkMatter.md](DarkMatter.md) | [6 Cosmology](FlowChart.md#6-cosmology-and-the-dark-sector) |

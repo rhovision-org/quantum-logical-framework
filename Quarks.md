@@ -276,6 +276,102 @@ The same edge run the other way is β decay (`d → u + e⁻ + ν̄`), so captur
 pair-flip read in two directions ([`Weak_Force.md`](Weak_Force.md) §4b). Where nature runs this at
 macroscopic scale, and what it leaves, is [`Decay.md`](Decay.md) §2.4a.
 
+### 4b. Low-energy nucleons as simple ZFA closures — an open density gate
+
+**Status:** proposed framing, not a theorem and not an experimental result. This is PR 1 of
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377): documentation only,
+with no Lean module and no numerical claim. The gate and its kill conditions live in
+[`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
+eventual pre-registered comparison is described in [`Experimental_Consistency.md`](Experimental_Consistency.md#9b-the-qm-dis-pre-registered-target--not-a-result).
+
+**Scope:** this sequence models **nucleons/baryons** only. Mesons are two-endpoint closures and are
+not covered here; they remain a separate open front, and PR 6 is nucleon DIS rather than meson
+structure functions.
+
+**Stable versus simple.** A **stable** hadron is massive and its simplicity is in its external
+**electron/neutrino interface**, not in a simple interior; the stable proton is not the minimal
+closure. A **simple** hadron is short-lived. Stability is not a property of the bare closure — it
+is an interface/dynamics question — so Part 1 uses the minimal closure only as a short-lived
+simple-closure witness, not as a stability claim.
+
+**Muonium control.** Muonium (`μ⁺e⁻`) is a colour-singlet, `B = 0` joint closure with no
+three-axis colour winding. It has a hydrogen-like charged light-proton **interface** but no
+three-axis Borromean interior, so it is the pure-leptonic control that must remain simple at
+every `ρ`: it has no colour junction to unfold. The anti-neutrino is the separate **neutral
+topological dual** (no Coulomb shell), not a light-proton analog. See [`Particles.md`](Particles.md)
+and [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) §2; the formal muonium
+control is [`QLF_Muonium.lean`](lean/QLF_Muonium.lean), PR B of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
+**Scale-free unfolding cross-link.** The same “no pre-existing microscopic structure” principle
+at the Planck floor is `planck_length_floor` ([`Planck_Scale.md`](Planck_Scale.md)): there is no
+pre-existing Planck lattice or Wheeler foam at macroscopic scales, just as there are no
+pre-existing free partons at low `ρ`.
+
+**Lean Part 1** ([`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean)) anchors that
+minimal witness: `simple_hadron_zfa` (the minimal six-twist closure is ZFA; the same word appears
+as the proton witness in `QLF_Manifestation`, but is not identified with the stable proton),
+`simple_hadron_baryon` (the `B = +1` label), `effective_embeds_in_singlet` (its colour image is
+zero, via `closure_is_colour_singlet`), the append-preserving bridge
+`effectiveEmbedding_append`, and `simple_hadron_spin_half` (the odd three-quark junction folds to
+the spinor sign `−I`, with no hand-inserted spinor field).
+
+**Part 2 threshold (PR 3).** `rhoCritical R = b₀/(4πR²)` uses the verified `b₀ = 7` and the
+Markov-blanket depth `R` from `QLF_QuantumBlackHole`; it imports no measured hadron mass,
+`Λ_QCD`, or DIS data. The probe is `rhoFromDIS Q² x M² = (W²−M²)/M²` with
+`W² = M² + Q²(1−x)/x`, so the high-`Q²` elastic point `W² = M²` is exactly zero and remains a
+low-density control. `high_Q2_elastic_is_low_rho` records that control. The unfolding/reclosure
+lemmas remain Parts 3–6.
+
+At ordinary logical density, a **short-lived simple** hadron is modelled here as a **completed ZFA
+closure**, not as a bag containing pre-existing free quarks or free colour-charged junctions. The
+stable massive hadron is treated separately through its simple electron/neutrino interface; the
+minimal closure is not asserted to be the stable proton. This is an effective reading of the
+closure, not a claim that a different microscopic description is impossible.
+What is already fixed is the closure bookkeeping: a bare quark is not a closure (`quark_not_closed`),
+every count-balanced history has total colour zero (`closure_is_colour_singlet`), a non-zero baryon
+needs all three axes (`baryon_needs_all_three_axes`), and a net charge is not closed
+(`charged_not_closed`).
+
+The open claim is **density-dependent unfolding**. A high-energy probe raises the logical density
+`ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) until complementary action becomes accessible and the
+three-axis Borromean form is induced. `Q²` sets spatial resolution and
+`W² = M² + Q²(1−x)/x` sets inelastic phase space, so a high-`Q²` **elastic** event (`W² = M²`) is a
+low-`ρ` control, not an automatic crossing. On this reading, deep-inelastic scattering is a
+**synthesizer** of partonic/massive complexity, not a passive microscope revealing partons that were
+already free inside the low-energy nucleon. The low-`ρ` closure is a lossless topological loop in the
+Fredkin/ZFA sense; no net free-energy extraction is claimed below the critical density `ρ_c`.
+
+**Non-circularity is a condition of the proposal, not a detail.** `ρ_c` and its scaling must be
+derived from invariants already present in QLF before any comparison with data: the `b₀ = 7`
+closure-depth scale used by the strong beta function, the Planck-scale Markov-blanket radius of the
+hadron-as-horizon reading in [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the logical-density
+threshold of [`Fusion.md`](Fusion.md) §2. Fitting `ρ_c` or its scaling to Bjorken scaling, `F₂`
+moments, or any DIS observable is forbidden. PR 3 formalizes the derivation and, if it uses the
+Markov-blanket radius, imports `QLF_QuantumBlackHole.lean`; PR 6 may pre-register only after PR 3
+locks the threshold and PR 4 supplies the unfolded phase.
+
+**Spin-1/2 is a gate, not an assumption.** Callan–Gross (`F₂ = 2xF₁`) tests spin-1/2 scattering
+centers, so the low-`ρ` closure must carry spin-1/2 and the high-`ρ` phase must produce spin-1/2
+partonic degrees of freedom without hand insertion. PR 2 must tie the representation to
+[`QLF_SpinorInformation`](lean/QLF_SpinorInformation.lean), [`QLF_Minkowski`](lean/QLF_Minkowski.lean),
+[`QLF_LorentzCover`](lean/QLF_LorentzCover.lean), and [`QLF_StabilizerZi`](lean/QLF_StabilizerZi.lean),
+with the octonion/G₂ material ([`Octonion_G2_Unification.md`](Octonion_G2_Unification.md)) as
+applicable. If it cannot, the Callan–Gross target in PR 6 is withdrawn rather than assumed.
+
+**Reverse process.** PR 4 must include `reclosure_below_rho_c`: high-`ρ` unfolded configurations
+cool back to colour-neutral asymptotic hadrons/jets without dangling colour charges. PR 5's ledger
+must account for the emitted action. PR 6 must also include the parity-violating neutrino DIS
+`xF₃` valence/sea check; otherwise it cannot claim to distinguish valence-like asymmetry at
+intermediate `Q²` from sea-dominated pairs at small `x`.
+
+The existing anchors are not replaced by the high-`ρ` phase. The proposed compatibility bridge
+`effective_embeds_in_singlet` (PR 2) must map the minimal low-energy closure homomorphically into the
+singlet closure, and the bifurcation in PR 4 must carry both `unfolding_preserves_baryon_charge` and
+the unchanged β⁺ keystone. The full sequence is tracked in
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377); the related
+perspective-action and gluon fronts are [#376](https://github.com/rhovision-org/quantum-logical-framework/issues/376)
+and [#286](https://github.com/rhovision-org/quantum-logical-framework/issues/286).
+
 ## 5. Predictions
 
 Graded honestly — what is a **genuine/falsifiable** prediction vs a **reproduction with a new reason**.
