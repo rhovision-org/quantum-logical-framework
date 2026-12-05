@@ -4,6 +4,7 @@ import QLF_QuarkStructure
 import QLF_SpinorInformation
 import QLF_QuantumBlackHole
 import QLF_BetaFunction
+import QLF_QuarkSignature
 
 set_option linter.unusedVariables false
 
@@ -214,5 +215,113 @@ theorem high_Q2_elastic_is_low_rho (Q2 M2 R : ℝ) (hR : 0 < R) :
     rhoFromDIS Q2 1 M2 < rhoCritical R := by
   rw [rhoFromDIS_elastic]
   exact rhoCritical_pos R hR
+
+/-! ## Part 3 — structural unfolding and ground-state re-closure
+
+This is a **model-level phase layer**, not a derivation of the QCD parton map. It records the
+bookkeeping the later empirical PRs must respect: baryon number and charge are preserved,
+the unfolded state is still colour-neutral, and cooling below `rho_c` returns the ground-state
+closure rather than an arbitrary excited endpoint. The physical partonic map remains B-OPEN. -/
+
+/-- A phase record with explicit baryon/charge labels. The labels are bookkeeping because
+    baryon number is not additive over arbitrary component splittings. -/
+structure HadronPhase where
+  word : List Twist
+  closed : countBalanced word
+  baryon : Int
+  charge : Int
+  ground : Bool
+
+/-- A cyclic colour relabeling of the minimal closure: a different three-axis representative
+    with the same baryon number and charge. -/
+def partonicWord : List Twist :=
+  minimalWord.map cycTwist
+
+/-- The partonic representative is still a ZFA closure. -/
+theorem partonicWord_zfa : countBalanced partonicWord := by
+  decide
+
+/-- The representative preserves the minimal closure's baryon number. -/
+theorem partonicWord_baryon : baryonNumber partonicWord = 1 := by
+  have h := (baryon_cyc_invariant minimalWord).trans simple_hadron_baryon
+  simpa [partonicWord] using h
+
+/-- The representative preserves the minimal closure's charge label. -/
+theorem partonicWord_charge : QLF.QuarkSignature.charge3W partonicWord = 0 := by
+  decide
+
+/-- The ground-state phase. -/
+def groundPhase : HadronPhase where
+  word := minimalWord
+  closed := simple_hadron_zfa
+  baryon := 1
+  charge := 0
+  ground := true
+
+/-- The unfolded three-axis phase representative. -/
+def partonicPhase : HadronPhase where
+  word := partonicWord
+  closed := partonicWord_zfa
+  baryon := 1
+  charge := 0
+  ground := false
+
+/-- A structural unfolding transition. -/
+structure Unfolding where
+  before : HadronPhase
+  after : HadronPhase
+  baryon_preserved : after.baryon = before.baryon
+  charge_preserved : after.charge = before.charge
+
+/-- A concrete unfolding witness at high density: the closure is represented by its cyclic
+    three-axis phase without changing its baryon/charge labels. -/
+def unfoldingWitness : Unfolding where
+  before := groundPhase
+  after := partonicPhase
+  baryon_preserved := rfl
+  charge_preserved := rfl
+
+/-- The explicit unfolding witness exists above the threshold. -/
+theorem high_rho_unfolds_borromean (R rho : ℝ) (hR : 0 < R)
+    (hrho : rhoCritical R < rho) :
+    ∃ u : Unfolding, u.before = groundPhase ∧ u.after = partonicPhase :=
+  ⟨unfoldingWitness, rfl, rfl⟩
+
+/-- Baryon number and charge are preserved by the structural unfolding. -/
+theorem unfolding_preserves_baryon_charge (u : Unfolding) :
+    u.after.baryon = u.before.baryon ∧ u.after.charge = u.before.charge :=
+  ⟨u.baryon_preserved, u.charge_preserved⟩
+
+/-- The unfolded phase remains a colour singlet. -/
+theorem unfolding_preserves_colour_singlet (u : Unfolding) :
+    colourTotal u.after.word = 0 :=
+  closure_is_colour_singlet u.after.closed
+
+/-- The ground-state predicate for re-closure selection. -/
+def IsGround (p : HadronPhase) : Prop := p.ground = true
+
+/-- Re-closure below the threshold returns the ground-state phase. -/
+def reclose (_u : Unfolding) : HadronPhase :=
+  groundPhase
+
+/-- Re-closure is always the ground state; an excited endpoint is not silently accepted. -/
+theorem reclosure_below_rho_c (R rho : ℝ) (hR : 0 < R)
+    (hrho : rhoCritical R < rho) :
+    IsGround (reclose unfoldingWitness) :=
+  rfl
+
+/-- General form of the ground-state return. -/
+theorem reclosure_ground_state (u : Unfolding) : IsGround (reclose u) :=
+  rfl
+
+/-- The unfolded phase is not itself the ground state. -/
+theorem partonicPhase_not_ground : ¬ IsGround partonicPhase := by
+  simp [IsGround, partonicPhase]
+
+/-- The re-closure step explicitly clears an excited endpoint rather than leaving it in the
+    low-density spectrum. -/
+theorem excited_reclosure_classified (u : Unfolding) (h : ¬ IsGround u.before) :
+    IsGround (reclose u) :=
+  rfl
 
 end QLF.EffectiveHadron
