@@ -247,7 +247,7 @@ theorem partonicWord_baryon : baryonNumber partonicWord = 1 := by
   simpa [partonicWord] using h
 
 /-- The representative preserves the minimal closure's charge label. -/
-theorem partonicWord_charge : charge3W partonicWord = 1 := by
+theorem partonicWord_charge : QLF.QuarkSignature.charge3W partonicWord = 1 := by
   decide
 
 /-- The ground-state phase. -/
@@ -316,7 +316,7 @@ theorem reclosure_ground_state (u : Unfolding) : IsGround (reclose u) :=
 
 /-- The unfolded phase is not itself the ground state. -/
 theorem partonicPhase_not_ground : ¬ IsGround partonicPhase := by
-  decide
+  simp [IsGround, partonicPhase]
 
 /-- The re-closure step explicitly clears an excited endpoint rather than leaving it in the
     low-density spectrum. -/
