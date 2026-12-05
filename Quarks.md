@@ -300,7 +300,7 @@ three-axis Borromean interior, so it is the pure-leptonic control that must rema
 every `ρ`: it has no colour junction to unfold. The anti-neutrino is the separate **neutral
 topological dual** (no Coulomb shell), not a light-proton analog. See [`Particles.md`](Particles.md)
 and [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) §2; the formal muonium
-control is PR B of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+control is [`QLF_Muonium.lean`](lean/QLF_Muonium.lean), PR B of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
 
 **Scale-free unfolding cross-link.** The same “no pre-existing microscopic structure” principle
 at the Planck floor is `planck_length_floor` ([`Planck_Scale.md`](Planck_Scale.md)): there is no

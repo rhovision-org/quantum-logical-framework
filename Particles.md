@@ -138,6 +138,7 @@ interior to unfold under a high-`ρ` probe. Its hydrogen-like observables are or
 anchors: reduced-mass ratio `μ_Mu/μ_H ≈ 0.9952`, Bohr radius `≈ 0.532 Å`, binding energy
 `≈ 13.54 eV`, and free-muon lifetime `2.197 μs`. The anti-neutrino is the separate **neutral
 topological dual**; it is not an atomic light-proton analog and has no Coulomb shell. See
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean) and
 [Issue #377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
 
 ---
