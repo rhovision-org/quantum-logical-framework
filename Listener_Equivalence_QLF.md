@@ -250,8 +250,9 @@ stabilises. On this reading:
 - feeling = slow, deep, self-relevant query;
 - mood = a very slow context `B` that changes which closures are admissible.
 
-This is a **bridge hypothesis**, not a theory of qualia. It is gated by L5 and by the existing
-affect gate C4 in [PR #272](https://github.com/rhovision-org/quantum-logical-framework/pull/272).
+This is a **bridge hypothesis**, not a theory of qualia. It is gated by L5 and by the affect gate C4
+in [`Cooperative_Construction.md`](Cooperative_Construction.md). The “thought = intermediate-frequency
+query” reading is developed as C34/D13 in [`Thought_As_Experiment.md`](Thought_As_Experiment.md).
 
 ---
 
