@@ -247,7 +247,7 @@ theorem partonicWord_baryon : baryonNumber partonicWord = 1 := by
   simpa [partonicWord] using h
 
 /-- The representative preserves the minimal closure's charge label. -/
-theorem partonicWord_charge : QLF.QuarkSignature.charge3W partonicWord = 1 := by
+theorem partonicWord_charge : QLF.QuarkSignature.charge3W partonicWord = 0 := by
   decide
 
 /-- The ground-state phase. -/
@@ -255,7 +255,7 @@ def groundPhase : HadronPhase where
   word := minimalWord
   closed := simple_hadron_zfa
   baryon := 1
-  charge := 1
+  charge := 0
   ground := true
 
 /-- The unfolded three-axis phase representative. -/
@@ -263,7 +263,7 @@ def partonicPhase : HadronPhase where
   word := partonicWord
   closed := partonicWord_zfa
   baryon := 1
-  charge := 1
+  charge := 0
   ground := false
 
 /-- A structural unfolding transition. -/
