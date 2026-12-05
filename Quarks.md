@@ -313,8 +313,14 @@ as the proton witness in `QLF_Manifestation`, but is not identified with the sta
 `simple_hadron_baryon` (the `B = +1` label), `effective_embeds_in_singlet` (its colour image is
 zero, via `closure_is_colour_singlet`), the append-preserving bridge
 `effectiveEmbedding_append`, and `simple_hadron_spin_half` (the odd three-quark junction folds to
-the spinor sign `−I`, with no hand-inserted spinor field). The density-dependent threshold and the
-unfolding/reclosure lemmas remain Parts 2–6.
+the spinor sign `−I`, with no hand-inserted spinor field).
+
+**Part 2 threshold (PR 3).** `rhoCritical R = b₀/(4πR²)` uses the verified `b₀ = 7` and the
+Markov-blanket depth `R` from `QLF_QuantumBlackHole`; it imports no measured hadron mass,
+`Λ_QCD`, or DIS data. The probe is `rhoFromDIS Q² x M² = (W²−M²)/M²` with
+`W² = M² + Q²(1−x)/x`, so the high-`Q²` elastic point `W² = M²` is exactly zero and remains a
+low-density control. `high_Q2_elastic_is_low_rho` records that control. The unfolding/reclosure
+lemmas remain Parts 3–6.
 
 At ordinary logical density, a **short-lived simple** hadron is modelled here as a **completed ZFA
 closure**, not as a bag containing pre-existing free quarks or free colour-charged junctions. The

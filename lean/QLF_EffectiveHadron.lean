@@ -2,6 +2,8 @@ import QLF_ClosureKernel
 import QLF_ColourClosure
 import QLF_QuarkStructure
 import QLF_SpinorInformation
+import QLF_QuantumBlackHole
+import QLF_BetaFunction
 
 set_option linter.unusedVariables false
 
@@ -151,5 +153,66 @@ theorem simple_hadron_baryon_ne_zero : baryonNumber minimalHadron.word ≠ 0 := 
 theorem simple_hadron_word_has_borromean_junction :
     minimalWord.take 3 = minimalQuarks :=
   rfl
+
+/-! ## Part 2 — non-circular density threshold
+
+The threshold uses only the substrate horizon depth `R` and the verified `b₀ = 7` count.
+It imports no measured hadron mass, no `Λ_QCD`, and no DIS data. The probe coordinate is a
+dimensionless invariant-mass excess `(W² − M²)/M²`; the elastic control `W² = M²` is exactly
+zero and therefore stays below any positive threshold. -/
+
+/-- A structural threshold density: `b₀ / (4πR²)` in Planck units, where `R` is the
+    Markov-blanket depth. The area law `hadron_horizon_entropy_eq` supplies the `4πR²`
+    normalization. No measured hadronic scale enters. -/
+noncomputable def rhoCritical (R : ℝ) : ℝ :=
+  beta_coefficient 3 6 / (4 * Real.pi * R ^ 2)
+
+/-- The threshold is the verified `b₀ = 7` over the horizon area, with no fitted input. -/
+theorem rhoCritical_eq_seven (R : ℝ) :
+    rhoCritical R = 7 / (4 * Real.pi * R ^ 2) := by
+  unfold rhoCritical
+  rw [beta_coefficient_eq_seven]
+
+/-- A positive horizon depth gives a positive threshold. -/
+theorem rhoCritical_pos (R : ℝ) (hR : 0 < R) : 0 < rhoCritical R := by
+  rw [rhoCritical_eq_seven]
+  apply div_pos (by norm_num)
+  exact mul_pos (mul_pos (by norm_num) Real.pi_pos) (pow_pos hR 2)
+
+/-- Invariant-mass excess over the elastic point; dimensionless in Planck units. -/
+noncomputable def rhoProbe (W2 M2 : ℝ) : ℝ :=
+  (W2 - M2) / M2
+
+/-- The probe invariant mass `W² = M² + Q²(1−x)/x`; `W² = M²` is the elastic control. -/
+noncomputable def DISW2 (Q2 x M2 : ℝ) : ℝ :=
+  M2 + Q2 * (1 - x) / x
+
+/-- The density coordinate read from `(Q²,x)`. -/
+noncomputable def rhoFromDIS (Q2 x M2 : ℝ) : ℝ :=
+  rhoProbe (DISW2 Q2 x M2) M2
+
+/-- At `x = 1` the invariant mass is the elastic mass, independent of `Q²`. -/
+theorem DISW2_elastic (Q2 M2 : ℝ) : DISW2 Q2 1 M2 = M2 := by
+  unfold DISW2
+  ring
+
+/-- A zero invariant-mass excess has zero probe density. -/
+theorem rhoProbe_elastic (W2 M2 : ℝ) (h : W2 = M2) : rhoProbe W2 M2 = 0 := by
+  unfold rhoProbe
+  rw [h]
+  simp
+
+/-- The elastic point has zero density. -/
+theorem rhoFromDIS_elastic (Q2 M2 : ℝ) : rhoFromDIS Q2 1 M2 = 0 := by
+  unfold rhoFromDIS
+  rw [DISW2_elastic]
+  exact rhoProbe_elastic M2 M2 rfl
+
+/-- **High-`Q²` elastic scattering is a low-density control**: at `W² = M²` the probe
+    density is `0`, strictly below the positive threshold. -/
+theorem high_Q2_elastic_is_low_rho (Q2 M2 R : ℝ) (hR : 0 < R) :
+    rhoFromDIS Q2 1 M2 < rhoCritical R := by
+  rw [rhoFromDIS_elastic]
+  exact rhoCritical_pos R hR
 
 end QLF.EffectiveHadron
