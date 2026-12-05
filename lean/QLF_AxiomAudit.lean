@@ -133,6 +133,8 @@ import QLF_LocalAreaLaw
 import QLF_MetricSinglet
 import QLF_LatticeDivergence
 import QLF_LatticeBianchi
+import QLF_LatticeRaychaudhuri
+import QLF_CommonManifestation
 import QLF_Manifestation
 import QLF_StrangeLoop
 import QLF_StrangeLoopBorn
@@ -735,6 +737,29 @@ import QLF_ConsciousFacets
 #print axioms QLF.LatticeDivergence.conservation_iff_constant_lambda
 #print axioms QLF.LatticeDivergence.linearized_lattice_einstein_field_equations
 #print axioms QLF.LatticeDivergence.linRicci_gauge_invariant
+#print axioms QLF.LatticeRaychaudhuri.raychaudhuri_identity
+#print axioms QLF.LatticeRaychaudhuri.horizonGauge_null_on_slice
+#print axioms QLF.LatticeRaychaudhuri.focusing_eq_ricci_of_null_generators
+#print axioms QLF.LatticeRaychaudhuri.horizon_raychaudhuri
+#print axioms QLF.LatticeRaychaudhuri.first_arrow
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius_8piG
+#print axioms QLF.LatticeRaychaudhuri.delay_poisson
+#print axioms QLF.CommonManifestation.same_distinctions_iff_equivalent_abstractions
+#print axioms QLF.CommonManifestation.common_manifestation_unique
+#print axioms QLF.CommonManifestation.manifestation_equivalence_transitive
+#print axioms QLF.CommonManifestation.proportional_observables_equivalent
+#print axioms QLF.CommonManifestation.independent_derivation_common_substrate
+#print axioms QLF.CommonManifestation.manifestation_exception
+#print axioms QLF.CommonManifestation.gravity_is_clock_rate_gradient
+#print axioms QLF.CommonManifestation.gravity_iff_differential_delay
+#print axioms QLF.CommonManifestation.gravity_relative_delay_same_distinctions
+#print axioms QLF.CommonManifestation.uniform_delay_no_gravity
+#print axioms QLF.CommonManifestation.curvature_without_delay
+#print axioms QLF.CommonManifestation.frequency_period_same_distinctions
+#print axioms QLF.CommonManifestation.energy_frequency_same_distinctions
+#print axioms QLF.CommonManifestation.clock_energy_one_class
+#print axioms QLF.CommonManifestation.gravity_is_frequency_gradient
 
 
 /-! ## Paper I v0.3 — MO2 / QuantumLogic G1 anchors
