@@ -510,7 +510,7 @@ standalone closures.
 **Scope:** PRs 1–6 cover nucleons/baryons only. Mesons (two-endpoint closures) are out of scope and
 remain a separate open front; PR 6 is nucleon DIS, not meson structure functions.
 
-**Status:** 🔵 **Open — PRs 1–4 landed; PRs 5–6 open.** PR 2 adds
+**Status:** 🔵 **Open — PRs 1–5 landed; PR 6a/6b open.** PR 2 adds
 [`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean) with `simple_hadron_zfa`,
 `simple_hadron_baryon`, `effective_embeds_in_singlet`/`effectiveEmbedding_append`, and the
 three-quark spinor carrier `simple_hadron_spin_half`. The minimal word is a **short-lived simple
@@ -519,7 +519,9 @@ electron/neutrino interface. PR 3 adds `rhoCritical R = b₀/(4πR²)`, the dime
 `rhoFromDIS`, and `high_Q2_elastic_is_low_rho`; it imports no measured hadron mass, `Λ_QCD`, or
 DIS data. PR 4 adds the structural unfolding/re-closure layer (`high_rho_unfolds_borromean`,
 `unfolding_preserves_baryon_charge`, `reclosure_below_rho_c`), explicitly model-level and not a
-QCD parton derivation. No numerical claim is added. The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
+QCD parton derivation. PR 5 adds jet-multiplicity conservation through the same model cycle
+(`unfolding_preserves_jet_multiplicity`, `reclosure_preserves_jet_multiplicity`,
+`hadron_phase_conservation`). No numerical claim is added. The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
 [`Experimental_Consistency.md`](Experimental_Consistency.md) §9b. Related fronts:
 [#376](https://github.com/rhovision-org/quantum-logical-framework/issues/376) (perspective-indexed
 free action) and [#286](https://github.com/rhovision-org/quantum-logical-framework/issues/286)
