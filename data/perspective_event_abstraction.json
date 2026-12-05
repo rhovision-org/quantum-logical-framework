@@ -1,0 +1,35 @@
+{
+  "access_classes": 504,
+  "access_phase_mixed_classes": 240,
+  "access_plus_phase_classes": 744,
+  "augmented_classes": 1248,
+  "events": 1248,
+  "nested_family_classes": [
+    432,
+    504,
+    1248
+  ],
+  "one_step_queries": 1248,
+  "original_queries": 1824,
+  "phase_witness": {
+    "equal_boolean_signature": true,
+    "phases": [
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "words": [
+      "^^<vv>",
+      "^^<v>v"
+    ]
+  },
+  "prefix_suffix_classes": 528,
+  "prefix_suffix_phase_mixed_classes": 216,
+  "restriction_surjectivity_and_composition": true,
+  "scope": "retrospective bounded replication; physical accessibility B-OPEN"
+}
