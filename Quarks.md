@@ -288,9 +288,26 @@ eventual pre-registered comparison is described in [`Experimental_Consistency.md
 not covered here; they remain a separate open front, and PR 6 is nucleon DIS rather than meson
 structure functions.
 
-At ordinary logical density, a nucleon/baryon is modelled here as a **completed simple ZFA closure**,
-not as a bag containing pre-existing free quarks or free colour-charged junctions. This is an
-effective reading of the closure, not a claim that a different microscopic description is impossible.
+**Stable versus simple.** A **stable** hadron is massive and its simplicity is in its external
+**electron/neutrino interface**, not in a simple interior; the stable proton is not the minimal
+closure. A **simple** hadron is short-lived. Stability is not a property of the bare closure — it
+is an interface/dynamics question — so Part 1 uses the minimal closure only as a short-lived
+simple-closure witness, not as a stability claim.
+
+**Lean Part 1** ([`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean)) anchors that
+minimal witness: `simple_hadron_zfa` (the minimal six-twist closure is ZFA; the same word appears
+as the proton witness in `QLF_Manifestation`, but is not identified with the stable proton),
+`simple_hadron_baryon` (the `B = +1` label), `effective_embeds_in_singlet` (its colour image is
+zero, via `closure_is_colour_singlet`), the append-preserving bridge
+`effectiveEmbedding_append`, and `simple_hadron_spin_half` (the odd three-quark junction folds to
+the spinor sign `−I`, with no hand-inserted spinor field). The density-dependent threshold and the
+unfolding/reclosure lemmas remain Parts 2–6.
+
+At ordinary logical density, a **short-lived simple** hadron is modelled here as a **completed ZFA
+closure**, not as a bag containing pre-existing free quarks or free colour-charged junctions. The
+stable massive hadron is treated separately through its simple electron/neutrino interface; the
+minimal closure is not asserted to be the stable proton. This is an effective reading of the
+closure, not a claim that a different microscopic description is impossible.
 What is already fixed is the closure bookkeeping: a bare quark is not a closure (`quark_not_closed`),
 every count-balanced history has total colour zero (`closure_is_colour_singlet`), a non-zero baryon
 needs all three axes (`baryon_needs_all_three_axes`), and a net charge is not closed

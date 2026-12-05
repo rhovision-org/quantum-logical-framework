@@ -707,8 +707,13 @@ PR 1 of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues
 **density-dependent nucleon-unfolding** test and intentionally adds **no row to §1.1 and no
 numerical claim**. The gate and its kill conditions are in
 [`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
-physics framing is in [`Quarks.md`](Quarks.md) §4b. The sequence is scoped to nucleons/baryons;
-meson structure functions are not part of PR 6.
+physics framing is in [`Quarks.md`](Quarks.md) §4b. PR 2 Part 1 now supplies the minimal
+short-lived closure and its odd three-quark spinor carrier in
+[`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean); it does **not** identify that minimal
+object with the stable massive proton. PR 6 probes the stable nucleon, whose simplicity is in the
+electron/neutrino interface; the bridge from the minimal closure to that interface remains open.
+The empirical comparison remains deferred. The sequence is scoped to nucleons/baryons; meson
+structure functions are not part of PR 6.
 
 The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
 scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket

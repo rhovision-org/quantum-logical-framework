@@ -491,10 +491,11 @@ enforces) — see [`Active_Inference_Mathematics.md`](Active_Inference_Mathemati
 
 ### QM-DIS — density-dependent hadron unfolding (issue #377)
 
-**Gate:** decide whether ordinary-energy **nucleons/baryons** are **simple completed ZFA closures**
-with no pre-existing free quarks or free colour-charged junctions, and whether raising the logical
-density `ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) makes complementary action accessible and induces
-the three-axis Borromean partonic form. `Q²` sets spatial resolution and `W²` sets inelastic phase
+**Gate:** decide whether ordinary-energy **short-lived simple hadrons** are **simple completed ZFA
+closures** with no pre-existing free quarks or free colour-charged junctions, and whether raising
+the logical density `ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) makes complementary action accessible
+and induces the three-axis Borromean partonic form. Stable massive hadrons are not assumed to be
+minimal closures: their simplicity is in the external electron/neutrino interface. `Q²` sets spatial resolution and `W²` sets inelastic phase
 space, so high-`Q²` **elastic** scattering (`W² = M²`) is a low-`ρ` control. On this reading,
 high-energy collisions **synthesize** partonic and massive complexity rather than revealing partons
 that were already free inside the low-energy nucleon. The partonic description is an **effective
@@ -504,8 +505,12 @@ standalone closures.
 **Scope:** PRs 1–6 cover nucleons/baryons only. Mesons (two-endpoint closures) are out of scope and
 remain a separate open front; PR 6 is nucleon DIS, not meson structure functions.
 
-**Status:** 🔵 **Open — framing and protocol only.** PR 1 adds no Lean code and no numerical claim.
-The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
+**Status:** 🔵 **Open — PR 1 framing and PR 2 Part 1 landed; PR 3–6 open.** PR 2 adds
+[`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean) with `simple_hadron_zfa`,
+`simple_hadron_baryon`, `effective_embeds_in_singlet`/`effectiveEmbedding_append`, and the
+three-quark spinor carrier `simple_hadron_spin_half`. The minimal word is a **short-lived simple
+closure witness**, not a claim that the stable massive proton is minimal; stability belongs to the
+electron/neutrino interface. No density threshold or numerical claim is added. The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
 [`Experimental_Consistency.md`](Experimental_Consistency.md) §9b. Related fronts:
 [#376](https://github.com/rhovision-org/quantum-logical-framework/issues/376) (perspective-indexed
 free action) and [#286](https://github.com/rhovision-org/quantum-logical-framework/issues/286)
