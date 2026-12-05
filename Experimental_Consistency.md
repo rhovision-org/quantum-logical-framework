@@ -715,8 +715,8 @@ electron/neutrino interface; the bridge from the minimal closure to that interfa
 The empirical comparison remains deferred. PR 3 supplies the structural threshold
 `rhoCritical R = b₀/(4πR²)` and the dimensionless probe map; it deliberately imports no measured
 hadron mass, `Λ_QCD`, or DIS data. PR 4 supplies only the model-level unfolding/re-closure
-bookkeeping; the physical parton map remains B-OPEN. The sequence is scoped to nucleons/baryons;
-meson structure functions are not part of PR 6.
+bookkeeping; PR 5 adds the conserved jet-multiplicity label. The physical parton map remains
+B-OPEN. The sequence is scoped to nucleons/baryons; meson structure functions are not part of PR 6.
 
 **Muonium anchors (PR A; not a positive-results row).** Muonium (`μ⁺e⁻`) is the pure-leptonic
 control: a colour-singlet, `B = 0` closure with no three-axis winding. Its spectroscopy is an

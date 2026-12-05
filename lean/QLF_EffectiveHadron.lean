@@ -230,6 +230,7 @@ structure HadronPhase where
   closed : countBalanced word
   baryon : Int
   charge : Int
+  jets : ℕ
   ground : Bool
 
 /-- A cyclic colour relabeling of the minimal closure: a different three-axis representative
@@ -256,6 +257,7 @@ def groundPhase : HadronPhase where
   closed := simple_hadron_zfa
   baryon := 1
   charge := 0
+  jets := 3
   ground := true
 
 /-- The unfolded three-axis phase representative. -/
@@ -264,6 +266,7 @@ def partonicPhase : HadronPhase where
   closed := partonicWord_zfa
   baryon := 1
   charge := 0
+  jets := 3
   ground := false
 
 /-- A structural unfolding transition. -/
@@ -272,6 +275,7 @@ structure Unfolding where
   after : HadronPhase
   baryon_preserved : after.baryon = before.baryon
   charge_preserved : after.charge = before.charge
+  jets_preserved : after.jets = before.jets
 
 /-- A concrete unfolding witness at high density: the closure is represented by its cyclic
     three-axis phase without changing its baryon/charge labels. -/
@@ -280,6 +284,7 @@ def unfoldingWitness : Unfolding where
   after := partonicPhase
   baryon_preserved := rfl
   charge_preserved := rfl
+  jets_preserved := rfl
 
 /-- The explicit unfolding witness exists above the threshold. -/
 theorem high_rho_unfolds_borromean (R rho : ℝ) (hR : 0 < R)
@@ -292,6 +297,11 @@ theorem unfolding_preserves_baryon_charge (u : Unfolding) :
     u.after.baryon = u.before.baryon ∧ u.after.charge = u.before.charge :=
   ⟨u.baryon_preserved, u.charge_preserved⟩
 
+/-- The structural unfolding preserves the jet-multiplicity label. -/
+theorem unfolding_preserves_jet_multiplicity (u : Unfolding) :
+    u.after.jets = u.before.jets :=
+  u.jets_preserved
+
 /-- The unfolded phase remains a colour singlet. -/
 theorem unfolding_preserves_colour_singlet (u : Unfolding) :
     colourTotal u.after.word = 0 :=
@@ -300,19 +310,35 @@ theorem unfolding_preserves_colour_singlet (u : Unfolding) :
 /-- The ground-state predicate for re-closure selection. -/
 def IsGround (p : HadronPhase) : Prop := p.ground = true
 
-/-- Re-closure below the threshold returns the ground-state phase. -/
-def reclose (_u : Unfolding) : HadronPhase :=
-  groundPhase
+/-- Re-closure below the threshold returns the ground-state phase while preserving the
+    incoming jet-multiplicity label. -/
+def reclose (u : Unfolding) : HadronPhase :=
+  { groundPhase with jets := u.before.jets }
 
 /-- Re-closure is always the ground state; an excited endpoint is not silently accepted. -/
 theorem reclosure_below_rho_c (R rho : ℝ) (hR : 0 < R)
     (hrho : rhoCritical R < rho) :
-    IsGround (reclose unfoldingWitness) :=
-  rfl
+    IsGround (reclose unfoldingWitness) := by
+  simp [IsGround, reclose, groundPhase]
 
 /-- General form of the ground-state return. -/
-theorem reclosure_ground_state (u : Unfolding) : IsGround (reclose u) :=
+theorem reclosure_ground_state (u : Unfolding) : IsGround (reclose u) := by
+  simp [IsGround, reclose, groundPhase]
+
+/-- Re-closure preserves the jet-multiplicity label. -/
+theorem reclosure_preserves_jet_multiplicity (u : Unfolding) :
+    (reclose u).jets = u.before.jets :=
   rfl
+
+/-- The full conservation statement: baryon, charge, and jet multiplicity survive the
+    structural unfold/re-close cycle. -/
+theorem hadron_phase_conservation (u : Unfolding) :
+    u.after.baryon = u.before.baryon ∧
+    u.after.charge = u.before.charge ∧
+    u.after.jets = u.before.jets ∧
+    (reclose u).jets = u.before.jets :=
+  ⟨u.baryon_preserved, u.charge_preserved, u.jets_preserved,
+    reclosure_preserves_jet_multiplicity u⟩
 
 /-- The unfolded phase is not itself the ground state. -/
 theorem partonicPhase_not_ground : ¬ IsGround partonicPhase := by
@@ -322,6 +348,6 @@ theorem partonicPhase_not_ground : ¬ IsGround partonicPhase := by
     low-density spectrum. -/
 theorem excited_reclosure_classified (u : Unfolding) (h : ¬ IsGround u.before) :
     IsGround (reclose u) :=
-  rfl
+  reclosure_ground_state u
 
 end QLF.EffectiveHadron

@@ -326,7 +326,10 @@ low-density control. `high_Q2_elastic_is_low_rho` records that control.
 `reclosure_below_rho_c` record the model-level bookkeeping: the unfolded representative keeps
 the baryon/charge labels and colour neutrality, and re-closure returns the ground state rather
 than an arbitrary excited endpoint. This is **not** a derivation of the QCD parton map; that
-physical bridge remains B-OPEN. The jet-multiplicity and empirical tests remain PRs 5–6.
+physical bridge remains B-OPEN. **Part 4 (PR 5)** adds the jet-multiplicity bookkeeping:
+`unfolding_preserves_jet_multiplicity`, `reclosure_preserves_jet_multiplicity`, and
+`hadron_phase_conservation` keep the jet label through the structural unfold/re-close cycle.
+This is still model-level, not a jet-physics derivation. The empirical tests remain PR 6a/6b.
 
 At ordinary logical density, a **short-lived simple** hadron is modelled here as a **completed ZFA
 closure**, not as a bag containing pre-existing free quarks or free colour-charged junctions. The
