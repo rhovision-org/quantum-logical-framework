@@ -712,8 +712,10 @@ short-lived closure and its odd three-quark spinor carrier in
 [`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean); it does **not** identify that minimal
 object with the stable massive proton. PR 6 probes the stable nucleon, whose simplicity is in the
 electron/neutrino interface; the bridge from the minimal closure to that interface remains open.
-The empirical comparison remains deferred. The sequence is scoped to nucleons/baryons; meson
-structure functions are not part of PR 6.
+The empirical comparison remains deferred. PR 3 supplies the structural threshold
+`rhoCritical R = b₀/(4πR²)` and the dimensionless probe map; it deliberately imports no measured
+hadron mass, `Λ_QCD`, or DIS data. The sequence is scoped to nucleons/baryons; meson structure
+functions are not part of PR 6.
 
 **Muonium anchors (PR A; not a positive-results row).** Muonium (`μ⁺e⁻`) is the pure-leptonic
 control: a colour-singlet, `B = 0` closure with no three-axis winding. Its spectroscopy is an
