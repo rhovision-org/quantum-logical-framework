@@ -854,6 +854,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.no_cosmological_drift_of_alpha
+#print axioms QLF.alpha_constant_of_dim_fixed
 
 -- Born rule: `QLF.BornFromWays.born_from_ways` and `assignment_unique` are
 -- already anchored in the BornFromWays section above; do not duplicate them.

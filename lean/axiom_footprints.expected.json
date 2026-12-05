@@ -5520,6 +5520,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.alpha_constant_of_dim_fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.bsd_rank_equals_order": [
     "QLF.bsd_multiplicity"
   ],
@@ -5600,6 +5605,11 @@
   "QLF.mirrorInvariant_iff_perspectives_agree": [],
   "QLF.mirrorMultiplicity_nonempty": [],
   "QLF.mond_acceleration_horizon_form": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.no_cosmological_drift_of_alpha": [
     "Classical.choice",
     "Quot.sound",
     "propext"
