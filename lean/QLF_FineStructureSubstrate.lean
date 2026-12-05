@@ -335,10 +335,30 @@ theorem alpha_at_dim_eq_alpha_QLF :
     necessities), and a **falsifiable prediction sharper than the SM**: where
     the Standard Model treats α(0) as a free input that varying-α models can
     promote to a drifting field, QLF *forbids* it — a confirmed cosmological
-    drift of α(0) would falsify the substrate.  The honest boundary (the
-    `True` marker, the QLF idiom for a named non-arithmetic claim): that the
-    two premises hold of the *physical* universe is empirical content provable
-    within QLF's frame, not ZFC-absolutely.  See Alpha.md §5. -/
-theorem no_cosmological_drift_of_alpha : True := trivial
+    drift of α(0) would falsify the substrate.  Stated here as what is proved:
+    along any history `d : T → ℕ` of the rendering dimension, α changes exactly
+    when `d` changes, since `d ↦ 1/(128 + d²)` is injective on `ℕ`.  The
+    continuous-history form (a continuous α with values in that set is
+    constant) is `QLF.Discoveries2026.alpha_cannot_drift`.  That `d = 3` holds
+    at every epoch of the *physical* universe is the empirical content, not
+    proved here.  See Alpha.md §5. -/
+theorem no_cosmological_drift_of_alpha {T : Type*} (d : T → ℕ) (t s : T) :
+    alpha_at_dim (d t) = alpha_at_dim (d s) ↔ d t = d s := by
+  constructor
+  · intro h
+    rw [alpha_at_dim_closed_form, alpha_at_dim_closed_form] at h
+    have h1 : (0 : ℝ) < 128 + (d t : ℝ) ^ 2 := by positivity
+    have h2 : (0 : ℝ) < 128 + (d s : ℝ) ^ 2 := by positivity
+    rw [div_eq_div_iff h1.ne' h2.ne'] at h
+    have h3 : ((d t : ℝ)) ^ 2 = ((d s : ℝ)) ^ 2 := by linarith
+    have h4 : (d t : ℝ) = (d s : ℝ) :=
+      (sq_eq_sq₀ (Nat.cast_nonneg _) (Nat.cast_nonneg _)).mp h3
+    exact_mod_cast h4
+  · intro h; rw [h]
+
+/-- With the rendering dimension fixed at `3` along a history, α is `1/137` at every point. -/
+theorem alpha_constant_of_dim_fixed {T : Type*} (d : T → ℕ) (h3 : ∀ t, d t = 3) (t : T) :
+    alpha_at_dim (d t) = 1 / 137 := by
+  rw [h3 t, alpha_at_dim_three]
 
 end QLF

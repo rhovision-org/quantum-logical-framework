@@ -195,7 +195,9 @@ generating-function input is a **theorem** (`central_binom_genfun`/`censusTail_e
 `(1+x)^a` binomial series — `QLF_AlphaBound` carries no axiom), and the equal-weight prediction
 `137.032` is now structural. The one open piece is the residual *within* the window — the exact
 `137.036`, which by the Dyson identity is a **specific partial resummation** of the prime-closure series
-(§4a; [`Alpha_Residual.md`](Alpha_Residual.md) §4).
+(§4a; [`Alpha_Residual.md`](Alpha_Residual.md) §4). A proposed proper-velocity correction (`α⁻¹ = √(α_u⁻² + 1)`, giving `137.035651`) is checked in
+[`Alpha_Proper_Velocity.md`](Alpha_Proper_Velocity.md): the shift is the census-independent `≈ α/2`, so it is recorded as a
+way, not a derivation.
 
 **Existence is proven; the multiplicity is the open number — and that is where CODATA legitimately
 enters.** QLF normally refuses CODATA as a target (fitting a substrate number to the answer is
@@ -690,8 +692,8 @@ The 2026 thorium-229 nuclear clocks (TU Wien/PTB and Tsinghua) are expected to b
 times more sensitive to a change in `α` than atomic clocks, making them the sharpest test of the
 prediction that `α` does not drift. The prediction now has a real Lean anchor: `alpha_cannot_drift`
 (`QLF_Discoveries2026`) proves that a continuous history of `α` whose values are all of the form
-`1/(128 + d²)` is constant, because that value set is countable. The earlier
-`no_cosmological_drift_of_alpha` was `True := trivial`. **Kill condition:** any confirmed variation of
+`1/(128 + d²)` is constant, because that value set is countable. `no_cosmological_drift_of_alpha`,
+once `True := trivial`, now proves that α changes exactly when `d` does. **Kill condition:** any confirmed variation of
 `α` ([Discoveries_2026 V8](Discoveries_2026.md#v8)).
 
 ## See also

@@ -137,6 +137,7 @@ lean_lib QLF where
     `QLF_PMNS,
     `QLF_Supersymmetry,
     `QLF_AlphaBound,
+    `QLF_ProperVelocityAlpha,
     `QLF_Reversibility,
     `QLF_Motives,
     `QLF_MotivicGalois,

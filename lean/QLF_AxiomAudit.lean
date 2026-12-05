@@ -216,6 +216,7 @@ import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_SantaClosure
 import QLF_CulturalExistence
+import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
@@ -853,6 +854,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.no_cosmological_drift_of_alpha
+#print axioms QLF.alpha_constant_of_dim_fixed
 
 -- Born rule: `QLF.BornFromWays.born_from_ways` and `assignment_unique` are
 -- already anchored in the BornFromWays section above; do not duplicate them.
@@ -1659,6 +1662,20 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+
+/-! `QLF_ProperVelocityAlpha` — the proper-velocity reading of α, audited. Expected: no QLF axiom. -/
+
+#print axioms QLF.ProperVelocityAlpha.coordOfProper_inv
+#print axioms QLF.ProperVelocityAlpha.half_alpha_shift
+#print axioms QLF.ProperVelocityAlpha.reverse_shift
+#print axioms QLF.ProperVelocityAlpha.equalWeight_eq
+#print axioms QLF.ProperVelocityAlpha.transformed_equalWeight_bounds
+#print axioms QLF.ProperVelocityAlpha.marked_words_eq
+#print axioms QLF.ProperVelocityAlpha.ratio_blind_to_resummation
+#print axioms QLF.ProperVelocityAlpha.gf_ratio_cancels
+#print axioms QLF.ProperVelocityAlpha.closure_net_displacement_zero
+#print axioms QLF.ProperVelocityAlpha.axis_marks_equal
+#print axioms QLF.ProperVelocityAlpha.spatial_eq_three_gauge
 #print axioms QLF.ConsciousFacets.abstract_dynamics_iff
 #print axioms QLF.ConsciousFacets.faithful_iff_descends
 #print axioms QLF.ConsciousFacets.faithful_family_iff
