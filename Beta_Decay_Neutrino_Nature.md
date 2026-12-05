@@ -47,6 +47,18 @@ This **narrows** §1 rather than contradicting it. `neutrino_majorana` still hol
 
 A hadron (like a neutron) is a Markov blanket — a macroscopic context that hides complex fractional logic (quarks) from the surrounding vacuum environment.
 
+### 2a. Three-way terminology: stable proton, muonium, anti-neutrino
+
+| Object | Colour / baryon | Charge | Correct role |
+|---|---|---|---|
+| proton | three-axis Borromean, `B = +1` | `+1` | stable massive hadron; its simplicity is in the electron/neutrino **interface**, not a simple interior |
+| muonium `μ⁺e⁻` | colour singlet, `B = 0`; no three-axis winding | `+1` | **charged light-proton benchmark**: hydrogen-like atomic interface, short-lived, no quark unfolding at any `ρ` |
+| anti-neutrino `ν̄` | neutral, `B = 0`; minimal fold depth | `0` | **neutral topological dual** / minimal-`ρ` baryon-balance carrier; no Coulomb shell and no atomic binding |
+
+The label “charged light proton” is reserved for muonium/`μ⁺`. The anti-neutrino is not an
+atomic proton analog; it is the neutral β-decay accounting dual. Muonium's reduced-mass ratio
+is `μ_Mu/μ_H ≈ 0.9952`; its binding is `≈ 13.54 eV` and its free-muon lifetime is `2.197 μs`.
+
 A free neutron contains a topological stress (excess bound action) relative to the vacuum. To achieve a more stable bisimilarity with the environment, the neutron must restructure its Markov blanket into a lower-energy proton. (The proton is a net-charge *deficit*, not a free observable: it is completed into a neutral hydrogen-class closure by a negative lepton — and the β-decay event co-produces exactly that completer, the electron below. Which lepton variety completes it — `e⁻`/`μ⁻`/`τ⁻` → hydrogen / muonic / tauonic — is a generation degree of freedom; see [Weak_Force.md](Weak_Force.md) §4a.)
 
 * **The Unspooling:** the neutron opens its topological boundary, unspooling the excess logic.

@@ -569,6 +569,16 @@ comparison in `simulations/dis_unfolding_census.py`, including `F₂`, Callan–
 PR 6 depends on PR 4 (and optionally PR 5), not on PR 3 alone. PR 1 is docs-only; it does not
 close the gate and establishes no result.
 
+**Muonium control (PR A; B-OPEN).** Muonium is a colour-singlet, `B = 0` joint closure with no
+three-axis colour winding. It has a hydrogen-like charged **interface** but no Borromean quark
+interior, so it must remain simple at every `ρ`; it is the pure-leptonic control for QM-DIS. The
+anti-neutrino is the separate neutral topological dual, not a light-proton analog. **Kill
+conditions:** (i) a muonium word that satisfies `baryon_needs_all_three_axes`; (ii) a claimed
+density-dependent partonic unfolding for muonium; (iii) violation of `closure_is_colour_singlet`;
+(iv) a reduced-mass ratio outside the exact rational band `995/1000 < μ_Mu/μ_H < 996/1000`.
+See [`Particles.md`](Particles.md), [`Quarks.md`](Quarks.md) §4b, and
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 **Frontier consolidation — the remaining value-open targets collapse to *three* numbers, not a dozen**
 (and, with #121 resolved and the QED running structure census-complete, effectively toward *one input +
 one classification*).
