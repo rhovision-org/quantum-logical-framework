@@ -719,7 +719,8 @@ structure functions are not part of PR 6.
 control: a colour-singlet, `B = 0` closure with no three-axis winding. Its spectroscopy is an
 external QED anchor — reduced-mass ratio `μ_Mu/μ_H ≈ 0.9952`, Bohr radius `≈ 0.532 Å`, binding
 energy `≈ 13.54 eV`, free-muon lifetime `2.197 μs` — not a QLF derivation and not evidence for
-partonic unfolding. The anti-neutrino is the neutral topological dual, not a light-proton analog.
+partonic unfolding. The anti-neutrino is the neutral topological dual, not a light-proton analog. The Lean control is
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean).
 
 The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
 scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket
