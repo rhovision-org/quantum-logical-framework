@@ -141,6 +141,7 @@ observer. Each level is a capacity `R` (a horizon) and so a frequency band.
 | H3 | **Frequency reading of H2**: a perspective sees as free action exactly the low-frequency (deep) closures it cannot resolve; raising capacity converts free action into closed, bound action | Conjecture, to be made a theorem with H2 |
 | H4 | Three spatial axes: the smallest perspective set that resolves every closure of an `n`-axis history; is three the bound for spatial closures (`irreducible_three_way_closure` gives a lower bound) | Open |
 | H5 | Cross-level residue: the residue a level hands up is bounded by the ℓ¹ ledger of the level below (`surviving_mass_ge_ledger` generalised to nested regions) | Proposed |
+| H6 | **Flowchart annotation**: mark each level of the hierarchy in [`FlowChart.md`](FlowChart.md) (via its source, [`tools/flowchart_source.md`](tools/flowchart_source.md)) with the free-action residue it leaves to the next larger perspective, and the theorem that bounds it | Planned; waits on H2 so every label cites a theorem |
 
 Kill condition: if H2 fails (a closure with zero residue below its own depth), free action is not
 tied to resolution and T1's frequency reading is dropped.
@@ -213,4 +214,5 @@ For [`Principle_Ladder.md`](Principle_Ladder.md), in its schema. These go into
 2. H0 and H2 (small Lean module, no axioms), which together give T1 its first theorem.
 3. CH5 (the cold-fusion track is blocked on it).
 4. P5, the ground-state census test, pre-registered before it is run.
-5. #376 PR A (`Free_Energy.md`) can then cite PC1–PC4 and H0–H2 instead of restating them.
+5. H6, the flowchart annotation, once H2 builds.
+6. #376 PR A (`Free_Energy.md`) can then cite PC1–PC4 and H0–H2 instead of restating them.
