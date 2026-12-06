@@ -98,6 +98,15 @@ is built only from swap-orbit invariants, and "sees 3D" gets exact content as sw
 for the two substrate-natural closure lengths (the minimal 4-twist chiral loop and the length-8
 four-complement-pair balanced closure), with the decisive substrate-fixed swap generating set still open.
 
+**No Wheeler foam as a primitive.** Because space is the rendering of the closure graph rather than a
+continuum metric that exists first, QLF has no metric field whose Planck-scale fluctuations could churn
+topology. What is proved is narrower: no coherent closure is smaller than `√2` Planck lengths
+([`planck_length_floor`](lean/QLF_PlanckScale.lean)), and Planck-localized structures fill at most a
+fraction `ρ/ρ_P` of space ([`planck_occupation_fraction_bounded`](lean/QLF_ActionLocalization.lean)).
+Whether the rendered geometry itself has Planck-scale structure is open
+([#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369) G3–G4), and the vacuum's
+virtual activity is kept. See [Planck_Scale.md](Planck_Scale.md) §"Quantum foam".
+
 ## 4. The Uniform Ether and Lorentz Invariance
 
 The ZFA network of §3 is more than a relational graph — it is **Einstein's stateless ether**. In his 1920 Leiden address Einstein rehabilitated the ether as something with real physical and metric properties but **no state of motion**: a medium you cannot ride, with no preferred rest frame. The QuCalc substrate is exactly this. It is structured — it supplies the degeneracy $W_{ZFA}$ that sets each thread's tick rate — yet statistically **homogeneous**: away from mass clusters, every node of the network offers the same $W_{ZFA}$. Because the ether has no mechanical state, no thread can measure absolute motion through it.

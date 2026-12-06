@@ -133,6 +133,8 @@ import QLF_LocalAreaLaw
 import QLF_MetricSinglet
 import QLF_LatticeDivergence
 import QLF_LatticeBianchi
+import QLF_LatticeRaychaudhuri
+import QLF_CommonManifestation
 import QLF_Manifestation
 import QLF_StrangeLoop
 import QLF_StrangeLoopBorn
@@ -215,6 +217,7 @@ import QLF_SocialPrinciples
 import QLF_InformationSelection
 import QLF_SantaClosure
 import QLF_CulturalExistence
+import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
@@ -736,6 +739,29 @@ import QLF_ConsciousFacets
 #print axioms QLF.LatticeDivergence.conservation_iff_constant_lambda
 #print axioms QLF.LatticeDivergence.linearized_lattice_einstein_field_equations
 #print axioms QLF.LatticeDivergence.linRicci_gauge_invariant
+#print axioms QLF.LatticeRaychaudhuri.raychaudhuri_identity
+#print axioms QLF.LatticeRaychaudhuri.horizonGauge_null_on_slice
+#print axioms QLF.LatticeRaychaudhuri.focusing_eq_ricci_of_null_generators
+#print axioms QLF.LatticeRaychaudhuri.horizon_raychaudhuri
+#print axioms QLF.LatticeRaychaudhuri.first_arrow
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius
+#print axioms QLF.LatticeRaychaudhuri.einstein_from_clausius_8piG
+#print axioms QLF.LatticeRaychaudhuri.delay_poisson
+#print axioms QLF.CommonManifestation.same_distinctions_iff_equivalent_abstractions
+#print axioms QLF.CommonManifestation.common_manifestation_unique
+#print axioms QLF.CommonManifestation.manifestation_equivalence_transitive
+#print axioms QLF.CommonManifestation.proportional_observables_equivalent
+#print axioms QLF.CommonManifestation.independent_derivation_common_substrate
+#print axioms QLF.CommonManifestation.manifestation_exception
+#print axioms QLF.CommonManifestation.gravity_is_clock_rate_gradient
+#print axioms QLF.CommonManifestation.gravity_iff_differential_delay
+#print axioms QLF.CommonManifestation.gravity_relative_delay_same_distinctions
+#print axioms QLF.CommonManifestation.uniform_delay_no_gravity
+#print axioms QLF.CommonManifestation.curvature_without_delay
+#print axioms QLF.CommonManifestation.frequency_period_same_distinctions
+#print axioms QLF.CommonManifestation.energy_frequency_same_distinctions
+#print axioms QLF.CommonManifestation.clock_energy_one_class
+#print axioms QLF.CommonManifestation.gravity_is_frequency_gradient
 
 
 /-! ## Paper I v0.3 — MO2 / QuantumLogic G1 anchors
@@ -829,6 +855,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.no_cosmological_drift_of_alpha
+#print axioms QLF.alpha_constant_of_dim_fixed
 
 -- Born rule: `QLF.BornFromWays.born_from_ways` and `assignment_unique` are
 -- already anchored in the BornFromWays section above; do not duplicate them.
@@ -1651,6 +1679,20 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+
+/-! `QLF_ProperVelocityAlpha` — the proper-velocity reading of α, audited. Expected: no QLF axiom. -/
+
+#print axioms QLF.ProperVelocityAlpha.coordOfProper_inv
+#print axioms QLF.ProperVelocityAlpha.half_alpha_shift
+#print axioms QLF.ProperVelocityAlpha.reverse_shift
+#print axioms QLF.ProperVelocityAlpha.equalWeight_eq
+#print axioms QLF.ProperVelocityAlpha.transformed_equalWeight_bounds
+#print axioms QLF.ProperVelocityAlpha.marked_words_eq
+#print axioms QLF.ProperVelocityAlpha.ratio_blind_to_resummation
+#print axioms QLF.ProperVelocityAlpha.gf_ratio_cancels
+#print axioms QLF.ProperVelocityAlpha.closure_net_displacement_zero
+#print axioms QLF.ProperVelocityAlpha.axis_marks_equal
+#print axioms QLF.ProperVelocityAlpha.spatial_eq_three_gauge
 #print axioms QLF.ConsciousFacets.abstract_dynamics_iff
 #print axioms QLF.ConsciousFacets.faithful_iff_descends
 #print axioms QLF.ConsciousFacets.faithful_family_iff

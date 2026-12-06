@@ -19,7 +19,8 @@
    "S>T": "logical latency",
    "D>SP": "synthesize",
    "T>SP": "synthesize",
-   "S>CN": "RCA_0 floor"
+   "S>CN": "RCA_0 floor",
+   "CN>FO": "no metric to fluctuate"
   },
   {
    "H2>SP": "domain 2",
