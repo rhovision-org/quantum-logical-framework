@@ -135,13 +135,13 @@ observer. Each level is a capacity `R` (a horizon) and so a frequency band.
 
 | Gate | Statement | Status |
 |---|---|---|
-| H0 | Partition additivity: `A_B + A_{B̄} = 0` for a closed history, for any partition of its occurrences | Proposed (#376 Phase 0 `closed_complement_opposite`); follows from `disp_append` |
+| H0 | Partition additivity: `A_B + A_{B̄} = 0` for a closed history, for any partition of its occurrences; a residue is not by itself a completion | **Proved** (`perspective_action_additive`, `closed_complement_opposite`, `local_nonzero_global_zero`, `free_action_not_implies_accessibility`, [`QLF_PerspectiveAction`](lean/QLF_PerspectiveAction.lean)) |
 | H1 | Closed parts never make free action at a higher level | **Proved** (`ledger_zero_of_all_balanced`) |
-| H2 | Free action at capacity `R` is the residue of closures deeper than `R`: a history closed at depth `D` has a non-zero prefix residue at every horizon `R < D`, and zero at `R ≥ D` | Proposed; uses `closedAtHorizon_iff_maxExcursion_le` |
-| H3 | **Frequency reading of H2**: a perspective sees as free action exactly the low-frequency (deep) closures it cannot resolve; raising capacity converts free action into closed, bound action | Conjecture, to be made a theorem with H2 |
+| H2 | Free action at capacity `R` is the residue of closures deeper than `R`: a capacity-`R` horizon fails to close a balanced history iff some moment carries a residue larger than `R`; every moment's residue is at most the depth, and the depth is attained | **Proved** for the one-axis gauge-free walk (`horizon_residue_iff`, `horizon_resolves_iff`, `prefix_residue_le_excursion`, `excursion_attained`, [`QLF_PerspectiveAction`](lean/QLF_PerspectiveAction.lean)); the four-axis version is open |
+| H3 | **Frequency reading of H2**: a perspective sees as free action exactly the low-frequency (deep) closures it cannot resolve; raising capacity converts free action into closed, bound action | Reading of H2 (the depth statement is the theorem; depth ↔ frequency is `internalFrequency R = 1/R`) |
 | H4 | Three spatial axes: the smallest perspective set that resolves every closure of an `n`-axis history; is three the bound for spatial closures (`irreducible_three_way_closure` gives a lower bound) | Open |
 | H5 | Cross-level residue: the residue a level hands up is bounded by the ℓ¹ ledger of the level below (`surviving_mass_ge_ledger` generalised to nested regions) | Proposed |
-| H6 | **Flowchart annotation**: mark each level of the hierarchy in [`FlowChart.md`](FlowChart.md) (via its source, [`tools/flowchart_source.md`](tools/flowchart_source.md)) with the free-action residue it leaves to the next larger perspective, and the theorem that bounds it | Planned; waits on H2 so every label cites a theorem |
+| H6 | **Flowchart annotation**: mark each level of the hierarchy in [`FlowChart.md`](FlowChart.md) (via its source, [`tools/flowchart_source.md`](tools/flowchart_source.md)) with the free-action residue it leaves to the next larger perspective, and the theorem that bounds it | Planned; one-axis H2 is proved, labels for multi-axis levels wait on the four-axis H2 |
 
 Kill condition: if H2 fails (a closure with zero residue below its own depth), free action is not
 tied to resolution and T1's frequency reading is dropped.
@@ -210,8 +210,8 @@ For [`Principle_Ladder.md`](Principle_Ladder.md), in its schema. These go into
 
 ## 5. Order of work
 
-1. This PR: the map, the plan and `QLF_PerpetualClock`.
-2. H0 and H2 (small Lean module, no axioms), which together give T1 its first theorem.
+1. This PR: the map, the plan, `QLF_PerpetualClock`, and H0 and H2 in `QLF_PerspectiveAction`.
+2. H2 on four axes (the twist alphabet's `ℤ⁴` walk), so H6 can label every level.
 3. CH5 (the cold-fusion track is blocked on it).
 4. P5, the ground-state census test, pre-registered before it is run.
 5. H6, the flowchart annotation, once H2 builds.

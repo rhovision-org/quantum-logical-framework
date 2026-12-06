@@ -413,5 +413,5 @@ lean_lib QLF where
     `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
     `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples,
     `QLF_ConsciousFacets, `QLF_InformationSelection,
-    `QLF_PerpetualClock
+    `QLF_PerpetualClock, `QLF_PerspectiveAction
   ]
