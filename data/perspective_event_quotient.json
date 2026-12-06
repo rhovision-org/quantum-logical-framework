@@ -1,0 +1,91 @@
+{
+  "access_pairs": 2440,
+  "direct_query_matches": 1824,
+  "events": 1248,
+  "incidence_comparisons": 2276352,
+  "queries": 1824,
+  "quotients": {
+    "access_signature": {
+      "classes": 504,
+      "mixed_classes": 0,
+      "violating_queries": 0,
+      "witness": null
+    },
+    "identity": {
+      "classes": 1248,
+      "mixed_classes": 0,
+      "violating_queries": 0,
+      "witness": null
+    },
+    "length_phase": {
+      "classes": 4,
+      "mixed_classes": 4,
+      "violating_queries": 872,
+      "witness": {
+        "accessible": "^+v-",
+        "false_positive": "+/-\\",
+        "mask": "full",
+        "phases": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "prefix": "^"
+      }
+    },
+    "length_phase_ledger": {
+      "classes": 4,
+      "mixed_classes": 4,
+      "violating_queries": 872,
+      "witness": {
+        "accessible": "^+v-",
+        "false_positive": "+/-\\",
+        "mask": "full",
+        "phases": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "prefix": "^"
+      }
+    },
+    "phase": {
+      "classes": 2,
+      "mixed_classes": 2,
+      "violating_queries": 872,
+      "witness": {
+        "accessible": "^/v\\",
+        "false_positive": "++/--\\",
+        "mask": "full",
+        "phases": [
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        "prefix": "^"
+      }
+    },
+    "prefix_suffix_sets": {
+      "classes": 528,
+      "mixed_classes": 0,
+      "violating_queries": 0,
+      "witness": null
+    }
+  },
+  "scope": "bounded prefix/mask accessibility; physical face identity B-OPEN"
+}
