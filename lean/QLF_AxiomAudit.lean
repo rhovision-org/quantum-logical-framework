@@ -214,6 +214,7 @@ import QLF_Agency
 import QLF_ClosureInference
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
+import QLF_InformationSelection
 import QLF_SantaClosure
 import QLF_CulturalExistence
 import QLF_ProperVelocityAlpha
@@ -1640,6 +1641,22 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SocialPrinciples.scoped_delegation_dominates
 #print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
 #print axioms QLF.SocialPrinciples.scoped_delegation_strict
+#print axioms QLF.InformationSelection.forgetting_untested_keeps_options
+#print axioms QLF.InformationSelection.useful_forgetting_witness
+#print axioms QLF.InformationSelection.noGauge_twist_projection
+#print axioms QLF.InformationSelection.listener_horizon_twists
+#print axioms QLF.InformationSelection.advantage_eq
+#print axioms QLF.InformationSelection.creators_outpersist_iff
+#print axioms QLF.InformationSelection.free_rider_keeps_pace
+#print axioms QLF.InformationSelection.targeted_harm_wins_iff
+#print axioms QLF.InformationSelection.targeted_harm_witness
+#print axioms QLF.InformationSelection.joint_closure_defeats_targeted_harm
+#print axioms QLF.InformationSelection.stronger_share_tendsto_one
+#print axioms QLF.InformationSelection.mass_vanishes_of_weight_lt_one
+#print axioms QLF.InformationSelection.no_uniform_horizon
+#print axioms QLF.InformationSelection.net_destruction_exhausts
+#print axioms QLF.InformationSelection.net_destruction_extinct
+#print axioms QLF.InformationSelection.net_creation_grows
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
