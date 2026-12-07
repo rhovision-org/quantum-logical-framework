@@ -238,7 +238,37 @@ continuum limit to become Newton's (`delay_poisson`). The equivalence principle 
 `γ = 1` (Brans–Dicke 1961 obeys it with `γ ≠ 1`); here it comes from the field equations' spatial
 part, which Brans–Dicke modifies with its scalar field.
 
-## 5c. Boxes at every scale: the self-similarity
+## 5c. The field equations from counting closures
+
+Jim: *"Why is it hard to derive? Everything is a clock space-time interval from a 3D perspective."*
+*"Temperature is just the average frequency."* *"How could one closure not be some variable size
+interval."* The clock side is not hard: `h_tt` is a clock's delay by definition. What had been a
+premise is the **equation** delays obey, which on the lattice rests on a cell Clausius law
+(`einstein_from_clausius`). [`QLF_ClausiusFromCounting`](lean/QLF_ClausiusFromCounting.lean) (no
+axioms) splits that law into counts of closures.
+
+- Count the closures crossing a one-cell horizon: `N`, each one bit, carrying energy `Σ ħ/dᵢ` with
+  their delays varying (delay is inverse energy).
+- **Temperature is the average frequency**, the mean energy per bit. Then heat = temperature ×
+  entropy is an identity for the crossing closures, whatever their delays (`clausius_identity`).
+- The cell law is then exactly two counting statements (`cell_clausius_of_counting`, and conversely
+  `cellCount_of_clausius`): **(1)** the counted energy is the boost energy flux, at an average
+  frequency equal to the cell's Unruh temperature `κ_s/2π`; **(2)** one bit per unit of horizon
+  area, `N log 2 = η · focusing`.
+- With conservation, the linearized field equations follow from counting (`einstein_from_counting`),
+  with coupling `8πG` when one bit is `4G` of area (`einstein_from_counting_8piG`).
+
+**Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
+it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
+perturbed metric). In its own ticks every closure is one tick, which is the reason the ruler follows
+the clock (§5b). The variable size is the metric.
+
+**Open.** This is a reduction. Premise 2 is the area law as an equality per crossing; QLF proves it
+as a bound (`cutEntropy_le_area`, [`QLF_HolographicBoundary`](lean/QLF_HolographicBoundary.lean)).
+Premise 1 identifies the average closure frequency at a cell horizon with its Unruh temperature.
+Linearized only.
+
+## 5d. Boxes at every scale: the self-similarity
 
 Jim: *"Cubes at each frequency sounds almost fractal."* Every step opens a smaller box with the same
 far corner, and the ways across a box are the sum of the ways across the boxes one step in
@@ -273,6 +303,7 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | Across any cut the residues before and after are equal and opposite | **Proved** (`cut_free_action_opposite`), bookkeeping |
 | Under a frequency gradient the weighted average cut residue is non-negative at every cut | **Proved** (`gradient_cut_residue_nonneg`) |
 | The capacity residue `H2` for weighted ways | **Open** |
+| Cell Clausius law ⟺ (1) heat is boost energy at average-frequency = Unruh temperature, (2) one bit per unit horizon area; field equations from counting | **Proved** reduction (`clausius_identity`, `cell_clausius_of_counting`, `cellCount_of_clausius`, `einstein_from_counting`); premises (1), (2) **open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |
 | G1: a gradient tilts the averaged spectrum (redshift analogue) | **Conjecture** |

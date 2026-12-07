@@ -218,6 +218,7 @@ import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
 import QLF_Deflection
+import QLF_ClausiusFromCounting
 import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
@@ -1798,3 +1799,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Deflection.solar_limb_deflection
 #print axioms QLF.FrequencyGradient.delay_energy_expansion
 #print axioms QLF.FrequencyGradient.ways_flow_to_lower_energy
+#print axioms QLF.ClausiusFromCounting.clausius_identity
+#print axioms QLF.ClausiusFromCounting.cell_clausius_of_counting
+#print axioms QLF.ClausiusFromCounting.cellCount_of_clausius
+#print axioms QLF.ClausiusFromCounting.einstein_from_counting
+#print axioms QLF.ClausiusFromCounting.einstein_from_counting_8piG

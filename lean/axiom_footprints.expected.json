@@ -799,6 +799,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ClausiusFromCounting.cellCount_of_clausius": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClausiusFromCounting.cell_clausius_of_counting": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClausiusFromCounting.clausius_identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClausiusFromCounting.einstein_from_counting": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClausiusFromCounting.einstein_from_counting_8piG": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ClockCalibration.age_rate_product_calibration_free": [
     "Classical.choice",
     "Quot.sound",
