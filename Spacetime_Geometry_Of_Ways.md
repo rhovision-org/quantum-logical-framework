@@ -247,8 +247,14 @@ premise is the **equation** delays obey, which on the lattice rests on a cell Cl
 (`einstein_from_clausius`). [`QLF_ClausiusFromCounting`](lean/QLF_ClausiusFromCounting.lean) (no
 axioms) splits that law into counts of closures.
 
-- Count the closures crossing a one-cell horizon: `N`, each one bit, carrying energy `Σ ħ/dᵢ` with
-  their delays varying (delay is inverse energy).
+- Count the closures crossing a one-cell horizon: `N`, each one bit. **`ħ` is action, not energy.**
+  Every closure carries one quantum of action at every depth (`closureAction_eq_one`,
+  [`QLF_ActionLocalization`](lean/QLF_ActionLocalization.lean)), and a closed closure is a clock,
+  not a source (`QLF_PerpetualClock`, PR #389). Jim: *"action doesn't require energy, free action
+  only does, by perspective."* Energy appears only where a perspective cuts a closure (`H0`,
+  `QLF_PerspectiveAction`, PR #389; `cut_free_action_opposite` here): the horizon is that
+  perspective, and the closures it cuts show their action per tick, `Σ ħ/dᵢ`, as heat (delay is
+  inverse energy). Closures wholly inside or outside the cell contribute none.
 - **Temperature is the average frequency**, the mean energy per bit. Then heat = temperature ×
   entropy is an identity for the crossing closures, whatever their delays (`clausius_identity`).
 - Jim: *"The spectrum of frequencies adds up to the number of ways, the number of bits in the

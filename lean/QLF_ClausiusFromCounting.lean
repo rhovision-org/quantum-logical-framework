@@ -58,7 +58,9 @@ theorem clausius_identity (Q N : ℝ) (hN : N ≠ 0) : Q = avgTemp Q N * (N * Re
 /-- The energy of closures with delays `d` (units `ħ = 1`): delay is inverse energy. -/
 noncomputable def closureEnergy {m : ℕ} (d : Fin m → ℝ) : ℝ := ∑ i, 1 / d i
 
-/-- **The count at one cell horizon.** `m` closures cross, with delays `d`, carrying energy
+/-- **The count at one cell horizon.** `m` closures are cut by the horizon, with delays `d`. Each
+    carries one quantum of action (`ħ` is action, not energy); the horizon's perspective reads the
+    action it cuts per tick as energy
     `Σ 1/dᵢ`; the two premises tie the count to the flux and to the area change. A cell with no
     crossing closures carries no heat and no entropy. -/
 structure CellCount (h T : TensorField Site) (η κs : ℝ) (p : Site) (P : Probe) where
