@@ -1,0 +1,462 @@
+-- QLF_StraightLineKakeya.lean
+-- The straight line law as one number, and finite-field Kakeya in the plane.
+--
+-- Companion to [`Straight_Line_Kakeya.md`](../Straight_Line_Kakeya.md).
+--
+-- Part A. The straight line law of `No_Continuum_Conjecture.md` §3 (S1, S2) collapses into a single
+-- identity. For a twist history `h`, let the *turning count* be `Σ_a min(n_a⁺, n_a⁻)` over the four
+-- conjugate pairs. Then
+--
+--     |x(h)|₁ + 2·turning(h) = |h|                               (`straight_line_law`)
+--
+-- so a straight (geodesic) history is `turning = 0` and a ZFA closure is `2·turning = |h|`: the two
+-- ends of one scale. S1 (no closure is straight) and S2 (slower than one step per step needs a
+-- reversal) are corollaries.
+--
+-- Part B. Finite-field Kakeya in the plane: a subset of `F × F` that contains a full line of every
+-- slope has at least `q(q+1)/2` points, `q = |F|`. Classical and elementary (two lines of different
+-- slopes meet at most once); Dvir (2009) proved the analogue in every dimension.
+--
+-- No axioms.
+
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.Real.Irrational
+import QLF_TwistAlphabet
+
+namespace QLF.StraightLineKakeya
+
+open QLF
+
+/-! ## Part A. The straight line law as one number -/
+
+/-- Net displacement along one axis, from its two signed counts: `|p − n|` in `ℕ`. -/
+def disp (p n : ℕ) : ℕ := max p n - min p n
+
+/-- The `ℓ¹` length of a history's net displacement `x(h) ∈ ℤ⁴`. -/
+def netL1 (h : List Twist) : ℕ :=
+  disp (h.count .up) (h.count .down) + disp (h.count .right) (h.count .left) +
+  disp (h.count .slash) (h.count .backslash) + disp (h.count .plus) (h.count .minus)
+
+/-- The *turning count*: on each axis, how many steps are undone by a step the other way. -/
+def turning (h : List Twist) : ℕ :=
+  min (h.count .up) (h.count .down) + min (h.count .right) (h.count .left) +
+  min (h.count .slash) (h.count .backslash) + min (h.count .plus) (h.count .minus)
+
+/-- The derived `BEq` on twists agrees with equality. -/
+theorem twist_beq_eq (a b : Twist) : (a == b) = decide (a = b) := by
+  cases a <;> cases b <;> rfl
+
+/-- A history's length is the sum of its eight twist counts. -/
+theorem length_eq_counts (h : List Twist) :
+    h.length = h.count .up + h.count .down + h.count .right + h.count .left +
+      h.count .slash + h.count .backslash + h.count .plus + h.count .minus := by
+  induction h with
+  | nil => rfl
+  | cons t h ih =>
+    cases t <;> simp [List.count_cons, ih, twist_beq_eq] <;> omega
+
+/-- **The straight line law, one identity.** Net displacement plus twice the turning count is the
+    length. -/
+theorem straight_line_law (h : List Twist) : netL1 h + 2 * turning h = h.length := by
+  rw [length_eq_counts]; unfold netL1 turning disp; omega
+
+/-- The turning count is at most half the length. -/
+theorem two_turning_le_length (h : List Twist) : 2 * turning h ≤ h.length := by
+  have := straight_line_law h; omega
+
+/-- **Straight means no turning.** A history is geodesic (`|x|₁ = |h|`) iff its turning count is
+    zero. -/
+theorem straight_iff_no_turning (h : List Twist) : netL1 h = h.length ↔ turning h = 0 := by
+  have := straight_line_law h; omega
+
+/-- A history is back at the origin (`|x|₁ = 0`) iff it is count balanced. -/
+theorem netL1_eq_zero_iff (h : List Twist) : netL1 h = 0 ↔ countBalanced h := by
+  unfold netL1 disp countBalanced
+  constructor
+  · intro hz; refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+  · rintro ⟨h1, h2, h3, h4⟩; omega
+
+/-- **Closure means full turning.** A history is a ZFA closure (count balanced, hence Pauli closed
+    by `count_balanced_pauli_closed`) iff every step is undone: `2·turning = |h|`. -/
+theorem closure_iff_full_turning (h : List Twist) :
+    countBalanced h ↔ 2 * turning h = h.length := by
+  rw [← netL1_eq_zero_iff]; have := straight_line_law h; omega
+
+/-- **S1. No closure is a straight line.** -/
+theorem closure_not_straight (h : List Twist) (hc : countBalanced h) (hne : h ≠ []) :
+    netL1 h < h.length := by
+  have h0 := (netL1_eq_zero_iff h).2 hc
+  have hpos : 0 < h.length := by
+    cases h with
+    | nil => exact absurd rfl hne
+    | cons _ _ => simp
+  omega
+
+/-- **S2. Net motion slower than one step per step needs a reversal.** A history falls short of a
+    straight line iff some axis carries both a twist and its conjugate. -/
+theorem slower_iff_reversal (h : List Twist) :
+    netL1 h < h.length ↔
+      (0 < h.count .up ∧ 0 < h.count .down) ∨ (0 < h.count .right ∧ 0 < h.count .left) ∨
+      (0 < h.count .slash ∧ 0 < h.count .backslash) ∨ (0 < h.count .plus ∧ 0 < h.count .minus) := by
+  have := straight_line_law h
+  unfold turning at this
+  constructor
+  · intro hlt
+    by_contra hn
+    push Not at hn
+    obtain ⟨a, b, c, d⟩ := hn
+    have ha : min (h.count .up) (h.count .down) = 0 := by
+      by_cases hu : 0 < h.count .up
+      · have := a hu; omega
+      · omega
+    have hb : min (h.count .right) (h.count .left) = 0 := by
+      by_cases hu : 0 < h.count .right
+      · have := b hu; omega
+      · omega
+    have hc : min (h.count .slash) (h.count .backslash) = 0 := by
+      by_cases hu : 0 < h.count .slash
+      · have := c hu; omega
+      · omega
+    have hd : min (h.count .plus) (h.count .minus) = 0 := by
+      by_cases hu : 0 < h.count .plus
+      · have := d hu; omega
+      · omega
+    omega
+  · rintro (⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩) <;> omega
+
+/-- One step leaves the origin by exactly one unit. -/
+theorem one_step_netL1 (t : Twist) : netL1 [t] = 1 := by
+  cases t <;> decide
+
+/-- **Every nonempty history leaves the origin first.** Its one-step prefix sits at `ℓ¹` distance
+    exactly 1. This is why, in the spacetime constructor, the first possibilities never sit at the
+    centre: a closure is a walk out and back, never a point. -/
+theorem first_step_leaves_origin (t : Twist) (h : List Twist) :
+    ∃ p, p <+: t :: h ∧ netL1 p = 1 :=
+  ⟨[t], List.prefix_append [t] h, one_step_netL1 t⟩
+
+/-! ## Part B. Finite-field Kakeya in the plane -/
+
+section Kakeya
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- The line through `b` with slope `m`: `{(b₁ + t, b₂ + m·t) : t ∈ F}`. -/
+def line (b : F × F) (m : F) : Finset (F × F) :=
+  Finset.univ.image fun t => (b.1 + t, b.2 + m * t)
+
+/-- A line has `q` points. -/
+theorem card_line (b : F × F) (m : F) : (line b m).card = Fintype.card F := by
+  unfold line
+  rw [Finset.card_image_of_injective _ ?_, Finset.card_univ]
+  intro s t hst
+  have := congrArg Prod.fst hst
+  simpa using this
+
+/-- **Two lines of different slopes meet in at most one point.** -/
+theorem card_line_inter_le_one (b c : F × F) {m m' : F} (hm : m ≠ m') :
+    (line b m ∩ line c m').card ≤ 1 := by
+  rw [Finset.card_le_one]
+  intro p hp p' hp'
+  simp only [line, Finset.mem_inter, Finset.mem_image, Finset.mem_univ, true_and] at hp hp'
+  obtain ⟨⟨t, rfl⟩, ⟨s, hs⟩⟩ := hp
+  obtain ⟨⟨t', rfl⟩, ⟨s', hs'⟩⟩ := hp'
+  simp only [Prod.mk.injEq] at hs hs'
+  obtain ⟨hs1, hs2⟩ := hs
+  obtain ⟨hs1', hs2'⟩ := hs'
+  have key : (m - m') * (t - t') = 0 := by
+    have e1 : s = b.1 + t - c.1 := by linear_combination hs1
+    have e2 : s' = b.1 + t' - c.1 := by linear_combination hs1'
+    subst e1 e2
+    linear_combination hs2' - hs2
+  rcases mul_eq_zero.1 key with h | h
+  · exact absurd (sub_eq_zero.1 h) hm
+  · have htt := sub_eq_zero.1 h
+    subst htt
+    rfl
+
+/-- The union of chosen lines over a set of slopes. -/
+def lineUnion (b : F → F × F) (S : Finset F) : Finset (F × F) :=
+  S.biUnion fun m => line (b m) m
+
+/-- Counting bound for a union of lines with distinct slopes: `2|U| + s² ≥ s(2q+1)`, i.e.
+    `|U| ≥ Σ_{k<s} (q − k)`. -/
+theorem lineUnion_card_bound (b : F → F × F) (S : Finset F) :
+    S.card * (2 * Fintype.card F + 1) ≤ 2 * (lineUnion b S).card + S.card * S.card := by
+  induction S using Finset.induction_on with
+  | empty => simp
+  | insert m S hmS ih =>
+    have hU : lineUnion b (insert m S) = line (b m) m ∪ lineUnion b S := by
+      simp [lineUnion, Finset.biUnion_insert]
+    have hinter : (line (b m) m ∩ lineUnion b S).card ≤ S.card := by
+      unfold lineUnion
+      rw [Finset.inter_biUnion]
+      calc (S.biUnion fun m' => line (b m) m ∩ line (b m') m').card
+          ≤ ∑ m' ∈ S, (line (b m) m ∩ line (b m') m').card := Finset.card_biUnion_le
+        _ ≤ ∑ _m' ∈ S, 1 := by
+            apply Finset.sum_le_sum
+            intro m' hm'
+            exact card_line_inter_le_one _ _ (fun h => hmS (h ▸ hm'))
+        _ = S.card := by simp
+    have hstep := Finset.card_union_add_card_inter (line (b m) m) (lineUnion b S)
+    rw [card_line] at hstep
+    rw [hU, Finset.card_insert_of_notMem hmS]
+    nlinarith [hstep, hinter, ih]
+
+omit [DecidableEq F] in
+/-- **On a finite field every straight line closes.** Stepping `q` times along direction `(1, m)`
+    returns to the start, because `q = 0` in `F`. Contrast S1 (`closure_not_straight`): on the
+    unbounded lattice `ℤ⁴` no closure is straight. The straight line law is a fact about an
+    unbounded substrate; on a periodic one, straight lines are closures. -/
+theorem straight_line_closes (m : F) :
+    (Fintype.card F) • ((1 : F), m) = 0 := by
+  ext <;> simp
+
+/-- A plane Kakeya set: it contains a full line of every slope. -/
+def IsKakeya (K : Finset (F × F)) : Prop :=
+  ∀ m : F, ∃ b : F × F, line b m ⊆ K
+
+/-- **Finite-field Kakeya in the plane.** A set containing a line of every slope has at least
+    `q(q+1)/2` points: it is two-dimensional, `≥ q²/2`, though only `q` lines of `q` points each are
+    required. -/
+theorem kakeya_plane (K : Finset (F × F)) (hK : IsKakeya K) :
+    Fintype.card F * (Fintype.card F + 1) ≤ 2 * K.card := by
+  choose b hb using hK
+  have hsub : lineUnion b Finset.univ ⊆ K := by
+    intro p hp
+    simp only [lineUnion, Finset.mem_biUnion, Finset.mem_univ, true_and] at hp
+    obtain ⟨m, hm⟩ := hp
+    exact hb m hm
+  have hcard := Finset.card_le_card hsub
+  have hbound := lineUnion_card_bound b Finset.univ
+  rw [Finset.card_univ] at hbound
+  nlinarith [hcard, hbound]
+
+end Kakeya
+
+/-! ## Part C. Every way between two points averages to the straight line
+
+Fix the steps a path takes (how many of each twist) and let the order vary. `ways c` is the set of
+*every* ordering with step counts `c`: every way to make those steps. No single way need be straight,
+but their average is: after `k` of `n` steps the mean count of each twist is exactly `k/n` of its
+total, so the mean position is `(k/n)·x`, the straight segment from the start to the end, traversed
+at uniform speed. With no conjugate pair in `c` (turning count 0) these are the shortest paths;
+with turning they are longer paths to the same endpoint, and the statement still holds. -/
+
+section EveryWay
+
+variable {α : Type*} [Fintype α] [DecidableEq α] {n : ℕ}
+
+/-- Every ordering of `n` steps with step counts `c`. -/
+def ways (c : α → ℕ) : Finset (Fin n → α) :=
+  Finset.univ.filter fun f => ∀ t, (Finset.univ.filter fun i => f i = t).card = c t
+
+/-- How many of the first `k` steps of `f` are `t`. -/
+def visits (f : Fin n → α) (t : α) (k : ℕ) : ℕ :=
+  (Finset.univ.filter fun i : Fin n => i.val < k ∧ f i = t).card
+
+theorem card_filter_perm (σ : Equiv.Perm (Fin n)) (p : Fin n → Prop) [DecidablePred p] :
+    (Finset.univ.filter fun x => p (σ x)).card = (Finset.univ.filter p).card :=
+  Finset.card_equiv σ (by simp)
+
+/-- Reordering steps keeps every way a way. -/
+theorem comp_perm_mem {c : α → ℕ} {f : Fin n → α} (hf : f ∈ ways c) (σ : Equiv.Perm (Fin n)) :
+    f ∘ σ ∈ ways c := by
+  simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and, Function.comp] at hf ⊢
+  intro t
+  rw [card_filter_perm σ (fun x => f x = t)]
+  exact hf t
+
+/-- Every step position is alike: the number of ways with `t` at position `i` does not depend
+    on `i`. -/
+theorem position_sum_eq (c : α → ℕ) (t : α) (i j : Fin n) :
+    (∑ f ∈ ways c, if f i = t then 1 else 0 : ℕ) = ∑ f ∈ ways c, if f j = t then 1 else 0 := by
+  refine Finset.sum_bij' (fun f _ => f ∘ Equiv.swap i j) (fun f _ => f ∘ Equiv.swap i j)
+    (fun f hf => comp_perm_mem hf _) (fun f hf => comp_perm_mem hf _) ?_ ?_ ?_
+  · intro f _; funext x; simp [Equiv.swap_apply_self]
+  · intro f _; funext x; simp [Equiv.swap_apply_self]
+  · intro f _; simp [Equiv.swap_apply_right]
+
+/-- Summed over positions, each way contributes its count of `t`. -/
+theorem total_sum (c : α → ℕ) (t : α) :
+    (∑ i : Fin n, ∑ f ∈ ways c, if f i = t then 1 else 0 : ℕ) = c t * (ways (n := n) c).card := by
+  rw [Finset.sum_comm]
+  have : ∀ f ∈ ways (n := n) c, (∑ i : Fin n, if f i = t then 1 else 0 : ℕ) = c t := by
+    intro f hf
+    simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+    rw [Finset.sum_boole, ← hf t]; simp
+  rw [Finset.sum_congr rfl this, Finset.sum_const, smul_eq_mul, mul_comm]
+
+/-- At any one position, `n` times the number of ways with `t` there is `c t` times the number of
+    ways. -/
+theorem position_sum (c : α → ℕ) (t : α) (i : Fin n) :
+    n * (∑ f ∈ ways c, if f i = t then 1 else 0 : ℕ) = c t * (ways (n := n) c).card := by
+  rw [← total_sum c t]
+  have : ∀ j : Fin n, (∑ f ∈ ways c, if f j = t then 1 else 0 : ℕ) =
+      ∑ f ∈ ways c, if f i = t then 1 else 0 := fun j => position_sum_eq c t j i
+  rw [Finset.sum_congr rfl (fun j _ => this j), Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, smul_eq_mul]
+
+/-- **Every way averages to the straight line.** Summed over every ordering, the number of `t`
+    steps among the first `k` is `k/n` of the total: `n·Σ visits = k·c(t)·|ways|`, for `k ≤ n`. -/
+theorem mean_visits (c : α → ℕ) (t : α) (k : ℕ) (hk : k ≤ n) :
+    n * (∑ f ∈ ways (n := n) c, visits f t k) = k * c t * (ways (n := n) c).card := by
+  have hv : ∀ f : Fin n → α, visits f t k =
+      ∑ i ∈ (Finset.univ.filter fun i : Fin n => i.val < k), if f i = t then 1 else 0 := by
+    intro f
+    rw [Finset.sum_boole, visits, Finset.filter_filter, Nat.cast_id]
+  simp_rw [hv]
+  rw [Finset.sum_comm, Finset.mul_sum]
+  have hcard : (Finset.univ.filter fun i : Fin n => i.val < k).card = k := by
+    have : (Finset.univ.filter fun i : Fin n => i.val < k) =
+        (Finset.range k).attachFin (fun m hm => lt_of_lt_of_le (Finset.mem_range.1 hm) hk) := by
+      ext i; simp
+    rw [this, Finset.card_attachFin, Finset.card_range]
+  rw [Finset.sum_congr rfl (fun i _ => position_sum c t i), Finset.sum_const, hcard, smul_eq_mul]
+  ring
+
+/-- **The mean position is the straight segment.** Along the axis of a twist `p` and its conjugate
+    `q`, the net position after `k` steps, summed over every way, is `k/n` of the net displacement:
+    `n·Σ (visits p − visits q) = k·(c p − c q)·|ways|`. -/
+theorem mean_position_straight (c : α → ℕ) (p q : α) (k : ℕ) (hk : k ≤ n) :
+    (n : ℤ) * (∑ f ∈ ways (n := n) c, ((visits f p k : ℤ) - visits f q k)) =
+      k * ((c p : ℤ) - c q) * (ways (n := n) c).card := by
+  rw [Finset.sum_sub_distrib, mul_sub]
+  have hp := mean_visits c p k hk
+  have hq := mean_visits c q k hk
+  have hp' : (n : ℤ) * ∑ f ∈ ways (n := n) c, (visits f p k : ℤ) = k * c p * (ways (n := n) c).card := by
+    exact_mod_cast hp
+  have hq' : (n : ℤ) * ∑ f ∈ ways (n := n) c, (visits f q k : ℤ) = k * c q * (ways (n := n) c).card := by
+    exact_mod_cast hq
+  rw [hp', hq']; ring
+
+/-! ### The cube of possibility
+
+Start from the cube: the walk from one corner of an `N × N × N` cube to the opposite corner, one
+step along an axis at a time, `N` steps on each of the three axes. Every ordering is a shortest
+path (no step is undone), none of them is the diagonal, and their average is exactly the diagonal. -/
+
+/-- **The cube's diagonal is the average of every way across it.** Among all orderings of `N`
+    steps on each of three axes, the mean number of steps along any one axis after `k` steps is
+    `k/3`: the average path runs straight down the main diagonal. -/
+theorem cube_diagonal (N : ℕ) (hN : 0 < N) (a : Fin 3) (k : ℕ) (hk : k ≤ 3 * N) :
+    3 * (∑ f ∈ ways (n := 3 * N) (fun _ : Fin 3 => N), visits f a k) =
+      k * (ways (n := 3 * N) (fun _ : Fin 3 => N)).card := by
+  have h := mean_visits (n := 3 * N) (fun _ : Fin 3 => N) a k hk
+  have h' : N * (3 * (∑ f ∈ ways (n := 3 * N) (fun _ : Fin 3 => N), visits f a k)) =
+      N * (k * (ways (n := 3 * N) (fun _ : Fin 3 => N)).card) := by
+    rw [← mul_assoc, mul_comm N 3, h]; ring
+  exact Nat.eq_of_mul_eq_mul_left hN h'
+
+/-- The unit cube: six ways from a corner to the opposite corner (`3!`, one per order of the
+    three axes). -/
+theorem unit_cube_ways : (ways (n := 3) (fun _ : Fin 3 => 1)).card = 6 := by decide
+
+/-- The `2 × 2 × 2` cube: ninety ways (`6!/(2!)³`). -/
+theorem cube_two_ways : (ways (n := 6) (fun _ : Fin 3 => 2)).card = 90 := by decide
+
+/-! ### On the twist alphabet: tie to closures -/
+
+instance : Fintype Twist where
+  elems := {.up, .down, .left, .right, .slash, .backslash, .plus, .minus}
+  complete := by intro x; cases x <;> decide
+
+/-- A step-count vector on the eight twists is *balanced* when each twist and its conjugate occur
+    equally often: every ordering of it is a ZFA closure (`countBalanced`). -/
+def StepsBalanced (c : Twist → ℕ) : Prop :=
+  c .up = c .down ∧ c .right = c .left ∧ c .slash = c .backslash ∧ c .plus = c .minus
+
+/-- Counting a twist in `List.ofFn f` is summing its indicator over positions. -/
+theorem count_ofFn_sum : ∀ {m : ℕ} (f : Fin m → Twist) (t : Twist),
+    (List.ofFn f).count t = ∑ i, if f i = t then 1 else 0
+  | 0, f, t => by simp
+  | m + 1, f, t => by
+    rw [List.ofFn_succ, List.count_cons, count_ofFn_sum (fun i => f i.succ) t, Fin.sum_univ_succ,
+      twist_beq_eq]
+    by_cases h : f 0 = t <;> simp [h, add_comm]
+
+/-- Every ordering of a step-count vector has exactly those counts: each way, read as a twist
+    history, has `List.count t = c t`. -/
+theorem ways_count {c : Twist → ℕ} {f : Fin n → Twist} (hf : f ∈ ways c) (t : Twist) :
+    (List.ofFn f).count t = c t := by
+  simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+  rw [← hf t, count_ofFn_sum, Finset.card_filter]
+
+/-- **Every way of a balanced step set is a ZFA closure.** -/
+theorem ways_closed {c : Twist → ℕ} (hc : StepsBalanced c) {f : Fin n → Twist}
+    (hf : f ∈ ways c) : countBalanced (List.ofFn f) := by
+  obtain ⟨h1, h2, h3, h4⟩ := hc
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [ways_count hf] <;> omega
+
+/-- Every way of a step set has the same turning count, fixed by the step set. -/
+theorem ways_turning {c : Twist → ℕ} {f : Fin n → Twist} (hf : f ∈ ways c) :
+    turning (List.ofFn f) = min (c .up) (c .down) + min (c .right) (c .left) +
+      min (c .slash) (c .backslash) + min (c .plus) (c .minus) := by
+  unfold turning; simp only [ways_count hf]
+
+/-- **The average closure stays at the origin.** For a balanced step set, every way is a closure,
+    and summed over every way the net position along the `^v` axis is zero after every number of
+    steps. The same holds on each axis. A single closure wanders out and back; the average of every
+    closure never leaves the start. -/
+theorem closure_mean_at_origin (c : Twist → ℕ) (hc : StepsBalanced c) (k : ℕ) (hk : k ≤ n) :
+    (n : ℤ) * (∑ f ∈ ways (n := n) c, ((visits f .up k : ℤ) - visits f .down k)) = 0 := by
+  rw [mean_position_straight c .up .down k hk, hc.1]; ring
+
+end EveryWay
+
+/-! ## Part D. No way is irrational; every direction is approached
+
+A finite history's direction in the `^`/`>` plane is the ratio of two counts, so it is rational. An
+irrational direction is never reached by any way; it is the limit of ways. This is the scoped
+statement: it says nothing against irrational numbers as mathematical objects, which are the names
+of those limits. -/
+
+/-- The slope of a history in the `^`/`>` plane: ups per right. -/
+noncomputable def slope (h : List Twist) : ℝ := (h.count .up : ℝ) / (h.count .right : ℝ)
+
+/-- **No way has an irrational slope.** -/
+theorem no_way_irrational (h : List Twist) {r : ℝ} (hr : Irrational r) : slope h ≠ r := by
+  intro heq
+  apply hr
+  refine ⟨((h.count .up : ℚ) / (h.count .right : ℚ)), ?_⟩
+  rw [← heq, slope]; push_cast; rfl
+
+/-- In particular, no way runs along slope `√2`. -/
+theorem no_way_sqrt_two (h : List Twist) : slope h ≠ Real.sqrt 2 :=
+  no_way_irrational h irrational_sqrt_two
+
+theorem count_rep (a t : Twist) : ∀ k : ℕ, (List.replicate k a).count t = if a = t then k else 0
+  | 0 => by simp
+  | k + 1 => by
+    rw [List.replicate_succ, List.count_cons, count_rep a t k, twist_beq_eq]
+    by_cases h : a = t <;> simp [h]
+
+/-- **Every positive direction is approached by ways.** For every real `r > 0` and tolerance
+    `ε > 0` there is a finite history (some ups, some rights) whose slope is within `ε` of `r`. -/
+theorem every_direction_approached (r ε : ℝ) (hr : 0 < r) (hε : 0 < ε) :
+    ∃ h : List Twist, 0 < h.count .right ∧ |slope h - r| < ε := by
+  obtain ⟨s, hs1, hs2⟩ := exists_rat_btwn (show r < r + ε by linarith)
+  have hspos : (0 : ℝ) < s := lt_trans hr hs1
+  have hnum : 0 < s.num := Rat.num_pos.2 (by exact_mod_cast hspos)
+  refine ⟨List.replicate s.num.toNat .up ++ List.replicate s.den .right, ?_, ?_⟩
+  · rw [List.count_append, count_rep, count_rep]; simp [s.den_pos]
+  · have hcu : (List.replicate s.num.toNat Twist.up ++ List.replicate s.den Twist.right).count .up
+        = s.num.toNat := by rw [List.count_append, count_rep, count_rep]; simp
+    have hcr : (List.replicate s.num.toNat Twist.up ++ List.replicate s.den Twist.right).count .right
+        = s.den := by rw [List.count_append, count_rep, count_rep]; simp
+    have hsl : slope (List.replicate s.num.toNat .up ++ List.replicate s.den .right) = (s : ℝ) := by
+      rw [slope, hcu, hcr]
+      have h1 : ((s.num.toNat : ℕ) : ℝ) = (s.num : ℝ) := by
+        exact_mod_cast Int.toNat_of_nonneg hnum.le
+      rw [h1]
+      exact_mod_cast (Rat.num_div_den s)
+    rw [hsl, abs_lt]; constructor <;> linarith
+
+end QLF.StraightLineKakeya

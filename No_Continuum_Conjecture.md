@@ -162,7 +162,7 @@ holds of no single closure. This is the sense in which "the failure of the strai
 the story": what classical physics treats as the default (unforced straight motion) is not anything a
 closure does, and what it treats as the departure (interaction, turning) is what every closure does.
 
-**Lean target.** S1 and S2 are a few lines over `List Twist`. They are not yet in Lean.
+**In Lean.** S1 and S2 are `closure_not_straight` and `slower_iff_reversal` in [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean), both corollaries of one identity, `|x(h)|₁ + 2·turning(h) = |h|`. The same module proves that the average of every ordering of a fixed set of steps is exactly the straight segment between its ends; see [`Straight_Line_Kakeya.md`](Straight_Line_Kakeya.md).
 
 **History.** Straight-line inertia is younger than it looks. Galileo's inertia was circular, motion
 along the Earth's surface; Descartes (*Principia Philosophiae*, 1644) first stated that free motion is
@@ -441,7 +441,7 @@ reached. Following the project's depth rule, this is unsupported at `L ≤ 8`, n
 |---|---|
 | Finitely many distinguishable states in a bounded region | **Proved** given the Bekenstein premise (`no_continuum_in_finite_region`) |
 | NC1: every observable is a census observable | **Modeling assumption** (finiteness does not imply rational values) |
-| S1, S2: no census closure is straight; slower-than-one-step net motion needs a reversal | **Proved** for the census definitions (elementary); Lean target |
+| S1, S2: no census closure is straight; slower-than-one-step net motion needs a reversal | **Proved** in Lean (`closure_not_straight`, `slower_iff_reversal`, [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean)) |
 | S3: straight histories are at most `16·2^{−L}` of all | **Proved** for the census (counting formula, brute-force checked) |
 | R1: excess coherence `κ_L` over the random-sign model, `4 ≤ L ≤ 40` | **Exact computation**, model-relative |
 | R2: growth rate `(2+2√3)²` per two steps | **Numerical evidence** |
