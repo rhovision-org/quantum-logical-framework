@@ -1,5 +1,7 @@
 # The Planck Scale by Construction, Not Posited
 
+> Part of the [Quantum Logical Framework (QLF)](README.md). **ZFA** (Zero Free Action) is equal and opposite quantum logical action with zero free energy, the principle of QLF.
+
 **Module:** [`lean/QLF_PlanckScale.lean`](lean/QLF_PlanckScale.lean) · **Builds on:** [`lean/QLF_QuantumBlackHole.lean`](lean/QLF_QuantumBlackHole.lean), [`lean/QLF_GravityFromDelay.lean`](lean/QLF_GravityFromDelay.lean)
 
 ---
@@ -14,6 +16,11 @@ QLF has the two ingredients this needs — **emergent gravity** (horizons form,
 [`QLF_GravityFromDelay`](lean/QLF_GravityFromDelay.lean)) and **Markov-blanket closure** (reality is
 made of closures). Together they place the granularity, **by construction**, at the minimal coherent
 closure.
+
+**Same principle as density-dependent unfolding.** The Planck floor is not a pre-existing lattice
+or Wheeler foam: structure appears only when a coherent closure exists. That is the same
+“no pre-existing microscopic structure” principle as the low-`ρ` hadron/no-free-parton reading in
+[`Quarks.md`](Quarks.md) §4b and [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
 
 Work in Planck units (`ℏ = c = 1`). A coherent closure of spatial extent `R` confines an energy whose
 Compton radius is `R` — a mass `μ = 1/R`. That energy carries a gravitational horizon of radius
@@ -74,3 +81,24 @@ can close*. The only residuals are a unit convention (not a flaw) and the alread
 hierarchy calibration.
 
 The floor is a statement about *localization*: no coherent closure is smaller. Every closure carries one quantum of action at every depth, and only squeezing it to the floor costs the Planck energy. Reading each event as creating one Planck length and one Planck tick is a further step: the action identity holds for any physical tick length (`action_does_not_fix_tick`), and energy accounting limits Planck-localized structures to a fraction `ρ/ρ_P` of space. Whether space has Planck-scale geometric structure at all is open ([#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)). See [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) ([`lean/QLF_ActionLocalization.lean`](lean/QLF_ActionLocalization.lean)).
+
+## Quantum foam: what QLF denies, what it keeps, what is open
+
+"Quantum foam" names two different things, and QLF answers them differently.
+
+- **Wheeler's metric foam.** Wheeler (1955) applied the uncertainty principle to a continuum metric: at the Planck length its fluctuations become order one and the topology itself churns. The premise is a continuum metric field that exists first and is then quantized.
+- **Vacuum activity.** Closures that start and flicker back to possibility without persisting. QLF **keeps** this: it is the vacuum foam of [Spacetime_Constructor.md](Spacetime_Constructor.md) (most of the churning closures fall back as virtual activity; how much freezes out as matter depends on the bath).
+
+So QLF does not deny quantum foam completely. It denies Wheeler's metric foam as a primitive, for the reasons below, and three of those reasons are proved while one stays open.
+
+| | Statement | Anchor | Status |
+|---|---|---|---|
+| F1 | QLF has no continuum metric field as an input, so there is nothing for a primitive metric fluctuation to be a fluctuation *of*. A finite-information region cannot realize a continuum of distinguishable states | [`no_continuum_in_finite_region`](lean/QLF_Realizability.lean); geometry as a rendering of closures, [SpaceTime.md](SpaceTime.md) §3 | The absence of Wheeler's premise, plus a proved realizability no-go. Not a derivation that foam is impossible in every model |
+| F2 | No coherent closure is smaller than `√2` Planck lengths: confined tighter, its horizon exceeds its extent and it cannot close. The regions where Wheeler's fluctuations become order one hold no coherent closure | [`planck_length_floor`](lean/QLF_PlanckScale.lean), [`coherent_localization_floor`](lean/QLF_ActionLocalization.lean) | Proved, on the Compton reading `μ = 1/R` and `energy = 1/depth`, which are bridges ([#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)) |
+| F3 | Planck-localized structures, each costing at least `E_P`, fill at most a fraction `ρ/ρ_P` of space: about `10⁻⁹⁴` in water and `10⁻¹²³` at the cosmic mean density. Ordinary matter cannot sit on a space-filling array of them | [`planck_occupation_fraction_bounded`](lean/QLF_ActionLocalization.lean), [`subplanck_density_excludes_full_occupation`](lean/QLF_ActionLocalization.lean) | Proved, given additive energy accounting. Temperature plays no part |
+| F4 | Thermally, one such structure at 300 K carries the factor `exp(−4.72 × 10²⁹)`, and `10²⁴⁶` tries expect fewer than one event below `T_P/566` | [`room_temperature_count_lt_one`](lean/QLF_ActionLocalization.lean), [Action_Quantum_Planck_Localization.md](Action_Quantum_Planck_Localization.md) §3 | Proved given the Boltzmann weight, which is borrowed from equilibrium thermodynamics; deriving it from the census is gate G2b of #369 |
+| F5 | Whether the rendered geometry has any Planck-scale structure at all: whether one logical step fixes a geometric length (G3) and whether geometry can be built from relational closures with no spatial pixels (G4) | [#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369) | **Open.** The first section of this page reads each event as one Planck length and one tick; that reading is a bridge until G3–G4 settle it |
+
+**What this predicts, and what it does not yet.** Foam models make distant sources blur: path-length fluctuations accumulate as `δℓ ≃ ℓ^{1−α} ℓ_P^α`. Perlman et al. ([ApJ 805, 10 (2015)](https://arxiv.org/abs/1411.7262)) found sharp X-ray, GeV and TeV images of distant quasars and set `α ≳ 0.72`, which rules out the random-walk model (`α = 1/2`) and appears to rule out `α = 2/3`. QLF is consistent with that null. It earns a prediction of the null only once F5 is closed, because a Planck-pixelated rendering could still carry its own fluctuations. The one Planck-scale signature QLF has registered is of a different kind: the walk dispersion of [Planck_Dispersion_Prediction.md](Planck_Dispersion_Prediction.md) is a deterministic, direction-dependent group-velocity correction with no random path-length term, and it rests on the same "step = Planck time" bridge as F5.
+
+> **One sentence:** QLF has no metric for Wheeler's foam to fluctuate, no coherent closure below `√2 ℓ_P`, and an energy bound that keeps Planck-localized structures to a fraction `ρ/ρ_P` of space; it keeps the vacuum's virtual activity; and whether the rendered geometry has Planck-scale structure is open.

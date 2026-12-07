@@ -472,6 +472,11 @@ def build_summary() -> dict[str, object]:
                 "R_W is lossy; no lossless word encoding is assumed; the inside view remains "
                 "the qualia hypothesis"
             ),
+            "D13_thought_content_separation": (
+                "scope gate: a realized thought t does not imply Q(t) is resolved; "
+                "B'=U(B,t) may change accessible continuations; no truth or external-"
+                "realization inference"
+            ),
         },
     }
 

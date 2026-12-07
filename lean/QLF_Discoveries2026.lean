@@ -62,8 +62,8 @@ Sections §8–§12 answer the topics of Nap Theory's *The Most Insane Physics D
   singularity at the threshold need infinite tuning.
 * **§12 `α` cannot drift (thorium-229 nuclear clocks).** Any continuous history of a quantity whose
   values lie in `{1/(128 + d²) : d ∈ ℕ}` is constant (`alpha_cannot_drift`): a countable value set
-  leaves no interval for the intermediate value theorem. This replaces the trivial
-  `no_cosmological_drift_of_alpha` as the anchor of the predicted null.
+  leaves no interval for the intermediate value theorem. It is the continuous-history
+  companion of `no_cosmological_drift_of_alpha` (α changes iff the dimension does).
 * **§13 GIM (the `B → Kπμμ` tension).** If the CKM factors of a flavour-changing loop sum to zero, the
   loop depends only on mass differences (`gim_shift`) and vanishes for degenerate masses
   (`gim_degenerate`). The charm term that survives is the hadronically uncertain "charming penguin".

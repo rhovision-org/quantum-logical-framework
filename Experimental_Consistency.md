@@ -88,9 +88,9 @@ What the framework currently retrodicts, derives, or Lean-verifies. Each item is
 | **Adjoint involution H ↔ H†** | Operator-side counterpart of Riemann ξ critical-line `s ↔ 1−s`; runtime `/conj` slash command in QuantumOS | ReverseMathematics.md §4.9 |
 | **Hadronic depth** | geometric cosmic depth `n ≈ 6.7 × 10⁶⁰` (primordial-blanket `v(R_H) ≈ R_H/l_P`) gives cosmic age (13.8 Gyr) and size (~10²⁶ m). The **age is a count of Planck ticks** `t₀ = n · τ_Planck`: `ℏ` fixes the tick `τ_Planck = √(ℏG/c⁵)`, the substrate fixes the count `n` — so the age is *derived, not empirical* (`H_0`/the overall scale = the single residual calibration ≡ deriving `n`). The proton cube `(m_Planck/m_p)³ ≈ 2.2×10⁵⁷` reproduces `n` only to ~3–4 orders (large-number coincidence, not precise) | HadronicDepth.md §2.1, AgeOfUniverse.md §4.1, UniversalRelativity.md §5 |
 | **Electricity / Ohm's law** | Resistance = ZFA closure latency `R ∝ 1/W_ZFA`; superconductivity = quiet (gauge-only) frequency; von Klitzing `R_K = h/e² = Z₀/2α` with α substrate-derived; Joule heat = Landauer per closure | Electricity.md, demo `electricity_demo.py` (6/6 checks) |
-| **Einstein field equations** | The field equations as the substrate's **equation of state** (Jacobson): `δQ = T δS` on every local horizon fixes `8πG = 2π/η`, `η = 1/4G`; integration constant `Λ = Ω_Λ = log 2`. Both inputs (area law + Unruh `T`) are substrate results | `QLF_EinsteinEquations.lean` (`einstein_coupling_from_thermodynamics`), [`Einstein_Equations.md`](Einstein_Equations.md); the full dynamical Einstein-tensor derivation is the named-open boundary; tensor composition and its quotient return are derived separately (`QLF_TensorFromClosure`, `QLF_TensorConservativeReturn`) |
+| **Einstein field equations** | The field equations as the substrate's **equation of state** (Jacobson): `δQ = T δS` on every local horizon fixes `8πG = 2π/η`, `η = 1/4G`; integration constant `Λ` (multiplying the metric; the dimensionless reading `Ω_Λ = log 2` is a proposed identification needing independent normalization and justification). Both inputs (area law + Unruh `T`) are substrate results | `QLF_EinsteinEquations.lean` (`einstein_coupling_from_thermodynamics`), [`Einstein_Equations.md`](Einstein_Equations.md); linearized focusing proved, and linearized field equations conditional on a cell Clausius law and conservation (`einstein_from_clausius`, `QLF_LatticeRaychaudhuri.lean`, [`GR_From_Delay.md`](GR_From_Delay.md)); the nonlinear Einstein-tensor derivation is the named-open boundary; tensor composition and its quotient return are derived separately (`QLF_TensorFromClosure`, `QLF_TensorConservativeReturn`) |
 | **Horizon temperatures (Unruh / Hawking / de Sitter)** | All three are the Unruh master `T = ℏa/(2πck_B)` at the right acceleration (the loop-phase `2π`); Hawking `ℏc³/(8πGMk_B)`, de Sitter `ℏH₀/(2πk_B)` | `QLF_HorizonTemperature.lean` (`hawking_is_unruh`, `desitter_is_unruh`) — algebraic unification |
-| **Einstein equations & Kitada local time** | Jacobson's *local* Rindler horizon **is** the Markov-blanket / Kitada local clock; the equation of state holds at each local clock and `Λ = log 2` is the local-clock tick | [`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.2, `QLF_LocalClock.lean` (`local_clock_tick_is_log_two`) |
+| **Einstein equations & Kitada local time** | Jacobson's *local* Rindler horizon **is** the Markov-blanket / Kitada local clock; the equation of state holds at each local clock; reading `Λ` as `log 2`, the local-clock tick, is a proposed identification needing independent normalization and justification | [`Kitada_Local_Time_GR.md`](Kitada_Local_Time_GR.md) §5.2, `QLF_LocalClock.lean` (`local_clock_tick_is_log_two`) |
 | **Nuclear fusion & the weak force** | Two *identical* proton blankets are Pauli-insulated, so the pp-chain's first join needs a weak β⁺ step (the proton/neutron "sex"); **muon-catalyzed fusion = legitimate cold fusion**, reproduced in agreement with the Standard Model — catalysis touches the rate, never the β⁺ necessity | `QLF_Fusion.lean` (`pp_join_requires_distinguishability`), `QLF_MuonCatalysis.lean`, [`Fusion.md`](Fusion.md) |
 | **Yang–Mills mass gap** | Vacuum = identity closure; lightest non-vacuum gauge closure carries one `log 2` quantum ⟹ positive gap `gaugeMassGap = log 2` | `QLF_MassGap.lean` (`mass_gap_quantum_pos`); continuum existence the named boundary axiom |
 | **Millennium program (all six Clay problems)** | Each reduced to a constructive RCA₀ core + one named boundary axiom marking the continuum/choice crossing where ZFC is *itself* proven to fail (the continuum = math's UV catastrophe) | `QLF_Riemann`, `QLF_MassGap`, `QLF_BSD`, `QLF_Hodge`, `QLF_PvsNP`, `QLF_NavierStokes`; [`Millennium.md`](Millennium.md), [`Continuum_Choice_Fallacy.md`](Continuum_Choice_Fallacy.md) |
@@ -700,6 +700,53 @@ For forty years the dominant expectation was that a *fundamental scalar* Higgs a
 - **The SM valid to the Planck floor.** The self-organized-critical / Shaposhnikov–Wetterich near-criticality ([`Higgs.md`](Higgs.md) §5a) is the "no new physics between the electroweak and Planck scales" scenario — precisely what the nulls support. The SOC *mechanism* is now demonstrated: the gauge-fold cascade **self-organizes to a scale-free fractal critical state** ([`fractal_cascade.py`](fractal_cascade.py), `D≥10` mean-field `τ=3/2` = the census exponent), so `v ≪ M_Pl` sits at criticality *without fine-tuning* — the interacting closure-binding is a proven mechanism chain (`QLF_ClosureAttraction` → `QLF_SteadyStateDensity` → `QLF_ElectroweakScale`), with `v` itself the one irreducible electroweak anchor (#121 resolved; the mass-scale halves of `α` and `G` derive from it, #136).
 
 **Honest scope.** This is a **predicted-absent** result (a falsifiable null), and a genuine one: a discovery of SUSY partners, a second Higgs, or Higgs compositeness would refute QLF's composite-radial-Higgs / no-doubling picture. The QLF Higgs being **SM-like** (couplings measured within ~10 %, no exotic/invisible decays beyond SM) is the companion consistency point — it is the *one* radial mode, so it should look exactly like the SM Higgs, as observed. The one caveat, stated plainly: these nulls are **shared with the plain Standard Model** (which also predicts no SUSY), so they do *not* uniquely select QLF; their QLF value is that QLF supplies the **mechanism** (hierarchy absent, Higgs composite) that makes the null *expected* rather than a crisis, and it placed the no-superpartner call as a definite structural prediction the data has confirmed. The naturalness-motivated BSM programs made *positive* predictions that failed; QLF's structure never required them.
+
+### §9b The QM-DIS pre-registered target — not a result
+
+PR 1 of [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377) frames a
+**density-dependent nucleon-unfolding** test and intentionally adds **no row to §1.1 and no
+numerical claim**. The gate and its kill conditions are in
+[`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377); the
+physics framing is in [`Quarks.md`](Quarks.md) §4b. PR 2 Part 1 now supplies the minimal
+short-lived closure and its odd three-quark spinor carrier in
+[`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean); it does **not** identify that minimal
+object with the stable massive proton. PR 6 probes the stable nucleon, whose simplicity is in the
+electron/neutrino interface; the bridge from the minimal closure to that interface remains open.
+The empirical comparison remains deferred. PR 3 supplies the structural threshold
+`rhoCritical R = b₀/(4πR²)` and the dimensionless probe map; it deliberately imports no measured
+hadron mass, `Λ_QCD`, or DIS data. PR 4 supplies only the model-level unfolding/re-closure
+bookkeeping; PR 5 adds the conserved jet-multiplicity label. The physical parton map remains
+B-OPEN. The sequence is scoped to nucleons/baryons; meson structure functions are not part of PR 6.
+
+**Muonium anchors (PR A; not a positive-results row).** Muonium (`μ⁺e⁻`) is the pure-leptonic
+control: a colour-singlet, `B = 0` closure with no three-axis winding. Its spectroscopy is an
+external QED anchor — reduced-mass ratio `μ_Mu/μ_H ≈ 0.9952`, Bohr radius `≈ 0.532 Å`, binding
+energy `≈ 13.54 eV`, free-muon lifetime `2.197 μs` — not a QLF derivation and not evidence for
+partonic unfolding. The anti-neutrino is the neutral topological dual, not a light-proton analog. The Lean control is
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean).
+
+The comparison is deferred to PR 6 and must be pre-registered **after** PR 3 locks `ρ_c` and its
+scaling from existing invariants (the `b₀ = 7` closure-depth scale, the Planck-scale Markov-blanket
+radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the density threshold in
+[`Fusion.md`](Fusion.md) §2), and after PR 4 supplies the unfolded phase. `ρ` is the joint map
+`ρ(Q²,x)` (equivalently `ρ(Q²,W²)`): `Q²` sets resolution and `W² = M² + Q²(1−x)/x` sets
+inelastic phase space. High-`Q²` elastic scattering has `W² = M²` and is a **low-`ρ` control**,
+not an automatic unfolding. PR 6 will then test, before looking at the result:
+
+- **Low `Q²`:** elastic form factors (charge radius and magnetic moment), including the high-`Q²`
+  elastic control at `W² = M²`.
+- **High `Q²`:** DIS `F₂(x,Q²)` moments, the Callan–Gross relation (`F₂ = 2xF₁`, which requires
+  a stated spin-1/2 carrier), and parity-violating neutrino DIS / `xF₃` valence–sea separation.
+- **No fitting:** `ρ_c` and the scaling rule may not be adjusted to Bjorken scaling, `F₂`, `xF₃`,
+  or any other DIS observable.
+- **Gate:** PR 2 must supply the spin-1/2 representation; if it cannot, the Callan–Gross target is
+  withdrawn. PR 4 must supply `reclosure_below_rho_c` so the high-`ρ` phase returns to
+  colour-neutral asymptotic hadrons/jets without dangling colour.
+
+The future script is `simulations/dis_unfolding_census.py`. A match would support the unfolding
+reading; a mismatch would constrain or refute it. Neither outcome can alter the existing anchors
+(`quark_not_closed`, `closure_is_colour_singlet`, `baryon_needs_all_three_axes`, `charged_not_closed`,
+or the β⁺ keystone), and no claim of net free-energy extraction at `ρ < ρ_c` is made.
 
 ---
 

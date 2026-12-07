@@ -38,6 +38,8 @@ Observers emerge naturally as stable Markov blankets capable of maintaining thre
 
 In this framework, consciousness is not fundamental nor mystical — it is an inevitable outcome of sufficiently complex logical synthesis. The mechanism is developed in [`Consciousness.md`](Consciousness.md): the three interlocking models are closures at a **hierarchy of frequencies**, and conscious thought is whichever closure the agent is resonantly tuned to — fast internal binding by default, a low-frequency external joint closure when the internal is quieted.
 
+The three-model observer is also the base of the thought-as-experiment reading: thoughts query the models, a thought can be a realized closure while its content remains unresolved, and the resulting experience revises the models. That recursive experiment is developed in [`Thought_As_Experiment.md`](Thought_As_Experiment.md) (C42/D13); the experiential identification remains the qualia hypothesis, not a theorem.
+
 ## Conclusion
 
 The Quantum Logical Framework offers a genuinely constructive alternative to the current foundational crisis in physics. Rather than attempting to patch quantum mechanics from the top down, it builds reality from the bottom up using quantum logical possibilities as its fundamental atoms.

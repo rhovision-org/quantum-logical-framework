@@ -111,7 +111,12 @@ but **given that everything happens every way, exactly how do those ways add?**
    `∇^a R_ab = ½ ∂_b R` holds exactly for the linearized Ricci tensor of every perturbation, conservation
    follows from the field equations, and on Jacobson's route conservation is equivalent to a constant
    `Λ`. Known lattice mathematics; it strengthens the gravity side and adds no bridge. The nonlinear
-   lattice Bianchi identity stays a hypothesis, and arrow 1 stays open.
+   lattice Bianchi identity stays a hypothesis. **Arrow 1, linearized: ✅ proved**
+   ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)):
+   Raychaudhuri focusing holds exactly on `ℤ⁴` for all nine probes in each horizon's own gauge; a
+   pointwise cell Clausius law (premise) gives the null equation, and with conservation (premise) the
+   three arrows compose to the linearized field equations (`einstein_from_clausius`). Open: the bridge
+   from Jacobson's Rindler construction to the cell law, and the Newtonian limit of the forward stencil.
 2. ~~**Prove the full phase rule**~~ — ✅ done ([`QLF_PhaseRule`](lean/QLF_PhaseRule.lean)).
    `φ(h) = (−1)^{N₋(h)} · (−1)^{inv(axis(h))}` is a theorem (`phase_rule`), and in the stronger form
    `twist_fold_phase_normal_form` that drops the balance hypothesis and holds for *every* history. Signs
@@ -489,6 +494,102 @@ enforces) — see [`Active_Inference_Mathematics.md`](Active_Inference_Mathemati
 
 ## Open — quantitative (the hard front)
 
+### QM-DIS — density-dependent hadron unfolding (issue #377)
+
+**Gate:** decide whether ordinary-energy **short-lived simple hadrons** are **simple completed ZFA
+closures** with no pre-existing free quarks or free colour-charged junctions, and whether raising
+the logical density `ρ = ρ(Q², x)` (equivalently `ρ(Q², W²)`) makes complementary action accessible
+and induces the three-axis Borromean partonic form. Stable massive hadrons are not assumed to be
+minimal closures: their simplicity is in the external electron/neutrino interface. `Q²` sets spatial resolution and `W²` sets inelastic phase
+space, so high-`Q²` **elastic** scattering (`W² = M²`) is a low-`ρ` control. On this reading,
+high-energy collisions **synthesize** partonic and massive complexity rather than revealing partons
+that were already free inside the low-energy nucleon. The partonic description is an **effective
+high-`ρ` phase**, not an always-present internal structure. Free quarks remain impossible as
+standalone closures.
+
+**Scope:** PRs 1–6 cover nucleons/baryons only. Mesons (two-endpoint closures) are out of scope and
+remain a separate open front; PR 6 is nucleon DIS, not meson structure functions.
+
+**Status:** 🔵 **Open — PRs 1–5 landed; PR 6a/6b open.** PR 2 adds
+[`QLF_EffectiveHadron.lean`](lean/QLF_EffectiveHadron.lean) with `simple_hadron_zfa`,
+`simple_hadron_baryon`, `effective_embeds_in_singlet`/`effectiveEmbedding_append`, and the
+three-quark spinor carrier `simple_hadron_spin_half`. The minimal word is a **short-lived simple
+closure witness**, not a claim that the stable massive proton is minimal; stability belongs to the
+electron/neutrino interface. PR 3 adds `rhoCritical R = b₀/(4πR²)`, the dimensionless probe
+`rhoFromDIS`, and `high_Q2_elastic_is_low_rho`; it imports no measured hadron mass, `Λ_QCD`, or
+DIS data. PR 4 adds the structural unfolding/re-closure layer (`high_rho_unfolds_borromean`,
+`unfolding_preserves_baryon_charge`, `reclosure_below_rho_c`), explicitly model-level and not a
+QCD parton derivation. PR 5 adds jet-multiplicity conservation through the same model cycle
+(`unfolding_preserves_jet_multiplicity`, `reclosure_preserves_jet_multiplicity`,
+`hadron_phase_conservation`). No numerical claim is added. The physics framing is in [`Quarks.md`](Quarks.md) §4b; the planned benchmark protocol is in
+[`Experimental_Consistency.md`](Experimental_Consistency.md) §9b. Related fronts:
+[#376](https://github.com/rhovision-org/quantum-logical-framework/issues/376) (perspective-indexed
+free action) and [#286](https://github.com/rhovision-org/quantum-logical-framework/issues/286)
+(gluon closure dynamics).
+
+**Existing anchors that the high-`ρ` phase must preserve:**
+
+- `quark_not_closed` — a bare quark is not a closure.
+- `closure_is_colour_singlet` — every count-balanced history has total colour zero.
+- `baryon_needs_all_three_axes` — a non-zero baryon needs all three axes.
+- `charged_not_closed` — a net charge is not closed.
+- the β⁺ fusion keystone (`pp_join_requires_distinguishability`) and the charge-quantisation results.
+
+**Non-circularity (binding):** `ρ_c` and its scaling must be derived from existing QLF invariants
+*before* any comparison with DIS data — the `b₀ = 7` closure-depth scale, the Planck-scale
+Markov-blanket radius of [`Hadron_BlackHoles.md`](Hadron_BlackHoles.md), and the logical-density
+threshold in [`Fusion.md`](Fusion.md) §2. Fitting `ρ_c` or its scaling to Bjorken scaling, `F₂`
+moments, or any DIS observable is forbidden. PR 3 must derive the joint `ρ(Q²,x)` map from substrate
+invariants, with no fitted `Q²/W²` interpolation; if it uses the Markov-blanket radius it must import
+`QLF_QuantumBlackHole.lean`. The comparison is pre-registered in PR 6 only after PR 3 locks the
+threshold and PR 4 supplies the unfolded phase.
+
+**Spin-1/2 and statistics.** Callan–Gross (`F₂ = 2xF₁`) tests spin-1/2 scattering centers, so the
+low-`ρ` closure must carry spin-1/2 and the high-`ρ` phase must produce spin-1/2 partonic degrees of
+freedom without hand insertion. PR 2 must tie the representation to
+[`QLF_SpinorInformation.lean`](lean/QLF_SpinorInformation.lean),
+[`QLF_Minkowski.lean`](lean/QLF_Minkowski.lean), [`QLF_LorentzCover.lean`](lean/QLF_LorentzCover.lean),
+and [`QLF_StabilizerZi.lean`](lean/QLF_StabilizerZi.lean), with the octonion/G₂ material
+([`Octonion_G2_Unification.md`](Octonion_G2_Unification.md)) as applicable. If the representation
+cannot be supplied, PR 6's Callan–Gross target is withdrawn rather than assumed.
+
+**Reverse process.** PR 4 must include `reclosure_below_rho_c`: high-`ρ` unfolded configurations
+cool back to colour-neutral asymptotic hadrons/jets without dangling colour charges. PR 5's ledger
+must account for the emitted action. PR 6 must also include parity-violating neutrino DIS / `xF₃`,
+or explicitly explain why it cannot test the valence/sea pattern.
+
+**Kill conditions:**
+
+1. `ρ_c` or its scaling is defined or adjusted using the DIS observables it is meant to explain.
+2. Any existing Lean theorem is violated (`quark_not_closed`, `closure_is_colour_singlet`,
+   `baryon_needs_all_three_axes`, charge neutrality, or the β⁺ keystone).
+3. Low-`Q²` elastic form factors or high-`Q²` leading structure-function behaviour cannot be
+   recovered without free parameters that reproduce the data by construction.
+4. Any claim of net free-energy extraction at `ρ < ρ_c`.
+5. `effective_embeds_in_singlet`, `unfolding_preserves_baryon_charge`, or `reclosure_below_rho_c` is missing or fails.
+6. The fusion necessity statements are altered.
+7. The spin-1/2/Callan–Gross carrier or the parity-violating `xF₃` valence/sea explanation is missing or hand-inserted.
+
+**Gated sequence:** PR 1 (this entry) → PR 2 `QLF_EffectiveHadron.lean` Part 1
+(`simple_hadron_zfa`, spin-1/2 representation, `effective_embeds_in_singlet`) → PR 3
+`ρ(Q²,x)`/`ρ_c` derivation (importing `QLF_QuantumBlackHole.lean` if the horizon radius is used;
+repository `QLF_Axioms` footprint, not a blanket RCA₀ claim) → PR 4
+`high_rho_unfolds_borromean`, `unfolding_preserves_baryon_charge`, and `reclosure_below_rho_c` →
+PR 5 `probe_emission_conserves_zfa` and the #376 ledger bridge → PR 6 pre-registered DIS/elastic
+comparison in `simulations/dis_unfolding_census.py`, including `F₂`, Callan–Gross and `xF₃`.
+PR 6 depends on PR 4 (and optionally PR 5), not on PR 3 alone. PR 1 is docs-only; it does not
+close the gate and establishes no result.
+
+**Muonium control (PR A; B-OPEN).** Muonium is a colour-singlet, `B = 0` joint closure with no
+three-axis colour winding. It has a hydrogen-like charged **interface** but no Borromean quark
+interior, so it must remain simple at every `ρ`; it is the pure-leptonic control for QM-DIS. The
+anti-neutrino is the separate neutral topological dual, not a light-proton analog. **Kill
+conditions:** (i) a muonium word that satisfies `baryon_needs_all_three_axes`; (ii) a claimed
+density-dependent partonic unfolding for muonium; (iii) violation of `closure_is_colour_singlet`;
+(iv) a reduced-mass ratio outside the exact rational band `995/1000 < μ_Mu/μ_H < 996/1000`.
+See [`Particles.md`](Particles.md), [`Quarks.md`](Quarks.md) §4b,
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean), and [#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 **Frontier consolidation — the remaining value-open targets collapse to *three* numbers, not a dozen**
 (and, with #121 resolved and the QED running structure census-complete, effectively toward *one input +
 one classification*).
@@ -637,7 +738,7 @@ posture is that `v` is the anchor and the mechanism around it is derived — the
 (`QLF_LatticeCalculus`) and on the full `ℤ⁴` lattice with the Minkowski signature
 (`QLF_LatticeDivergence`, one `Λ` for every site); discrete Bianchi and conservation are proved for the linearized curvature (`QLF_LatticeBianchi`; conservation ⟺ constant `Λ` on Jacobson's route) and remain hypotheses for a nonlinear lattice Ricci tensor.
 Arrow 2 also has a **two-body reading** (`QLF_MetricSinglet`): the metric is the singlet, a null vector is
-a product state, and the null-cone step is singlet uniqueness (`product_annihilator_iff_singlet`). **Open:** the single remaining arrow 1 — `δQ = T δS ⟹ (R_ab − κT_ab)k^ak^b = 0` (local Rindler + Raychaudhuri focusing); plus general `d ≥ 3` and the BD-action assembly on the curvature route | [`lean/QLF_EinsteinEquations.lean`](lean/QLF_EinsteinEquations.lean), [`lean/QLF_NullTensorReconstruction.lean`](lean/QLF_NullTensorReconstruction.lean), [`lean/QLF_BianchiClosure.lean`](lean/QLF_BianchiClosure.lean), [`lean/QLF_LatticeCalculus.lean`](lean/QLF_LatticeCalculus.lean), [`lean/QLF_LatticeDivergence.lean`](lean/QLF_LatticeDivergence.lean), [`lean/QLF_MetricSinglet.lean`](lean/QLF_MetricSinglet.lean), [`lean/QLF_CausalInterval.lean`](lean/QLF_CausalInterval.lean), [`Einstein_Equations.md`](Einstein_Equations.md) §6a–§6e |
+a product state, and the null-cone step is singlet uniqueness (`product_annihilator_iff_singlet`). **Arrow 1's focusing identity, linearized, proved** (`QLF_LatticeRaychaudhuri`, [`GR_From_Delay.md`](GR_From_Delay.md)): exact lattice Raychaudhuri focusing on the nine probes, so a cell Clausius law (premise) gives `(R_ab − κT_ab)k^ak^b = 0` and, with conservation (premise), the three arrows compose (`einstein_from_clausius`, `κ = 8πG` at `η = 1/4G`, `Λ` times the flat metric); `Φ = h_tt/2` obeys a forward-stencil Poisson equation (`delay_poisson`). **Open:** the Rindler-to-cell-law bridge; the Newtonian limit of the stencil; Clausius derived from closure counting rather than assumed; the nonlinear theory; all ten metric components read off closure delays; general `d ≥ 3` and the BD-action assembly on the curvature route | [`lean/QLF_EinsteinEquations.lean`](lean/QLF_EinsteinEquations.lean), [`lean/QLF_NullTensorReconstruction.lean`](lean/QLF_NullTensorReconstruction.lean), [`lean/QLF_BianchiClosure.lean`](lean/QLF_BianchiClosure.lean), [`lean/QLF_LatticeCalculus.lean`](lean/QLF_LatticeCalculus.lean), [`lean/QLF_LatticeDivergence.lean`](lean/QLF_LatticeDivergence.lean), [`lean/QLF_MetricSinglet.lean`](lean/QLF_MetricSinglet.lean), [`lean/QLF_CausalInterval.lean`](lean/QLF_CausalInterval.lean), [`Einstein_Equations.md`](Einstein_Equations.md) §6a–§6e |
 | **First-principles `R_e` / absolute scale** | `α R_e = m_e` identifies `R_e` with the measured electron; deriving `R_e` from closure-multiplicity is open. **Reframed (`QLF_MassSpectrum`):** the *whole* spectrum is one scale `m_p` × verified ratios (`spectrum_one_scale`; `m_e=m_p/6π⁵`), and `R_p` is exponentially generated by dimensional transmutation — so only **one** number (`b`, `α_s`, calibration / the `R_e≈2.4×10²²` count) is open | [`lean/QLF_MassSpectrum.lean`](lean/QLF_MassSpectrum.lean), [`Per_Qubit_Mass_Quantum.md`](Per_Qubit_Mass_Quantum.md) §3.3a |
 | **Mass spectrum from multiplicity** | 3rd-generation masses; τ-decay-vertex topology. **Handle:** Koide `Q=2/3` is **machine-verified equivalent** to `A²=2` (`koide_three_phase_iff`) and to equal power in the constant and harmonic Fourier modes of the √-masses (`koide_iff_equal_power`, [`lean/QLF_Koide.lean`](lean/QLF_Koide.lean)); the "two transverse axes" reading is an identification, and why the power splits 50/50 is open ([`Lepton_Generations_Fourier.md`](Lepton_Generations_Fourier.md)). It predicts `m_τ` from `m_e,m_μ` to **0.006%** (`Weak_Force.md §5a–5b`). Still open: the lepton-√mass↔axis-phase *identification*, the Koide angle, the scale (so `m_e,m_μ` are inputs). **Quark sector reframed** (`QLF_QuarkMass`): quark masses are *not* closure observables (confinement — `quark_not_closed`), so the target is the hadron mass *splittings* (`m_n−m_p`), not a quark-mass relation; the neutrino mass is **Majorana** (`QLF_NeutrinoMass`) | [`Standard_Model.md`](Standard_Model.md) §4.1, [`Weak_Force.md`](Weak_Force.md) §5b |
 | **Weak sector (W/Z)** | Weak-isospin **SU(2) Lie algebra machine-verified** in Σ₈ (`weak_isospin_su2`, `Q₈⊂SU(2)`). Still open: `R_W`/`R_Z` (hence W/Z masses + the Weinberg-angle value), coupling `g`, `G_F`, flavor-change & τ-decay vertex topology, and **the Koide phase** — the invariant is `Δ = 3δ = 2/3`, which **is** `m_μ/m_e = 206.77` in other coordinates, so it is the honest difficulty class. Standing results: the hierarchy needs **no large number** (the electron sits `2.27°` from the massless wall of `1+√2cos θ`, and the `3477×` ratio is that deficit squared); the wall exists **only because `A² = 2`**, which QLF derives, so substrate geometry is what makes a lepton hierarchy *possible*; the `+9.83 ppm` residual is **retired** as a coordinate artefact (the near-zero amplifies by `12.5`, so the ansatz's own `3.4×10⁻⁵` knowledge of `Δ` covers `±424 ppm`); and the *pole-mass* form of the relation is a **confirmed** prediction (running is 183× worse). Twelve derivation routes are **closed** (plus the protocol's census-limit statistic `P`, which does not close: `P ≤ 0.1933` certified; [`Bridge_Tools.md`](Bridge_Tools.md) §3) — `Δ = Q` refuted, census count-ratios, circle divisions, all three curvature notions, symmetric-functional extremization, and more — each with its reason tabulated in [`Weak_Force.md`](Weak_Force.md) §5c⁗ and the round-by-round record in [#140](https://github.com/rhovision-org/quantum-logical-framework/issues/140). Any derivation must produce an **`O(1)` rational in radians**, **forced rather than selected** (a route costing more bits than the constant is a re-encoding), and be of **arc-over-radius shape** — no dynamics on the phase circle can do it, because a rotation number is a turn-fraction and `Δ` is `1/(3π)` of a turn (the last candidate, `Δ` as a mode-locked rotation number, closed on exactly that: the data admits no rational turn-fraction below denominator `311`, the *narrowest* tongue rather than the widest; `lepton_blind_classifier.py` part N). **Zero live candidates** | [`Weak_Force.md`](Weak_Force.md), [`lean/BraKetRhoQuCalc.lean`](lean/BraKetRhoQuCalc.lean) |
