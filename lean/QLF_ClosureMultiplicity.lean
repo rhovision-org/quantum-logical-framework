@@ -548,6 +548,53 @@ theorem W_self (n : ℕ) (hn : 1 ≤ n) : W n n = 2 := by
   obtain ⟨a, rfl⟩ : ∃ a, n = a + 1 := ⟨n - 1, by omega⟩
   simp [wedge, mirror, List.replicate_succ]
 
+/-! ### Splitting a walk at its midpoint
+
+`dp` recurses on the first step without sharing, so evaluating `dp 16 d 0 0` in the kernel walks
+`2¹⁶` branches and holds them all. Splitting the walk at step `a` sums over the `2d + 1` admissible
+midpoints instead, and each half is a short walk. -/
+
+/-- The walk count over a midpoint `x = i − d`, summed over the `2d + 1` admissible positions. -/
+theorem dp_add (a b d : ℕ) (c e : Int) :
+    dp (a + b) d c e =
+      ∑ i ∈ Finset.range (2 * d + 1), dp a d c ((i : Int) - d) * dp b d ((i : Int) - d) e := by
+  induction a generalizing c with
+  | zero =>
+    rw [Nat.zero_add]
+    by_cases hc : c.natAbs ≤ d
+    · rw [Finset.sum_eq_single (c + d).toNat]
+      · have hx : (((c + d).toNat : ℕ) : Int) - d = c := by omega
+        rw [hx]
+        simp [dp, hc]
+      · intro i _ hi
+        have : ¬ (c = (i : Int) - d) := by omega
+        simp [dp, this]
+      · intro hn
+        exact absurd (Finset.mem_range.2 (by omega)) hn
+    · rw [dp_out e (by omega)]
+      symm
+      apply Finset.sum_eq_zero
+      intro i _
+      simp [dp, hc]
+  | succ a ih =>
+    rw [show a + 1 + b = (a + b) + 1 by omega, dp_succ]
+    by_cases hc : c.natAbs ≤ d
+    · rw [if_pos hc, ih (c + 1), ih (c - 1), ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [dp_succ, if_pos hc, add_mul]
+    · rw [if_neg hc]
+      symm
+      apply Finset.sum_eq_zero
+      intro i _
+      rw [dp_succ, if_neg hc, zero_mul]
+
+/-- The length-16 census as two length-8 halves. -/
+theorem dp_sixteen (d : ℕ) :
+    dp (2 * 8) d 0 0 =
+      ∑ i ∈ Finset.range (2 * d + 1), dp 8 d 0 ((i : Int) - d) * dp 8 d ((i : Int) - d) 0 :=
+  dp_add 8 8 d 0 0
+
 /-! ### The exact census for small `n`, checked by the kernel -/
 
 theorem census_3 : [W 3 1, W 3 2, W 3 3] = [8, 10, 2] := by
@@ -563,7 +610,9 @@ theorem census_5 : [W 5 1, W 5 2, W 5 3, W 5 4, W 5 5] = [32, 130, 70, 18, 2] :=
     880, 208, 30, 2`. -/
 theorem census_8 : [W 8 1, W 8 2, W 8 3, W 8 4, W 8 5, W 8 6, W 8 7, W 8 8]
     = [256, 4118, 4858, 2518, 880, 208, 30, 2] := by
-  rw [W_eq_dp 8 1 (by norm_num), W_eq_dp 8 2 (by norm_num), W_eq_dp 8 3 (by norm_num), W_eq_dp 8 4 (by norm_num), W_eq_dp 8 5 (by norm_num), W_eq_dp 8 6 (by norm_num), W_eq_dp 8 7 (by norm_num), W_eq_dp 8 8 (by norm_num)]; decide +kernel
+  rw [W_eq_dp 8 1 (by norm_num), W_eq_dp 8 2 (by norm_num), W_eq_dp 8 3 (by norm_num), W_eq_dp 8 4 (by norm_num), W_eq_dp 8 5 (by norm_num), W_eq_dp 8 6 (by norm_num), W_eq_dp 8 7 (by norm_num), W_eq_dp 8 8 (by norm_num)]
+  simp only [dp_sixteen]
+  decide +kernel
 
 /-- **Status (issue #171).** The census is defined without reference to any ordering
     (`boundedWays`, `depthWays`), identified with closure depth (`mem_depthWays_iff_first_closes`),
