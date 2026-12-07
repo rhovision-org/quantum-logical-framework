@@ -149,30 +149,37 @@ phases, where Lindemann–Weierstrass rules out any finite closure producing a n
 `Δ` as the argument of an algebraic quantity, so an exact Koide phase must be a limit
 ([`Weak_Force.md`](Weak_Force.md) §5c⁗ item 7).
 
-## 2c. Is this intuitionist mathematics?
+## 2c. Not intuitionist: possibility is complete, actuality is finite
 
-In spirit, yes. "Approached by finite ways, reached by none" is potential infinity, Aristotle's and
-Brouwer's: an infinite object is a rule for producing finite approximations, never a completed whole.
-`every_direction_approached` has that shape; it produces a finite history for each tolerance.
+Jim, 2026-12-07: *"infinite possibilities exist, they do NOT need to be constructed."* That separates
+QLF from intuitionism. Brouwer admits only potential infinity: an infinite object exists only as a
+rule for constructing finite approximations. QLF's possibilism admits the whole possibility space a
+priori, every way at once ([`Philosophy.md`](Philosophy.md) §3a), so the infinity of possibilities is
+complete and nothing has to build it. What QLF denies is that an infinity is **actualized**: what
+happens is a closure, and a closure is finite ([`QLF_Realizability`](lean/QLF_Realizability.lean)).
 
-The axiom footprints say how far the Lean proofs keep to it. `Classical.choice` is the axiom that
-licenses non-constructive existence and the excluded middle; `propext` and `Quot.sound` are accepted
-in constructive type theory.
+So the two halves of §2b read:
+
+- **Irrationals exist as possibilities.** The full set of ways includes, for every real direction,
+  ways that come as close to it as one likes (`every_direction_approached`). An irrational direction
+  is a feature of the possibility space, there without construction.
+- **No closure actualizes one.** Every finite way, and so every closure, has a rational direction
+  (`no_way_irrational`). What happens is rational; what is possible is not limited to that.
+
+**What the Lean footprints say.** This is a separate question from the stance: whether the proofs use
+`Classical.choice`, the axiom of non-constructive existence. `propext` and `Quot.sound` are accepted in
+constructive type theory.
 
 | Part | Theorems | Footprint |
 |---|---|---|
-| A, the straight line law | `straight_line_law`, `straight_iff_no_turning`, `closure_iff_full_turning`, `closure_not_straight`, `slower_iff_reversal` | `propext`, `Quot.sound`: **constructive** |
-| A | `first_step_leaves_origin` | **no axioms at all** |
+| A, the straight line law | `straight_line_law`, `straight_iff_no_turning`, `closure_iff_full_turning`, `closure_not_straight`, `slower_iff_reversal` | `propext`, `Quot.sound`: constructive |
+| A | `first_step_leaves_origin` | no axioms at all |
 | B, Kakeya; C, every way; D, irrationals | `kakeya_plane`, `mean_position_straight`, `cube_diagonal`, `no_way_irrational`, `every_direction_approached`, … | adds `Classical.choice` |
 
-The straight line law is therefore proved intuitionistically. Parts B to D pick up
-`Classical.choice` from Mathlib's library, not from a non-constructive step in the argument: its
-finite-set cardinalities and sums are built with classical decidability, and its real numbers are
-classical. Every object those parts count is finite and decidable, so constructive proofs exist; they
-would need choice-free counting lemmas, which is a follow-up. QLF's own stance is close to Brouwer's
-but not identical: the repository works in classical logic and denies only that a completed infinity
-is realized ([`TheContinuum.md`](TheContinuum.md); RCA₀ in CLAUDE.md), which is reverse mathematics'
-base system, not intuitionism.
+Parts B to D pick up `Classical.choice` from Mathlib's library: its finite-set counting and its
+real numbers are classical. The objects counted are finite, so choice-free proofs exist, but nothing in
+QLF's stance requires them: QLF's logic is classical, and its claim is about what is actualized, not
+about which proofs are allowed.
 
 ## 3. Kakeya, and the case QLF can prove
 
