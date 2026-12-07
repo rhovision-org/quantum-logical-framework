@@ -799,6 +799,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ClausiusFromCounting.area_law_saturated_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.ClausiusFromCounting.cellCount_of_clausius": [
     "Classical.choice",
     "Quot.sound",
@@ -810,6 +815,11 @@
     "propext"
   ],
   "QLF.ClausiusFromCounting.clausius_identity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ClausiusFromCounting.cutEntropy_eq_area_iff": [
     "Classical.choice",
     "Quot.sound",
     "propext"

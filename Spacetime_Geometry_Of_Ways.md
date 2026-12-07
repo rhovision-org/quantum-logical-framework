@@ -264,12 +264,19 @@ axioms) splits that law into counts of closures.
 - With conservation, the linearized field equations follow from counting (`einstein_from_counting`),
   with coupling `8πG` when one bit is `4G` of area (`einstein_from_counting_8piG`).
 
+**Bits are entanglements.** Jim: *"The number of bits is the number of entanglements."* The entropy a
+region shares with its outside is `log 2` per shared pair the cut separates (`cutEntropy`, the von
+Neumann entropy for singlets, `cutEntropy_eq_vonNeumann`), and locality bounds it by the area
+(`cutEntropy_le_area`). Premise 2 needs equality, and equality holds exactly when every adjacent
+pair straddling the cut is entangled (`area_law_saturated_iff`, `cutEntropy_eq_area_iff`). So
+premise 2 is one precise statement: **the vacuum entangles every boundary link.**
+
 **Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
 it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
 perturbed metric). In its own ticks every closure is one tick, which is the reason the ruler follows
 the clock (§5b). The variable size is the metric.
 
-**Open.** This is a reduction. Premise 2 is the area law as an equality per crossing; QLF proves it
+**Open.** This is a reduction. Premise 2, every boundary link entangled, is not derived; QLF proves the area law
 as a bound (`cutEntropy_le_area`, [`QLF_HolographicBoundary`](lean/QLF_HolographicBoundary.lean)).
 Premise 1 identifies the average closure frequency at a cell horizon with its Unruh temperature.
 Linearized only.

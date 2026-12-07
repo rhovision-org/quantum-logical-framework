@@ -1,4 +1,5 @@
 import QLF_LatticeRaychaudhuri
+import QLF_HolographicBoundary
 import Mathlib
 
 /-!
@@ -119,5 +120,56 @@ theorem einstein_from_counting_8piG (h T : TensorField Site) (G κs : ℝ) (hG :
       QLF.einstein_coupling G • T p :=
   einstein_from_clausius_8piG h T G κs hG hκs
     (fun p P => cell_clausius_of_counting (count p P)) hcons
+
+/-! ## Bits are entanglements: when the area law is an equality
+
+Jim: *"The number of bits is the number of entanglements."* In `QLF_HolographicBoundary` the
+entropy a region shares with its outside is `log 2` per shared pair the cut separates
+(`cutEntropy`; for singlets it is the von Neumann entropy, `cutEntropy_eq_vonNeumann`), and locality
+bounds it by the area (`cutEntropy_le_area`). Premise 2 above asks for equality. Equality holds
+exactly when **every adjacent pair straddling the cut is entangled** (`area_law_saturated_iff`,
+`cutEntropy_eq_area_iff`): one entanglement per unit of area. So premise 2 is the statement that the
+vacuum entangles every boundary link. -/
+
+section Saturation
+
+open QLF.HolographicBoundary
+
+variable {V : Type*} [Fintype V] [DecidableEq V]
+
+/-- **The area law is saturated iff every boundary link carries a shared pair.** -/
+theorem area_law_saturated_iff (adj : V → V → Prop) [DecidableRel adj]
+    (P : Finset (V × V)) (A : Finset V) (hloc : ∀ e ∈ P, adj e.1 e.2) :
+    (cutPairs P A).card = (edgeBoundary adj A).card ↔ edgeBoundary adj A ⊆ P := by
+  have hsub : cutPairs P A ⊆ edgeBoundary adj A := by
+    intro e he
+    simp only [cutPairs, edgeBoundary, Finset.mem_filter, Finset.mem_univ, true_and] at he ⊢
+    exact ⟨hloc e he.1, he.2⟩
+  constructor
+  · intro hc e he
+    have heq := Finset.eq_of_subset_of_card_le hsub hc.ge
+    rw [← heq] at he
+    exact (Finset.mem_filter.mp he).1
+  · intro hP
+    have : edgeBoundary adj A ⊆ cutPairs P A := by
+      intro e he
+      simp only [cutPairs, Finset.mem_filter]
+      exact ⟨hP he, (Finset.mem_filter.mp he).2⟩
+    exact le_antisymm (Finset.card_le_card hsub) (Finset.card_le_card this)
+
+/-- **One bit per unit of area iff one entanglement per boundary link.** -/
+theorem cutEntropy_eq_area_iff (adj : V → V → Prop) [DecidableRel adj]
+    (P : Finset (V × V)) (A : Finset V) (hloc : ∀ e ∈ P, adj e.1 e.2) :
+    cutEntropy P A = ((edgeBoundary adj A).card : ℝ) * QLF.per_event_entropy ↔
+      edgeBoundary adj A ⊆ P := by
+  rw [← area_law_saturated_iff adj P A hloc]
+  have hl : QLF.per_event_entropy ≠ 0 := by
+    unfold QLF.per_event_entropy; exact (Real.log_pos one_lt_two).ne'
+  unfold cutEntropy
+  constructor
+  · intro h; exact_mod_cast mul_right_cancel₀ hl h
+  · intro h; rw [h]
+
+end Saturation
 
 end QLF.ClausiusFromCounting
