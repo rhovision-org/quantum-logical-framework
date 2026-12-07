@@ -271,12 +271,24 @@ Neumann entropy for singlets, `cutEntropy_eq_vonNeumann`), and locality bounds i
 pair straddling the cut is entangled (`area_law_saturated_iff`, `cutEntropy_eq_area_iff`). So
 premise 2 is one precise statement: **the vacuum entangles every boundary link.**
 
+**Entanglement is the only thing that exists.** Jim: *"We already have entanglement is the only
+thing that exists."* What is proved: every closure is a reordering of conjugate pairs
+(`closure_is_pairs`, [`QLF_EntanglementPrimacy`](lean/QLF_EntanglementPrimacy.lean)), and what a
+chain of bodies shares is exactly what its overlap carries (`shared_iff_overlap`,
+[`QLF_SharedReality`](lean/QLF_SharedReality.lean)). Read as "sites are related only by shared
+pairs", adjacency **is** entanglement, and then the area law is an equality for every region
+(`space_from_entanglement`): `log 2` per boundary link. That is premise 2 on the entanglement graph.
+What still stands between it and the field equations is that this graph's boundary count is the
+lattice horizon's proper area change (`horizonFocusing`): two descriptions of one area, not yet
+identified in Lean.
+
 **Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
 it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
 perturbed metric). In its own ticks every closure is one tick, which is the reason the ruler follows
 the clock (§5b). The variable size is the metric.
 
-**Open.** This is a reduction. Premise 2, every boundary link entangled, is not derived; QLF proves the area law
+**Open.** This is a reduction. Premise 2 holds on the entanglement graph when adjacency is a shared pair
+(`space_from_entanglement`); identifying that graph area with the lattice horizon's focusing is not done. QLF proves the area law with locality alone only
 as a bound (`cutEntropy_le_area`, [`QLF_HolographicBoundary`](lean/QLF_HolographicBoundary.lean)).
 Premise 1 identifies the average closure frequency at a cell horizon with its Unruh temperature.
 Linearized only.

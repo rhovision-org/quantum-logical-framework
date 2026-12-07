@@ -1806,3 +1806,4 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ClausiusFromCounting.einstein_from_counting_8piG
 #print axioms QLF.ClausiusFromCounting.area_law_saturated_iff
 #print axioms QLF.ClausiusFromCounting.cutEntropy_eq_area_iff
+#print axioms QLF.ClausiusFromCounting.space_from_entanglement

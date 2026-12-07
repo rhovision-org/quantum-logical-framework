@@ -129,7 +129,8 @@ entropy a region shares with its outside is `log 2` per shared pair the cut sepa
 bounds it by the area (`cutEntropy_le_area`). Premise 2 above asks for equality. Equality holds
 exactly when **every adjacent pair straddling the cut is entangled** (`area_law_saturated_iff`,
 `cutEntropy_eq_area_iff`): one entanglement per unit of area. So premise 2 is the statement that the
-vacuum entangles every boundary link. -/
+vacuum entangles every boundary link, and if adjacency *is* a shared pair it holds for every region
+(`space_from_entanglement`). -/
 
 section Saturation
 
@@ -169,6 +170,16 @@ theorem cutEntropy_eq_area_iff (adj : V → V → Prop) [DecidableRel adj]
   constructor
   · intro h; exact_mod_cast mul_right_cancel₀ hl h
   · intro h; rw [h]
+
+/-- **Entanglement is the only relation: the area law is an equality.** If two sites are adjacent
+    exactly when they share a pair (Jim: *"entanglement is the only thing that exists"*, so space
+    has no other link), then every region's shared entropy is its area: `log 2` per boundary link,
+    for every region. -/
+theorem space_from_entanglement (P : Finset (V × V)) (A : Finset V) :
+    cutEntropy P A =
+      ((edgeBoundary (fun a b => (a, b) ∈ P) A).card : ℝ) * QLF.per_event_entropy :=
+  (cutEntropy_eq_area_iff (fun a b => (a, b) ∈ P) P A (fun e he => by simpa using he)).mpr
+    (fun e he => by simpa [edgeBoundary] using (Finset.mem_filter.mp he).1)
 
 end Saturation
 
