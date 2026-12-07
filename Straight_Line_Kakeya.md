@@ -149,6 +149,31 @@ phases, where Lindemann–Weierstrass rules out any finite closure producing a n
 `Δ` as the argument of an algebraic quantity, so an exact Koide phase must be a limit
 ([`Weak_Force.md`](Weak_Force.md) §5c⁗ item 7).
 
+## 2c. Is this intuitionist mathematics?
+
+In spirit, yes. "Approached by finite ways, reached by none" is potential infinity, Aristotle's and
+Brouwer's: an infinite object is a rule for producing finite approximations, never a completed whole.
+`every_direction_approached` has that shape; it produces a finite history for each tolerance.
+
+The axiom footprints say how far the Lean proofs keep to it. `Classical.choice` is the axiom that
+licenses non-constructive existence and the excluded middle; `propext` and `Quot.sound` are accepted
+in constructive type theory.
+
+| Part | Theorems | Footprint |
+|---|---|---|
+| A, the straight line law | `straight_line_law`, `straight_iff_no_turning`, `closure_iff_full_turning`, `closure_not_straight`, `slower_iff_reversal` | `propext`, `Quot.sound`: **constructive** |
+| A | `first_step_leaves_origin` | **no axioms at all** |
+| B, Kakeya; C, every way; D, irrationals | `kakeya_plane`, `mean_position_straight`, `cube_diagonal`, `no_way_irrational`, `every_direction_approached`, … | adds `Classical.choice` |
+
+The straight line law is therefore proved intuitionistically. Parts B to D pick up
+`Classical.choice` from Mathlib's library, not from a non-constructive step in the argument: its
+finite-set cardinalities and sums are built with classical decidability, and its real numbers are
+classical. Every object those parts count is finite and decidable, so constructive proofs exist; they
+would need choice-free counting lemmas, which is a follow-up. QLF's own stance is close to Brouwer's
+but not identical: the repository works in classical logic and denies only that a completed infinity
+is realized ([`TheContinuum.md`](TheContinuum.md); RCA₀ in CLAUDE.md), which is reverse mathematics'
+base system, not intuitionism.
+
 ## 3. Kakeya, and the case QLF can prove
 
 **The problem.** A Kakeya set holds a unit segment in every direction. Besicovitch (1919, 1928) showed
@@ -208,7 +233,7 @@ closures goes through the turning count, which is not yet built.
 
 | Claim | Status |
 |---|---|
-| `|x|₁ + 2·turning = |h|`; S1, S2 | **Proved**, `QLF_StraightLineKakeya`, no axioms |
+| `|x|₁ + 2·turning = |h|`; S1, S2 | **Proved**, `QLF_StraightLineKakeya`, no axioms, constructive (no `Classical.choice`) |
 | First step leaves the origin (the empty centre of the constructor) | **Proved** (`first_step_leaves_origin`) |
 | Plane finite-field Kakeya, `|K| ≥ q(q+1)/2` | **Proved** (`kakeya_plane`) |
 | Every straight line closes over `F_q` | **Proved** (`straight_line_closes`) |

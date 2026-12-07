@@ -74,7 +74,8 @@ theorem two_turning_le_length (h : List Twist) : 2 * turning h ≤ h.length := b
 /-- **Straight means no turning.** A history is geodesic (`|x|₁ = |h|`) iff its turning count is
     zero. -/
 theorem straight_iff_no_turning (h : List Twist) : netL1 h = h.length ↔ turning h = 0 := by
-  have := straight_line_law h; omega
+  have := straight_line_law h
+  exact ⟨fun e => by omega, fun e => by omega⟩
 
 /-- A history is back at the origin (`|x|₁ = 0`) iff it is count balanced. -/
 theorem netL1_eq_zero_iff (h : List Twist) : netL1 h = 0 ↔ countBalanced h := by
@@ -87,7 +88,8 @@ theorem netL1_eq_zero_iff (h : List Twist) : netL1 h = 0 ↔ countBalanced h := 
     by `count_balanced_pauli_closed`) iff every step is undone: `2·turning = |h|`. -/
 theorem closure_iff_full_turning (h : List Twist) :
     countBalanced h ↔ 2 * turning h = h.length := by
-  rw [← netL1_eq_zero_iff]; have := straight_line_law h; omega
+  rw [← netL1_eq_zero_iff]; have := straight_line_law h
+  exact ⟨fun e => by omega, fun e => by omega⟩
 
 /-- **S1. No closure is a straight line.** -/
 theorem closure_not_straight (h : List Twist) (hc : countBalanced h) (hne : h ≠ []) :
@@ -96,7 +98,7 @@ theorem closure_not_straight (h : List Twist) (hc : countBalanced h) (hne : h �
   have hpos : 0 < h.length := by
     cases h with
     | nil => exact absurd rfl hne
-    | cons _ _ => simp
+    | cons _ t => exact Nat.succ_pos t.length
   omega
 
 /-- **S2. Net motion slower than one step per step needs a reversal.** A history falls short of a
@@ -109,26 +111,15 @@ theorem slower_iff_reversal (h : List Twist) :
   unfold turning at this
   constructor
   · intro hlt
-    by_contra hn
-    push Not at hn
-    obtain ⟨a, b, c, d⟩ := hn
-    have ha : min (h.count .up) (h.count .down) = 0 := by
-      by_cases hu : 0 < h.count .up
-      · have := a hu; omega
-      · omega
-    have hb : min (h.count .right) (h.count .left) = 0 := by
-      by_cases hu : 0 < h.count .right
-      · have := b hu; omega
-      · omega
-    have hc : min (h.count .slash) (h.count .backslash) = 0 := by
-      by_cases hu : 0 < h.count .slash
-      · have := c hu; omega
-      · omega
-    have hd : min (h.count .plus) (h.count .minus) = 0 := by
-      by_cases hu : 0 < h.count .plus
-      · have := d hu; omega
-      · omega
-    omega
+    rcases Nat.eq_zero_or_pos (min (h.count .up) (h.count .down)) with h1 | h1
+    · rcases Nat.eq_zero_or_pos (min (h.count .right) (h.count .left)) with h2 | h2
+      · rcases Nat.eq_zero_or_pos (min (h.count .slash) (h.count .backslash)) with h3 | h3
+        · rcases Nat.eq_zero_or_pos (min (h.count .plus) (h.count .minus)) with h4 | h4
+          · exact absurd hlt (by omega)
+          · exact Or.inr (Or.inr (Or.inr ⟨by omega, by omega⟩))
+        · exact Or.inr (Or.inr (Or.inl ⟨by omega, by omega⟩))
+      · exact Or.inr (Or.inl ⟨by omega, by omega⟩)
+    · exact Or.inl ⟨by omega, by omega⟩
   · rintro (⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩ | ⟨a, b⟩) <;> omega
 
 /-- One step leaves the origin by exactly one unit. -/

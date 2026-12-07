@@ -4812,7 +4812,6 @@
     "propext"
   ],
   "QLF.StraightLineKakeya.closure_iff_full_turning": [
-    "Classical.choice",
     "Quot.sound",
     "propext"
   ],
@@ -4822,7 +4821,6 @@
     "propext"
   ],
   "QLF.StraightLineKakeya.closure_not_straight": [
-    "Classical.choice",
     "Quot.sound",
     "propext"
   ],
@@ -4873,7 +4871,6 @@
     "propext"
   ],
   "QLF.StraightLineKakeya.slower_iff_reversal": [
-    "Classical.choice",
     "Quot.sound",
     "propext"
   ],
