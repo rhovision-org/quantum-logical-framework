@@ -220,6 +220,7 @@ import QLF_CulturalExistence
 import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 import QLF_AccessQuotient
+import QLF_TargetRecovery
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1742,3 +1743,16 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.AccessQuotient.completing_twist_unique
 #print axioms QLF.AccessQuotient.one_step_reachable
 #print axioms QLF.AccessQuotient.complete_prefix_access_injective
+-- Target recovery (#349), previously kernel-verified at 65203fc7.
+#print axioms QLF.TargetRecovery.record_local_preserves_collision
+#print axioms QLF.TargetRecovery.record_local_iff_factors
+#print axioms QLF.TargetRecovery.fresh_witness_not_local
+#print axioms QLF.TargetRecovery.target_recovery_iff
+#print axioms QLF.TargetRecovery.joint_redundancy_iff
+#print axioms QLF.TargetRecovery.redundant_pool_same_fibers
+#print axioms QLF.TargetRecovery.refinement_not_target
+#print axioms QLF.TargetRecovery.pairwise_not_joint_independence
+#print axioms QLF.TargetRecovery.prune_add
+#print axioms QLF.TargetRecovery.residual_permanent_for_pruning
+#print axioms QLF.TargetRecovery.horizon_family_iff
+#print axioms QLF.TargetRecovery.shallow_verdict_not_permanent
