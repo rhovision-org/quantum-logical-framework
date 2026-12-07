@@ -1819,3 +1819,5 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.EntanglementFirstLaw.detailed_balance
 #print axioms QLF.EntanglementFirstLaw.maximally_mixed_no_first_law
 #print axioms QLF.EntanglementFirstLaw.cell_clausius_of_modular
+#print axioms QLF.EntanglementFirstLaw.gibbs_maximizes_entropy
+#print axioms QLF.EntanglementFirstLaw.gibbs_boost_units

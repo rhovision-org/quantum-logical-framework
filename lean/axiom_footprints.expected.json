@@ -2276,6 +2276,16 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.EntanglementFirstLaw.gibbs_boost_units": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementFirstLaw.gibbs_maximizes_entropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.EntanglementFirstLaw.maximally_mixed_no_first_law": [
     "Classical.choice",
     "Quot.sound",

@@ -321,7 +321,16 @@ entanglement `δS = Σ δᵢ(−log pᵢ)` (`entanglement_first_law`); a Gibbs (
 `β = 2π/κ_s` gives the cell law (`cell_clausius_of_modular`). Premise 1 is now one statement:
 **the reduced state of a cell, cut by its horizon perspective, is Gibbs in the closure energies with
 `β = 2π/κ_s`**, the lattice analogue of Bisognano–Wichmann (modular flow = boost flow; Bisognano and
-Wichmann 1976). Not derived.
+Wichmann 1976).
+
+**The Gibbs shape is derived; the `2π` is not.** Of all reduced states a perspective can hold with a
+given mean energy, the one realized in the most ways is the Gibbs state (`gibbs_maximizes_entropy`,
+the Gibbs inequality): counting ways gives the shape of premise 1 for some `β`. What counting does not
+fix is the value. In boost units (energies `E = κ_s Ω`) the premise is `β_boost = 2π`
+(`gibbs_boost_units`), which in the continuum is the period of the Euclidean boost angle. QLF has no
+Wick rotation ([`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean)), so that argument is not available
+as it stands; a substrate route would construct the boost generator on the lattice and show the
+closures cut by a horizon are periodic in it with period `2π`. Open.
 
 **Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
 it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
@@ -371,7 +380,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | The capacity residue `H2` for weighted ways | **Open** |
 | Entanglement metric `h = −(n − n₀)/n₀`: focusing = entanglement deficit; area premise ⟺ bits crossing = `−k_t²∇²n`; mass density `−∇²n/n₀` | **Proved** (`focusing_entMetric`, `bits_eq_deficit`, `mass_is_deficit`); metric defined from pair density (reading) |
 | First law of entanglement; Gibbs form ⟹ Clausius and detailed balance; maximally mixed ⟹ no finite temperature | **Proved**, diagonal case (`entanglement_first_law`, `clausius_of_gibbs`, `detailed_balance`, `maximally_mixed_no_first_law`, `cell_clausius_of_modular`) |
-| Cell's horizon-cut reduced state is Gibbs in closure energies with `β = 2π/κ_s` (lattice Bisognano–Wichmann) | **Open** (premise 1) |
+| Most-ways state at fixed mean energy is Gibbs (the shape of premise 1) | **Proved** (`gibbs_maximizes_entropy`) |
+| `β = 2π` in boost units, i.e. `β = 2π/κ_s` (lattice Bisognano–Wichmann) | **Open** (`gibbs_boost_units` states it) |
 | Cell Clausius law ⟺ (1) heat is boost energy at average-frequency = Unruh temperature, (2) one bit per unit horizon area; field equations from counting | **Proved** reduction (`clausius_identity`, `cell_clausius_of_counting`, `cellCount_of_clausius`, `einstein_from_counting`); premises (1), (2) **open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |

@@ -104,4 +104,52 @@ theorem cell_clausius_of_modular (p δ E : ι → ℝ) (κs c : ℝ) (hκ : κs 
   have : (2 * Real.pi) ≠ 0 := by positivity
   field_simp
 
+/-! ## The Gibbs shape from counting ways
+
+Of all the reduced states a perspective can hold with a given mean energy, the one realized in the
+most ways (largest entropy, possibilism's "every way counts once") is the Gibbs state
+(`gibbs_maximizes_entropy`, the Gibbs inequality). So the **shape** of premise 1 follows from
+counting: the cell's reduced state, fixed only by its energy, is Gibbs in the closure energies for
+some `β`. What counting does not fix is the value of `β`. In boost units (closure energies
+`E = κ_s Ω`, `Ω` the boost generator's eigenvalues) the premise is `β_boost = 2π`
+(`gibbs_boost_units`): the period of the Euclidean boost angle, the content of Bisognano–Wichmann. -/
+
+/-- **The most-ways state at fixed energy is Gibbs.** If `g` has the Gibbs form and `p` has the same
+    total and the same mean energy, then `S(p) ≤ S(g)`. -/
+theorem gibbs_maximizes_entropy (p g E : ι → ℝ) (β c : ℝ) (hp : ∀ i, 0 < p i)
+    (hg : ∀ i, 0 < g i) (hgibbs : ∀ i, -Real.log (g i) = β * E i + c)
+    (hsum : ∑ i, p i = ∑ i, g i) (henergy : ∑ i, p i * E i = ∑ i, g i * E i) :
+    entropy p ≤ entropy g := by
+  have key : ∀ i, p i * Real.log (g i) - p i * Real.log (p i) ≤ g i - p i := by
+    intro i
+    have hq : 0 < g i / p i := div_pos (hg i) (hp i)
+    have hl := Real.log_le_sub_one_of_pos hq
+    rw [Real.log_div (hg i).ne' (hp i).ne'] at hl
+    have := mul_le_mul_of_nonneg_left hl (hp i).le
+    have e : p i * (g i / p i - 1) = g i - p i := by
+      rw [mul_sub, mul_div_cancel₀ _ (hp i).ne', mul_one]
+    nlinarith [this, e]
+  have hsumk := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => key i
+  rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hsum, sub_self] at hsumk
+  have hcross : -∑ i, p i * Real.log (g i) = entropy g := by
+    unfold entropy
+    have h1 : ∀ i, p i * Real.log (g i) = -(β * (p i * E i) + c * p i) := by
+      intro i; have := hgibbs i; linarith [show p i * Real.log (g i) = -(p i * (β * E i + c)) by
+        rw [← this]; ring]
+    have h2 : ∀ i, g i * Real.log (g i) = -(β * (g i * E i) + c * g i) := by
+      intro i; have := hgibbs i; linarith [show g i * Real.log (g i) = -(g i * (β * E i + c)) by
+        rw [← this]; ring]
+    simp only [h1, h2, Finset.sum_neg_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, neg_neg,
+      henergy, hsum]
+  unfold entropy at hcross ⊢
+  linarith
+
+omit [Fintype ι] in
+/-- **Boost units.** Gibbs with weight `2π` in the boost generator `Ω` is Gibbs with `β = 2π/κ_s` in
+    the energies `E = κ_s Ω`. -/
+theorem gibbs_boost_units (p Ω : ι → ℝ) (κs c : ℝ) (hκ : κs ≠ 0)
+    (hboost : ∀ i, -Real.log (p i) = 2 * Real.pi * Ω i + c) :
+    ∀ i, -Real.log (p i) = (2 * Real.pi / κs) * (κs * Ω i) + c := by
+  intro i; rw [hboost i]; field_simp
+
 end QLF.EntanglementFirstLaw
