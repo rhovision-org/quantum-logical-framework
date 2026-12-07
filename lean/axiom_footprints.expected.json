@@ -2256,6 +2256,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.EntanglementMetric.bits_eq_deficit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementMetric.contract_ricci_isoPert": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementMetric.focusing_entMetric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementMetric.mass_is_deficit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementMetric.probe_null": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FieldEnergy.J_sq_le": [
     "Classical.choice",
     "Quot.sound",

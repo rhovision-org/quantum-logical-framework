@@ -282,13 +282,32 @@ What still stands between it and the field equations is that this graph's bounda
 lattice horizon's proper area change (`horizonFocusing`): two descriptions of one area, not yet
 identified in Lean.
 
+**The metric from the density of shared pairs.** Jim: *"If the system is quantum logical, how can
+anything but entanglement have any effect?"* and *"Every bit is an entanglement."* The flat metric
+already is the singlet (`metric_is_singlet`, [`QLF_MetricSinglet`](lean/QLF_MetricSinglet.lean)).
+[`QLF_EntanglementMetric`](lean/QLF_EntanglementMetric.lean) (no axioms) builds the site-to-site
+perturbation from the local density `n` of shared pairs against the vacuum density `n₀`:
+`h_tt = h_xx = −(n − n₀)/n₀` (`entMetric`; isotropic and `γ = 1`, as §5b forces). Then:
+
+- its horizon focusing at every cell is the **entanglement deficit**, `−k_t² ∇²n / n₀`
+  (`focusing_entMetric`);
+- with one bit per vacuum pair per unit area (`η = n₀ log 2`), premise 2 is exactly
+  **bits crossing = −k_t² ∇²n** (`bits_eq_deficit`): each bit crossing a horizon is a shared pair
+  leaving the cut;
+- the metric solves the lattice field equations with **mass density `ρ = −∇²n / n₀`**
+  (`mass_is_deficit`): mass is where the pair density curves.
+
+So on the entanglement metric, the area premise is a statement about counting pairs. Linearized and
+static; the metric is *defined* from the pair density, which is the reading "only entanglement has an
+effect" (proved for bodies: `endpoints_share_only_constants`).
+
 **Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
 it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
 perturbed metric). In its own ticks every closure is one tick, which is the reason the ruler follows
 the clock (§5b). The variable size is the metric.
 
 **Open.** This is a reduction. Premise 2 holds on the entanglement graph when adjacency is a shared pair
-(`space_from_entanglement`); identifying that graph area with the lattice horizon's focusing is not done. QLF proves the area law with locality alone only
+(`space_from_entanglement`); on the entanglement metric it is exactly "bits crossing = entanglement deficit" (`bits_eq_deficit`), with the metric defined from the pair density. QLF proves the area law with locality alone only
 as a bound (`cutEntropy_le_area`, [`QLF_HolographicBoundary`](lean/QLF_HolographicBoundary.lean)).
 Premise 1 identifies the average closure frequency at a cell horizon with its Unruh temperature.
 Linearized only.
@@ -328,6 +347,7 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | Across any cut the residues before and after are equal and opposite | **Proved** (`cut_free_action_opposite`), bookkeeping |
 | Under a frequency gradient the weighted average cut residue is non-negative at every cut | **Proved** (`gradient_cut_residue_nonneg`) |
 | The capacity residue `H2` for weighted ways | **Open** |
+| Entanglement metric `h = −(n − n₀)/n₀`: focusing = entanglement deficit; area premise ⟺ bits crossing = `−k_t²∇²n`; mass density `−∇²n/n₀` | **Proved** (`focusing_entMetric`, `bits_eq_deficit`, `mass_is_deficit`); metric defined from pair density (reading) |
 | Cell Clausius law ⟺ (1) heat is boost energy at average-frequency = Unruh temperature, (2) one bit per unit horizon area; field equations from counting | **Proved** reduction (`clausius_identity`, `cell_clausius_of_counting`, `cellCount_of_clausius`, `einstein_from_counting`); premises (1), (2) **open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |

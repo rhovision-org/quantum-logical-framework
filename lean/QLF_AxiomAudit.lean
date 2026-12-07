@@ -219,6 +219,7 @@ import QLF_FrequencyGradient
 import QLF_RulerClock
 import QLF_Deflection
 import QLF_ClausiusFromCounting
+import QLF_EntanglementMetric
 import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
@@ -1807,3 +1808,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ClausiusFromCounting.area_law_saturated_iff
 #print axioms QLF.ClausiusFromCounting.cutEntropy_eq_area_iff
 #print axioms QLF.ClausiusFromCounting.space_from_entanglement
+#print axioms QLF.EntanglementMetric.contract_ricci_isoPert
+#print axioms QLF.EntanglementMetric.probe_null
+#print axioms QLF.EntanglementMetric.focusing_entMetric
+#print axioms QLF.EntanglementMetric.bits_eq_deficit
+#print axioms QLF.EntanglementMetric.mass_is_deficit
