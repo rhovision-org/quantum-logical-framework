@@ -308,6 +308,36 @@ theorem timed_ways_bend (d : ℕ → ℕ → ℕ) (hmono : ∀ x k, d x k ≤ d 
   exact gradient_bends_mean (fun x j => (d x j : ℚ)) (fun _ _ => by positivity)
     (fun x j => by exact_mod_cast hmono x j) a k hk
 
+/-! ## Free action at a cut: equal and opposite
+
+Cut a way after `k` of `n` steps. Measured from the straight line, the part before the cut is off by
+`D_k = x_k − k·a/n` and the part after by `(a − x_k) − (n − k)·a/n`; these are equal and opposite
+(`cut_free_action_opposite`), because the endpoints are fixed. That is the shape of `H0` in
+`QLF_PerspectiveAction` (PR #389): a perspective that cuts sees a nonzero residue, the whole sees
+none. The identity itself is bookkeeping; the content is its average. With no gradient the average cut
+residue is zero (`mean_position_straight`, PR #390); with a gradient it is non-negative at every cut
+(`gradient_bends_mean`), so a frequency gradient gives every cut a residue of one sign while the
+whole way still balances. -/
+
+/-- **Equal and opposite across any cut.** -/
+theorem cut_free_action_opposite (n k a x : ℚ) (hn : n ≠ 0) :
+    (x - k * a / n) + ((a - x) - (n - k) * a / n) = 0 := by
+  field_simp; ring
+
+/-- **The gradient's cut residue has one sign.** With a site weight that never decreases toward
+    `+x`, the weighted mean cut residue `Σ W·(x_k − k·a/n)` is non-negative at every cut. -/
+theorem gradient_cut_residue_nonneg (g : ℕ → ℕ → ℚ) (hpos : ∀ x k, 0 ≤ g x k)
+    (hmono : ∀ x k, g x k ≤ g (x + 1) k) (a k : ℕ) (hk : k ≤ n) (hn : 0 < n) :
+    0 ≤ ∑ f ∈ paths (n := n) a, weight g f * ((xAt f k : ℚ) - k * a / n) := by
+  have h := gradient_bends_mean g hpos hmono a k hk
+  have hn' : (0 : ℚ) < n := by exact_mod_cast hn
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [← Finset.sum_mul]
+  have : (∑ f ∈ paths (n := n) a, weight g f) * (k * a / n) =
+      ((k : ℚ) * a * ∑ f ∈ paths (n := n) a, weight g f) / n := by ring
+  rw [this, sub_nonneg, div_le_iff₀ hn']
+  linarith [h]
+
 /-! ## The discrete light cone
 
 The straight line law (`straight_line_law`, `QLF_StraightLineKakeya`) says a history of `n` steps

@@ -2258,12 +2258,22 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FrequencyGradient.cut_free_action_opposite": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FrequencyGradient.front_loaded": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
   "QLF.FrequencyGradient.gradient_bends_mean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.gradient_cut_residue_nonneg": [
     "Classical.choice",
     "Quot.sound",
     "propext"

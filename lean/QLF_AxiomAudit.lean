@@ -1770,3 +1770,5 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.FrequencyGradient.card_timed_fiber
 #print axioms QLF.FrequencyGradient.timed_sum_eq
 #print axioms QLF.FrequencyGradient.timed_ways_bend
+#print axioms QLF.FrequencyGradient.cut_free_action_opposite
+#print axioms QLF.FrequencyGradient.gradient_cut_residue_nonneg

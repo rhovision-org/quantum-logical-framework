@@ -144,6 +144,30 @@ redshift. Not computed or proved.
 factor of 2 over the Newtonian value. That is the next quantitative test, and it needs the delay field of
 a mass in closure ticks first.
 
+## 5b. Energy transfer as free action at a cut
+
+Jim: *"Can we relate this energy transfer to free action?"* Yes, in a scoped form.
+
+- **Nothing is created.** Every way across a box has the same DC part and the same energy
+  (`way_dc`, `way_energy`, PR #390); a gradient changes which ways are weighted, never what one way
+  carries.
+- **A cut sees equal and opposite free action.** Cut a way after `k` of `n` steps. Measured from the
+  straight line, the part before the cut is off by `D_k = x_k − k·a/n` and the part after by exactly
+  `−D_k` (`cut_free_action_opposite`). That is the shape of `H0` in `QLF_PerspectiveAction`
+  ([PR #389](https://github.com/rhovision-org/quantum-logical-framework/pull/389):
+  `perspective_action_additive`, `closed_complement_opposite`, `local_nonzero_global_zero`): a
+  perspective that cuts sees a residue, the whole sees none. The identity is bookkeeping, because the
+  endpoints are fixed.
+- **The content is the average.** With no gradient the average cut residue is zero at every cut
+  (`mean_position_straight`, PR #390). With a frequency gradient it is non-negative at every cut
+  (`gradient_cut_residue_nonneg`), so every perspective cut sees free action of one sign while the
+  whole way still balances. Read with "frequency is delay" (§5), the energy transfer toward lower
+  frequency is this one-signed residue: the gradient moves where the free action sits, not how much
+  energy there is.
+- **Open.** `H2` (free action at capacity `R` is the residue of closures deeper than `R`) is not
+  computed for weighted ways, and the size of the residue as a function of the gradient is not
+  derived.
+
 ## 5a. Boxes at every scale: the self-similarity
 
 Jim: *"Cubes at each frequency sounds almost fractal."* Every step opens a smaller box with the same
@@ -175,6 +199,9 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | Counting every timed way gives each way the product of its periods: the delay weight is forced, and the average bends toward lower frequency | **Proved** (`card_timed_fiber`, `timed_sum_eq`, `timed_ways_bend`) |
 | Each tick of a site's period is a distinct way (time counted in ticks) | **Reading** (possibilism applied to time) |
 | Delay gradient sourced by mass through Poisson | Linearized, for a supplied perturbation (PR #373); delay identification **open** |
+| Across any cut the residues before and after are equal and opposite | **Proved** (`cut_free_action_opposite`), bookkeeping |
+| Under a frequency gradient the weighted average cut residue is non-negative at every cut | **Proved** (`gradient_cut_residue_nonneg`) |
+| The capacity residue `H2` for weighted ways | **Open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |
 | G1: a gradient tilts the averaged spectrum (redshift analogue) | **Conjecture** |
