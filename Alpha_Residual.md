@@ -1289,3 +1289,15 @@ measured value is still open.
 `8^(−L)` of the closures each reading counts), weights the order reading `0.4345` against the mode and gives
 `α⁻¹ = 137.035691`, off by `−0.0003`. It was stated after the bracket was seen, so it is recorded as a way, not as
 evidence. The pre-registered transfer to the proton (§9o's census π) fails: `6π_rule⁵ = 861`, 53% low.
+
+### 9q. The proper-velocity reading — checked ([Alpha_Proper_Velocity.md](Alpha_Proper_Velocity.md), [`QLF_ProperVelocityAlpha`](lean/QLF_ProperVelocityAlpha.lean))
+
+Proposal: the census inverse coupling is `c/u` for the hydrogen electron's proper velocity `u` (Bohr–Sommerfeld model), so `α⁻¹ = √(α_u⁻² + 1)`, which takes
+`137.032002` to `137.035651`, `−0.00035` from CODATA. The arithmetic holds (`transformed_equalWeight_bounds`;
+the equal-weight value is `135 + 8√62/31`, `equalWeight_eq`). But the transform adds the universal `≈ α/2` to any
+input (`half_alpha_shift`), so the agreement says the residual `0.0040` is near `α/2 = 0.0036`, not that the census
+is a proper velocity; the opposite direction is equally available (`reverse_shift`). The proposed cancellation
+`x∂ₓG/y∂ᵧG = x∂ₓI/y∂ᵧI` is proved for every finite partial resummation with fixed prime weights (`ratio_blind_to_resummation`,
+`gf_ratio_cancels`), which also means such a ratio cannot fix `w`. On closures net propagation is zero, and unweighted
+per-axis step counts give spatial : gauge = 3 on any axis-blind family (`spatial_eq_three_gauge`). Recorded as a way, like §9p's `137.035691`;
+the bridge is undetermined and `137.032` stands.

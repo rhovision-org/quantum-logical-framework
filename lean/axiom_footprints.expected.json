@@ -2506,6 +2506,82 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InformationSelection.advantage_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.creators_outpersist_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.forgetting_untested_keeps_options": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.free_rider_keeps_pace": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.joint_closure_defeats_targeted_harm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.listener_horizon_twists": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.mass_vanishes_of_weight_lt_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_creation_grows": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_destruction_exhausts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.net_destruction_extinct": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.noGauge_twist_projection": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.no_uniform_horizon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.stronger_share_tendsto_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.targeted_harm_wins_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.targeted_harm_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationSelection.useful_forgetting_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InteractingKinematics.char_unique": [
     "Classical.choice",
     "Quot.sound",
@@ -3782,6 +3858,61 @@
     "propext"
   ],
   "QLF.PoleFactorization.resolvent_partial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.axis_marks_equal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.closure_net_displacement_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.coordOfProper_inv": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.equalWeight_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.gf_ratio_cancels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.half_alpha_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.marked_words_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.ratio_blind_to_resummation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.reverse_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.spatial_eq_three_gauge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ProperVelocityAlpha.transformed_equalWeight_bounds": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -5465,6 +5596,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.alpha_constant_of_dim_fixed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.bsd_rank_equals_order": [
     "QLF.bsd_multiplicity"
   ],
@@ -5545,6 +5681,11 @@
   "QLF.mirrorInvariant_iff_perspectives_agree": [],
   "QLF.mirrorMultiplicity_nonempty": [],
   "QLF.mond_acceleration_horizon_form": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.no_cosmological_drift_of_alpha": [
     "Classical.choice",
     "Quot.sound",
     "propext"

@@ -187,9 +187,9 @@ in `α` than atomic clocks.
 
 - **No drift of `α`.** `α(d) = 1/(128 + d²)` depends on dimension only, with no time argument
   ([`QLF_FineStructureSubstrate`](lean/QLF_FineStructureSubstrate.lean)). **Kill condition:** any
-  confirmed variation of `α` in nuclear-versus-atomic clock comparisons. The existing
-  `no_cosmological_drift_of_alpha` is `True := trivial` and anchored nothing. `alpha_cannot_drift`
-  now proves the claim: a continuous history of `α` whose every value is `1/(128 + d²)` for some
+  confirmed variation of `α` in nuclear-versus-atomic clock comparisons. `no_cosmological_drift_of_alpha`
+  (once `True := trivial`) now proves that α changes exactly when the dimension `d` does, and
+  `alpha_cannot_drift` proves the continuous form: a continuous history of `α` whose every value is `1/(128 + d²)` for some
   natural `d` is constant. The value set is countable, so it contains no interval for `α` to move
   through. A measured drift would therefore show `α` is not a substrate count.
 - **No ultralight dark-matter field.** QLF predicts no dark-matter particle or field (Part II §8), so

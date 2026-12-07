@@ -62,6 +62,13 @@ measurement of a laboratory distance or a derivation of the metric; the
 metric-singlet/lattice-Einstein result is a separate representational theorem
 under its own premises.
 
+**Finite manifestation capacity.** A perspective with closure budget `R` manifests a synthesis `h`
+exactly when `distance h ≤ R`; the least such budget is `distance h`
+(`manifestation_from_accessibility`, [`QLF_ManifestationAccess`](lean/QLF_ManifestationAccess.lean)).
+This is the finite form of the “manifest” grade in [`Entropy.md`](Entropy.md) §0a. The perspective
+there is a capacity budget, not yet a Markov blanket or a record map; the record-indexed version is
+open.
+
 ### 5. Selection and rearrangement
 
 - `same_niches_iff_sameNet` — two variants are admitted by the same niches exactly

@@ -214,8 +214,10 @@ import QLF_Agency
 import QLF_ClosureInference
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
+import QLF_InformationSelection
 import QLF_SantaClosure
 import QLF_CulturalExistence
+import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
@@ -853,6 +855,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.no_cosmological_drift_of_alpha
+#print axioms QLF.alpha_constant_of_dim_fixed
 
 -- Born rule: `QLF.BornFromWays.born_from_ways` and `assignment_unique` are
 -- already anchored in the BornFromWays section above; do not duplicate them.
@@ -1637,6 +1641,22 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SocialPrinciples.scoped_delegation_dominates
 #print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
 #print axioms QLF.SocialPrinciples.scoped_delegation_strict
+#print axioms QLF.InformationSelection.forgetting_untested_keeps_options
+#print axioms QLF.InformationSelection.useful_forgetting_witness
+#print axioms QLF.InformationSelection.noGauge_twist_projection
+#print axioms QLF.InformationSelection.listener_horizon_twists
+#print axioms QLF.InformationSelection.advantage_eq
+#print axioms QLF.InformationSelection.creators_outpersist_iff
+#print axioms QLF.InformationSelection.free_rider_keeps_pace
+#print axioms QLF.InformationSelection.targeted_harm_wins_iff
+#print axioms QLF.InformationSelection.targeted_harm_witness
+#print axioms QLF.InformationSelection.joint_closure_defeats_targeted_harm
+#print axioms QLF.InformationSelection.stronger_share_tendsto_one
+#print axioms QLF.InformationSelection.mass_vanishes_of_weight_lt_one
+#print axioms QLF.InformationSelection.no_uniform_horizon
+#print axioms QLF.InformationSelection.net_destruction_exhausts
+#print axioms QLF.InformationSelection.net_destruction_extinct
+#print axioms QLF.InformationSelection.net_creation_grows
 #print axioms QLF.SantaClosure.christmas_closes
 #print axioms QLF.SantaClosure.christmases_closes
 #print axioms QLF.SantaClosure.santa_way_closes
@@ -1659,6 +1679,20 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CulturalExistence.santa_every_way
 #print axioms QLF.CulturalExistence.santa_ways_card
 #print axioms QLF.CulturalExistence.santa_more_than_one_way
+
+/-! `QLF_ProperVelocityAlpha` — the proper-velocity reading of α, audited. Expected: no QLF axiom. -/
+
+#print axioms QLF.ProperVelocityAlpha.coordOfProper_inv
+#print axioms QLF.ProperVelocityAlpha.half_alpha_shift
+#print axioms QLF.ProperVelocityAlpha.reverse_shift
+#print axioms QLF.ProperVelocityAlpha.equalWeight_eq
+#print axioms QLF.ProperVelocityAlpha.transformed_equalWeight_bounds
+#print axioms QLF.ProperVelocityAlpha.marked_words_eq
+#print axioms QLF.ProperVelocityAlpha.ratio_blind_to_resummation
+#print axioms QLF.ProperVelocityAlpha.gf_ratio_cancels
+#print axioms QLF.ProperVelocityAlpha.closure_net_displacement_zero
+#print axioms QLF.ProperVelocityAlpha.axis_marks_equal
+#print axioms QLF.ProperVelocityAlpha.spatial_eq_three_gauge
 #print axioms QLF.ConsciousFacets.abstract_dynamics_iff
 #print axioms QLF.ConsciousFacets.faithful_iff_descends
 #print axioms QLF.ConsciousFacets.faithful_family_iff

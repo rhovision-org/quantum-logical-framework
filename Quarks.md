@@ -319,8 +319,17 @@ the spinor sign `−I`, with no hand-inserted spinor field).
 Markov-blanket depth `R` from `QLF_QuantumBlackHole`; it imports no measured hadron mass,
 `Λ_QCD`, or DIS data. The probe is `rhoFromDIS Q² x M² = (W²−M²)/M²` with
 `W² = M² + Q²(1−x)/x`, so the high-`Q²` elastic point `W² = M²` is exactly zero and remains a
-low-density control. `high_Q2_elastic_is_low_rho` records that control. The unfolding/reclosure
-lemmas remain Parts 3–6.
+low-density control. `high_Q2_elastic_is_low_rho` records that control.
+
+**Part 3 structural layer (PR 4).** `high_rho_unfolds_borromean`,
+`unfolding_preserves_baryon_charge`, `unfolding_preserves_colour_singlet`, and
+`reclosure_below_rho_c` record the model-level bookkeeping: the unfolded representative keeps
+the baryon/charge labels and colour neutrality, and re-closure returns the ground state rather
+than an arbitrary excited endpoint. This is **not** a derivation of the QCD parton map; that
+physical bridge remains B-OPEN. **Part 4 (PR 5)** adds the jet-multiplicity bookkeeping:
+`unfolding_preserves_jet_multiplicity`, `reclosure_preserves_jet_multiplicity`, and
+`hadron_phase_conservation` keep the jet label through the structural unfold/re-close cycle.
+This is still model-level, not a jet-physics derivation. The empirical tests remain PR 6a/6b.
 
 At ordinary logical density, a **short-lived simple** hadron is modelled here as a **completed ZFA
 closure**, not as a bag containing pre-existing free quarks or free colour-charged junctions. The
