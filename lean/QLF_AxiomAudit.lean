@@ -1747,3 +1747,7 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.StraightLineKakeya.no_way_irrational
 #print axioms QLF.StraightLineKakeya.no_way_sqrt_two
 #print axioms QLF.StraightLineKakeya.every_direction_approached
+#print axioms QLF.StraightLineKakeya.ways_recursion
+#print axioms QLF.StraightLineKakeya.card_ways_first
+#print axioms QLF.StraightLineKakeya.corner_conj
+#print axioms QLF.StraightLineKakeya.histories_hypercube

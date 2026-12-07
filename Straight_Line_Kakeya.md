@@ -32,7 +32,11 @@ The Kakeya reading for physics (§4) is a conjecture and is labelled as one.
 
 ## 1. Why the first possibilities sit at the corners
 
-The [spacetime constructor](spacetime_constructor.html) places each node at a closure walk's largest
+The [spacetime constructor](spacetime_constructor.html)
+([▶ open it live](https://rhovision-org.github.io/quantum-logical-framework/spacetime_constructor.html):
+press Pause and drag to spin the first possibilities; raise the temperature and Resume to watch
+matter freeze out, or [▶ see hydrogen self-assemble](https://rhovision-org.github.io/quantum-logical-framework/spacetime_constructor.html#qc=H%20p%2Be%20%40%200%2C0%2C0))
+places each node at a closure walk's largest
 excursion, one closed walk per axis ([`Spacetime_Constructor.md`](Spacetime_Constructor.md),
 `censusPoint`). A closure of positive length must leave the origin before it returns: its first step
 is at `ℓ¹` distance exactly 1 (`first_step_leaves_origin`). So no axis excursion is ever zero; among
@@ -108,6 +112,24 @@ typical deviation from the diagonal, in units of the cube side `N`, is
 
 falling like `1/√N`. So as the cube grows, the ways close in on the diagonal. Proving the second
 moment in Lean is the next step.
+
+**Every step opens a new box.** From any corner, the steps still to take form a smaller box whose far
+corner is still the target. Counting by the first step, the ways across a box are the sum of the ways
+across the boxes one step in (`ways_recursion`; dropping the first step is a bijection,
+`card_ways_first`). For three axes this is Pascal's pyramid,
+`W(a,b,c) = W(a−1,b,c) + W(a,b−1,c) + W(a,b,c−1)`. Since the ways still open from a corner are the ways
+of the remaining counts, `mean_position_straight` applies to them: after every step, the average of
+what remains is the straight line from the current corner to the target. The line is aimed again at
+every step.
+
+**The eight twists are the corners of a cube; histories are corners of a hypercube.** Each twist is
+three bits, two for the axis and one for the sign, so the alphabet is the cube's eight corners
+(`twistCube`, no axioms). The Hermitian conjugate flips only the sign bit, so each conjugate pair is one
+edge of the cube (`corner_conj`, no axioms). Each step picks a corner of a fresh cube and adds three
+dimensions: a history of `n` steps is a corner of the `3n`-dimensional hypercube, `2^(3n) = 8^n` of
+them (`histories_hypercube`). On one axis (`±` only) each step adds one dimension, and the closures
+are the hypercube's middle layer, the `C(2n,n)` counted in [`QLF_PvsNP`](lean/QLF_PvsNP.lean). The
+constructor's fizzy balls at the cube's corners are the first step's possibilities.
 
 **Tied to the closure math.** On the eight-twist alphabet, the ways are twist histories with fixed
 counts (`ways_count`). If each twist and its conjugate occur equally often, every way is a ZFA closure
@@ -249,6 +271,8 @@ closures goes through the turning count, which is not yet built.
 | On twists: every way of a balanced step set is a ZFA closure, with one turning count, and their average stays at the origin | **Proved** (`ways_closed`, `ways_turning`, `closure_mean_at_origin`) |
 | No way has an irrational slope; every positive slope is approached within any `ε` by finite ways | **Proved** (`no_way_irrational`, `no_way_sqrt_two`, `every_direction_approached`) |
 | Irrational numbers do not exist in mathematics | **Not claimed**: they exist as names of limits |
+| Every step opens a new box: the ways across a box are the sum over the first step (Pascal's pyramid); the average re-aims at every step | **Proved** (`ways_recursion`, `card_ways_first`) |
+| The eight twists are a cube's corners, conjugates one edge apart; `n`-step histories are corners of the `3n`-cube | **Proved** (`twistCube`, `corner_conj`, `histories_hypercube`) |
 | The ways converge on the line (RMS deviation / `N` ~ `1/√N`) | Standard hypergeometric fact, not yet in Lean |
 | Axis-star Kakeya set has `8L + 1` points | Elementary, not in Lean |
 | Dvir's bound in every dimension | Known theorem (Dvir 2009), not in Lean |
@@ -256,10 +280,44 @@ closures goes through the turning count, which is not yet built.
 
 ## References
 
+**Kakeya**
+- S. Kakeya, *Some problems on maxima and minima regarding ovals*, Tôhoku Sci. Rep. **6** (1917) 71–88.
 - A. S. Besicovitch, *On Kakeya's problem and a similar one*, Math. Z. **27** (1928) 312–320.
+- T. Wolff, *Recent work connected with the Kakeya problem*, in *Prospects in Mathematics* (AMS, 1999)
+  129–162 (introduces the finite-field version).
 - Z. Dvir, *On the size of Kakeya sets in finite fields*, J. Amer. Math. Soc. **22** (2009) 1093–1097.
 - H. Wang & J. Zahl, *Volume estimates for unions of convex sets, and the Kakeya set conjecture in
   three dimensions* (2025), [arXiv:2502.17655](https://arxiv.org/abs/2502.17655).
-- Related in this repository: [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md),
-  [`ChainTheory_YangMills_Kakeya_QLF.md`](ChainTheory_YangMills_Kakeya_QLF.md) §4.3,
-  [`Mizohata_Takeuchi_QLF.md`](Mizohata_Takeuchi_QLF.md), [`Closure_Walk.md`](Closure_Walk.md).
+
+**Straight lines, paths and averages**
+- R. Descartes, *Principia Philosophiae* (1644), and I. Newton, *Principia* (1687), Law I: free motion
+  is straight.
+- R. P. Feynman & A. R. Hibbs, *Quantum Mechanics and Path Integrals* (McGraw-Hill, 1965): the sum over
+  all paths, and the zigzag paths that dominate it.
+- W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. 1, 3rd ed. (Wiley,
+  1968), §II.6: the hypergeometric distribution and its variance, used for the convergence in §2a.
+- Pascal's pyramid (trinomial coefficients): the three-dimensional analogue of Pascal's triangle,
+  `(a+b+c)!/(a!b!c!)`.
+
+**Infinity and constructivity**
+- Aristotle, *Physics* III.6: potential versus actual infinity.
+- L. E. J. Brouwer, *Over de grondslagen der wiskunde* (thesis, Amsterdam, 1907): intuitionism.
+- S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed. (Cambridge, 2009): RCA₀, the base
+  system CLAUDE.md places QLF's core in.
+- F. Lindemann, *Über die Zahl π*, Math. Ann. **20** (1882) 213–225 (used in
+  [`Weak_Force.md`](Weak_Force.md) §5c⁗).
+
+**In this repository**
+- [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md): the straight line law (S1–S3) and the
+  D-MT line test.
+- [`Spacetime_Constructor.md`](Spacetime_Constructor.md) and the
+  [live visualizer](https://rhovision-org.github.io/quantum-logical-framework/spacetime_constructor.html).
+- [`Closure_Walk.md`](Closure_Walk.md): closures as closed walks on `ℤ⁴`.
+- [`ChainTheory_YangMills_Kakeya_QLF.md`](ChainTheory_YangMills_Kakeya_QLF.md) §4.3: finite-field
+  Kakeya as a target.
+- [`Mizohata_Takeuchi_QLF.md`](Mizohata_Takeuchi_QLF.md): a straight-line bound for waves that fails.
+- [`TheContinuum.md`](TheContinuum.md) and [`Hofstadter_Butterfly_QLF.md`](Hofstadter_Butterfly_QLF.md)
+  §4: irrationals as limits of rational processes.
+- [`Philosophy.md`](Philosophy.md) §3a: possibilism, ZFA first, then every way.
+- [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) Rung 7: the continuum as rendering.
+- [`P_vs_NP_QLF.md`](P_vs_NP_QLF.md): the `C(2n,n)` count of balanced histories.

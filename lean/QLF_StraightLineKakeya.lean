@@ -353,6 +353,82 @@ theorem unit_cube_ways : (ways (n := 3) (fun _ : Fin 3 => 1)).card = 6 := by dec
 /-- The `2 × 2 × 2` cube: ninety ways (`6!/(2!)³`). -/
 theorem cube_two_ways : (ways (n := 6) (fun _ : Fin 3 => 2)).card = 90 := by decide
 
+/-! ### Every step opens a new box: the recursion
+
+From any corner the steps still to take form a smaller box with the same far corner. Counting by
+first step: the ways across a box are the ways across each box one step in (Pascal's pyramid in
+three dimensions). And since the ways still open from a corner are exactly the ways of the remaining
+step counts, `mean_position_straight` applies to them: after every step the average is the straight
+line from the current corner to the target. -/
+
+omit [Fintype α] in
+theorem card_filter_succ (g : Fin (n + 1) → α) (s : α) :
+    (Finset.univ.filter fun i => g i = s).card =
+      (if g 0 = s then 1 else 0) + (Finset.univ.filter fun i : Fin n => g i.succ = s).card := by
+  rw [Finset.card_filter, Finset.card_filter, Fin.sum_univ_succ]
+
+/-- The ways that start with step `t` are the ways of the remaining counts: dropping the first
+    step is a bijection. -/
+theorem card_ways_first (c : α → ℕ) (t : α) (ht : 0 < c t) :
+    ((ways (n := n + 1) c).filter fun f => f 0 = t).card =
+      (ways (n := n) (Function.update c t (c t - 1))).card := by
+  refine Finset.card_bij' (fun f _ => Fin.tail f) (fun g _ => Fin.cons t g) ?_ ?_ ?_ ?_
+  · intro f hf
+    simp only [Finset.mem_filter, ways, Finset.mem_univ, true_and] at hf ⊢
+    obtain ⟨hc, h0⟩ := hf
+    intro s
+    have := card_filter_succ f s
+    rw [hc s, h0] at this
+    by_cases hs : s = t
+    · subst hs
+      simp only [↓reduceIte] at this
+      rw [Function.update_self]
+      have e : (Finset.univ.filter fun i : Fin n => f i.succ = s).card = c s - 1 := by omega
+      exact e
+    · have hts : ¬ t = s := fun h => hs h.symm
+      simp only [hts, ↓reduceIte] at this
+      rw [Function.update_of_ne hs]
+      have e : (Finset.univ.filter fun i : Fin n => f i.succ = s).card = c s := by omega
+      exact e
+  · intro g hg
+    simp only [Finset.mem_filter, ways, Finset.mem_univ, true_and] at hg ⊢
+    refine ⟨?_, by simp⟩
+    intro s
+    rw [card_filter_succ]
+    simp only [Fin.cons_zero, Fin.cons_succ]
+    rw [hg s]
+    by_cases hs : s = t
+    · subst hs; simp [Function.update_self]; omega
+    · have hts : ¬ t = s := fun h => hs h.symm
+      simp [hts, Function.update_of_ne hs]
+  · intro f hf
+    simp only [Finset.mem_filter] at hf
+    rw [← hf.2]; exact Fin.cons_self_tail f
+  · intro g _; exact Fin.tail_cons (α := fun _ => α) t g
+
+/-- A way never starts with a step it has none of. -/
+theorem card_ways_first_zero (c : α → ℕ) (t : α) (ht : c t = 0) :
+    ((ways (n := n + 1) c).filter fun f => f 0 = t).card = 0 := by
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  intro f hf h0
+  simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+  have := card_filter_succ f t
+  rw [hf t, ht, h0] at this
+  simp only [↓reduceIte] at this
+  omega
+
+/-- **Every step opens a new box.** The ways across a box are the sum, over the first step, of the
+    ways across the box that step leaves. -/
+theorem ways_recursion (c : α → ℕ) :
+    (ways (n := n + 1) c).card =
+      ∑ t, if 0 < c t then (ways (n := n) (Function.update c t (c t - 1))).card else 0 := by
+  rw [Finset.card_eq_sum_card_fiberwise (f := fun f => f 0) (t := Finset.univ)
+    (fun _ _ => Finset.mem_univ _)]
+  refine Finset.sum_congr rfl (fun t _ => ?_)
+  split_ifs with ht
+  · exact card_ways_first c t ht
+  · exact card_ways_first_zero c t (by omega)
+
 /-! ### On the twist alphabet: tie to closures -/
 
 instance : Fintype Twist where
@@ -449,5 +525,48 @@ theorem every_direction_approached (r ε : ℝ) (hr : 0 < r) (hε : 0 < ε) :
       rw [h1]
       exact_mod_cast (Rat.num_div_den s)
     rw [hsl, abs_lt]; constructor <;> linarith
+
+/-! ## Part E. The eight twists are the corners of a cube; histories are corners of a hypercube -/
+
+/-- Each twist is three bits, a corner of the cube: `(spatial pair?, which axis, sign)`. The first
+    two bits pick the axis (`σ_y`, `σ_x`, `σ_z`, gauge), the third the direction. -/
+def corner : Twist → Bool × Bool × Bool
+  | .up => (false, false, true)
+  | .down => (false, false, false)
+  | .right => (false, true, true)
+  | .left => (false, true, false)
+  | .slash => (true, false, true)
+  | .backslash => (true, false, false)
+  | .plus => (true, true, true)
+  | .minus => (true, true, false)
+
+def ofCorner : Bool × Bool × Bool → Twist
+  | (false, false, true) => .up
+  | (false, false, false) => .down
+  | (false, true, true) => .right
+  | (false, true, false) => .left
+  | (true, false, true) => .slash
+  | (true, false, false) => .backslash
+  | (true, true, true) => .plus
+  | (true, true, false) => .minus
+
+/-- **The eight twists are the eight corners of a cube.** -/
+def twistCube : Twist ≃ Bool × Bool × Bool where
+  toFun := corner
+  invFun := ofCorner
+  left_inv := by intro t; cases t <;> rfl
+  right_inv := by rintro ⟨a, b, c⟩; cases a <;> cases b <;> cases c <;> rfl
+
+/-- The Hermitian conjugate flips only the sign bit: a conjugate pair is one edge of the cube. -/
+theorem corner_conj (t : Twist) :
+    corner t.conj = ((corner t).1, (corner t).2.1, !(corner t).2.2) := by
+  cases t <;> rfl
+
+/-- **A history of `n` steps is a corner of the `3n`-dimensional hypercube.** Each step chooses a
+    corner of a fresh cube, adding three dimensions; there are `2^(3n) = 8^n` histories. -/
+theorem histories_hypercube (n : ℕ) :
+    Fintype.card (Fin n → Twist) = 2 ^ (3 * n) := by
+  rw [Fintype.card_congr (Equiv.arrowCongr (Equiv.refl _) twistCube), Fintype.card_fun]
+  simp [pow_mul]
 
 end QLF.StraightLineKakeya

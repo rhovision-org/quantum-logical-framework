@@ -4811,6 +4811,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.StraightLineKakeya.card_ways_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.StraightLineKakeya.closure_iff_full_turning": [
     "Quot.sound",
     "propext"
@@ -4824,6 +4829,7 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.StraightLineKakeya.corner_conj": [],
   "QLF.StraightLineKakeya.cube_diagonal": [
     "Classical.choice",
     "Quot.sound",
@@ -4840,6 +4846,11 @@
     "propext"
   ],
   "QLF.StraightLineKakeya.first_step_leaves_origin": [],
+  "QLF.StraightLineKakeya.histories_hypercube": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.StraightLineKakeya.kakeya_plane": [
     "Classical.choice",
     "Quot.sound",
@@ -4889,6 +4900,11 @@
     "propext"
   ],
   "QLF.StraightLineKakeya.ways_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.ways_recursion": [
     "Classical.choice",
     "Quot.sound",
     "propext"
