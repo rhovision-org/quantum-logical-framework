@@ -307,6 +307,22 @@ So on the entanglement metric, the area premise is a statement about counting pa
 static; the metric is *defined* from the pair density, which is the reading "only entanglement has an
 effect" (proved for bodies: `endpoints_share_only_constants`).
 
+**Review: the first law of entanglement** (Gemini, relayed by Jim). Two corrections, both accepted.
+Defining temperature as the average frequency makes `clausius_identity` an accounting identity, so
+all the physical content of the cell law sits in premise 1. And counting maximally entangled pairs
+fixes entropy, not temperature: the maximally mixed state's entropy is stationary under every
+perturbation, so no finite temperature relates it to an energy change
+(`maximally_mixed_no_first_law`); the closure-frequency spectrum has to weight the pairs. The
+proposed route is proved in the diagonal (commuting) case in
+[`QLF_EntanglementFirstLaw`](lean/QLF_EntanglementFirstLaw.lean) (no axioms): the first law of
+entanglement `δS = Σ δᵢ(−log pᵢ)` (`entanglement_first_law`); a Gibbs (modular) form
+`−log p = βE + c` gives Clausius `δS = β δE` (`clausius_of_gibbs`) and detailed balance
+`pᵢ/pⱼ = e^{−β(Eᵢ−Eⱼ)}` (`detailed_balance`, the operational test of the temperature); and
+`β = 2π/κ_s` gives the cell law (`cell_clausius_of_modular`). Premise 1 is now one statement:
+**the reduced state of a cell, cut by its horizon perspective, is Gibbs in the closure energies with
+`β = 2π/κ_s`**, the lattice analogue of Bisognano–Wichmann (modular flow = boost flow; Bisognano and
+Wichmann 1976). Not derived.
+
 **Variable-size closures.** A closure's interval in far-away coordinates varies with its delay, but
 it is one bit, and premise 2 counts the horizon's own proper area change (the focusing of the
 perturbed metric). In its own ticks every closure is one tick, which is the reason the ruler follows
@@ -354,6 +370,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | Under a frequency gradient the weighted average cut residue is non-negative at every cut | **Proved** (`gradient_cut_residue_nonneg`) |
 | The capacity residue `H2` for weighted ways | **Open** |
 | Entanglement metric `h = −(n − n₀)/n₀`: focusing = entanglement deficit; area premise ⟺ bits crossing = `−k_t²∇²n`; mass density `−∇²n/n₀` | **Proved** (`focusing_entMetric`, `bits_eq_deficit`, `mass_is_deficit`); metric defined from pair density (reading) |
+| First law of entanglement; Gibbs form ⟹ Clausius and detailed balance; maximally mixed ⟹ no finite temperature | **Proved**, diagonal case (`entanglement_first_law`, `clausius_of_gibbs`, `detailed_balance`, `maximally_mixed_no_first_law`, `cell_clausius_of_modular`) |
+| Cell's horizon-cut reduced state is Gibbs in closure energies with `β = 2π/κ_s` (lattice Bisognano–Wichmann) | **Open** (premise 1) |
 | Cell Clausius law ⟺ (1) heat is boost energy at average-frequency = Unruh temperature, (2) one bit per unit horizon area; field equations from counting | **Proved** reduction (`clausius_identity`, `cell_clausius_of_counting`, `cellCount_of_clausius`, `einstein_from_counting`); premises (1), (2) **open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |
@@ -371,6 +389,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
   gravitational field*, Phil. Trans. R. Soc. A **220** (1920) 291–333.
 - C. Brans, R. H. Dicke, *Mach's principle and a relativistic theory of gravitation*, Phys. Rev.
   **124** (1961) 925–935.
+- J. J. Bisognano, E. H. Wichmann, *On the duality condition for quantum fields*, J. Math. Phys.
+  **17** (1976) 303–321.
 - S. B. Lambert, C. Le Poncin-Lafitte, *Improved determination of γ by VLBI*, Astron. Astrophys.
   **529** (2011) A70.
 - B. Bertotti, L. Iess, P. Tortora, *A test of general relativity using radio links with the Cassini

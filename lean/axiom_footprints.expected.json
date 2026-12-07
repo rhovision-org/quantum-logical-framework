@@ -2256,6 +2256,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.EntanglementFirstLaw.cell_clausius_of_modular": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementFirstLaw.clausius_of_gibbs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementFirstLaw.detailed_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementFirstLaw.entanglement_first_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EntanglementFirstLaw.maximally_mixed_no_first_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.EntanglementMetric.bits_eq_deficit": [
     "Classical.choice",
     "Quot.sound",
