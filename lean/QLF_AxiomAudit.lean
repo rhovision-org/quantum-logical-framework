@@ -217,6 +217,7 @@ import QLF_SocialPrinciples
 import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
+import QLF_Deflection
 import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
@@ -1785,3 +1786,13 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.RulerClock.clock_ruler_gap_const
 #print axioms QLF.RulerClock.gamma_one
 #print axioms QLF.RulerClock.fieldEqs_satisfiable
+#print axioms QLF.Deflection.anti_hasDerivAt
+#print axioms QLF.Deflection.pull_integrable
+#print axioms QLF.Deflection.anti_atTop
+#print axioms QLF.Deflection.anti_atBot
+#print axioms QLF.Deflection.bend_integral
+#print axioms QLF.Deflection.index_gradient
+#print axioms QLF.Deflection.deflection_eq
+#print axioms QLF.Deflection.deflection_gamma_one
+#print axioms QLF.Deflection.deflection_clock_only
+#print axioms QLF.Deflection.solar_limb_deflection

@@ -2075,6 +2075,56 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Deflection.anti_atBot": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.anti_atTop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.anti_hasDerivAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.bend_integral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.deflection_clock_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.deflection_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.deflection_gamma_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.index_gradient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.pull_integrable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Deflection.solar_limb_deflection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.DiracWalk.beta_handed_beta": [
     "Classical.choice",
     "Quot.sound",

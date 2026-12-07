@@ -206,17 +206,23 @@ source `2∇²Φ` (`fieldEqs_satisfiable`). In counting terms, clocks and rulers
 because one set of field equations sets both. The clock half comes from the energy along time, the
 ruler half from the absence of any preferred spatial direction in the source.
 
-**The deflection.** With `γ = 1`, the standard eikonal integral through the index `1 − (1 + γ)Φ`,
-`Φ = −GM/r`, gives `(1 + γ) · 2GM/(bc²) = 4GM/(bc²)`. At the solar limb (IAU 2015 nominal
-`GM_⊙ = 1.32712440018 × 10²⁰ m³/s²`, `R_⊙ = 6.957 × 10⁸ m`) that is **1.7512″**, against 0.8756″ for
-the clock alone ([`clock_ruler_bend.py`](clock_ruler_bend.py)). Measured: `γ − 1 = (2.1 ± 2.3) × 10⁻⁵`
+**The deflection, proved** ([`QLF_Deflection`](lean/QLF_Deflection.lean), no axioms). The weak field acts
+on light as the index `n = 1 + (1 + γ)GM/(c²r)`: the clock gives `GM/(c²r)`, the ruler `γ` times it.
+Its transverse gradient at impact parameter `b` is `(1 + γ)(GM/c²) · b/r³` (`index_gradient`), and the
+integral of `b/r³` along the whole ray is exactly `2/b` (`bend_integral`, by the fundamental theorem
+of calculus with antiderivative `z/(b r)`). So the deflection is `(1 + γ) · 2GM/(bc²)`
+(`deflection_eq`): `4GM/(bc²)` with `γ = 1` (`deflection_gamma_one`), half that with the clock alone
+(`deflection_clock_only`). At the solar limb, with IAU 2015 nominal `GM_⊙ = 1.32712440018 × 10²⁰ m³/s²`,
+`R_⊙ = 6.957 × 10⁸ m` and the defined `c`, it lies strictly between **1.75″ and 1.76″**
+(`solar_limb_deflection`, from Mathlib's `3.1415 < π < 3.1416`); numerically 1.7512″, against 0.8756″
+for the clock alone ([`clock_ruler_bend.py`](clock_ruler_bend.py)). Measured: `γ − 1 = (2.1 ± 2.3) × 10⁻⁵`
 from the Cassini time delay (Bertotti, Iess and Tortora 2003), and `γ − 1 = (−0.8 ± 1.2) × 10⁻⁴` from
 VLBI light deflection (Lambert and Le Poncin-Lafitte 2011).
 
 **Scope.** Linearized, static, isotropic gauge. The field equations hold on the lattice given the
 cell Clausius law and conservation, which are hypotheses of `einstein_from_clausius`. Identifying
-`h_tt` with closure delay is the open bridge stated there. The eikonal integral is the textbook
-continuum step, not done on the lattice, and the forward-stencil Poisson equation still needs a
+`h_tt` with closure delay is the open bridge stated there. The deflection is first-order (Born) ray optics,
+the bend taken along the undeflected line, exact at order `GM/(bc²)` (about `4 × 10⁻⁶` at the limb), and the forward-stencil Poisson equation still needs a
 continuum limit to become Newton's (`delay_poisson`). The equivalence principle alone cannot give
 `γ = 1` (Brans–Dicke 1961 obeys it with `γ ≠ 1`); here it comes from the field equations' spatial
 part, which Brans–Dicke modifies with its scalar field.
@@ -261,7 +267,7 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | Clock and ruler: crossing delay `d²` weights each way by the square of the clock weight, and the average still bends toward lower frequency | **Proved** (`weight_pow`, `clock_and_ruler_bend`) |
 | Squaring an exponential delay doubles its gradient; squared delay doubles the first-order bend | **Proved** (`weight_exp_double`); ratio → 2 by exact computation ([`clock_ruler_bend.py`](clock_ruler_bend.py)) |
 | Clock and ruler agree: isotropic gauge, static, isotropic stress, bounded gap vanishing far away ⟹ `h_xx = h_tt` (PPN `γ = 1`) | **Proved** on the lattice (`gamma_one`, `clock_ruler_gap_const`, `hessian_scalar`), given the field equations; hypotheses satisfiable (`fieldEqs_satisfiable`) |
-| Solar limb deflection `4GM/(R_⊙c²)` = 1.7512″ | Exact computation from `γ = 1` with the textbook eikonal integral (continuum step, cited) |
+| Deflection `(1 + γ)·2GM/(bc²)`; solar limb strictly between 1.75″ and 1.76″ | **Proved** (`bend_integral`, `deflection_eq`, `solar_limb_deflection`), first-order ray optics |
 
 ## References
 

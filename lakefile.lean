@@ -350,7 +350,7 @@ lean_lib QLF where
     `QLF_PhaseAction,
     `QLF_LocalAreaLaw,
     `QLF_TensorFromClosure,
-    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_RulerClock, `QLF_CommonManifestation,
+    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_RulerClock, `QLF_Deflection, `QLF_CommonManifestation,
     `QLF_Manifestation,
     `QLF_ManifestationAccess,
     `QLF_StrangeLoop,
