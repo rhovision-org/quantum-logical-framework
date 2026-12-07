@@ -131,11 +131,14 @@ lean_lib QLF where
     `QLF_CKM,
     `QLF_QuarkMass,
     `QLF_QuarkStructure,
+    `QLF_EffectiveHadron,
+    `QLF_Muonium,
     `QLF_DiversityEmergence,
     `QLF_NeutrinoMass,
     `QLF_PMNS,
     `QLF_Supersymmetry,
     `QLF_AlphaBound,
+    `QLF_ProperVelocityAlpha,
     `QLF_Reversibility,
     `QLF_Motives,
     `QLF_MotivicGalois,
@@ -348,8 +351,9 @@ lean_lib QLF where
     `QLF_PhaseAction,
     `QLF_LocalAreaLaw,
     `QLF_TensorFromClosure,
-    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi,
+    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_CommonManifestation,
     `QLF_Manifestation,
+    `QLF_ManifestationAccess,
     `QLF_StrangeLoop,
     `QLF_StrangeLoopBorn,
     `QLF_ConservativeReturn,
@@ -409,5 +413,6 @@ lean_lib QLF where
     `QLF_AnalogicalListener, `QLF_CooperativeBridge, `QLF_CooperativeLimits,
     `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
     `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples,
-    `QLF_ConsciousFacets
+    `QLF_ConsciousFacets, `QLF_InformationSelection,
+    `QLF_PerpetualClock, `QLF_PerspectiveAction
   ]

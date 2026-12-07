@@ -44,7 +44,8 @@ From `R_ab = κ T_ab + f g_ab`, take the divergence: `½ ∂_b R = 0 + ∂_b f`,
   `R_ab − ½ R g_ab + Λ g_ab = κ T_ab`,
 
 which is `G_ab + Λ g_ab = κ T_ab` (`einstein_field_equations`). `Λ` is Jacobson's integration
-constant — the one QLF fixes independently as `Ω_Λ = log 2` (`QLF_CosmologicalConstant`).
+constant; reading it as the dimensionless `Ω_Λ = log 2` (`QLF_CosmologicalConstant`) is a proposed
+identification that needs independent normalization and justification.
 
 ## Honest scope
 
@@ -273,8 +274,9 @@ theorem scalar_multiple_is_curvature
 
       `G_ab + Λ g_ab = κ T_ab`
 
-    with `Λ` the integration constant — fixed independently in QLF as `Ω_Λ = log 2`
-    (`QLF_CosmologicalConstant`). With `κ = 8πG` from `einstein_coupling_from_thermodynamics`, this
+    with `Λ` the integration constant (reading it as the dimensionless `Ω_Λ = log 2`,
+    `QLF_CosmologicalConstant`, is a proposed identification needing independent normalization and
+    justification). With `κ = 8πG` from `einstein_coupling_from_thermodynamics`, this
     is the field equation. -/
 theorem einstein_field_equations
     (C : DivergenceCalculus M) (κ : ℝ) (Ric T : TensorField M) (f : ScalarField M)
@@ -313,9 +315,10 @@ theorem metric_form_from_null_probes
     (`einstein_field_equations`) via contracted Bianchi + conservation over the
     `DivergenceCalculus` interface. The differential-geometry boundary is a **hypothesis in the
     signature**, not a posit, so a concrete construction discharges it by building an instance.
-    **Open:** the first arrow — `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0`, needing the local Rindler
-    construction and Raychaudhuri focusing (`einstein_equations_in_progress`). That is now the single
-    remaining substrate question for the field equations. -/
+    For the first arrow — `δQ = T δS ⟹ (R_ab − κ T_ab) k^a k^b = 0` — `QLF_LatticeRaychaudhuri`
+    proves the linearized focusing identity and derives the null equation from a pointwise cell
+    Clausius law taken as a hypothesis; the bridge from the local Rindler construction to that law
+    and the nonlinear theory stay open (`einstein_equations_in_progress`). -/
 theorem bianchi_closure_complete : True := trivial
 
 end QLF.Bianchi

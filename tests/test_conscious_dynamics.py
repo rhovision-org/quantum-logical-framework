@@ -112,6 +112,8 @@ class ConsciousDynamicsTests(unittest.TestCase):
         self.assertIn("external closure", summary["gates"]["D11_thought_effect_separation"])
         self.assertIn("D12_feeling_deep_closure", summary["gates"])
         self.assertIn("lossy", summary["gates"]["D12_feeling_deep_closure"])
+        self.assertIn("D13_thought_content_separation", summary["gates"])
+        self.assertIn("Q(t)", summary["gates"]["D13_thought_content_separation"])
 
 
 if __name__ == "__main__":

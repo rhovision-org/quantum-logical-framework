@@ -103,6 +103,11 @@ out of scope.
 `3` is the minimal dimension that renders any relational structure faithfully — and it reappears
 everywhere below ([`SpaceTime.md`](SpaceTime.md) §3a).
 
+**Planck floor:** no coherent closure is smaller than `√2` Planck lengths (`planck_length_floor`), so
+Wheeler's metric foam has no premise here; the vacuum's virtual activity is kept, and whether the
+rendered geometry has Planck-scale structure is open ([`Planck_Scale.md`](Planck_Scale.md),
+[#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)).
+
 ---
 
 ## 2. The fundamental constants
@@ -181,6 +186,12 @@ Dark matter is the closure-balance RAR, tested retrospectively on 147 SPARC gala
 **Connectors:** *axis count* &rarr; 3 fermion generations &middot; *Q = 2/3* &rarr; Koide -> m_tau &middot; *3 angles + CP* &rarr; CKM / PMNS mixing &middot; *self-conjugate* &rarr; neutrino is Majorana &middot; *DeltaL = 2* &rarr; beta-decay / 0nubetabeta &middot; *one scale x ratios* &rarr; mass spectrum &middot; *m = 1/R fold delay* &rarr; mass (Higgs mechanism) &middot; *log 2 = one bit* &rarr; spin-1/2 = one bit (it from bit) &middot; *spatial projection (STAR 2026)* &rarr; baryon number = junction winding &middot; *doubly charmed (LHCb 2026)* &rarr; charge ladder 3Q = 6 - 3k &middot; *Hermitian conjugate (BASE 2026)* &rarr; antiparticle = time mirror
 
 **Open:** [`Standard_Model.md`](Standard_Model.md) · [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) · [`Per_Qubit_Mass_Quantum.md`](Per_Qubit_Mass_Quantum.md) · [`Spin_QLF.md`](Spin_QLF.md) · [`Higgs.md`](Higgs.md) · [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) · [`Discoveries_2026.md`](Discoveries_2026.md)
+
+**Muonium control (Issue #377).** On the `neutrino → positronium → muonium → atom` fold-depth
+edge, muonium (`μ⁺e⁻`) is the **charged light-proton benchmark**: hydrogen-like atomic interface,
+`B = 0`, colour singlet, no three-axis Borromean quarks. It must remain simple at every `ρ`; the
+anti-neutrino is the separate **neutral topological dual**. See [`Particles.md`](Particles.md) and
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
 
 **2026: baryon number moved to the junction.** QLF's own neutron word `>^+/+` reads `B = 0` on the
 windowed winding, because each down quark's gauge twist breaks the windows beside it. Read on the

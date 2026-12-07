@@ -131,6 +131,16 @@ Reading the output: each rung is an **open prefix** (the unresolved divergence) 
 
 To inspect the bare half-loops instead of the bound states, run `python particles.py --particle constituents` (electron, positron, fluxoid); a single rung with `--particle muonium`, etc.
 
+**Muonium: the quark-free light-proton benchmark.** Muonium (`μ⁺e⁻`, word `^<v>^>v</\` in the
+depth table) is a **charged light-proton analog** in its atomic interface, not a hadron. It has
+`B = 0`, a colour singlet with no three-axis Borromean winding, and therefore no quark/parton
+interior to unfold under a high-`ρ` probe. Its hydrogen-like observables are ordinary QED
+anchors: reduced-mass ratio `μ_Mu/μ_H ≈ 0.9952`, Bohr radius `≈ 0.532 Å`, binding energy
+`≈ 13.54 eV`, and free-muon lifetime `2.197 μs`. The anti-neutrino is the separate **neutral
+topological dual**; it is not an atomic light-proton analog and has no Coulomb shell. See
+[`QLF_Muonium.lean`](lean/QLF_Muonium.lean) and
+[Issue #377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
+
 ---
 
 See also: [eight-twists-sufficiency.md](eight-twists-sufficiency.md) — proof that the 8-twist alphabet is the complete generative kernel for all particles and dimensions; [Standard_Model.md](Standard_Model.md) — honest synthesis mapping every Standard Model sector to its QLF derivation status (derived / partial / open); [Atom.md](Atom.md) / [Atomic_Structure_QLF.md](Atomic_Structure_QLF.md) — how these particles assemble into atoms; [Spin_QLF.md](Spin_QLF.md) — spin, charge, and chirality as twists.

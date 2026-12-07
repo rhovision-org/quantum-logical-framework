@@ -63,6 +63,12 @@ every time. Four grades must be kept apart:
 | **Manifest** | an actual closure occurs for that perspective |
 | **Persistent / dominant** | the closure is copied or repeated, and survives competition under the stated measure |
 
+**What is proved.** The finite shadow of the accessible→manifest step is now
+`manifestation_from_accessibility` ([`QLF_ManifestationAccess`](lean/QLF_ManifestationAccess.lean)):
+a perspective with closure budget `R` manifests a synthesis `h` exactly when `distance h ≤ R`, and
+the least manifesting budget is `distance h`. The perspective there is a capacity budget, not yet a
+record map or Markov blanket; that identification remains the open part.
+
 The existence of our universe, life and consciousness is an **existence proof** that extraordinary
 organized synthesis is physically possible. It is not a proof that such organization is thermodynamically
 free, nor that every admissible synthesis is manifest here. Local order still has to be paid for at the
@@ -365,15 +371,14 @@ mechanism is C20/C21, both open.
 
 ## 8. Proof program and status
 
-The following are proposed Lean targets. They are listed so the synthesis is falsifiable, not
-because they are already proved.
+The following begin as proof targets; the status column records what has since become a theorem.
 
 | Target | Current status |
 |---|---|
 | `closure_information_partition` — `H(H)=H(R_B)+L_B` | **proved for a deterministic record under the uniform measure** (`record_partition`, [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); non-uniform measures open |
 | `pair_local_entropy_log_two` — singlet `S(A)=log 2` | **proved** (`singlet_reduced`, `entropy_half_half`, `cutEntropy_eq_vonNeumann`) |
 | `closure_growth_local_compression` — census growth with bounded forward record | **partly proved**: `W_n = C(2n,n)` and `closure_renewal`; actualized-information growth open |
-| `manifestation_from_accessibility` — when an admissible synthesis becomes an actual closure for a perspective | open; the central target of §0a |
+| `manifestation_from_accessibility` — when an admissible synthesis becomes an actual closure for a perspective | **proved for a capacity-budget perspective**: `ManifestsWithin R h ↔ distance h ≤ R`, with least capacity `distance h` (`manifestation_from_accessibility`, [`QLF_ManifestationAccess`](lean/QLF_ManifestationAccess.lean)). The record-indexed perspective, listener quotient and physical realization of `R` remain open. |
 | `forgetting_iff_noninjective` — a record loses a distinction iff it is noninjective | **proved** (`forgets_iff_not_injective`, `recoverable_iff_injective`, `forgotten_pos_iff_not_injective`) |
 | `irrecoverable_iff_no_future_distinguishes` | **proved for observables that read the record** (`irrecoverable_iff_no_future_distinguishes`); permanence over every admissible continuation of the census open |
 | `perspective_expansion_recovers_information` | **proved for joined records** (`perspective_expansion_recovers`); which physical perspectives can be joined open |

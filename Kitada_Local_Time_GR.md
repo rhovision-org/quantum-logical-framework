@@ -163,16 +163,17 @@ Two consequences follow (derived in [`Einstein_Equations.md`](Einstein_Equations
 field-equation coefficient is the **Unruh `2π` over the entropy density** `η = 1/4G`,
 `8πG = 2π/η` (`einstein_coupling_from_thermodynamics`) — a ratio of two *local-clock* quantities,
 Kitada's interior/exterior rate comparison in thermodynamic dress; and Jacobson's undetermined
-integration constant, the cosmological constant, is `Λ = Ω_Λ = log 2`, *the same `log 2`* as every
+integration constant, the cosmological constant, is read as `Ω_Λ = log 2` (a proposed identification needing independent normalization and justification), *the same `log 2`* as every
 local clock's per-tick quantum (`local_clock_tick_is_log_two`) — so **the cosmological constant is
 the local clock's own tick**, the irreducible `log 2` each ZFA closure advances, read at cosmic
 scale.
 
 **Honest scoping.** This Lean-anchors the **coefficient and the thermodynamic skeleton** and
 identifies the integration constant with the local-clock tick. It does **not** carry out the full
-tensor derivation — the local Rindler construction, the Raychaudhuri focusing equation, and general
-covariance need differential-geometry machinery QLF's Lean core does not have
-(`einstein_equations_in_progress`), the same dynamical-metric step still open for the Schwarzschild
+tensor derivation in the nonlinear theory. At linear order on the substrate lattice the Raychaudhuri
+focusing identity is now proved, and a pointwise cell Clausius law (a premise) with conservation yields
+the field equations; the local Rindler construction itself is not built ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)); general
+covariance and the nonlinear theory remain (`einstein_equations_in_progress`), the same dynamical-metric step still open for the Schwarzschild
 metric and gravitational waves (whose *linearized* wave equation `□_d δρ = 0` is now anchored via the
 density-perturbation route, `QLF_GravitationalWaves`); see [`GR_Schwarzschild.md`](GR_Schwarzschild.md). What is new is the
 **identification** — Jacobson's *local* horizon thermodynamics is QLF's Markov-blanket / Kitada

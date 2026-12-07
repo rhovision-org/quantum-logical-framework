@@ -138,6 +138,7 @@ flowchart TD
   D --> SP["Synthesized spacetime"]
   T --> SP
   S --> CN["No continuum / no Choice"]
+  CN --> FO["No Wheeler metric foam - Planck closure floor"]
 ```
 
 **Connectors:** *causal order* &rarr; Closure-reachability (pre-geometric causal s… &middot; *faithful 3-D render* &rarr; 3 spatial dimensions &middot; *logical latency* &rarr; Time = per-event Planck tick &middot; *synthesize* &rarr; Synthesized spacetime &middot; *RCA_0 floor* &rarr; No continuum / no Choice
@@ -150,6 +151,11 @@ out of scope.
 
 `3` is the minimal dimension that renders any relational structure faithfully — and it reappears
 everywhere below ([`SpaceTime.md`](SpaceTime.md) §3a).
+
+**Planck floor:** no coherent closure is smaller than `√2` Planck lengths (`planck_length_floor`), so
+Wheeler's metric foam has no premise here; the vacuum's virtual activity is kept, and whether the
+rendered geometry has Planck-scale structure is open ([`Planck_Scale.md`](Planck_Scale.md),
+[#369](https://github.com/rhovision-org/quantum-logical-framework/issues/369)).
 
 ---
 
@@ -342,7 +348,7 @@ flowchart TD
   S --> ST["String theory"]
   S --> SU["Supersymmetry"]
   S --> PL["Planck scale"]
-  S --> MSM["Metric singlet / lattice Einstein (F under premises; physical gravity B-OPEN)"]
+  S --> MSM["Metric singlet / lattice Einstein; linearized focusing F; field equations F given cell Clausius + conservation; nonlinear GR B-OPEN"]
   S --> MNF["Manifestation (F formal; physical selection B-OPEN)"]
   S --> OGRAV["Gravity from balanced orientation: B-OPEN; return NOT_STARTED; long-range order open (#207)"]
   MSM --> TOE["ToE claim map"]
@@ -566,7 +572,7 @@ flowchart TD
   MUQ --> MUD["Open directions: first-closure absorbing measure, depth weights, MRE priority of half-spin atoms, interacting histories"]
   MTH --> AL["alpha = 1/137 leading (first-order F+N established; return incomplete)"]
   AL --> SP["SPARC RAR (first-order N established; return incomplete; G5 incomplete)"]
-  MTH --> MSM["Metric singlet / lattice Einstein (F under premises; physical gravity B-OPEN)"]
+  MTH --> MSM["Metric singlet / lattice Einstein; linearized focusing F; field equations F given cell Clausius + conservation; nonlinear GR B-OPEN"]
   MTH --> MNF["Manifestation (F formal; physical selection B-OPEN)"]
   MTH --> OGRAV
   MSM --> TOE["ToE claim map"]
