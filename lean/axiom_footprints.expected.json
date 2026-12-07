@@ -4506,6 +4506,51 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.RulerClock.bounded_quadratic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.clock_ruler_gap_const": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.const_of_D_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.fieldEqs_satisfiable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.first_diff_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.gamma_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.hessian_scalar": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.ric_diag_sub": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.RulerClock.ric_offdiag": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SantaClosure.christmas_closes": [
     "Classical.choice",
     "Quot.sound",

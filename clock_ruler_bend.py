@@ -11,7 +11,13 @@ weak field. The script prints the bend of the weighted mean position at the box'
 step, in exact rationals, and the ratio bend(p=2)/bend(p=1), which tends to 2 as eps -> 0.
 
 Usage: python3 clock_ruler_bend.py
+
+It also prints the deflection at the solar limb, (1 + gamma) * 2GM/(R c^2), for gamma = 0
+(clock only) and gamma = 1 (clock and ruler; forced by the lattice field equations,
+lean/QLF_RulerClock.lean `gamma_one`). Constants: GM_sun = 1.32712440018e20 m^3/s^2
+(IAU 2015 nominal), c = 299792458 m/s, R_sun = 6.957e8 m (IAU 2015 nominal).
 """
+import math
 from fractions import Fraction as F
 from itertools import combinations
 
@@ -37,6 +43,11 @@ def main():
         for eps in [F(1, 10), F(1, 100), F(1, 1000)]:
             b1, b2 = bend(n, a, n // 2, eps, 1), bend(n, a, n // 2, eps, 2)
             print(f"{n:>3}x{a:<4} {str(eps):>7} {float(b1):12.6g} {float(b2):12.6g} {float(b2 / b1):10.6f}")
+
+    gm, c, r = 1.32712440018e20, 299792458.0, 6.957e8
+    arcsec = 180 / math.pi * 3600
+    for gamma in (0, 1):
+        print(f"solar limb deflection, gamma = {gamma}: {(1 + gamma) * 2 * gm / (r * c * c) * arcsec:.4f} arcsec")
 
 
 if __name__ == "__main__":

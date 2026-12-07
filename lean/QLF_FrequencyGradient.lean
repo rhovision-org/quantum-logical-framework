@@ -347,7 +347,8 @@ the bending is twice the clock-only (Newtonian) value. Timed ways count the tick
 site, so with the crossing delay `d²` the weight is the square of the clock-only weight
 (`weight_pow`), the average way still bends toward the mass (`clock_and_ruler_bend`), and for an
 exponential delay `r^x` squaring the delay is exactly doubling the gradient (`weight_exp_double`).
-That the ruler shrinks by the clock's factor is a reading here, not derived. -/
+That the ruler shrinks by the clock's factor is not assumed: the lattice field equations force it
+(`gamma_one`, `QLF_RulerClock`). -/
 
 /-- **A power of the site weight is the power of the way weight.** -/
 theorem weight_pow (g : ℕ → ℕ → ℚ) (p : ℕ) (f : Fin n → Bool) :

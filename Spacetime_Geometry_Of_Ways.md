@@ -185,14 +185,41 @@ in `d` local steps of `d` ticks each, so its coordinate crossing delay is `d²`.
   ([`clock_ruler_bend.py`](clock_ruler_bend.py), delay `1 + εx`, boxes up to 12 steps) gives the ratio
   `1.99998` at `ε = 1/1000` and `1.9984` to `1.9998` at `ε = 1/100`.
 
-**What is derived and what is not.** Given the ruler half, the factor of 2 follows. The ruler half
-itself is a **reading**: that a site whose clock runs slow by `d` is also `d` local steps long, so
-the null law `x = n` (`null_iff_straight`) holds in local ticks. It is not forced by anything proved
-here, and it cannot come from the equivalence principle alone: Brans–Dicke theory (1961) obeys the
-equivalence principle and has `γ ≠ 1`. Measured, `γ − 1 = (2.1 ± 2.3) × 10⁻⁵` (Cassini, Bertotti, Iess
-and Tortora 2003). So the factor is now conditional on one statement about space, and deriving that
-statement (rulers and clocks are the same closures, so they stretch together) is the open step. The
-size of the deflection angle, in arcseconds, also waits on the delay field of a mass in closure ticks.
+**The ruler half is forced by the field equations.** That a slow site is also `d` steps long is not a
+separate assumption. On the substrate lattice, the linearized field equations
+(`einstein_from_clausius`, [`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean)) already
+give the clock its Poisson equation (`delay_poisson`) from their time-time part. Their spatial part
+fixes the ruler ([`QLF_RulerClock`](lean/QLF_RulerClock.lean), no axioms). In isotropic gauge, static,
+with a source whose stress is isotropic (dust, or equal pressure on every axis), let `χ = h_tt − h_xx`
+be the gap between clock and ruler:
+
+- the mixed equations `G_xy = 0` give `Δ_x Δ_y χ = 0` (`ric_offdiag`, `hessian_scalar`);
+- the source's isotropy, `G_xx = G_yy`, gives `Δ_x² χ = Δ_y² χ = Δ_z² χ` (`ric_diag_sub`);
+- a lattice field whose second differences form a multiple of the identity everywhere grows
+  quadratically unless that multiple is zero, then linearly unless constant, so a bounded gap is
+  constant (`bounded_quadratic`, `first_diff_zero`, `clock_ruler_gap_const`);
+- if clock and ruler agree far from the source, they agree everywhere: `h_xx = h_tt`, which is
+  `γ = 1` (`gamma_one`).
+
+The hypotheses are not empty: every static potential `Φ` solves them, with `h_tt = h_xx = 2Φ` and
+source `2∇²Φ` (`fieldEqs_satisfiable`). In counting terms, clocks and rulers are the same closures
+because one set of field equations sets both. The clock half comes from the energy along time, the
+ruler half from the absence of any preferred spatial direction in the source.
+
+**The deflection.** With `γ = 1`, the standard eikonal integral through the index `1 − (1 + γ)Φ`,
+`Φ = −GM/r`, gives `(1 + γ) · 2GM/(bc²) = 4GM/(bc²)`. At the solar limb (IAU 2015 nominal
+`GM_⊙ = 1.32712440018 × 10²⁰ m³/s²`, `R_⊙ = 6.957 × 10⁸ m`) that is **1.7512″**, against 0.8756″ for
+the clock alone ([`clock_ruler_bend.py`](clock_ruler_bend.py)). Measured: `γ − 1 = (2.1 ± 2.3) × 10⁻⁵`
+from the Cassini time delay (Bertotti, Iess and Tortora 2003), and `γ − 1 = (−0.8 ± 1.2) × 10⁻⁴` from
+VLBI light deflection (Lambert and Le Poncin-Lafitte 2011).
+
+**Scope.** Linearized, static, isotropic gauge. The field equations hold on the lattice given the
+cell Clausius law and conservation, which are hypotheses of `einstein_from_clausius`. Identifying
+`h_tt` with closure delay is the open bridge stated there. The eikonal integral is the textbook
+continuum step, not done on the lattice, and the forward-stencil Poisson equation still needs a
+continuum limit to become Newton's (`delay_poisson`). The equivalence principle alone cannot give
+`γ = 1` (Brans–Dicke 1961 obeys it with `γ ≠ 1`); here it comes from the field equations' spatial
+part, which Brans–Dicke modifies with its scalar field.
 
 ## 5c. Boxes at every scale: the self-similarity
 
@@ -233,8 +260,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | G1: a gradient tilts the averaged spectrum (redshift analogue) | **Conjecture** |
 | Clock and ruler: crossing delay `d²` weights each way by the square of the clock weight, and the average still bends toward lower frequency | **Proved** (`weight_pow`, `clock_and_ruler_bend`) |
 | Squaring an exponential delay doubles its gradient; squared delay doubles the first-order bend | **Proved** (`weight_exp_double`); ratio → 2 by exact computation ([`clock_ruler_bend.py`](clock_ruler_bend.py)) |
-| A site whose clock is slow by `d` is `d` local steps long (PPN `γ = 1`) | **Reading**, open; equivalence principle alone does not fix it (Brans–Dicke) |
-| Deflection angle in arcseconds | **Not derived** |
+| Clock and ruler agree: isotropic gauge, static, isotropic stress, bounded gap vanishing far away ⟹ `h_xx = h_tt` (PPN `γ = 1`) | **Proved** on the lattice (`gamma_one`, `clock_ruler_gap_const`, `hessian_scalar`), given the field equations; hypotheses satisfiable (`fieldEqs_satisfiable`) |
+| Solar limb deflection `4GM/(R_⊙c²)` = 1.7512″ | Exact computation from `γ = 1` with the textbook eikonal integral (continuum step, cited) |
 
 ## References
 
@@ -244,6 +271,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
   gravitational field*, Phil. Trans. R. Soc. A **220** (1920) 291–333.
 - C. Brans, R. H. Dicke, *Mach's principle and a relativistic theory of gravitation*, Phys. Rev.
   **124** (1961) 925–935.
+- S. B. Lambert, C. Le Poncin-Lafitte, *Improved determination of γ by VLBI*, Astron. Astrophys.
+  **529** (2011) A70.
 - B. Bertotti, L. Iess, P. Tortora, *A test of general relativity using radio links with the Cassini
   spacecraft*, Nature **425** (2003) 374–376.
 - C. M. Will, *The confrontation between general relativity and experiment*, Living Rev. Relativ.
