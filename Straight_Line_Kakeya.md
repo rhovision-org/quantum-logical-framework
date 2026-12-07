@@ -101,17 +101,41 @@ every step. On the cube every axis advances `k/3` on average (`cube_diagonal`), 
 diagonal. This holds for any steps, not only shortest ones: with turning (detours that are undone)
 the paths are longer, and their average is still the same straight segment.
 
-**Convergence.** The mean is exact, and the spread around it shrinks relative to the path. The count
-of one axis among the first `k` steps of a uniformly chosen way is hypergeometric (a standard fact,
-not yet in Lean), with variance `k·(1/3)·(2/3)·(3N−k)/(3N−1)` on the cube. At the halfway point the
-typical deviation from the diagonal, in units of the cube side `N`, is
+**Convergence.** The mean is exact, and the spread around it is exact too. Summed over every way,
+the squared count of a twist `t` among the first `k` steps is the hypergeometric second moment
+(`mean_sq_visits`):
+
+```
+n(n−1) · Σ_ways visits² = [ k(n−1)·c + k(k−1)·c(c−1) ] · |ways|
+```
+
+so the variance is `k·(c/n)·(1−c/n)·(n−k)/(n−1)`. On the cube (`c = N`, `n = 3N`), at the halfway point
+the typical deviation from the diagonal, in units of the cube side `N`, is
 
 | `N` | 1 | 2 | 5 | 10 | 100 | 1000 |
 |---|---|---|---|---|---|---|
 | RMS deviation / `N` | 0.471 | 0.316 | 0.189 | 0.131 | 0.041 | 0.013 |
 
-falling like `1/√N`. So as the cube grows, the ways close in on the diagonal. Proving the second
-moment in Lean is the next step.
+falling like `1/√N`. As the cube grows, the ways close in on the diagonal. The proof rests on one
+symmetry: any two distinct positions can be carried to any other two by reordering
+(`exists_perm_pair`), so summed over every way, every pair of positions is alike (`pair_sum_eq`,
+`pair_count`).
+
+**The frequency spectrum: energy ends up at the same place.** Jim asked about the spectrum. Read a
+way's steps along one axis as a signal, `+1` for the twist, `−1` for its conjugate, `0` otherwise.
+
+- Its zero-frequency component is the sum of the signal, which is the net displacement. **Every way
+  has the same one** (`way_dc`).
+- Its total spectral energy is, by Parseval, `n` times the sum of squares, which counts the steps on
+  the axis. **Every way has the same total energy** (`way_energy`).
+- Ways differ only in how the rest of the energy is spread over the non-zero frequencies. The turning
+  count sets how much leaves zero frequency: on a single axis a straight path keeps it all there,
+  and a closure keeps none there.
+- **Averaged over every way the spectrum is white.** The averaged autocorrelation is the same for every
+  pair of distinct positions (`autocorrelation_flat`): a spike at lag zero plus a constant, whose
+  spectrum is flat away from zero frequency (Wiener–Khinchin). Parseval and Wiener–Khinchin are
+  standard and not restated in Lean; what is proved is the per-way sum and sum of squares and the
+  pair symmetry they act on.
 
 **Every step opens a new box.** From any corner, the steps still to take form a smaller box whose far
 corner is still the target. Counting by the first step, the ways across a box are the sum of the ways
@@ -273,7 +297,8 @@ closures goes through the turning count, which is not yet built.
 | Irrational numbers do not exist in mathematics | **Not claimed**: they exist as names of limits |
 | Every step opens a new box: the ways across a box are the sum over the first step (Pascal's pyramid); the average re-aims at every step | **Proved** (`ways_recursion`, `card_ways_first`) |
 | The eight twists are a cube's corners, conjugates one edge apart; `n`-step histories are corners of the `3n`-cube | **Proved** (`twistCube`, `corner_conj`, `histories_hypercube`) |
-| The ways converge on the line (RMS deviation / `N` ~ `1/√N`) | Standard hypergeometric fact, not yet in Lean |
+| The ways converge on the line: exact second moment, RMS deviation / `N` ~ `1/√N` | **Proved** (`mean_sq_visits`, `pair_count`) |
+| Spectrum: every way has the same zero-frequency part and total energy; averaged over every way the autocorrelation is flat (white spectrum) | **Proved** (`way_dc`, `way_energy`, `autocorrelation_flat`); Parseval and Wiener–Khinchin cited |
 | Axis-star Kakeya set has `8L + 1` points | Elementary, not in Lean |
 | Dvir's bound in every dimension | Known theorem (Dvir 2009), not in Lean |
 | KL: isotropy of straight motion costs full dimension | **Conjecture** |
@@ -295,7 +320,9 @@ closures goes through the turning count, which is not yet built.
 - R. P. Feynman & A. R. Hibbs, *Quantum Mechanics and Path Integrals* (McGraw-Hill, 1965): the sum over
   all paths, and the zigzag paths that dominate it.
 - W. Feller, *An Introduction to Probability Theory and Its Applications*, Vol. 1, 3rd ed. (Wiley,
-  1968), §II.6: the hypergeometric distribution and its variance, used for the convergence in §2a.
+  1968), §II.6: the hypergeometric distribution, whose second moment `mean_sq_visits` proves.
+- N. Wiener, *Generalized harmonic analysis*, Acta Math. **55** (1930) 117–258, and A. Khinchin (1934):
+  the spectrum is the Fourier transform of the autocorrelation; Parseval's theorem for the total energy.
 - Pascal's pyramid (trinomial coefficients): the three-dimensional analogue of Pascal's triangle,
   `(a+b+c)!/(a!b!c!)`.
 

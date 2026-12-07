@@ -476,7 +476,187 @@ theorem closure_mean_at_origin (c : Twist → ℕ) (hc : StepsBalanced c) (k : �
     (n : ℤ) * (∑ f ∈ ways (n := n) c, ((visits f .up k : ℤ) - visits f .down k)) = 0 := by
   rw [mean_position_straight c .up .down k hk, hc.1]; ring
 
+/-! ### The spectrum of a way: same zero-frequency part, same energy, white on average
+
+Read a way's steps along one axis as a signal: `+1` for the twist `p`, `−1` for its conjugate `q`,
+`0` otherwise. Its zero-frequency component is the sum (the net displacement) and, by Parseval, its
+total spectral energy is `n` times the sum of squares. Both are the same for every way. Averaged over
+every way, the product of the signal at two different positions does not depend on which two
+(`pair_sum_eq`), so the averaged autocorrelation is a spike plus a constant: by Wiener–Khinchin, a
+flat (white) spectrum away from zero frequency. The same pair symmetry gives the exact spread of the
+ways around the straight line (`mean_sq_visits`). -/
+
+/-- The signal of a way along the `p`/`q` axis. -/
+def sig (p q : α) (a : α) : ℤ := if a = p then 1 else if a = q then -1 else 0
+
+omit [Fintype α] in
+theorem card_filter_eq_sum (f : Fin n → α) (t : α) :
+    ((Finset.univ.filter fun i => f i = t).card : ℤ) = ∑ i, if f i = t then (1 : ℤ) else 0 := by
+  rw [Finset.card_filter]; push_cast; rfl
+
+/-- **Every way has the same zero-frequency part:** the sum of its signal is the net displacement. -/
+theorem way_dc (c : α → ℕ) (p q : α) (hpq : p ≠ q) {f : Fin n → α} (hf : f ∈ ways c) :
+    ∑ i, sig p q (f i) = (c p : ℤ) - c q := by
+  simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+  have h1 := card_filter_eq_sum f p
+  have h2 := card_filter_eq_sum f q
+  rw [hf p] at h1; rw [hf q] at h2
+  rw [h1, h2, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  unfold sig
+  by_cases a : f i = p
+  · subst a; simp [hpq]
+  · by_cases b : f i = q <;> simp [a, b, Ne.symm hpq]
+
+/-- **Every way has the same energy:** the sum of the squared signal is the number of steps on the
+    axis. With Parseval, every way's total spectral energy is the same. -/
+theorem way_energy (c : α → ℕ) (p q : α) (hpq : p ≠ q) {f : Fin n → α} (hf : f ∈ ways c) :
+    ∑ i, sig p q (f i) ^ 2 = (c p : ℤ) + c q := by
+  simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+  have h1 := card_filter_eq_sum f p
+  have h2 := card_filter_eq_sum f q
+  rw [hf p] at h1; rw [hf q] at h2
+  rw [h1, h2, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  unfold sig
+  by_cases a : f i = p
+  · subst a; simp [hpq]
+  · by_cases b : f i = q <;> simp [a, b, Ne.symm hpq]
+
+/-- Any ordered pair of distinct positions can be carried to any other by a permutation. -/
+theorem exists_perm_pair {i j i' j' : Fin n} (hij : i ≠ j) (hij' : i' ≠ j') :
+    ∃ σ : Equiv.Perm (Fin n), σ i' = i ∧ σ j' = j := by
+  set k := Equiv.swap i' i j' with hk
+  have hki : k ≠ i := by
+    intro h
+    have : Equiv.swap i' i j' = Equiv.swap i' i i' := by rw [← hk, h, Equiv.swap_apply_left]
+    exact hij' ((Equiv.swap i' i).injective this).symm
+  refine ⟨(Equiv.swap i' i).trans (Equiv.swap k j), ?_, ?_⟩
+  · simp only [Equiv.trans_apply, Equiv.swap_apply_left]
+    exact Equiv.swap_apply_of_ne_of_ne (Ne.symm hki) hij
+  · simp only [Equiv.trans_apply]
+    rw [← hk, Equiv.swap_apply_left]
+
+/-- **Every pair of positions is alike.** Summed over every way, the product of a function at two
+    distinct positions does not depend on which two. -/
+theorem pair_sum_eq (c : α → ℕ) (g : α → α → ℤ) {i j i' j' : Fin n} (hij : i ≠ j)
+    (hij' : i' ≠ j') :
+    ∑ f ∈ ways c, g (f i) (f j) = ∑ f ∈ ways c, g (f i') (f j') := by
+  obtain ⟨σ, h1, h2⟩ := exists_perm_pair hij hij'
+  refine Finset.sum_bij' (fun f _ => f ∘ σ) (fun f _ => f ∘ σ.symm)
+    (fun f hf => comp_perm_mem hf _) (fun f hf => comp_perm_mem hf _) ?_ ?_ ?_
+  · intro f _; funext x; simp
+  · intro f _; funext x; simp
+  · intro f _
+    simp only [Function.comp, h1, h2]
+
+/-- **White on average.** Summed over every way, the autocorrelation of the signal at two distinct
+    positions is the same for every pair: the averaged autocorrelation is a spike at lag zero plus a
+    constant, whose spectrum is flat away from zero frequency (Wiener–Khinchin). -/
+theorem autocorrelation_flat (c : α → ℕ) (p q : α) {i j i' j' : Fin n} (hij : i ≠ j)
+    (hij' : i' ≠ j') :
+    ∑ f ∈ ways c, sig p q (f i) * sig p q (f j) =
+      ∑ f ∈ ways c, sig p q (f i') * sig p q (f j') :=
+  pair_sum_eq c (fun a b => sig p q a * sig p q b) hij hij'
+
+/-- Indicator of a step, in `ℤ`. -/
+def ind (t a : α) : ℤ := if a = t then 1 else 0
+
+omit [Fintype α] in
+/-- For one way, the sum of `ind` over a set of positions, squared, splits into the diagonal and
+    the off-diagonal pairs. -/
+theorem sq_sum_split (f : Fin n → α) (t : α) (S : Finset (Fin n)) :
+    (∑ i ∈ S, ind t (f i)) ^ 2 =
+      (∑ i ∈ S, ind t (f i)) + ∑ x ∈ S.offDiag, ind t (f x.1) * ind t (f x.2) := by
+  have hsq : ∀ a : α, ind t a * ind t a = ind t a := by
+    intro a; unfold ind; split_ifs <;> simp
+  rw [sq, Finset.sum_mul_sum, ← Finset.sum_product']
+  rw [← Finset.sum_filter_add_sum_filter_not (S ×ˢ S) (fun x => x.1 = x.2)]
+  congr 1
+  · rw [Finset.sum_filter]
+    rw [Finset.sum_product]
+    refine Finset.sum_congr rfl (fun i hi => ?_)
+    rw [Finset.sum_ite_eq S i]
+    simp [hi, hsq]
+  · refine Finset.sum_congr ?_ (fun _ _ => rfl)
+    ext x; simp [Finset.mem_offDiag, and_assoc]
+
+/-- **The pair count.** For distinct positions `i ≠ j`,
+    `n(n−1) · Σ_ways [f i = t][f j = t] = c(c−1) · |ways|`. -/
+theorem pair_count (c : α → ℕ) (t : α) {i j : Fin n} (hij : i ≠ j) :
+    ((n : ℤ) * n - n) * (∑ f ∈ ways c, ind t (f i) * ind t (f j)) =
+      ((c t : ℤ) * c t - c t) * (ways (n := n) c).card := by
+  have hway : ∀ f ∈ ways (n := n) c,
+      ∑ x ∈ (Finset.univ : Finset (Fin n)).offDiag, ind t (f x.1) * ind t (f x.2) =
+        (c t : ℤ) * c t - c t := by
+    intro f hf
+    have hs : ∑ i, ind t (f i) = (c t : ℤ) := by
+      simp only [ways, Finset.mem_filter, Finset.mem_univ, true_and] at hf
+      rw [← hf t, card_filter_eq_sum]; rfl
+    have := sq_sum_split f t Finset.univ
+    rw [hs] at this
+    linarith [this]
+  have hsum : ∑ f ∈ ways (n := n) c,
+      ∑ x ∈ (Finset.univ : Finset (Fin n)).offDiag, ind t (f x.1) * ind t (f x.2) =
+        ((c t : ℤ) * c t - c t) * (ways (n := n) c).card := by
+    rw [Finset.sum_congr rfl hway, Finset.sum_const, nsmul_eq_mul, mul_comm]
+  rw [Finset.sum_comm] at hsum
+  have hconst : ∀ x ∈ (Finset.univ : Finset (Fin n)).offDiag,
+      ∑ f ∈ ways c, ind t (f x.1) * ind t (f x.2) = ∑ f ∈ ways c, ind t (f i) * ind t (f j) := by
+    intro x hx
+    rw [Finset.mem_offDiag] at hx
+    exact pair_sum_eq c (fun a b => ind t a * ind t b) hx.2.2 hij
+  rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul, Finset.offDiag_card,
+    Finset.card_univ, Fintype.card_fin] at hsum
+  rw [Nat.cast_sub (Nat.le_mul_self n), Nat.cast_mul] at hsum
+  exact hsum
+
+/-- **The spread around the straight line, exactly.** Summed over every way, the squared count of
+    `t` among the first `k` steps is the hypergeometric second moment:
+    `n(n−1)·Σ visits² = k(n−1)·c·|ways| + k(k−1)·c(c−1)·|ways|`. With `mean_visits` this gives the
+    variance `k·(c/n)·(1−c/n)·(n−k)/(n−1)`, so the ways close in on the straight line: their spread
+    grows like `√n` while the path grows like `n`. -/
+theorem mean_sq_visits (c : α → ℕ) (t : α) (k : ℕ) (hk : k ≤ n) :
+    ((n : ℤ) * n - n) * (∑ f ∈ ways (n := n) c, (visits f t k : ℤ) ^ 2) =
+      ((k : ℤ) * (n - 1) * c t + k * (k - 1) * ((c t : ℤ) * c t - c t)) *
+        (ways (n := n) c).card := by
+  set S := (Finset.univ.filter fun i : Fin n => i.val < k) with hS
+  have hcard : S.card = k := by
+    have : S = (Finset.range k).attachFin
+        (fun m hm => lt_of_lt_of_le (Finset.mem_range.1 hm) hk) := by
+      ext i; simp [hS]
+    rw [this, Finset.card_attachFin, Finset.card_range]
+  have hv : ∀ f : Fin n → α, (visits f t k : ℤ) = ∑ i ∈ S, ind t (f i) := by
+    intro f
+    rw [visits, Finset.card_filter]; push_cast
+    rw [hS, Finset.sum_filter]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    unfold ind; split_ifs <;> simp_all
+  simp_rw [hv, sq_sum_split]
+  rw [Finset.sum_add_distrib, Finset.sum_comm, Finset.sum_comm (s := ways c)]
+  have hdiag : ∀ i ∈ S, (n : ℤ) * (∑ f ∈ ways c, ind t (f i)) = c t * (ways (n := n) c).card := by
+    intro i _
+    have := position_sum c t i
+    have e : (∑ f ∈ ways c, ind t (f i)) = ((∑ f ∈ ways c, if f i = t then 1 else 0 : ℕ) : ℤ) := by
+      push_cast; rfl
+    rw [e]; exact_mod_cast this
+  have hoff : ∀ x ∈ S.offDiag, ((n : ℤ) * n - n) * (∑ f ∈ ways c, ind t (f x.1) * ind t (f x.2)) =
+      ((c t : ℤ) * c t - c t) * (ways (n := n) c).card := by
+    intro x hx
+    rw [Finset.mem_offDiag] at hx
+    exact pair_count c t hx.2.2
+  rw [mul_add, Finset.mul_sum, Finset.mul_sum]
+  have h1 : ∑ i ∈ S, ((n : ℤ) * n - n) * ∑ f ∈ ways c, ind t (f i) =
+      ∑ i ∈ S, ((n : ℤ) - 1) * (c t * (ways (n := n) c).card) := by
+    refine Finset.sum_congr rfl (fun i hi => ?_)
+    rw [← hdiag i hi]; ring
+  rw [h1, Finset.sum_congr rfl hoff, Finset.sum_const, Finset.sum_const, Finset.offDiag_card,
+    hcard, nsmul_eq_mul, nsmul_eq_mul]
+  rw [Nat.cast_sub (Nat.le_mul_self k)]; push_cast; ring
+
 end EveryWay
+
+
 
 /-! ## Part D. No way is irrational; every direction is approached
 
