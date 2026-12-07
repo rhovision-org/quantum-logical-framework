@@ -383,7 +383,10 @@ scaling limit its exponent is `2π` times the boost spectrum. The comparison use
 generator with its log-interval quantization, so it is a consistency check, not an independent lattice
 derivation. Deriving `K` from closure-delay dynamics (thin corners of anisotropic delay composed,
 `M_N = I − (2π/N)K`) is open: for the single-walk quadrant, corners of different anisotropy do not
-commute along the two candidate curves tried (`k = 2(z_x + z_y)`, `k = 4√(z_x z_y)`). Also open:
+commute along the two candidate curves tried (`k = 2(z_x + z_y)`, `k = 4√(z_x z_y)`). Precedent for the
+missing step: Yang, Bhattacharyya, Cheng, Hung and Ning (2019) define a boost operator in a discrete
+fermionic (Gaussian) tensor network, a Floquet circuit with exactly linear dispersion, and recover the
+Unruh effect from it; their bosonic version gives some commutators with the wrong sign. Also open:
 `R` is the one-walk kernel; that the reduced state of the cut is built from it is the free-field
 reading (Peschel and Eisler 2009), not derived here.
 
@@ -457,6 +460,9 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
   gravitational field*, Phil. Trans. R. Soc. A **220** (1920) 291–333.
 - C. Brans, R. H. Dicke, *Mach's principle and a relativistic theory of gravitation*, Phys. Rev.
   **124** (1961) 925–935.
+- Z. Yang, A. Bhattacharyya, L. Cheng, L.-Y. Hung, S. Ning, *Emergent Lorentz symmetry and the Unruh
+  effect in a Lorentzian fermionic tensor network*, Phys. Rev. D 99, 086007 (2019),
+  [doi:10.1103/PhysRevD.99.086007](https://doi.org/10.1103/PhysRevD.99.086007).
 - R. J. Baxter, *Exactly Solved Models in Statistical Mechanics*, Academic Press, 1982 (corner
   transfer matrices).
 - I. Peschel, V. Eisler, *Reduced density matrices and entanglement entropy in free lattice models*,
