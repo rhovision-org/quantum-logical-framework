@@ -2258,6 +2258,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FrequencyGradient.clock_and_ruler_bend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FrequencyGradient.cut_free_action_opposite": [
     "Classical.choice",
     "Quot.sound",
@@ -2308,6 +2313,16 @@
     "propext"
   ],
   "QLF.FrequencyGradient.timed_ways_bend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.weight_exp_double": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.weight_pow": [
     "Classical.choice",
     "Quot.sound",
     "propext"

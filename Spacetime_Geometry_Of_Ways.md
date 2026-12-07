@@ -140,11 +140,7 @@ equally (`autocorrelation_flat`). **Conjecture G1:** in a frequency gradient the
 spectrum is no longer flat, and its tilt tracks the gradient, a substrate analogue of gravitational
 redshift. Not computed or proved.
 
-**Not claimed.** The size of the bending: no deflection angle is derived, so nothing here checks GR's
-factor of 2 over the Newtonian value. That is the next quantitative test, and it needs the delay field of
-a mass in closure ticks first.
-
-## 5b. Energy transfer as free action at a cut
+## 5a. Energy transfer as free action at a cut
 
 Jim: *"Can we relate this energy transfer to free action?"* Yes, in a scoped form.
 
@@ -168,7 +164,37 @@ Jim: *"Can we relate this energy transfer to free action?"* Yes, in a scoped for
   computed for weighted ways, and the size of the residue as a function of the gradient is not
   derived.
 
-## 5a. Boxes at every scale: the self-similarity
+## 5b. GR's factor of 2: clock and ruler
+
+Light passing the Sun bends by `4GM/(bc²)`, twice the value from slowed clocks alone (Einstein 1911 had
+the half, 1915 the whole; measured by Dyson, Eddington and Davidson 1920). In the weak field, in
+isotropic gauge, the metric has two equal halves: `g_tt = −(1 + 2Φ)` slows clocks by `d ≈ 1 − Φ`, and
+`g_xx = 1 − 2Φ` shrinks rulers by the same factor (PPN `γ = 1`). Light then crosses one coordinate site
+in `d` local steps of `d` ticks each, so its coordinate crossing delay is `d²`.
+
+- **Timed ways give the clock half.** The weight of §5 is `∏ d`, the clock alone. That is the Newtonian
+  half, the same index of refraction `1 − Φ` as a slowed clock.
+- **The ruler half is the same count, squared.** If a way's tick choices at a site are the coordinate
+  ticks it spends there, a site that is also `d` local steps long offers `d²`. The weight is then the
+  square of the clock-only weight (`weight_pow`), and the average way still bends toward the mass
+  (`clock_and_ruler_bend`), both proved.
+- **Squaring doubles the bend at first order.** For an exponential delay `r^x`, squaring the delay is
+  exactly doubling the gradient (`weight_exp_double`). For any small gradient, the way weight is
+  `1 + pεS + O(ε²)` with `S` the sum of the positions the way visits, so the first-order bend is
+  proportional to `p`: `p = 2` bends twice as much as `p = 1`. Exact rational computation
+  ([`clock_ruler_bend.py`](clock_ruler_bend.py), delay `1 + εx`, boxes up to 12 steps) gives the ratio
+  `1.99998` at `ε = 1/1000` and `1.9984` to `1.9998` at `ε = 1/100`.
+
+**What is derived and what is not.** Given the ruler half, the factor of 2 follows. The ruler half
+itself is a **reading**: that a site whose clock runs slow by `d` is also `d` local steps long, so
+the null law `x = n` (`null_iff_straight`) holds in local ticks. It is not forced by anything proved
+here, and it cannot come from the equivalence principle alone: Brans–Dicke theory (1961) obeys the
+equivalence principle and has `γ ≠ 1`. Measured, `γ − 1 = (2.1 ± 2.3) × 10⁻⁵` (Cassini, Bertotti, Iess
+and Tortora 2003). So the factor is now conditional on one statement about space, and deriving that
+statement (rulers and clocks are the same closures, so they stretch together) is the open step. The
+size of the deflection angle, in arcseconds, also waits on the delay field of a mass in closure ticks.
+
+## 5c. Boxes at every scale: the self-similarity
 
 Jim: *"Cubes at each frequency sounds almost fractal."* Every step opens a smaller box with the same
 far corner, and the ways across a box are the sum of the ways across the boxes one step in
@@ -205,10 +231,23 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |
 | G1: a gradient tilts the averaged spectrum (redshift analogue) | **Conjecture** |
-| Deflection angle, GR's factor 2 | **Not derived** |
+| Clock and ruler: crossing delay `d²` weights each way by the square of the clock weight, and the average still bends toward lower frequency | **Proved** (`weight_pow`, `clock_and_ruler_bend`) |
+| Squaring an exponential delay doubles its gradient; squared delay doubles the first-order bend | **Proved** (`weight_exp_double`); ratio → 2 by exact computation ([`clock_ruler_bend.py`](clock_ruler_bend.py)) |
+| A site whose clock is slow by `d` is `d` local steps long (PPN `γ = 1`) | **Reading**, open; equivalence principle alone does not fix it (Brans–Dicke) |
+| Deflection angle in arcseconds | **Not derived** |
 
 ## References
 
+- A. Einstein, *Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie*,
+  Sitzungsber. Preuss. Akad. Wiss. (1915) 831–839. The full deflection.
+- F. W. Dyson, A. S. Eddington, C. Davidson, *A determination of the deflection of light by the Sun's
+  gravitational field*, Phil. Trans. R. Soc. A **220** (1920) 291–333.
+- C. Brans, R. H. Dicke, *Mach's principle and a relativistic theory of gravitation*, Phys. Rev.
+  **124** (1961) 925–935.
+- B. Bertotti, L. Iess, P. Tortora, *A test of general relativity using radio links with the Cassini
+  spacecraft*, Nature **425** (2003) 374–376.
+- C. M. Will, *The confrontation between general relativity and experiment*, Living Rev. Relativ.
+  **17** (2014) 4.
 - A. Einstein, *Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes*, Ann. Phys. **35**
   (1911) 898–908: light bending from the gravitational slowing of clocks.
 - I. I. Shapiro, *Fourth test of general relativity*, Phys. Rev. Lett. **13** (1964) 789–791: the time

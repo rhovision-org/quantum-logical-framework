@@ -338,6 +338,37 @@ theorem gradient_cut_residue_nonneg (g : ℕ → ℕ → ℚ) (hpos : ∀ x k, 0
   rw [this, sub_nonneg, div_le_iff₀ hn']
   linarith [h]
 
+/-! ## Clock and ruler: the second half of the delay
+
+In GR's weak field (isotropic gauge) a mass slows clocks by `d ≈ 1 − Φ` (the `h_tt` half) and shrinks
+rulers by the same factor (the `h_xx` half, PPN `γ = 1`). Light crossing one coordinate site then spends
+`d` ticks per local step and `d` local steps per site, so its coordinate crossing delay is `d²`, and
+the bending is twice the clock-only (Newtonian) value. Timed ways count the ticks a way spends at a
+site, so with the crossing delay `d²` the weight is the square of the clock-only weight
+(`weight_pow`), the average way still bends toward the mass (`clock_and_ruler_bend`), and for an
+exponential delay `r^x` squaring the delay is exactly doubling the gradient (`weight_exp_double`).
+That the ruler shrinks by the clock's factor is a reading here, not derived. -/
+
+/-- **A power of the site weight is the power of the way weight.** -/
+theorem weight_pow (g : ℕ → ℕ → ℚ) (p : ℕ) (f : Fin n → Bool) :
+    weight (fun x k => g x k ^ p) f = weight g f ^ p := by
+  unfold weight; exact Finset.prod_pow _ _ _
+
+/-- **Squaring an exponential delay doubles its gradient.** -/
+theorem weight_exp_double (r : ℚ) (f : Fin n → Bool) :
+    weight (fun x _ => (r ^ x) ^ 2) f = weight (fun x _ => (r ^ 2) ^ x) f := by
+  unfold weight
+  refine Finset.prod_congr rfl fun k _ => ?_
+  simp only [← pow_mul, mul_comm]
+
+/-- **Clock and ruler together still bend toward lower frequency.** Counting every timed way with
+    crossing delay `d²` (clock slowed by `d`, `d` local steps per site). -/
+theorem clock_and_ruler_bend (d : ℕ → ℕ → ℕ) (hmono : ∀ x k, d x k ≤ d (x + 1) k) (a k : ℕ)
+    (hk : k ≤ n) :
+    (k : ℚ) * a * ((timedWays (n := n) (fun x j => d x j ^ 2) a).card : ℚ) ≤
+      n * ∑ w ∈ timedWays (n := n) (fun x j => d x j ^ 2) a, (xAt w.1 k : ℚ) :=
+  timed_ways_bend _ (fun x j => Nat.pow_le_pow_left (hmono x j) 2) a k hk
+
 /-! ## The discrete light cone
 
 The straight line law (`straight_line_law`, `QLF_StraightLineKakeya`) says a history of `n` steps
