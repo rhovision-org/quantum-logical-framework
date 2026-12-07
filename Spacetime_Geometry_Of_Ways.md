@@ -371,7 +371,7 @@ horizon is the origin; boundary states are the sites of the four axis rays.
   `2K(k′)/K(k)`.
 - **Signed census.** The π flux splits `R`'s spectrum into two interleaved geometric ladders. The
   period (two gaps) is exactly `8πK(k′)/K(k)` with `k′ = 1/(1 + 8z²)`, found by fitting at five
-  fugacities and confirmed to ten digits at four others. This modulus stays below 1 at the signed critical point
+  fugacities and confirmed to ten digits at two others. This modulus stays below 1 at the signed critical point
   `z = 1/(2√2)`, so the signed full turn does not go gapless there; why is open.
 - **The 2π in the scaling limit.** As `z → 1/4` the unsigned gap times `ln(4√2 ξ)` tends to `2π²`
   (`ξ` the correlation length). That is `2π` times the spacing `π/ℓ` of the continuum boost
