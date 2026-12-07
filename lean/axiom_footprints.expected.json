@@ -2248,6 +2248,50 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FrequencyGradient.box_ways_even": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.front_loaded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.gradient_bends_mean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.interval_eq": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.no_gradient_equal_weight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.null_iff_straight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.rest_maximizes_interval": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.rightWeight_antitone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.weight_swap_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.GaugeAxis.mass_shell": [
     "Classical.choice",
     "Quot.sound",

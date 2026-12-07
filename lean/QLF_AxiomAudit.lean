@@ -215,6 +215,7 @@ import QLF_ClosureInference
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
+import QLF_FrequencyGradient
 import QLF_SantaClosure
 import QLF_CulturalExistence
 import QLF_ProperVelocityAlpha
@@ -1727,3 +1728,12 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ConsciousFacets.ledger_renewal
 #print axioms QLF.ConsciousFacets.self_survives_renewal
 #print axioms QLF.ConsciousFacets.renewal_forgets_history
+#print axioms QLF.FrequencyGradient.gradient_bends_mean
+#print axioms QLF.FrequencyGradient.weight_swap_ge
+#print axioms QLF.FrequencyGradient.rightWeight_antitone
+#print axioms QLF.FrequencyGradient.front_loaded
+#print axioms QLF.FrequencyGradient.interval_eq
+#print axioms QLF.FrequencyGradient.null_iff_straight
+#print axioms QLF.FrequencyGradient.rest_maximizes_interval
+#print axioms QLF.FrequencyGradient.no_gradient_equal_weight
+#print axioms QLF.FrequencyGradient.box_ways_even
