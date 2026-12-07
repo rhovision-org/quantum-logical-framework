@@ -17,7 +17,7 @@ geodesics, approached isotropy, a dimension cost, and curvature from a gradient 
 | Geodesic | The average of every way between two events is the straight segment | **Proved** (`mean_position_straight`, PR #390) |
 | Isotropy | Approached in the large, not exact at the step level | **Proved elsewhere** ([`QLF_RelativityScale`](lean/QLF_RelativityScale.lean)) |
 | Dimension | Straight motion in every direction costs a full-dimensional region | Plane finite-field case **proved** (`kakeya_plane`, PR #390); lattice version **conjecture KL** |
-| Curvature | A frequency gradient bends the average way toward the slower clocks | **Proved** for the weighted ways (`gradient_bends_mean`, this PR); the weighting is a **bridge** |
+| Curvature | A frequency gradient bends the average way toward the slower clocks | **Proved** by counting every timed way (`timed_ways_bend`, this PR); "each tick is a way" is the one reading |
 
 New Lean: [`QLF_FrequencyGradient`](lean/QLF_FrequencyGradient.lean), no axioms.
 
@@ -94,13 +94,32 @@ lowers the weight (`weight_swap_ge`). Hence the weighted chance of a right step 
 the path (`rightWeight_antitone`), and a non-increasing sequence front-loads its sum (`front_loaded`).
 With a uniform weight every way counts the same and the average is the straight line (§2).
 
-**The bridge (not derived).** Read the weight as the local **delay**, the inverse of the closure
-frequency: a way that passes through slow-clock sites spends longer there and is weighted by that
-time. Then the theorem says **the average way bends toward lower frequency**, toward the slower clocks.
-That is the direction gravity bends light: clocks run slow near a mass (gravitational redshift), and
-light passing a mass bends toward it (Shapiro delay, lensing). Weighting by frequency instead of delay
-gives the opposite sign, so the sign is a consequence of the bridge, not of the theorem. Which weight
-is physical is the open step.
+**Frequency is delay.** Jim: *"Frequency is delay."* They are one quantity read two ways: a site
+whose closures recur every `d` ticks has frequency `1/d` and delay (period) `d`, the `f = 1/t` of
+[`ZFAEventDynamics`](lean/ZFAEventDynamics.lean). So the weight is not a choice between two
+quantities. The only question is what a way accumulates, and a way spends time at each site it
+visits.
+
+**Derived: counting the ticks forces the delay weight.** A site with period `d` can be left at any one
+of its `d` ticks. A *timed way* is a way together with, at each site it visits, the tick at which it
+leaves (`timedWays`). Count every timed way once, choosing no weight at all. Then each spatial way
+appears `∏ d` times, the product of the periods it passes through (`card_timed_fiber`), so the plain
+average over every timed way is the delay-weighted average over ways (`timed_sum_eq`). If the period
+never decreases toward `+x`, that is, the frequency never increases, the average over every timed way
+runs ahead of the straight line (`timed_ways_bend`):
+
+```
+k · a · |timed ways|  ≤  n · Σ_timed x_k
+```
+
+**The average way bends toward lower frequency.** That is the direction gravity bends light: clocks
+run slow near a mass (gravitational redshift), and light passing a mass bends toward it (Shapiro
+delay, lensing).
+
+**What remains open.** One step is a reading, not derived: that each tick of a site's period is a
+distinct way, so time spent at a site multiplies the count. That is possibilism's "every way counts
+once" applied to time ([`Philosophy.md`](Philosophy.md) §3a), with time counted in ticks. The
+theorem also says nothing about how large the bending is.
 
 **Where the gradient comes from.** In the linearized GR work, the static delay obeys a Poisson
 equation (`delay_poisson`, [`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), PR #373), so
@@ -122,8 +141,8 @@ spectrum is no longer flat, and its tilt tracks the gradient, a substrate analog
 redshift. Not computed or proved.
 
 **Not claimed.** The size of the bending: no deflection angle is derived, so nothing here checks GR's
-factor of 2 over the Newtonian value. That is the next quantitative test, and it needs the bridge
-first.
+factor of 2 over the Newtonian value. That is the next quantitative test, and it needs the delay field of
+a mass in closure ticks first.
 
 ## 5a. Boxes at every scale: the self-similarity
 
@@ -153,7 +172,8 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | `x + 2r = n` ⟹ interval `n² − x² = 4r(n − r)`; null iff `r = 0`; rest maximizes the interval | **Proved** (`interval_eq`, `null_iff_straight`, `rest_maximizes_interval`) |
 | A weight that never decreases toward `+x` bends the weighted average way toward `+x`, at every step | **Proved** (`gradient_bends_mean`, `weight_swap_ge`, `rightWeight_antitone`, `front_loaded`) |
 | Uniform weight: every way counts the same, no bending | **Proved** (`no_gradient_equal_weight`); straight average from PR #390 |
-| Weight = delay = 1/frequency, so the bending is toward slower clocks, as gravity bends light | **Bridge**, not derived |
+| Counting every timed way gives each way the product of its periods: the delay weight is forced, and the average bends toward lower frequency | **Proved** (`card_timed_fiber`, `timed_sum_eq`, `timed_ways_bend`) |
+| Each tick of a site's period is a distinct way (time counted in ticks) | **Reading** (possibilism applied to time) |
 | Delay gradient sourced by mass through Poisson | Linearized, for a supplied perturbation (PR #373); delay identification **open** |
 | At every scale `2^m`, the ways across a non-straight box are even in number (Sierpinski pattern) | **Proved** (`box_ways_even`); Lucas's theorem cited |
 | A single way rescaled is Brownian, dimension 2 | Known (Donsker, Taylor), cited |

@@ -242,6 +242,72 @@ theorem gradient_bends_mean (g : ℕ → ℕ → ℚ) (hpos : ∀ x k, 0 ≤ g x
 theorem no_gradient_equal_weight (h : ℕ → ℚ) (f f' : Fin n → Bool) :
     weight (fun _ k => h k) f = weight (fun _ k => h k) f' := rfl
 
+/-! ## Frequency is delay: counting every timed way forces the delay weight
+
+A site whose closure period is `d` ticks (frequency `1/d`) can be left at any one of its `d` ticks.
+A *timed way* is a way together with, at each site it visits, the tick at which it leaves. Counting
+every timed way once, with no weight chosen, gives each spatial way multiplicity `∏ d`, the product
+of the periods it passes through (`card_timed_fiber`). So the plain average over every timed way is
+the delay-weighted average over ways (`timed_sum_eq`), and a period that grows toward `+x` bends it
+(`timed_ways_bend`). -/
+
+/-- Every timed way: a way across the box, and at each step `k ≤ n` a tick below the period
+    `d (x_k) k` of the site it occupies. -/
+def timedWays (d : ℕ → ℕ → ℕ) (a : ℕ) : Finset ((Fin n → Bool) × (Fin (n + 1) → ℕ)) :=
+  (paths (n := n) a).biUnion fun f =>
+    (Fintype.piFinset fun k : Fin (n + 1) => Finset.range (d (xAt f k.val) k.val)).map
+      ⟨fun φ => (f, φ), fun _ _ h => (Prod.mk.inj h).2⟩
+
+/-- The timed ways over one spatial way number the product of the periods it passes. -/
+theorem card_timed_fiber (d : ℕ → ℕ → ℕ) (f : Fin n → Bool) :
+    (Fintype.piFinset fun k : Fin (n + 1) => Finset.range (d (xAt f k.val) k.val)).card =
+      ∏ k ∈ Finset.range (n + 1), d (xAt f k) k := by
+  rw [Fintype.card_piFinset, ← Fin.prod_univ_eq_prod_range (fun k => d (xAt f k) k)]
+  simp
+
+/-- **The average over every timed way is the delay-weighted average over ways.** -/
+theorem timed_sum_eq (d : ℕ → ℕ → ℕ) (a k : ℕ) :
+    (∑ w ∈ timedWays (n := n) d a, (xAt w.1 k : ℚ)) =
+      ∑ f ∈ paths (n := n) a, weight (fun x j => (d x j : ℚ)) f * (xAt f k : ℚ) ∧
+    ((timedWays (n := n) d a).card : ℚ) = ∑ f ∈ paths (n := n) a, weight (fun x j => (d x j : ℚ)) f := by
+  have hdisj : (↑(paths (n := n) a) : Set (Fin n → Bool)).PairwiseDisjoint fun f =>
+      (Fintype.piFinset fun k : Fin (n + 1) => Finset.range (d (xAt f k.val) k.val)).map
+        ⟨fun φ => (f, φ), fun _ _ h => (Prod.mk.inj h).2⟩ := by
+    intro f _ g _ hfg
+    rw [Function.onFun, Finset.disjoint_left]
+    intro w hw hw'
+    simp only [Finset.mem_map] at hw hw'
+    obtain ⟨φ, _, rfl⟩ := hw
+    obtain ⟨ψ, _, h⟩ := hw'
+    exact hfg (Prod.mk.inj h).1.symm
+  have hw : ∀ f : Fin n → Bool, weight (fun x j => (d x j : ℚ)) f =
+      ((Fintype.piFinset fun k : Fin (n + 1) => Finset.range (d (xAt f k.val) k.val)).card : ℚ) := by
+    intro f; rw [card_timed_fiber, weight]; push_cast; rfl
+  constructor
+  · rw [timedWays, Finset.sum_biUnion hdisj]
+    refine Finset.sum_congr rfl (fun f _ => ?_)
+    rw [Finset.sum_map, hw]
+    calc _ = ∑ _φ ∈ (Fintype.piFinset fun k : Fin (n + 1) => Finset.range (d (xAt f k.val) k.val)),
+          (xAt f k : ℚ) := Finset.sum_congr rfl (fun _ _ => rfl)
+      _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
+  · rw [timedWays, Finset.card_biUnion hdisj]
+    push_cast
+    refine Finset.sum_congr rfl (fun f _ => ?_)
+    rw [Finset.card_map, hw]
+
+/-- **Counting every timed way, the average bends toward the longer periods.** If the closure
+    period never decreases toward `+x` (frequency never increases), the plain average position over
+    every timed way runs ahead of the straight line: `k·a·|timed| ≤ n·Σ_timed x_k`. No weight is
+    chosen; the bend comes from counting the ticks. -/
+theorem timed_ways_bend (d : ℕ → ℕ → ℕ) (hmono : ∀ x k, d x k ≤ d (x + 1) k) (a k : ℕ)
+    (hk : k ≤ n) :
+    (k : ℚ) * a * ((timedWays (n := n) d a).card : ℚ) ≤
+      n * ∑ w ∈ timedWays (n := n) d a, (xAt w.1 k : ℚ) := by
+  obtain ⟨h1, h2⟩ := timed_sum_eq (n := n) d a k
+  rw [h1, h2]
+  exact gradient_bends_mean (fun x j => (d x j : ℚ)) (fun _ _ => by positivity)
+    (fun x j => by exact_mod_cast hmono x j) a k hk
+
 /-! ## The discrete light cone
 
 The straight line law (`straight_line_law`, `QLF_StraightLineKakeya`) says a history of `n` steps

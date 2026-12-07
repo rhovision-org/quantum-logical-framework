@@ -2253,6 +2253,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FrequencyGradient.card_timed_fiber": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FrequencyGradient.front_loaded": [
     "Classical.choice",
     "Quot.sound",
@@ -2283,6 +2288,16 @@
     "propext"
   ],
   "QLF.FrequencyGradient.rightWeight_antitone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.timed_sum_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.timed_ways_bend": [
     "Classical.choice",
     "Quot.sound",
     "propext"

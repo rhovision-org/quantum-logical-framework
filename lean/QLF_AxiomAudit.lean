@@ -1767,3 +1767,6 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.StraightLineKakeya.autocorrelation_flat
 #print axioms QLF.StraightLineKakeya.pair_count
 #print axioms QLF.StraightLineKakeya.mean_sq_visits
+#print axioms QLF.FrequencyGradient.card_timed_fiber
+#print axioms QLF.FrequencyGradient.timed_sum_eq
+#print axioms QLF.FrequencyGradient.timed_ways_bend
