@@ -221,6 +221,7 @@ import QLF_Deflection
 import QLF_ClausiusFromCounting
 import QLF_EntanglementMetric
 import QLF_EntanglementFirstLaw
+import QLF_ClosurePeriod
 import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
@@ -1821,3 +1822,16 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.EntanglementFirstLaw.cell_clausius_of_modular
 #print axioms QLF.EntanglementFirstLaw.gibbs_maximizes_entropy
 #print axioms QLF.EntanglementFirstLaw.gibbs_boost_units
+#print axioms QLF.ClosurePeriod.cboost_real
+#print axioms QLF.ClosurePeriod.star_exp_angle
+#print axioms QLF.ClosurePeriod.cboost_imag
+#print axioms QLF.ClosurePeriod.unit_of_angle
+#print axioms QLF.ClosurePeriod.rotZ_fixes_all_iff
+#print axioms QLF.ClosurePeriod.rotZ_eq_one_iff
+#print axioms QLF.ClosurePeriod.sq_eq_one_iff
+#print axioms QLF.ClosurePeriod.form_closes_iff
+#print axioms QLF.ClosurePeriod.spinor_closes_iff
+#print axioms QLF.ClosurePeriod.form_least_period
+#print axioms QLF.ClosurePeriod.spinor_least_period
+#print axioms QLF.ClosurePeriod.half_turn_sign
+#print axioms QLF.ClosurePeriod.unruh_of_period
