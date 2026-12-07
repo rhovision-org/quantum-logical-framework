@@ -216,6 +216,7 @@ import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
 import QLF_FrequencyGradient
+import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
 import QLF_ProperVelocityAlpha
@@ -1737,3 +1738,32 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.FrequencyGradient.rest_maximizes_interval
 #print axioms QLF.FrequencyGradient.no_gradient_equal_weight
 #print axioms QLF.FrequencyGradient.box_ways_even
+#print axioms QLF.StraightLineKakeya.straight_line_law
+#print axioms QLF.StraightLineKakeya.closure_iff_full_turning
+#print axioms QLF.StraightLineKakeya.closure_not_straight
+#print axioms QLF.StraightLineKakeya.slower_iff_reversal
+#print axioms QLF.StraightLineKakeya.first_step_leaves_origin
+#print axioms QLF.StraightLineKakeya.kakeya_plane
+#print axioms QLF.StraightLineKakeya.straight_line_closes
+#print axioms QLF.StraightLineKakeya.mean_visits
+#print axioms QLF.StraightLineKakeya.mean_position_straight
+#print axioms QLF.StraightLineKakeya.position_sum_eq
+#print axioms QLF.StraightLineKakeya.cube_diagonal
+#print axioms QLF.StraightLineKakeya.unit_cube_ways
+#print axioms QLF.StraightLineKakeya.cube_two_ways
+#print axioms QLF.StraightLineKakeya.ways_closed
+#print axioms QLF.StraightLineKakeya.ways_turning
+#print axioms QLF.StraightLineKakeya.closure_mean_at_origin
+#print axioms QLF.StraightLineKakeya.no_way_irrational
+#print axioms QLF.StraightLineKakeya.no_way_sqrt_two
+#print axioms QLF.StraightLineKakeya.every_direction_approached
+#print axioms QLF.StraightLineKakeya.ways_recursion
+#print axioms QLF.StraightLineKakeya.card_ways_first
+#print axioms QLF.StraightLineKakeya.corner_conj
+#print axioms QLF.StraightLineKakeya.histories_hypercube
+#print axioms QLF.StraightLineKakeya.way_dc
+#print axioms QLF.StraightLineKakeya.way_energy
+#print axioms QLF.StraightLineKakeya.pair_sum_eq
+#print axioms QLF.StraightLineKakeya.autocorrelation_flat
+#print axioms QLF.StraightLineKakeya.pair_count
+#print axioms QLF.StraightLineKakeya.mean_sq_visits

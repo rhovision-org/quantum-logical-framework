@@ -262,7 +262,7 @@ finite, decidable Lean target. **Success:** RP for the closure transfer matrix o
 
 Dvir (2008) proved that a set in `F_qⁿ` containing a line in every direction has at least `C_n·qⁿ` points,
 by the polynomial method. A finite substrate is where Kakeya is native, and the statement is a lower bound
-on a count, which is the form rule 1 of the working method asks for. **QLF has no Kakeya result today.**
+on a count, which is the form rule 1 of the working method asks for. The plane case, `|K| ≥ q(q+1)/2`, is now proved (`kakeya_plane`, [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean); [`Straight_Line_Kakeya.md`](Straight_Line_Kakeya.md)). Dvir's general case is still open here.
 This is a candidate for a self-contained Lean module, of interest in its own right. It would not claim to
 bear on the real-variable problem.
 

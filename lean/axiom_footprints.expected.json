@@ -4855,6 +4855,139 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.StraightLineKakeya.autocorrelation_flat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.card_ways_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.closure_iff_full_turning": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.closure_mean_at_origin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.closure_not_straight": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.corner_conj": [],
+  "QLF.StraightLineKakeya.cube_diagonal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.cube_two_ways": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.every_direction_approached": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.first_step_leaves_origin": [],
+  "QLF.StraightLineKakeya.histories_hypercube": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.kakeya_plane": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.mean_position_straight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.mean_sq_visits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.mean_visits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.no_way_irrational": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.no_way_sqrt_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.pair_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.pair_sum_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.position_sum_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.slower_iff_reversal": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.straight_line_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.straight_line_law": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.unit_cube_ways": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.way_dc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.way_energy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.ways_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.ways_recursion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.StraightLineKakeya.ways_turning": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.StrangeLoop.F_preserves_compl": [],
   "QLF.StrangeLoop.F_preserves_inf": [
     "propext"

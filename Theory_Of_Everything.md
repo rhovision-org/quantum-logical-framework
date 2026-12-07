@@ -76,6 +76,7 @@ interaction; the logical complexity inside them is far larger.
 | Orientation without a coordinator | The completion is fixed by the imbalance itself | §2 above, [Spin_QLF.md](Spin_QLF.md) |
 | Infinities and singularities | No continuum in a finite region; vorticity is quantized | [TheContinuum.md](TheContinuum.md), [Navier_Stokes_Geometry.md](Navier_Stokes_Geometry.md) |
 | Spacetime geometry from every way | Straight is null and closure is rest, with interval `4r(n − r)`; the geodesic is the average way; a frequency gradient bends it toward slower clocks | [Spacetime_Geometry_Of_Ways.md](Spacetime_Geometry_Of_Ways.md) |
+| Straight lines | No closure is straight; straight and closed are the two ends of one turning count; the straight line is the average of every way between two points; plane finite-field Kakeya | [Straight_Line_Kakeya.md](Straight_Line_Kakeya.md), [No_Continuum_Conjecture.md](No_Continuum_Conjecture.md) |
 | Complexity from nothing | Closures and prime events are unbounded | §2 above, [Genesis.md](Genesis.md) |
 | The arrow of time | Construction only adds; no time loops follow from logic | [Reversibility.md](Reversibility.md), [Time.md](Time.md) |
 | Teleology in life | Selection is a filter on net action, not an aim | [Evolution.md](Evolution.md) |
