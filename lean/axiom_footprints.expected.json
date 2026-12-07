@@ -2318,6 +2318,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FrequencyGradient.delay_energy_expansion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FrequencyGradient.front_loaded": [
     "Classical.choice",
     "Quot.sound",
@@ -2363,6 +2368,11 @@
     "propext"
   ],
   "QLF.FrequencyGradient.timed_ways_bend": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.FrequencyGradient.ways_flow_to_lower_energy": [
     "Classical.choice",
     "Quot.sound",
     "propext"

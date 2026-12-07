@@ -308,6 +308,35 @@ theorem timed_ways_bend (d : ℕ → ℕ → ℕ) (hmono : ∀ x k, d x k ≤ d 
   exact gradient_bends_mean (fun x j => (d x j : ℚ)) (fun _ _ => by positivity)
     (fun x j => by exact_mod_cast hmono x j) a k hk
 
+/-! ## Delay is inverse energy: energy moves from high to low
+
+Jim: *"Delay is inverse energy. That's why energy moves from high to low."* A closure that recurs
+every `d` ticks carries `E = ħ/d`. Near a mass its delay, in far-away ticks, is `d₀(1 − φ)` with
+`φ = Φ/c² < 0`, so the energy a distant observer assigns it is `E₀/(1 − φ)`, which is
+`E₀(1 + φ)` up to a second-order remainder `E₀φ²/(1 − φ)` (`delay_energy_expansion`): `E₀ + mΦ`,
+Newton's potential energy, with `m = E₀/c²`. And since each timed way is weighted by its delays,
+which are inverse energies, the ways run toward lower energy (`ways_flow_to_lower_energy`). -/
+
+/-- **Energy from delay, exactly.** `E₀/(1 − φ) = E₀(1 + φ) + E₀φ²/(1 − φ)`. -/
+theorem delay_energy_expansion (E₀ φ : ℚ) (h : φ ≠ 1) :
+    E₀ / (1 - φ) = E₀ * (1 + φ) + E₀ * φ ^ 2 / (1 - φ) := by
+  have : (1 : ℚ) - φ ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
+  field_simp
+  ring
+
+/-- **Energy moves from high to low.** If the closure energy `1/d` never increases toward `+x`,
+    the average over every timed way runs ahead of the straight line toward `+x`. -/
+theorem ways_flow_to_lower_energy (d : ℕ → ℕ → ℕ) (hpos : ∀ x k, 0 < d x k)
+    (henergy : ∀ x k, (1 : ℚ) / d (x + 1) k ≤ 1 / d x k) (a k : ℕ) (hk : k ≤ n) :
+    (k : ℚ) * a * ((timedWays (n := n) d a).card : ℚ) ≤
+      n * ∑ w ∈ timedWays (n := n) d a, (xAt w.1 k : ℚ) := by
+  refine timed_ways_bend d (fun x j => ?_) a k hk
+  have h1 : (0 : ℚ) < d x j := by exact_mod_cast hpos x j
+  have h2 : (0 : ℚ) < d (x + 1) j := by exact_mod_cast hpos (x + 1) j
+  have := henergy x j
+  rw [div_le_div_iff₀ h2 h1, one_mul, one_mul] at this
+  exact_mod_cast this
+
 /-! ## Free action at a cut: equal and opposite
 
 Cut a way after `k` of `n` steps. Measured from the straight line, the part before the cut is off by

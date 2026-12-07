@@ -112,6 +112,17 @@ runs ahead of the straight line (`timed_ways_bend`):
 k · a · |timed ways|  ≤  n · Σ_timed x_k
 ```
 
+**Delay is inverse energy, so energy moves from high to low.** Jim: *"Delay is inverse energy. That's
+why energy moves from high to low."* A closure that recurs every `d` ticks carries `E = ħ/d`. Near a
+mass its delay in far-away ticks is `d₀(1 − φ)`, `φ = Φ/c² < 0`, so a distant observer assigns it
+`E₀/(1 − φ) = E₀(1 + φ) + E₀φ²/(1 − φ)` exactly (`delay_energy_expansion`): `E₀ + mΦ` at first order,
+Newton's potential energy with `m = E₀/c²`, and the same factor is the gravitational redshift. The
+timed-ways weight is the product of delays, that is of inverse energies, so if the closure energy
+never increases toward `+x` the average over every timed way runs toward `+x`
+(`ways_flow_to_lower_energy`): ways go from high energy to low. Mass density counts closures at
+`ħ/d` each, so delay is both the clock (`h_tt`) and the source in the Poisson equation; that makes
+the delay identification consistent, not derived (the cell Clausius law stays a premise).
+
 **The average way bends toward lower frequency.** That is the direction gravity bends light: clocks
 run slow near a mass (gravitational redshift), and light passing a mass bends toward it (Shapiro
 delay, lensing).
@@ -256,6 +267,7 @@ far corner, and the ways across a box are the sum of the ways across the boxes o
 | A weight that never decreases toward `+x` bends the weighted average way toward `+x`, at every step | **Proved** (`gradient_bends_mean`, `weight_swap_ge`, `rightWeight_antitone`, `front_loaded`) |
 | Uniform weight: every way counts the same, no bending | **Proved** (`no_gradient_equal_weight`); straight average from PR #390 |
 | Counting every timed way gives each way the product of its periods: the delay weight is forced, and the average bends toward lower frequency | **Proved** (`card_timed_fiber`, `timed_sum_eq`, `timed_ways_bend`) |
+| `E = ħ/d`: far-away energy `E₀/(1 − φ) = E₀(1 + φ) + E₀φ²/(1 − φ)`; ways run toward lower closure energy | **Proved** (`delay_energy_expansion`, `ways_flow_to_lower_energy`); `E = ħ/d` is the Planck relation per closure |
 | Each tick of a site's period is a distinct way (time counted in ticks) | **Reading** (possibilism applied to time) |
 | Delay gradient sourced by mass through Poisson | Linearized, for a supplied perturbation (PR #373); delay identification **open** |
 | Across any cut the residues before and after are equal and opposite | **Proved** (`cut_free_action_opposite`), bookkeeping |

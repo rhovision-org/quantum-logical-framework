@@ -1796,3 +1796,5 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Deflection.deflection_gamma_one
 #print axioms QLF.Deflection.deflection_clock_only
 #print axioms QLF.Deflection.solar_limb_deflection
+#print axioms QLF.FrequencyGradient.delay_energy_expansion
+#print axioms QLF.FrequencyGradient.ways_flow_to_lower_energy
