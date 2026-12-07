@@ -251,6 +251,12 @@ axioms) splits that law into counts of closures.
   their delays varying (delay is inverse energy).
 - **Temperature is the average frequency**, the mean energy per bit. Then heat = temperature ×
   entropy is an identity for the crossing closures, whatever their delays (`clausius_identity`).
+- Jim: *"The spectrum of frequencies adds up to the number of ways, the number of bits in the
+  energy."* Read in bits, this is the identity: the spectrum sums to the energy `E = Σ fᵢ`, and
+  dividing by the average frequency gives `N`, one bit per closure, so `E/T = N = log₂(2^N ways)`.
+  This count (one bit per closure) is not the timed-ways count of §5 (`∏ dᵢ` tick choices,
+  `Σ log dᵢ` bits), which grows as the energy falls and is the one behind "energy moves from high
+  to low".
 - The cell law is then exactly two counting statements (`cell_clausius_of_counting`, and conversely
   `cellCount_of_clausius`): **(1)** the counted energy is the boost energy flux, at an average
   frequency equal to the cell's Unruh temperature `κ_s/2π`; **(2)** one bit per unit of horizon
