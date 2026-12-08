@@ -75,6 +75,8 @@ interaction; the logical complexity inside them is far larger.
 | Isolation, the hard problem of quantum computing | A closed part is shielded up to a global phase | [Crystal_QuantumOS.md](Crystal_QuantumOS.md), [Error_Correction.md](Error_Correction.md), [QuantumOS.md](QuantumOS.md) |
 | Orientation without a coordinator | The completion is fixed by the imbalance itself | §2 above, [Spin_QLF.md](Spin_QLF.md) |
 | Infinities and singularities | No continuum in a finite region; vorticity is quantized | [TheContinuum.md](TheContinuum.md), [Navier_Stokes_Geometry.md](Navier_Stokes_Geometry.md) |
+| Spacetime geometry from every way | Straight is null and closure is rest, with interval `4r(n − r)`; the geodesic is the average way; a frequency gradient bends it toward slower clocks | [Spacetime_Geometry_Of_Ways.md](Spacetime_Geometry_Of_Ways.md) |
+| Straight lines | No closure is straight; straight and closed are the two ends of one turning count; the straight line is the average of every way between two points; plane finite-field Kakeya | [Straight_Line_Kakeya.md](Straight_Line_Kakeya.md), [No_Continuum_Conjecture.md](No_Continuum_Conjecture.md) |
 | Complexity from nothing | Closures and prime events are unbounded | §2 above, [Genesis.md](Genesis.md) |
 | The arrow of time | Construction only adds; no time loops follow from logic | [Reversibility.md](Reversibility.md), [Time.md](Time.md) |
 | Teleology in life | Selection is a filter on net action, not an aim | [Evolution.md](Evolution.md) |
@@ -96,6 +98,7 @@ interaction; the logical complexity inside them is far larger.
 | Atoms | [Atomic_Structure_QLF.md](Atomic_Structure_QLF.md) | [4 Atoms and QED](FlowChart.md#4-atoms-and-qed) |
 | Molecules: a bond is a shared closure | [Chemistry.md](Chemistry.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Chemistry coupled to nuclear closure (open; algebraic gates CH0–CH2 proved) | [Chemical_Fusion.md](Chemical_Fusion.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
+| Free action in the perspective hierarchy: perpetual clocks, focusing, cold fusion (clocks are not sources, proved; energy bridge open) | [Free_Action_Research_Plan.md](Free_Action_Research_Plan.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Folding | [Protein_Folding.md](Protein_Folding.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Morphogenesis: closure erases the balanced part and the conserved residue differentiates | [Morphogenesis.md](Morphogenesis.md), [`QLF_Morphogenesis`](lean/QLF_Morphogenesis.lean) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |
 | Life: generate and select | [Evolution.md](Evolution.md), [Quantum_Biology.md](Quantum_Biology.md), [ZFA_DNA.md](ZFA_DNA.md) | [11 Chemistry](FlowChart.md#11-chemistry-molecules-and-folding) |

@@ -215,10 +215,20 @@ import QLF_ClosureInference
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
+import QLF_FrequencyGradient
+import QLF_RulerClock
+import QLF_Deflection
+import QLF_ClausiusFromCounting
+import QLF_EntanglementMetric
+import QLF_EntanglementFirstLaw
+import QLF_ClosurePeriod
+import QLF_StraightLineKakeya
 import QLF_SantaClosure
 import QLF_CulturalExistence
 import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
+import QLF_AccessQuotient
+import QLF_TargetRecovery
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1727,3 +1737,130 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ConsciousFacets.ledger_renewal
 #print axioms QLF.ConsciousFacets.self_survives_renewal
 #print axioms QLF.ConsciousFacets.renewal_forgets_history
+#print axioms QLF.FrequencyGradient.gradient_bends_mean
+#print axioms QLF.FrequencyGradient.weight_swap_ge
+#print axioms QLF.FrequencyGradient.rightWeight_antitone
+#print axioms QLF.FrequencyGradient.front_loaded
+#print axioms QLF.FrequencyGradient.interval_eq
+#print axioms QLF.FrequencyGradient.null_iff_straight
+#print axioms QLF.FrequencyGradient.rest_maximizes_interval
+#print axioms QLF.FrequencyGradient.no_gradient_equal_weight
+#print axioms QLF.FrequencyGradient.box_ways_even
+#print axioms QLF.StraightLineKakeya.straight_line_law
+#print axioms QLF.StraightLineKakeya.closure_iff_full_turning
+#print axioms QLF.StraightLineKakeya.closure_not_straight
+#print axioms QLF.StraightLineKakeya.slower_iff_reversal
+#print axioms QLF.StraightLineKakeya.first_step_leaves_origin
+#print axioms QLF.StraightLineKakeya.kakeya_plane
+#print axioms QLF.StraightLineKakeya.straight_line_closes
+#print axioms QLF.StraightLineKakeya.mean_visits
+#print axioms QLF.StraightLineKakeya.mean_position_straight
+#print axioms QLF.StraightLineKakeya.position_sum_eq
+#print axioms QLF.StraightLineKakeya.cube_diagonal
+#print axioms QLF.StraightLineKakeya.unit_cube_ways
+#print axioms QLF.StraightLineKakeya.cube_two_ways
+#print axioms QLF.StraightLineKakeya.ways_closed
+#print axioms QLF.StraightLineKakeya.ways_turning
+#print axioms QLF.StraightLineKakeya.closure_mean_at_origin
+#print axioms QLF.StraightLineKakeya.no_way_irrational
+#print axioms QLF.StraightLineKakeya.no_way_sqrt_two
+#print axioms QLF.StraightLineKakeya.every_direction_approached
+#print axioms QLF.StraightLineKakeya.ways_recursion
+#print axioms QLF.StraightLineKakeya.card_ways_first
+#print axioms QLF.StraightLineKakeya.corner_conj
+#print axioms QLF.StraightLineKakeya.histories_hypercube
+#print axioms QLF.StraightLineKakeya.way_dc
+#print axioms QLF.StraightLineKakeya.way_energy
+#print axioms QLF.StraightLineKakeya.pair_sum_eq
+#print axioms QLF.StraightLineKakeya.autocorrelation_flat
+#print axioms QLF.StraightLineKakeya.pair_count
+#print axioms QLF.StraightLineKakeya.mean_sq_visits
+#print axioms QLF.FrequencyGradient.card_timed_fiber
+#print axioms QLF.FrequencyGradient.timed_sum_eq
+#print axioms QLF.FrequencyGradient.timed_ways_bend
+#print axioms QLF.FrequencyGradient.cut_free_action_opposite
+#print axioms QLF.FrequencyGradient.gradient_cut_residue_nonneg
+#print axioms QLF.FrequencyGradient.weight_pow
+#print axioms QLF.FrequencyGradient.weight_exp_double
+#print axioms QLF.FrequencyGradient.clock_and_ruler_bend
+#print axioms QLF.RulerClock.ric_offdiag
+#print axioms QLF.RulerClock.ric_diag_sub
+#print axioms QLF.RulerClock.hessian_scalar
+#print axioms QLF.RulerClock.bounded_quadratic
+#print axioms QLF.RulerClock.first_diff_zero
+#print axioms QLF.RulerClock.const_of_D_zero
+#print axioms QLF.RulerClock.clock_ruler_gap_const
+#print axioms QLF.RulerClock.gamma_one
+#print axioms QLF.RulerClock.fieldEqs_satisfiable
+#print axioms QLF.Deflection.anti_hasDerivAt
+#print axioms QLF.Deflection.pull_integrable
+#print axioms QLF.Deflection.anti_atTop
+#print axioms QLF.Deflection.anti_atBot
+#print axioms QLF.Deflection.bend_integral
+#print axioms QLF.Deflection.index_gradient
+#print axioms QLF.Deflection.deflection_eq
+#print axioms QLF.Deflection.deflection_gamma_one
+#print axioms QLF.Deflection.deflection_clock_only
+#print axioms QLF.Deflection.solar_limb_deflection
+#print axioms QLF.FrequencyGradient.delay_energy_expansion
+#print axioms QLF.FrequencyGradient.ways_flow_to_lower_energy
+#print axioms QLF.ClausiusFromCounting.clausius_identity
+#print axioms QLF.ClausiusFromCounting.cell_clausius_of_counting
+#print axioms QLF.ClausiusFromCounting.cellCount_of_clausius
+#print axioms QLF.ClausiusFromCounting.einstein_from_counting
+#print axioms QLF.ClausiusFromCounting.einstein_from_counting_8piG
+#print axioms QLF.ClausiusFromCounting.area_law_saturated_iff
+#print axioms QLF.ClausiusFromCounting.cutEntropy_eq_area_iff
+#print axioms QLF.ClausiusFromCounting.space_from_entanglement
+#print axioms QLF.EntanglementMetric.contract_ricci_isoPert
+#print axioms QLF.EntanglementMetric.probe_null
+#print axioms QLF.EntanglementMetric.focusing_entMetric
+#print axioms QLF.EntanglementMetric.bits_eq_deficit
+#print axioms QLF.EntanglementMetric.mass_is_deficit
+#print axioms QLF.EntanglementFirstLaw.entanglement_first_law
+#print axioms QLF.EntanglementFirstLaw.clausius_of_gibbs
+#print axioms QLF.EntanglementFirstLaw.detailed_balance
+#print axioms QLF.EntanglementFirstLaw.maximally_mixed_no_first_law
+#print axioms QLF.EntanglementFirstLaw.cell_clausius_of_modular
+#print axioms QLF.EntanglementFirstLaw.gibbs_maximizes_entropy
+#print axioms QLF.EntanglementFirstLaw.gibbs_boost_units
+#print axioms QLF.ClosurePeriod.cboost_real
+#print axioms QLF.ClosurePeriod.star_exp_angle
+#print axioms QLF.ClosurePeriod.cboost_imag
+#print axioms QLF.ClosurePeriod.unit_of_angle
+#print axioms QLF.ClosurePeriod.rotZ_fixes_all_iff
+#print axioms QLF.ClosurePeriod.rotZ_eq_one_iff
+#print axioms QLF.ClosurePeriod.sq_eq_one_iff
+#print axioms QLF.ClosurePeriod.form_closes_iff
+#print axioms QLF.ClosurePeriod.spinor_closes_iff
+#print axioms QLF.ClosurePeriod.form_least_period
+#print axioms QLF.ClosurePeriod.spinor_least_period
+#print axioms QLF.ClosurePeriod.half_turn_sign
+#print axioms QLF.ClosurePeriod.unruh_of_period
+
+-- Access quotient (#296), previously kernel-verified at a6421717.
+#print axioms QLF.AccessQuotient.access_quotient_iff
+#print axioms QLF.AccessQuotient.access_signature_coarsest
+#print axioms QLF.AccessQuotient.query_refinement
+#print axioms QLF.AccessQuotient.forget_point
+#print axioms QLF.AccessQuotient.forget_surjective
+#print axioms QLF.AccessQuotient.forget_comp
+#print axioms QLF.AccessQuotient.phase_access_refinement
+#print axioms QLF.AccessQuotient.perspective_equivariance
+#print axioms QLF.AccessQuotient.singleton_action_injective
+#print axioms QLF.AccessQuotient.completing_twist_unique
+#print axioms QLF.AccessQuotient.one_step_reachable
+#print axioms QLF.AccessQuotient.complete_prefix_access_injective
+-- Target recovery (#349), previously kernel-verified at 65203fc7.
+#print axioms QLF.TargetRecovery.record_local_preserves_collision
+#print axioms QLF.TargetRecovery.record_local_iff_factors
+#print axioms QLF.TargetRecovery.fresh_witness_not_local
+#print axioms QLF.TargetRecovery.target_recovery_iff
+#print axioms QLF.TargetRecovery.joint_redundancy_iff
+#print axioms QLF.TargetRecovery.redundant_pool_same_fibers
+#print axioms QLF.TargetRecovery.refinement_not_target
+#print axioms QLF.TargetRecovery.pairwise_not_joint_independence
+#print axioms QLF.TargetRecovery.prune_add
+#print axioms QLF.TargetRecovery.residual_permanent_for_pruning
+#print axioms QLF.TargetRecovery.horizon_family_iff
+#print axioms QLF.TargetRecovery.shallow_verdict_not_permanent
