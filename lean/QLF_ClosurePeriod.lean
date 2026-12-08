@@ -48,7 +48,8 @@ theorem star_exp_angle (θ : ℝ) :
     star (Complex.exp ((θ : ℂ) * I / 2)) = Complex.exp (-((θ : ℂ) * I / 2)) := by
   rw [Complex.star_def, ← Complex.exp_conj]
   congr 1
-  simp [map_div₀, Complex.conj_ofReal, Complex.conj_I] <;> ring
+  rw [map_div₀, map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat]
+  ring
 
 /-- At imaginary rapidity `η = iθ` the complex boost is the rotation `rotZ (e^{iθ/2})`. -/
 theorem cboost_imag (θ : ℝ) :
@@ -72,8 +73,9 @@ theorem rotZ_fixes_all_iff (w : ℂ) (hw : w * star w = 1) :
     simpa [Form.toMatrix] using h2
   · intro h2 f
     have hs : star w ^ 2 = 1 := by rw [← star_pow, h2, star_one]
+    have hc : (starRingEnd ℂ) w ^ 2 = 1 := hs
     rw [rotZ_action w hw]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Form.toMatrix, h2, hs]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Form.toMatrix, h2, hc]
 
 /-- The spinor `diag(w, w̄)` is the identity iff `w = 1`. -/
 theorem rotZ_eq_one_iff (w : ℂ) : rotZ w = 1 ↔ w = 1 := by
@@ -125,7 +127,7 @@ private theorem pos_mult_ge (c θ : ℝ) (hc : 0 < c) (hθ : 0 < θ) (n : ℤ) (
     c ≤ θ := by
   subst hn
   have hn1 : (0 : ℝ) < n := by
-    by_contra hle; push_neg at hle; nlinarith
+    by_contra hle; push Not at hle; nlinarith
   have : (1 : ℤ) ≤ n := by
     have h0 : (0 : ℤ) < n := by exact_mod_cast hn1
     omega
