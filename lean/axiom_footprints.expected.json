@@ -69,6 +69,44 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.AccessQuotient.access_quotient_iff": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.access_signature_coarsest": [
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.complete_prefix_access_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.completing_twist_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.forget_comp": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.forget_point": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.forget_surjective": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.one_step_reachable": [],
+  "QLF.AccessQuotient.perspective_equivariance": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.AccessQuotient.phase_access_refinement": [],
+  "QLF.AccessQuotient.query_refinement": [
+    "Quot.sound"
+  ],
+  "QLF.AccessQuotient.singleton_action_injective": [
+    "propext"
+  ],
   "QLF.Agency.abstract_optimal_iff_common_optimizer": [
     "Classical.choice"
   ],
@@ -5444,6 +5482,54 @@
     "propext"
   ],
   "QLF.SubstrateMeasure.two_way_exceeds_classical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.fresh_witness_not_local": [],
+  "QLF.TargetRecovery.horizon_family_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.joint_redundancy_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.pairwise_not_joint_independence": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.prune_add": [
+    "propext"
+  ],
+  "QLF.TargetRecovery.record_local_iff_factors": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.record_local_preserves_collision": [],
+  "QLF.TargetRecovery.redundant_pool_same_fibers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.refinement_not_target": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.residual_permanent_for_pruning": [
+    "propext"
+  ],
+  "QLF.TargetRecovery.shallow_verdict_not_permanent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TargetRecovery.target_recovery_iff": [
     "Classical.choice",
     "Quot.sound",
     "propext"
