@@ -178,8 +178,9 @@ In the ladder of [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md), this is t
 straight line rendered from counts: at every step the mean is the rational `k/n` of a count, and the
 line is the name of where the ways go (Rung 7).
 
-**Reading.** This is the "ZFA first, then every way" rule applied to the straight line. The line is
-not one of the ways; it is what every way adds up to. Newton's first law can then be read as a law
+**Reading.** This is the "ZFA first, then every way" rule applied to the straight line. When the
+steps use at least two directions the line is not one of the ways; it is what every way adds up to
+(with one direction the single way is the segment). Newton's first law can then be read as a law
 about the mean of every way, which is the reading
 [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §3 gave. What is proved is the moment
 identity for the uniform average over orderings of a fixed step set; that identity is not a derivation
@@ -228,8 +229,9 @@ So the two halves of §2b read:
 - **Irrationals exist as possibilities.** The full set of ways includes, for every real direction,
   ways that come as close to it as one likes (`every_direction_approached`). An irrational direction
   is a feature of the possibility space, there without construction.
-- **No closure actualizes one.** Every finite way, and so every closure, has a rational direction
-  (`no_way_irrational`). What happens is rational; what is possible is not limited to that.
+- **No closure actualizes one.** The defined count ratio of every finite way is rational
+  (`no_way_irrational`); a closed history has zero net displacement and so no net geometric direction,
+  and what is rational for it is the count ratio of its steps. What happens is rational; what is possible is not limited to that.
 
 **What the Lean footprints say.** This is a separate question from the stance: whether the proofs use
 `Classical.choice`, the axiom of non-constructive existence. `propext` and `Quot.sound` are accepted in
@@ -294,10 +296,14 @@ conjugate pair, so `turning = 0`. A turning-zero history is an `ℓ¹` geodesic,
 at a corner; the old kill condition asked for lattice segments, a stronger requirement, so the
 conjecture and its falsifier did not match.
 
-**What survives is the ordinary discrete Kakeya question.** Restated with segments: a union of
-unit-width tubes of length `N`, one in each direction of a `1/N`-separated set, has at least
-`N^{d−ε}` lattice sites for every `ε > 0`. In the plane this is known: the area of such a union is at
-least of order `N²/log N` (the classical Córdoba bound for the `δ`-neighbourhood of a Kakeya set,
+**What survives is the ordinary discrete Kakeya question.** Restated with segments: for a maximal
+`1/N`-separated net of directions in the unit sphere (up to sign), the discrete Kakeya dimension
+conjecture asks that the union of length-`N`, unit-width tubes, one in each net direction, have a
+unit-scale covering count at least `c(d,ε)·N^{d−ε}` for each `ε > 0`. (A separated set alone is not
+enough: a single tube is vacuously separated and has `O(N)` sites. And the count is the unit-scale
+covering number of the union, not its lattice points, unless a fixed thickening is used to transfer
+the volume estimate.) In the plane this is known: the area of such a union is at least of order
+`N²/log N` (the classical Córdoba bound for the `δ`-neighbourhood of a Kakeya set,
 `δ = 1/N`), and Keich (1999) constructed sets showing the `log` loss is needed, so `o(N²)` regions do
 exist and the full count `N²` is the wrong target. In three dimensions the dimension form follows
 from Wang and Zahl (2025); in four or more it is open. This is a statement about Euclidean segments
