@@ -351,7 +351,7 @@ lean_lib QLF where
     `QLF_PhaseAction,
     `QLF_LocalAreaLaw,
     `QLF_TensorFromClosure,
-    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_CommonManifestation,
+    `QLF_MetricSinglet, `QLF_LatticeDivergence, `QLF_LatticeBianchi, `QLF_LatticeRaychaudhuri, `QLF_RulerClock, `QLF_Deflection, `QLF_ClausiusFromCounting, `QLF_EntanglementMetric, `QLF_EntanglementFirstLaw, `QLF_ClosurePeriod, `QLF_CommonManifestation,
     `QLF_Manifestation,
     `QLF_ManifestationAccess,
     `QLF_StrangeLoop,
@@ -413,7 +413,7 @@ lean_lib QLF where
     `QLF_AnalogicalListener, `QLF_CooperativeBridge, `QLF_CooperativeLimits,
     `QLF_RecordForgetting, `QLF_SantaClosure, `QLF_CulturalExistence,
     `QLF_Abstraction, `QLF_Agency, `QLF_ClosureInference, `QLF_RequisiteVariety, `QLF_SocialPrinciples,
-    `QLF_ConsciousFacets, `QLF_InformationSelection,
+    `QLF_ConsciousFacets, `QLF_InformationSelection, `QLF_StraightLineKakeya, `QLF_FrequencyGradient,
     `QLF_PerpetualClock, `QLF_PerspectiveAction,
     `QLF_TargetRecovery
   ]
