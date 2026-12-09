@@ -33,6 +33,9 @@ same sign (`IsEven`). Every source is uniquely the sum of the two (`evenPart`, `
 * **`antimatter_falls_like_matter`** — for **every** additive source, a closure and its antimatter
   conjugate have the same source. No premise on `w`. Whatever matter does in an additive coupling,
   antimatter does, with the same sign and the same magnitude.
+* `free_fall_ratio_equal` — with free fall read as passive source over inertial source (both
+  additive), the closure and its conjugate have the same acceleration. That acceleration map is a
+  premise.
 * `pair_closes`, `annihilation_cancels_odd`, `annihilation_doubles_even` — every history and its
   conjugate close together; annihilation cancels the antigravity ledger and keeps twice the gravity
   ledger. What unwinds to the Void is the signed action, not the count.
@@ -228,6 +231,14 @@ theorem antimatter_falls_like_matter (w : Twist → ℝ) {h : List Twist} (hb : 
     source w (anti h) = source w h := by
   rw [closure_sees_even_part w (anti_countBalanced hb),
     even_source_anti (evenPart_isEven w), ← closure_sees_even_part w hb]
+
+/-- **Free fall, with the acceleration map explicit.** If free-fall acceleration is the ratio of a
+    passive gravitational source `wg` to an inertial source `wi` (both additive), then a closure and
+    its antimatter conjugate have the same ratio. The inertial source must be non-zero for the ratio
+    to be an acceleration; the identity itself holds regardless (both sides use the same division). -/
+theorem free_fall_ratio_equal (wg wi : Twist → ℝ) {h : List Twist} (hb : countBalanced h) :
+    source wg (anti h) / source wi (anti h) = source wg h / source wi h := by
+  rw [antimatter_falls_like_matter wg hb, antimatter_falls_like_matter wi hb]
 
 /-- Repulsion would need a source that reverses sign on the conjugate closure; none exists unless
     the closure's source is zero. -/

@@ -17,10 +17,12 @@ components and their combinations, and a history closes **iff every one of them 
 (`closure_sees_even_part`), and so **a closure and its antimatter conjugate carry the same source for
 every additive coupling whatsoever** (`antimatter_falls_like_matter`). Antimatter falls the way matter
 falls, with the same magnitude. Repulsion is impossible unless the source is zero
-(`no_repulsive_antimatter`).
+(`no_repulsive_antimatter`). Reading free fall as passive gravitational source over inertial source,
+both additive and the inertial one non-zero, the two accelerations are equal
+(`free_fall_ratio_equal`); that acceleration map is a premise (§4).
 
 **The experiment agrees.** ALPHA-g measured antihydrogen's acceleration toward Earth as
-`(0.75 ± 0.13 ± 0.16) g`, and found the repulsive hypothesis's probability below `10⁻¹⁵`
+`(0.75 ± 0.13 ± 0.16) g`, and found the probability that the data are consistent with the repulsive simulation below `10⁻¹⁵`
 ([Anderson et al., *Nature* **621**, 716 (2023)](https://doi.org/10.1038/s41586-023-06527-1)). The
 prediction is exactly `1 g`; the measurement is `1.2 σ` from it (uncertainties added in quadrature,
 `0.21 g`). This is a retrospective agreement, and by [Framing.md](Framing.md) §2a one agreement
@@ -59,6 +61,7 @@ open histories and never as a net charge on a closed one.
 | `closure_sees_even_part` | on a closure, every source equals its even part |
 | `anti_countBalanced` | the conjugate of a closure is a closure |
 | **`antimatter_falls_like_matter`** | for every `w`, a closure and its conjugate have equal source |
+| `free_fall_ratio_equal` | with acceleration = passive source / inertial source, both additive, closure and conjugate have the same acceleration |
 | `no_repulsive_antimatter` | if the conjugate's source were the negative of the closure's, both are zero |
 | `pair_closes` | every history closes with its conjugate, `h ++ anti h` |
 | `annihilation_cancels_odd` | annihilation cancels every antigravity source |
@@ -76,9 +79,11 @@ even source of either member, as the photons that carry it away must.
 ## 4. What is input, what is derived
 
 * **Derived (Lean, no axioms):** everything in §2 and §3.
-* **Bridge, stated:** gravity's source is *additive over a closure's twists* (extensive and
-  order-blind). An order-sensitive source, one that depends on the fold phase for instance, is outside
-  the theorem.
+* **Bridge, stated (three premises together):** (a) the passive gravitational coupling is a source
+  *additive over a closure's twists* (extensive and order-blind); (b) the inertial response is also an
+  additive source and is non-zero; (c) free-fall acceleration is their ratio times the local field.
+  Equality of sources alone is not equality of accelerations; (b) and (c) supply the step. An
+  order-sensitive coupling, one that depends on the fold phase for instance, is outside the theorem.
 * **Measured, not derived:** that matter's source has the sign that attracts. The theorem transfers
   that sign from matter to antimatter. Apples falling are the universe computing the sign; ALPHA-g is
   the universe computing the transfer.
@@ -114,11 +119,11 @@ The draft that prompted this note makes these claims.
 
 | Principle | What it says about closures | Proved | Exception / limit | Status |
 |---|---|---|---|---|
-| Antimatter falls like matter | a closure and its conjugate carry equal additive source | `antimatter_falls_like_matter` | domain is additive sources; order-sensitive couplings not covered; exceptions: unknown | physical principle (ALPHA-g, retrospective) |
+| Antimatter falls like matter | a closure and its conjugate carry equal additive source, hence equal acceleration under the §4 map | `antimatter_falls_like_matter`, `free_fall_ratio_equal` | domain: additive passive and inertial sources, acceleration as their ratio; order-sensitive couplings not covered; exceptions: unknown | physical principle (ALPHA-g, retrospective) |
 | Antigravity is the ZFA ledger | closure iff every conjugation-odd source vanishes | `closure_iff_odd_sources_vanish` | none: an iff | proved |
 | No gravitational screening by closures | adding closures never lowers a non-negative source | `no_screening` | needs non-negative weights | proved under that premise |
 
 **Kill condition for the bridge.** A measured difference between the free-fall acceleration of a
 neutral antimatter atom and its matter twin, at any precision ALPHA-g, GBAR or AEgIS reach, would
-show gravity's source is not additive over closure content. The theorems would stand; the bridge
-from them to gravity would fall.
+falsify the combined bridge of §4 (additive passive coupling, additive non-zero inertial response,
+acceleration as their ratio), not necessarily source additivity alone. The theorems would stand.
