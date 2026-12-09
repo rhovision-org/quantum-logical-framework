@@ -234,7 +234,13 @@ the vocabulary (proximity is not enough, `delay_colour_blind`; joint closures no
 algebraic gates CH0–CH2 ([`lean/QLF_ChemicalCoupling.lean`](lean/QLF_ChemicalCoupling.lean)): the
 effective nuclear kernel with a chemical sector is `N + zV(1 − zC)⁻¹W`; a dressing that is the same on
 every history lifts no cancellation; and a cancellation enforced by a symmetry is lifted only by a
-dressing, or a coupling, that breaks that symmetry. That sharpens CF4 without settling it.
+dressing, or a coupling, that breaks that symmetry. That sharpens CF4 without settling it. For a periodic environment, [`Quantum_Grating.md`](Quantum_Grating.md)
+(QG2.5) proves that a scalar dressing lifts a zero only through its variation across the channel, at
+most `K·ℓ·Σ|A_i|` for a variation bound `K`; for an assumed smooth grating that is `2πℓ/λ`, about `10⁻⁴`
+for a lattice and `10⁻⁷` for an optical wave, and unsuppressed near the muonic scale, the conventional
+reason muons catalyse fusion. A grating that injects no signed action opens no open channel
+(`balanced_grating_completes_only_closed`). No rate follows: the map from these amplitudes to
+cross-sections is not established.
 
 The CF7 observable is well posed and accessible to existing laboratories, which makes this a stronger
 experimental route than Planck-scale dispersion *if* CF2–CF6 can be derived. None is derived yet, so no

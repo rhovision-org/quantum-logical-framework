@@ -157,6 +157,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | CC4/CC7 Need and offer | Exact one-for-one balance; first closure is schedule-dependent | [`QLF_CooperativeBridge`](lean/QLF_CooperativeBridge.lean) | Order-sensitive fulfilment open | Proved |
 | CC5 Free action and free energy | Magnitudes match Friston's free energy | [`QLF_CooperativeLimits`](lean/QLF_CooperativeLimits.lean) | No identity (`no_constant_identity`) | Proved (limit) |
 | C18 Active inference | Nash equilibrium is closure | `nash_iff_closure` | Matching pennies has no free-action functional | Partial |
+| C44 Coherent organization | Contributions phase-matched by a periodic constraint add in amplitude, `N` times the one-period overlap, with no added action | `quasi_phase_matching`, `unmatched_stays_zero` ([`QLF_QuantumGrating`](lean/QLF_QuantumGrating.lean); [`Quantum_Grating.md`](Quantum_Grating.md)) | Acts on a channel only through its variation across it, at most `K·ℓ·Σ\|A_i\|` given a variation bound `K` (`lipschitz_window_lift`); for a smooth grating (assumed) the factor is `2πℓ/λ`; whole-period pairs never lifted (`translation_protected_zero_survives`); a non-injecting grating opens no open channel (`balanced_grating_completes_only_closed`). Rate scaling not established | Amplitude law proved; organization reading |
 
 ## 8a. Social principles
 

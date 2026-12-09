@@ -123,6 +123,7 @@ import QLF_CrossCoupling
 import QLF_ChemicalRepresentation
 import QLF_ColourBlindCoupling
 import QLF_RogueFocusing
+import QLF_QuantumGrating
 import QLF_PolaronBranches
 import QLF_NonAbelianGauss
 import QLF_HiddenZeros
@@ -718,6 +719,13 @@ import QLF_TargetRecovery
 #print axioms QLF.RogueFocusing.gauge_length_reweighting
 #print axioms QLF.RogueFocusing.gauge_interleaved_eq
 #print axioms QLF.RogueFocusing.cross_length_channel_lifted
+#print axioms QLF.QuantumGrating.grating_lifts_some_zero_iff
+#print axioms QLF.QuantumGrating.translation_protected_zero_survives
+#print axioms QLF.QuantumGrating.lift_le_oscillation
+#print axioms QLF.QuantumGrating.lipschitz_window_lift
+#print axioms QLF.QuantumGrating.quasi_phase_matching
+#print axioms QLF.QuantumGrating.balanced_grating_completes_only_closed
+#print axioms QLF.QuantumGrating.grating_completes_at_most_one_length
 #print axioms QLF.PolaronBranches.branch_iff
 #print axioms QLF.PolaronBranches.attractive_exists
 #print axioms QLF.PolaronBranches.zero_at_bath

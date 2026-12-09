@@ -4321,6 +4321,41 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.QuantumGrating.balanced_grating_completes_only_closed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.grating_completes_at_most_one_length": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.grating_lifts_some_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.lift_le_oscillation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.lipschitz_window_lift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.quasi_phase_matching": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.QuantumGrating.translation_protected_zero_survives": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.QuantumLogic.compl_antitone": [
     "Classical.choice",
     "Quot.sound",
