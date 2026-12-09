@@ -341,6 +341,7 @@ lean_lib QLF where
     `QLF_ChemicalRepresentation,
     `QLF_ColourBlindCoupling,
     `QLF_RogueFocusing,
+    `QLF_QuantumGrating,
     `QLF_PolaronBranches,
     `QLF_NonAbelianGauss,
     `QLF_HiddenZeros,
