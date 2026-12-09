@@ -192,4 +192,100 @@ theorem cross_length_channel_lifted :
     norm_num
     module
 
+/-! ## CH5: what the derived coupling conserves
+
+The CH4 coupling interleaves a chemical word `v` into each nuclear history `u`. CH5 asks what that
+conserves. Three results:
+
+* `shuffle_conserves_action` — every interleaving carries exactly `act u + act v`: the action
+  ledger is conserved history by history.
+* `colour_equivariant_iff_gauge`, `colour_equivariant_shuffles` — the chemical words fixed by the
+  colour relabeling `cycTwist` are exactly the gauge-only words, and dressing by such a word
+  commutes with relabeling the nuclear histories.
+* `gauge_dressing_keeps_protected_zero` — a gauge-only word keeps every zero protected by a
+  length-preserving involution of the channel. With `cross_length_channel_lifted` (whose protecting
+  swap changes length) this is CH2 made concrete: colour-equivariant chemistry lifts a protected zero
+  only when the protecting symmetry changes length. On fixed-length channels (every order channel)
+  it lifts nothing, which is the kill condition of `Free_Action_Research_Plan.md` T4 met for that
+  class. -/
+
+theorem mem_shuffles_perm (u v : List Twist) : ∀ h ∈ shuffles u v, h.Perm (u ++ v) := by
+  induction u generalizing v with
+  | nil => intro h hh; simp [shuffles] at hh; subst hh; simp
+  | cons a u ihu =>
+    induction v with
+    | nil => intro h hh; rw [shuffles_nil_right] at hh; simp at hh; subst hh; simp
+    | cons b v ihv =>
+      intro h hh
+      simp only [shuffles, List.mem_append, List.mem_map] at hh
+      rcases hh with ⟨h', hm, rfl⟩ | ⟨h', hm, rfl⟩
+      · exact (ihu (b :: v) h' hm).cons a
+      · exact ((ihv h' hm).cons b).trans List.perm_middle.symm
+
+/-- **CH5, the ledger.** Every interleaving of `u` with `v` carries `act u + act v`. -/
+theorem shuffle_conserves_action (u v h : List Twist) (hh : h ∈ shuffles u v) :
+    act h = act u + act v := by
+  rw [act_perm (mem_shuffles_perm u v h hh), act_append]
+
+theorem cyc_fixed_iff_gauge (t : Twist) : QLF.BaryonWinding.cycTwist t = t ↔ axisOf t = 3 := by
+  cases t <;> decide
+
+/-- **CH5, colour.** The chemical words the colour relabeling fixes are exactly the gauge-only ones. -/
+theorem colour_equivariant_iff_gauge (v : List Twist) :
+    v.map QLF.BaryonWinding.cycTwist = v ↔ ∀ t ∈ v, axisOf t = 3 := by
+  induction v with
+  | nil => simp
+  | cons t v ih =>
+    rw [List.map_cons, List.cons.injEq, ih, cyc_fixed_iff_gauge, List.forall_mem_cons]
+
+theorem shuffles_map (f : Twist → Twist) (u v : List Twist) :
+    shuffles (u.map f) (v.map f) = (shuffles u v).map (List.map f) := by
+  induction u generalizing v with
+  | nil => simp [shuffles]
+  | cons a u ihu =>
+    induction v with
+    | nil => simp [shuffles_nil_right]
+    | cons b v ihv =>
+      have h1 := ihu (b :: v)
+      simp only [List.map_cons] at h1 ihv
+      simp only [List.map_cons, shuffles, List.map_append, List.map_map, h1, ihv]
+      rfl
+
+/-- **CH5, colour.** Dressing by a colour-fixed word commutes with relabeling the nuclear history. -/
+theorem colour_equivariant_shuffles (u v : List Twist)
+    (hv : v.map QLF.BaryonWinding.cycTwist = v) :
+    shuffles (u.map QLF.BaryonWinding.cycTwist) v =
+      (shuffles u v).map (List.map QLF.BaryonWinding.cycTwist) := by
+  conv_lhs => rw [← hv]
+  exact shuffles_map _ u v
+
+/-- **CH5, protected zeros.** If an involution `σ` of a channel preserves length and flips each
+    history's fold, every gauge-only chemical word leaves the channel's dressed amplitude zero. -/
+theorem gauge_dressing_keeps_protected_zero (U : Finset (List Twist)) (v : List Twist)
+    (hv : ∀ t ∈ v, axisOf t = 3) (σ : List Twist → List Twist)
+    (hmem : ∀ u ∈ U, σ u ∈ U) (hinv : ∀ u ∈ U, σ (σ u) = u)
+    (hlen : ∀ u ∈ U, (σ u).length = u.length) (hodd : ∀ u ∈ U, fold (σ u) = -fold u) :
+    ∑ u ∈ U, ((shuffles u v).map fold).sum = 0 := by
+  have step : ∀ u, ((shuffles u v).map fold).sum =
+      (Nat.choose (u.length + v.length) u.length : ℂ) • (fold u * fold v) := by
+    intro u
+    rw [interleaved_single_eq_weight, gauge_weight_eq_choose u v hv]
+    norm_cast
+  simp only [step]
+  refine Finset.sum_involution (fun u _ => σ u) ?_ ?_ (fun u hu => hmem u hu)
+    (fun u hu => hinv u hu)
+  · intro u hu
+    rw [hlen u hu, hodd u hu, neg_mul, smul_neg, add_neg_cancel]
+  · intro u hu hne heq
+    apply hne
+    have h2 := hodd u hu
+    rw [heq] at h2
+    have h0 : fold u = 0 := by
+      have h3 : (2 : ℂ) • fold u = 0 := by
+        rw [two_smul]
+        nth_rewrite 1 [h2]
+        exact neg_add_cancel _
+      exact (smul_eq_zero.mp h3).resolve_left two_ne_zero
+    rw [h0, zero_mul, smul_zero]
+
 end QLF.RogueFocusing

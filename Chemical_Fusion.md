@@ -562,3 +562,66 @@ chemical environment supplies the gauge count `m` that lifts it, are not decided
 screening reading stays conditional on fixed-length channels. RW4's threshold reading (the longer
 history outweighs the shorter once `m > 7(n+1)`) concerns how often histories occur, not which
 closes first.
+
+## 18. CH5: what the derived coupling conserves (proved, 2026-12-09)
+
+In [`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no axioms (issue
+[#396](https://github.com/rhovision-org/quantum-logical-framework/issues/396)):
+
+- **The ledger** (`shuffle_conserves_action`): every interleaving of a nuclear history `u` with a
+  chemical word `v` carries exactly `act u + act v`. The CH4 coupling conserves signed action
+  history by history, not only on average.
+- **Colour** (`colour_equivariant_iff_gauge`, `colour_equivariant_shuffles`): the chemical words
+  fixed by the colour relabeling `cycTwist` are exactly the gauge-only words, and dressing by one
+  commutes with relabeling the nuclear histories.
+- **Protected zeros** (`gauge_dressing_keeps_protected_zero`): a gauge-only word keeps every zero
+  protected by a length-preserving involution of the channel. `cross_length_channel_lifted` is the
+  boundary: its protecting swap (`[] ↔ [+, −]`) changes length.
+
+**Verdict on the T4 kill condition** ([`Free_Action_Research_Plan.md`](Free_Action_Research_Plan.md)):
+for colour-equivariant chemistry on fixed-length channels, every ledger-conserving coupling is
+uniform, so CH1 applies and no zero is lifted. That class is closed as a no-go. Two routes stay
+open, both named by CH2: channels of mixed length (CH6b, §19), and chemistry that breaks colour
+(the electron word is not colour-blind, §11).
+
+**Census question (a) of the Grok/Gemini plan is answered by theorem, not census.** No word with
+`N = 0` (leptons, gauge-only chemistry, any strand without quark number) closes the §30 proton
+(`no_lepton_closes_proton`), the particle words are open on their own (`particle_words_open`,
+[`lean/QLF_PerspectiveAction.lean`](lean/QLF_PerspectiveAction.lean)), and a perspective can only
+resolve strands that close (`splits_close_only_balanced`).
+
+## 19. Registered before computing (2026-12-09): the cross-length census (CH6b)
+
+**Model space.** Twist histories on the eight-letter alphabet with `fold` from `Twist.toMatrix`.
+Words fixed in advance from the repository: proton `P = >^/+` and neutron `N = >^+/+`
+([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean) `protonW`,
+`neutronW`). Deuteron boundary `b_D = act P + act N`; triton boundary `b_T = act P + 2·act N`
+(composition by concatenation of signed action, a representation choice: CH3 is open). Entrance
+boundaries: `D–D` is `2·b_D`, `D–T` is `b_D + b_T`.
+
+**Quantity.** For a boundary `b` and a length `n`, the stratum sum `S_n(b) = Σ fold h` over every
+history `h` of length `n` with `act h = b` (all orderings, so no ordering rule is needed). By
+`gauge_interleaved_eq`, a gauge-only chemical word of length `m` weights stratum `n` by
+`C(n+m, n)`, which strictly increases with `n` for `m ≥ 1`.
+
+**Lengths.** `n = |b|₁, |b|₁ + 2, …, |b|₁ + 8` (five strata per boundary; parity is fixed by `b`).
+
+**Questions, with nulls.**
+- **Q1 (primary).** Is there a pair `n < n'` with `S_n(b) = −S_{n'}(b) ≠ 0`? Such a pair is a
+  two-stratum channel that cancels bare and that every gauge-only word lifts. **Null: none, for
+  both boundaries.**
+- **Q2 (secondary).** Is there any set of two or more strata whose sums add to zero with not all of
+  them zero? **Null: none.**
+- **Q3 (bookkeeping).** Is any single `S_n(b)` zero? A zero stratum is a fixed-length cancellation,
+  which gauge chemistry cannot lift (`colour_blind_preserves_zero`).
+
+**Method.** Exact integer dynamic programming over (position in `ℤ⁴`, Pauli group element), in
+`cross_length_census.py`, checked against brute-force enumeration on a small boundary before the
+registered boundaries are run. Results go to `data/cross_length_census.json`.
+
+**Scope, fixed in advance.** Passive representations only. A beam-driven channel (an incident
+particle of MeV energy) has no representation here, because the twist model carries no energy
+scale, so it is not counted and not compared. A positive Q1 or Q2 would show that the substrate's
+channel space contains cancellations across lengths that colour-blind chemistry can lift; it would
+not show that a physical environment supplies the gauge count `m`, and it would not be a fusion
+rate. A null closes CH6b for these words at these lengths.
