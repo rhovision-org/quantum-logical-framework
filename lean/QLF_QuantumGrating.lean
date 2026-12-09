@@ -23,8 +23,10 @@ module specializes them to a periodic environment and settles the scale gate QG2
 * **`lift_le_oscillation`.** If a channel cancels bare, its dressed amplitude is at most the
   dressing's spread about any reference value, times the channel's total absolute amplitude.
 * **`lipschitz_window_lift`.** If the grating changes by at most `K` per unit distance and the
-  channel's sites lie within `ℓ` of one point, the lifted amplitude is at most `K·ℓ·Σ|A|`. A grating
-  of wavelength `λ` and unit amplitude has `K ≤ 2π/λ`, so the lift is suppressed by `2πℓ/λ`.
+  channel's sites lie within `ℓ` of one point, the lifted amplitude is at most `K·ℓ·Σ|A|`, where
+  `Σ|A|` is the sum of the histories' absolute amplitudes. `K` is a hypothesis: periodicity does not
+  imply it. If, as a physical assumption, a grating of wavelength `λ` is a smooth unit-depth
+  modulation, `K ≤ 2π/λ` and the factor is `2πℓ/λ`.
 * **`translation_protected_zero_survives`.** A cancellation between histories whose sites differ by
   whole periods is never lifted. A grating can only act on cancellations between histories at
   sub-period offsets.

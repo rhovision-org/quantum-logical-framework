@@ -197,6 +197,15 @@ tests belong in licensed facilities; the work here is formal and analysis of pub
 Kill condition: if CH5 shows every ledger-conserving coupling is uniform on the relevant channels,
 CH1 says no zero is lifted and T4 ends in a no-go for count-level chemistry.
 
+**Periodic organization is bounded** ([`Quantum_Grating.md`](Quantum_Grating.md), #394, proved in
+[`QLF_QuantumGrating`](lean/QLF_QuantumGrating.lean)). A lattice acting as a scalar periodic dressing
+lifts a nuclear zero only through its variation across the channel's own sites, at most `K·ℓ·Σ|A_i|`
+for a variation bound `K`; if the lattice dressing is smooth on its own scale (an assumption), that is
+`2πℓ/λ ≈ 10⁻⁴`. A grating that injects no signed action opens no open nuclear channel
+(`balanced_grating_completes_only_closed`). So "organization alone lifts the barrier" is not a route
+within this model; T4's remaining routes are CH5/CH6b (reweighting mixed-length channels), a non-smooth
+or non-scalar coupling (CH3), and nuclear-scale structure, of which muons are the conventional case.
+
 ## 4. Candidate principle rows (not yet registered)
 
 For [`Principle_Ladder.md`](Principle_Ladder.md), in its schema. These go into

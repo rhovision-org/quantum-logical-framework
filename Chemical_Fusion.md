@@ -116,8 +116,9 @@ theorems, not a theorem about nuclei.
 
 CH3–CH8 run alongside the nuclear gates CF0–CF7 of [`Fusion.md`](Fusion.md) §3d; CH6 is the
 environmental question CF4 asks, and CH8 would supply CF7's observable. The periodic case, a
-quantum grating, is worked in [`Quantum_Grating.md`](Quantum_Grating.md): its scale gate bounds any
-lattice, phonon or optical dressing's lift of a nuclear zero by `2πℓ/λ`.
+quantum grating, is worked in [`Quantum_Grating.md`](Quantum_Grating.md): a scalar grating dressing
+lifts a zero only through its variation across the channel, at most `K·ℓ·Σ|A_i|` for a variation bound
+`K`, which is `2πℓ/λ` under the assumption of a smooth grating.
 
 ## 4. What would kill the hypothesis
 

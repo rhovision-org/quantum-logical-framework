@@ -5,12 +5,16 @@
 
 **Status.** The algebraic gates QG0, QG1, QG2 and the scale gate QG2.5 are theorems in
 [`lean/QLF_QuantumGrating.lean`](lean/QLF_QuantumGrating.lean), no axioms. QG4 is CH2 of
-[`Chemical_Fusion.md`](Chemical_Fusion.md), already proved. **The scale gate decides against the
-proposal as posed:** a grating can lift a nuclear interference zero only through its variation across
-the nuclear channel's own sites, and that lift is bounded by `2πℓ/λ` times the channel's total
-amplitude, which is `10⁻⁴` for a crystal lattice and `10⁻⁷` for an optical standing wave
-(§3). QG3 and QG5 are therefore expected null at any accessible precision (§5). No nuclear rate or
-energy claim is made.
+[`Chemical_Fusion.md`](Chemical_Fusion.md), already proved. **What the scale gate proves:** a scalar
+grating dressing lifts an interference zero of a channel only through its variation across that
+channel's own sites (`grating_lifts_some_zero_iff`), and if the dressing changes by at most `K` per unit
+distance the lifted amplitude is at most `K·ℓ·Σ|A_i|`, the sum of the channel's absolute history
+amplitudes (`lipschitz_window_lift`). The bound `K` is a **premise**: periodicity and bounded modulation
+do not imply it. **Under the added physical assumption** that a grating of wavelength `λ` varies
+smoothly, `K ≤ 2π/λ`, the factor is `2πℓ/λ`, about `10⁻⁴` for a crystal lattice and `10⁻⁷` for an optical
+standing wave (§3). That does not support the proposal for smooth atomic or optical gratings within
+this model. It does not exclude nuclear organization in general, and no mapping from the formal model
+to a rate or a branching ratio is established (§5). No nuclear rate or energy claim is made.
 
 ## 1. The question
 
@@ -56,10 +60,10 @@ fixed energy; QG5 is a variant of it.
 | QG0 | A grating is a dressing `g : ℤ → R` of period `L`, read at each history's site. It commutes with translation by `L` (`grating_shift_invariant`) | **Proved** (definition and shift invariance). The draft also asked that `G` anticommute with the nuclear word's order-channel phase; that condition is not well defined for a scalar dressing and is dropped |
 | QG1 | **Discrete quasi-phase matching.** For a grating and a channel sign pattern of the same period, the sum over `N` periods is `N` times the one-period overlap (`quasi_phase_matching`). Zero overlap stays zero for every `N` (`unmatched_stays_zero`); the alternating channel cancels bare (`alternating_bare_cancels`) and grows as `2N` when matched (`alternating_matched_grows`) | **Proved** |
 | QG2 | A grating word of `N` cells carries `N` times the cell's signed action (`act_gratingWord`), and a joint history closes iff the grating supplies the opposite action (`grating_exchange`) | **Proved** |
-| QG2.5 | **Scale localization** (below) | **Proved; decides against the proposal for lattice, phonon and optical gratings** |
-| QG3 | Environmental coherence changes nuclear amplitudes independently of temperature | Bounded by QG2.5; open only for environments structured on the nuclear scale |
+| QG2.5 | **Scale localization** (below) | **Proved** within the formal model: localization and the conditional bound. The `2πℓ/λ` numbers rest on the smoothness assumption |
+| QG3 | Environmental coherence changes nuclear amplitudes independently of temperature | Open. For smooth scalar dressings the lift is bounded by QG2.5; non-smooth or non-scalar couplings are not covered |
 | QG4 | Interference cancellation versus symmetry prohibition | **Proved** as CH2. Added here: a cancellation between histories whose sites differ by whole periods is never lifted (`translation_protected_zero_survives`) |
-| QG5 | An orientation-dependent observable beyond conventional physics | Expected null (§5); does not answer #11 |
+| QG5 | An orientation-dependent observable beyond conventional physics | Open; no prediction derived (§5); does not answer #11 |
 
 ### QG2.5, scale localization
 
@@ -77,27 +81,31 @@ Three theorems settle it.
    periods apart and opposite amplitudes, the grating keeps the zero
    (`translation_protected_zero_survives`). Periodicity itself is a symmetry the grating preserves.
 
-The theorems are scale-free: only the ratio of the channel's extent to the grating's wavelength
-enters. A grating of unit modulation depth and wavelength `λ` has `K ≤ 2π/λ`. With a nuclear channel
-extent `ℓ = 10 fm` (generous: the deuteron radius is about 2 fm), the largest fraction of the
-channel's amplitude that any such grating can lift is:
+The theorems are scale-free and conditional. `lipschitz_window_lift` takes the bound `K` on the
+dressing's change per unit distance as a hypothesis; periodicity does not supply it, since a period-`L`
+dressing may jump arbitrarily within one period. **Physical assumption, not proved:** a grating of
+wavelength `λ` and unit modulation depth is smooth, a sinusoid `e^{2πix/λ}` or its real part, so
+`K ≤ 2π/λ`. Under that assumption, with a nuclear channel extent `ℓ = 10 fm` (generous: the deuteron
+radius is about 2 fm), the lifted amplitude is at most `2πℓ/λ · Σ|A_i|`:
 
-| Grating | `λ` | Amplitude bound `2πℓ/λ` | Rate scale `(2πℓ/λ)²` |
+| Grating (smooth, unit depth assumed) | `λ` | Factor `2πℓ/λ` on `Σ\|A_i\|` | Its square, for scale only |
 |---|---|---|---|
 | X-ray standing wave | 1 Å | `6 × 10⁻⁴` | `4 × 10⁻⁷` |
 | Pd lattice | 3.89 Å | `1.6 × 10⁻⁴` | `3 × 10⁻⁸` |
 | Shortest lattice phonon | 7.8 Å | `8 × 10⁻⁵` | `7 × 10⁻⁹` |
 | Optical standing wave | 1 μm | `6 × 10⁻⁸` | `4 × 10⁻¹⁵` |
-| Muonic `ddμ` molecule (comparison) | ~500 fm | `0.13` | `0.016` |
+| Muonic `ddμ` molecule (comparison; `dμ` Bohr radius ≈ 270 fm) | ~500 fm | `0.13` | `0.016` |
 
-A real modulation is weaker than unit depth, so these are upper bounds. Standing-wave nodes,
-Bragg momentum transfer and defect pinning do not escape the bound: each varies on the scale of its
-wavelength or of an atomic core, both `≫ 1 fm`. An environment lifts a nuclear zero appreciably only
-if it is structured on the nuclear scale, which in momentum is `ħ/ℓ ≈ 20–100 MeV/c`; a lattice supplies
-`ħG ≈ 3 keV/c`.
+Under the smoothness assumption these are upper bounds, and a real modulation weaker than unit
+depth lowers them. Standing-wave nodes, Bragg momentum transfer and defect pinning do not escape the
+bound *if* each varies smoothly on the scale of its wavelength or of an atomic core, both `≫ 1 fm`;
+whether a real environment's coupling to a nuclear closure is a smooth scalar dressing is not derived
+here. Within the model, a dressing lifts a nuclear zero appreciably only if it varies on the nuclear
+scale, which in momentum is `ħ/ℓ ≈ 20–100 MeV/c`; a lattice supplies `ħG ≈ 3 keV/c`. The squared
+column is not a rate: no map from these amplitudes to a cross-section is established.
 
 **Reading, labelled.** The last row is the one environment known to catalyse fusion, muon-catalysed
-fusion, and it is the one the bound leaves unsuppressed. That agreement is retrospective and is
+fusion, and it is the one the conditional bound leaves unsuppressed. That agreement is retrospective and is
 already the conventional explanation (the muon shrinks the molecule by `m_μ/m_e ≈ 207`), so it
 supports the bound's ranking of environments, not a new mechanism.
 
@@ -121,17 +129,19 @@ which lifts only cancellations between histories of different lengths and is col
 
 ## 4. The Coherent Organization Principle (C44), a reading
 
-*When `N` contributions are phase-matched by a periodic constraint, their amplitude grows as `N`
-(`quasi_phase_matching`), so the rate grows as `N²` against `N` for unmatched contributions, without
-added action.* QG1 proves the amplitude part in the closure algebra. The `N²` rate is superradiance-like
-coherent scaling, known since Dicke (1954).
+*When `N` contributions are phase-matched by a periodic constraint, their summed amplitude is `N`
+times the one-period overlap, with no added action* (`quasi_phase_matching`). That amplitude law is
+what QG1 proves. The reading that a matched rate therefore grows as `N²` against `N` unmatched is
+Dicke's (1954) coherent scaling in conventional physics; it is **not established** by these theorems,
+which carry no map from amplitude to rate.
 
-**Domain and known exceptions.** Proved exceptions: a grating acts on a channel only through its
-variation across the channel, bounded by `2πℓ/λ` (`lipschitz_window_lift`); a whole-period pair is never
+**Domain and known exceptions.** Proved, within the formal model: a grating acts on a channel only
+through its variation across the channel (`grating_lifts_some_zero_iff`), by at most `K·ℓ·Σ|A_i|` when
+its change per unit distance is at most `K` (`lipschitz_window_lift`); a whole-period pair is never
 lifted (`translation_protected_zero_survives`); a non-injecting grating opens no open channel
-(`balanced_grating_completes_only_closed`). So the principle holds where the organizing structure
-matches the scale of what it organizes, and fails across a large scale gap, nuclear organization by
-atomic or optical gratings included. Recorded on [`Principle_Ladder.md`](Principle_Ladder.md) rung 8 and
+(`balanced_grating_completes_only_closed`). Under the smoothness assumption `K ≤ 2π/λ`, organization
+across a large scale gap is suppressed by `2πℓ/λ`; that is a conditional statement about smooth scalar
+dressings, not a general exclusion of nuclear organization. Recorded on [`Principle_Ladder.md`](Principle_Ladder.md) rung 8 and
 in [`Principles.md`](Principles.md) as candidate **C44**, status reading.
 
 ## 5. The observable (QG5), and what QLF expects
@@ -139,11 +149,11 @@ in [`Principles.md`](Principles.md) as candidate **C44**, status reading.
 The draft proposed `R(θ) = σ(D(d,p)T) / σ(D(d,n)³He)` at fixed energy in an oriented metal-hydride or
 crystal target, with a standing-wave drive aligned with, or orthogonal to, a crystal axis.
 
-**What QLF expects.** By QG2.5 a grating-induced change in `R` is at most of order `(2πℓ/λ)²`: about
-`10⁻⁸` for a lattice or phonon drive and `10⁻¹⁵` for an optical drive. This is registered as the
-prediction: **no grating-induced anisotropy in `R` above `10⁻⁶` relative**. It does not distinguish
-QLF from conventional physics, which predicts the same null for the same reason, so it does not answer
-#11.
+**What QLF says: no prediction yet.** QG2.5 bounds a scalar-dressed cancellation in the formal model.
+No mapping from that model to the cross-sections in `R` is established, so no threshold on an anisotropy
+in `R` follows from it, and none is registered. Heuristically, a smooth lattice or optical drive would
+be suppressed by `2πℓ/λ` if the formal amplitude were the physical one, which is also the conventional
+long-wavelength expectation; that heuristic is not a QLF prediction and does not answer #11.
 
 **Corrections to the draft's comparison.**
 
@@ -164,16 +174,16 @@ QLF from conventional physics, which predicts the same null for the same reason,
 |---|---|
 | An environment structured on the nuclear scale | A derived source of `~100 MeV/c` structure inside the environment. Muons are the known case and are conventional |
 | A cancellation among closed nuclear channels | The §8 census found none through length 6; a longer search, registered first, could find one for CH6's length reweighting to act on |
-| A coupling that is not a dressing | QG2.5 bounds every scalar dressing. A coupling that changes the nuclear words themselves is CH3's open question, not a grating |
+| A dressing that is not smooth, or a coupling that is not a dressing | QG2.5's bound holds for scalar dressings with a variation bound `K`; a dressing varying sharply on the nuclear scale is not bounded by `2πℓ/λ`. A coupling that changes the nuclear words themselves is CH3's open question, not a grating |
 
 ## 7. What was not done, and why
 
 - **No census and no simulator.** The draft asked for a periodic extension of
   [`chemical_closure_census.py`](chemical_closure_census.py) and a new simulator. QG2.5 bounds every
-  scalar grating dressing for all lengths, so a census would measure what the theorem already fixes.
-  A census becomes worth running only for the second route of §6.
-- **No laboratory proposal.** With the expected effect below `10⁻⁶`, a measurement could not
-  separate a grating effect from channeling and polarization backgrounds.
+  scalar grating dressing of bounded variation for all lengths, so a census of such dressings would
+  measure what the theorem already fixes. A census becomes worth running for the second route of §6.
+- **No laboratory proposal.** No observable is derived from the model (§5), and channeling and
+  polarization already make `R` orientation-dependent conventionally.
 
 Related: [`Chemical_Fusion.md`](Chemical_Fusion.md) · [`Fusion.md`](Fusion.md) ·
 [`Cooperative_Intelligence.md`](Cooperative_Intelligence.md) · [`Principle_Ladder.md`](Principle_Ladder.md) ·
