@@ -101,3 +101,54 @@ problem in the stripping of the exit half. It does not supply a stripping mechan
 - *Status:* no rate or net-energy claim is derived. The quantities in §3 are arithmetic on measured
   inputs. The next substrate step that would bear on the lever is a model of the exit half's
   stripping that carries a velocity or energy scale, which the twist model does not yet have.
+
+## 6. A spectrum that almost meets nature: the resonance behind fast cycling
+
+The fast dtμ formation that makes the record yields possible is a near-coincidence of two spectra,
+found by Vesman (1967): the energy released when `tμ` binds to a deuteron into the loosely bound
+`(J = 1, v = 1)` state of `dtμ` is absorbed by a vibrational level of the host complex
+`[(dtμ) d e e]`. Where the two ladders almost meet, formation resonates. The classical resolution is
+Vesman's; the computation here asks how close a parameter-free spectrum comes to the measured line.
+
+**Construction** ([`vesman_resonance.py`](vesman_resonance.py), output
+[`data/vesman_resonance.json`](data/vesman_resonance.json)). Inputs: the D₂ vibrational constants
+`ω_e = 3115.50 cm⁻¹`, `ω_e x_e = 61.82 cm⁻¹` (Huber–Herzberg), the `dtμ (1,1)` binding
+`0.66033 eV` ([Frolov](https://arxiv.org/abs/1806.05388)), and the particle masses. The complex is
+treated as a D₂-like molecule whose heavy nucleus is the `(dtμ)⁺` pseudo-nucleus, on the same
+electronic potential, so `ω_e ∝ μ^{−1/2}` and `ω_e x_e ∝ μ^{−1}`. Rotation and hyperfine structure
+are neglected. There is no free parameter. The resonance condition is
+`E_cm + |ε₁₁| + G_{D₂}(0) = G_complex(ν)`, converted to the `tμ` laboratory energy.
+
+| Complex level `ν` | `E_cm` (eV) | `tμ` lab energy (eV) | |
+|---|---|---|---|
+| 2 | −0.079 | −0.141 | below threshold |
+| **3** | **0.211** | **0.375** | first accessible level |
+| 4 | 0.490 | 0.871 | |
+
+**Against the data.** The measured main resonance in D₂ is the `ν = 3` line at
+`0.423 ± 0.037 eV` (`tμ` in `F = 1`) and `0.508 ± 0.047 eV` (`F = 0`)
+([Fujiwara et al., *Phys. Rev. Lett.* 85, 1642 (2000)](https://ui.adsabs.harvard.edu/abs/2000PhRvL..85.1642F/abstract)).
+The crude spectrum picks out the right level (`ν = 3` is the first open one) and places it at
+`0.375 eV`, 0.048 eV (11%, 1.3σ) below the `F = 1` line. This was computed after the measured line
+was known, so it is a check of the construction, not a blind prediction; it has no parameter that
+could have been tuned.
+
+**The working condition it predicts.** In pure D₂ the nearest level below the open ones sits
+0.08 eV under threshold, so room-temperature `tμ` (`kT ≈ 0.025 eV`) does not reach a resonance; the
+rate must climb as the `tμ` energy distribution is pushed toward 0.4 eV. That agrees with the
+measured strong rise of dtμ formation with temperature (§2) and points to epithermal `tμ`
+(hot or beam-driven targets) as the condition that resonates.
+
+**Why this does not reach break-even on its own.** Resonant formation acts on `λ_c`, which governs
+only the lifetime share of the losses (25% at the record, §3). It cannot lift the `X = 200` sticking
+ceiling.
+
+**The same idea applied to the lever that matters (conjecture, not computed).** The stuck ion
+`(αμ)⁺` has its own spectrum: hydrogen-like with `Z = 2` and reduced mass `201 mₑ`, so a `1s`
+binding of `10.9 keV` and a `2p → 1s` line at `8.2 keV`. Stripping happens when that spectrum is met
+by something that delivers the binding energy before the ion stops. A drive constructed to almost meet
+the `(αμ)⁺` ladder (for example, excitation to `n = 2`, where the binding is `2.7 keV` and collisional
+stripping is easier) is the near-resonance form of the reactivation lever of §4. Whether any such
+drive can act within the ion's slowing-down time, at a cost below the energy it saves, is not
+computed here; it is the next query, and the kill condition is that the required stripping rate
+exceeds what any field or target can supply.
