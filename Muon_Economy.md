@@ -152,3 +152,79 @@ stripping is easier) is the near-resonance form of the reactivation lever of §4
 drive can act within the ion's slowing-down time, at a cost below the energy it saves, is not
 computed here; it is the next query, and the kill condition is that the required stripping rate
 exceeds what any field or target can supply.
+
+## 7. Cheaper muons: the floor, the break-even cost, and how far each route lands
+
+The aim behind synthesizing muons is a net gain: the energy put into a muon is conserved, so the
+question is how much of it, and of the fusion it catalyses, can be put to use. Arithmetic in
+[`muon_production.py`](muon_production.py), output [`data/muon_production.json`](data/muon_production.json).
+
+**Where a muon's energy goes (exact kinematics, PDG masses).** A stopped `π⁻` decays to `μ⁻ ν̄_μ`:
+the antineutrino takes `29.8 MeV`, the muon `4.1 MeV` of kinetic energy. A muon that ends its life
+by decay gives its electron on average `7/20` of its rest energy, `37.0 MeV`, and its two neutrinos
+`68.7 MeV`. So per muon made from a pion, **`98.5 MeV` leaves in neutrinos and cannot be recovered**,
+and at most **`41.1 MeV` of decay energy can be put to use**. Energy is conserved, but the neutrino
+share is unrecoverable on any route that uses the weak decay. Next to the `2.64 GeV` of D–T fusion a
+muon catalyses at the record yield, using the decay energy adds about 1.5%.
+
+**Break-even cost per muon at the measured sticking** (energy invested per muon equal to energy
+returned, `X · E_f + 41 MeV`):
+
+| Yield | `E_f` | Scientific (GeV) | Beam energy per muon at `η_acc = η_th = 0.4` (GeV) | at `η_acc = 0.18`, `η_th = 0.4` (GeV) |
+|---|---|---|---|---|
+| record, `X = 150` | 17.6 MeV | 2.68 | 0.43 | 0.19 |
+| record, `X = 150` | 22.4 MeV (⁶Li blanket) | 3.40 | 0.54 | 0.24 |
+| sticking cap, `X = 200` | 17.6 MeV | 3.56 | 0.57 | 0.26 |
+| sticking cap, `X = 200` | 22.4 MeV | 4.52 | 0.72 | 0.33 |
+
+**How far each route lands** (energy per `μ⁻`; ratio to the `2.68 GeV` scientific break-even):
+
+| Route | GeV per μ⁻ | Ratio | Kind of input |
+|---|---|---|---|
+| Deuteron beam, 3.61 GeV on tungsten, 0.77 `π⁻` per deuteron | 4.70 | 1.75 | simulation (G4Beamline), [Kelly et al. 2021](https://doi.org/10.1088/2515-7655/abfb4b) |
+| Literature estimate for beam-driven pions | 5–6 | 1.9–2.2 | estimate cited by Kelly et al. from Jändel (1989) |
+| Stated theoretical limit for beam-driven pions | < 2 | < 0.75 | estimate, [Froelich, *Europhysics News* (c. 1989)](https://www.europhysicsnews.org/articles/epn/pdf/1989/05/epn19892005p61.pdf) |
+| Electron beam → bremsstrahlung → `μ⁺μ⁻` pairs (10 GeV, ≈4000 pairs per 100 pC) | ≈ 1.5 × 10⁶ | ≈ 6 × 10⁵ | simulation, [Rao et al.](https://arxiv.org/abs/1804.03886); pair production is suppressed by `(mₑ/m_μ)² ≈ 2.3 × 10⁻⁵` relative to `e⁺e⁻` ([Terzani et al. 2025](https://arxiv.org/abs/2411.02321)), and the muons come out at GeV energies and must still be stopped |
+| Photoproduction of pions (`γ N → π N`, threshold ≈ 150 MeV) | not computed | — | photonuclear cross sections are smaller than hadronic ones by roughly `α`; no checked yield per GeV |
+| Rest-energy floor, pion route | 0.140 | 0.05 | kinematics |
+| Rest-energy floor, pair route | 0.211 | 0.08 | kinematics |
+
+Reading the two tables together:
+
+- **Scientific break-even needs about a factor 1.75 cheaper muons than the best simulation**, or a
+  route near Froelich's stated limit. That is within the range of accelerator and target design.
+- **Electrical break-even at the measured sticking needs a muon for 0.2–0.7 GeV of beam energy.** That
+  is 1.4–5 times the pion rest energy, and roughly 7–25 times cheaper than the best simulated beam
+  route. Free nucleon–nucleon collisions need at least `289.5 MeV` of beam kinetic energy to make a
+  pion at all, so this target sits close to the kinematic edge. No route in the table reaches it.
+- **Pair production and photoproduction are not cheaper routes.** Both are electromagnetic, so their
+  yield per GeV is suppressed by powers of `α`; the pair route is about six orders of magnitude off.
+- **The breeder changes the target, not the muon.** Froelich (c. 1989) states that a fusion–fission
+  hybrid needs only about 100 fusions per muon and runs at a net gain even at 5 GeV per muon,
+  because each 14 MeV neutron drives fission or fissile breeding in a blanket. The measured record of
+  150 is above that threshold. This is the one route in the literature that crosses break-even at
+  today's muon cost and sticking. It does so by adding fission, which brings the fission fuel cycle
+  with it. The figure is the source's estimate; it is not recomputed here.
+
+**Does a closure argument favour a cheaper route?** Two do, both narrowing rather than opening:
+
+1. **A `μ⁻` must be created together with something that closes its lepton action.** The cheapest
+   closing partner is the massless antineutrino of the weak decay (pion route, floor `139.6 MeV`);
+   the alternative is a `μ⁺` (pair route, floor `211.3 MeV`). The pair route spends half its rest
+   energy on a `μ⁺`, and a positive muon can never be the catalytic partner of positive nuclei
+   (`no_dd_antimuon_closure`, [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean)).
+   So the closure layer prefers the weak (pion) route, as the data do.
+2. **A nucleus cannot make a muon by itself.** A weak conversion inside a nucleus releases at most
+   tens of MeV, far below `m_μ`, so a hadron (the pion) has to carry the muon's rest energy. The
+   closure ledger agrees with this; it is a conservation statement, not a new route.
+
+Neither argument lowers the cost below the pion route. The closure layer contains no mechanism that
+avoids the neutrino loss or the pion's production cost, so cheaper muons are an accelerator and
+target problem (pion yield per GeV, `π⁻` collection, in-flight decay and capture). The in-flight
+versus stopped decay fraction and the collection efficiency are not given by the simulation cited;
+Kelly et al. assume 50% delivery, labelled arbitrary.
+
+**Net assessment.** At the measured sticking, catalysis on its own needs muons about 1.75 times
+cheaper for scientific break-even and 7–25 times cheaper for electrical break-even. The decay energy
+recovers at most 41 MeV per muon. The routes that close the gap are better stripping (§4), which
+raises the yield, a near-threshold pion source, or a fission blanket.

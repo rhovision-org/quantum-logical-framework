@@ -1,0 +1,61 @@
+{
+ "pion_decay": {
+  "E_nubar_MeV": 29.792140909877446,
+  "T_mu_MeV": 4.119873590122552
+ },
+ "muon_decay": {
+  "E_e_mean_MeV": 36.980431425,
+  "E_neutrinos_MeV": 68.677944075
+ },
+ "lost_to_neutrinos_per_muon_MeV": 98.47008498487745,
+ "recoverable_decay_energy_per_muon_MeV": 41.10030501512255,
+ "nn_to_pi_threshold_lab_MeV": 289.51434418265245,
+ "breakeven_cost_per_muon": {
+  "record_dt": {
+   "scientific_GeV": 2.6811003050151228,
+   "beam_GeV_at_acc0.4_th0.4": 0.4289760488024196,
+   "beam_GeV_at_acc0.18_th0.4": 0.1930392219610888
+  },
+  "record_dt+Li6": {
+   "scientific_GeV": 3.401100305015123,
+   "beam_GeV_at_acc0.4_th0.4": 0.5441760488024197,
+   "beam_GeV_at_acc0.18_th0.4": 0.24487922196108883
+  },
+  "sticking_cap_dt": {
+   "scientific_GeV": 3.561100305015123,
+   "beam_GeV_at_acc0.4_th0.4": 0.5697760488024197,
+   "beam_GeV_at_acc0.18_th0.4": 0.25639922196108883
+  },
+  "sticking_cap_dt+Li6": {
+   "scientific_GeV": 4.521100305015122,
+   "beam_GeV_at_acc0.4_th0.4": 0.7233760488024196,
+   "beam_GeV_at_acc0.18_th0.4": 0.32551922196108873
+  }
+ },
+ "routes_GeV_per_muon": {
+  "deuteron_beam_W_target_sim (Kelly 2021)": {
+   "GeV": 4.7,
+   "ratio_to_scientific_breakeven_X150": 1.7530116240740534
+  },
+  "literature_estimate (Jandel 1989)": {
+   "GeV": 5.5,
+   "ratio_to_scientific_breakeven_X150": 2.051396581363254
+  },
+  "stated_theoretical_limit (Froelich c.1989)": {
+   "GeV": 2.0,
+   "ratio_to_scientific_breakeven_X150": 0.7459623932230014
+  },
+  "e_beam_pair_production_sim (Rao et al.)": {
+   "GeV": 1550000.0,
+   "ratio_to_scientific_breakeven_X150": 578120.8547478261
+  },
+  "rest_energy_floor_pion_route": {
+   "GeV": 0.13957039000000002,
+   "ratio_to_scientific_breakeven_X150": 0.05205713107373384
+  },
+  "rest_energy_floor_pair_route": {
+   "GeV": 0.211316751,
+   "ratio_to_scientific_breakeven_X150": 0.07881717465203454
+  }
+ }
+}
