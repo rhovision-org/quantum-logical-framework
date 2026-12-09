@@ -699,3 +699,34 @@ photon against a 2 fm nucleus) is a physical question this model does not answer
 above is no evidence that a laser lifts anything. The `D + T` zero itself counts against the §30
 words as a model of nuclear rates (§20). The physical reading of a photon-absorbing entrance is
 radiative capture run backwards, which conventional physics already has at MeV energies.
+
+## 22. Results of the registered completer census
+
+Registration: [`data/merger_census_registration.md`](data/merger_census_registration.md), committed
+in 12f71cd before any code. Run with [`merger_census.py`](merger_census.py) (4,680 completer words
+of length 1–4 plus the electron, 321 action classes, exact, about six seconds); output in
+[`data/merger_census.json`](data/merger_census.json).
+
+| Question | Null | Outcome |
+|---|---|---|
+| Q1: an `N = 0` word closes the proton residue | none | **Null holds.** 24 words close it, every one with `N ≠ 0`, as `no_lepton_closes_proton` requires |
+| Q2: an `N = 0` catalytic completer lifts the `D + T` entrance zero | none | **Null fails, as predicted.** 36 of the 321 classes have `N = 0` and lift it; the shortest is `v>` |
+| Q3: an unmixed boundary with a zero channel | none | **Null holds.** Over all 321 classes, the channel is nonzero exactly when the boundary is unmixed |
+| Q4: the electron lifts the zero | no | **Null holds.** Its spatial action is zero, so the boundary stays mixed |
+
+In all, 132 classes (2,136 words) lift the zero. Lean:
+`n0_completer_unmixes_dt` ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean)) proves
+that `v>` has `N = 0` and unmixes the entrance; the nonzero amplitude is the exact computation.
+
+**What this establishes.** In the signed-action ledger, nothing without quark number closes a
+nucleon (Q1, a theorem). In the amplitude, a strand without quark number that enters and leaves
+with the reaction (a catalyst in the ledger sense) does lift the `D + T` zero, and Q3 shows the
+mixed-boundary parity is the whole obstruction at these lengths. So the accessible route is
+catalytic, not closing, and the catalyst must carry odd action on two spatial axes. The electron
+does not. This is accessibility of an amplitude, kept apart from `cross_closure_exists` (which is
+about the ledger) and from #376 FE5 (joules).
+
+**What it does not establish.** The model has no energy scale, so the census cannot tell an optical
+catalyst from a nuclear-scale one, and the `D + T` zero it lifts is itself a feature of the
+concatenated §30 words that disagrees with experiment (§20). No rate, no fusion claim. Muon
+catalysis remains the one physical case where a catalyst is known to work.

@@ -400,4 +400,19 @@ theorem spatial_pair_unmixes_dt :
     unfold deuteronW tritonW protonW neutronW photonHalf; decide
   rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
 
+/-- **A completer with no quark number unmixes the `D + T` entrance** (the registered census of
+    [`data/merger_census_registration.md`](../data/merger_census_registration.md), Q2). The word
+    `v>` has `N = 0`, so it cannot close a nucleon residue (`no_lepton_closes_proton`), yet as a
+    catalytic strand it unmixes the entrance boundary. That the unmixed channel is nonzero is an
+    exact computation (`merger_census.py`), not a Lean theorem. -/
+theorem n0_completer_unmixes_dt :
+    QLF.QuarkSignature.nW [Twist.down, Twist.right] = 0 ∧
+      ¬ QLF.ClosureChannels.Mixed
+        (QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ [Twist.down, Twist.right])) := by
+  have : QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ [Twist.down, Twist.right]) =
+      (4, -6, 5, 8) := by
+    unfold deuteronW tritonW protonW neutronW; decide
+  refine ⟨by decide, ?_⟩
+  rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
+
 end QLF.RogueFocusing
