@@ -688,7 +688,7 @@ of inputs `u₁`, `u₂` into output `u₃` with mediator `m` is the history `u�
 
 **Verdict.** The merger exists for nucleon words in the ledger, as it does for photons. What
 separates them in this model is the reversal-protected zero of the mixed `D + T` entrance, and only
-an action-exchanging mediator with odd action on two spatial axes lifts it. That is the QLF form of
+an action-exchanging mediator with odd action on at least two spatial axes lifts it (the boundary is odd on all three, so the mediator must leave at most one odd; with `N = 0`, exactly two, since three odd components cannot sum to zero). That is the QLF form of
 the parity-breaking mediator the review asked for: the gauge-only class cannot do it, a photon-like
 strand can. The `p + p` keystone (`pp_join_requires_distinguishability`) does not bear on `D + T`,
 whose inputs differ.
@@ -722,7 +722,7 @@ that `v>` has `N = 0` and unmixes the entrance; the nonzero amplitude is the exa
 nucleon (Q1, a theorem). In the amplitude, a strand without quark number that enters and leaves
 with the reaction (a catalyst in the ledger sense) does lift the `D + T` zero, and Q3 shows the
 mixed-boundary parity is the whole obstruction at these lengths. So the accessible route is
-catalytic, not closing, and the catalyst must carry odd action on two spatial axes. The electron
+catalytic, not closing. The catalyst must carry odd action on at least two spatial axes; with `N = 0` that means exactly two, and the census also lifts the zero with `N ≠ 0` mediators odd on all three. The electron
 does not. This is accessibility of an amplitude, kept apart from `cross_closure_exists` (which is
 about the ledger) and from #376 FE5 (joules).
 
