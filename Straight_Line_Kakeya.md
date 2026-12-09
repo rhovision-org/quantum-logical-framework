@@ -12,21 +12,30 @@ possible ... starting with the cube of possibility."*
 **Short answer.** Five results, all in [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean)
 with no axioms:
 
-0. **The straight line is the average of every way, and no way is it.** Fix the steps between two
-   points and take every order of them. After `k` of `n` steps the mean position is exactly `k/n` of
-   the way along the straight segment (`mean_position_straight`). On the cube of possibility, the
-   average of every corner-to-corner walk is the main diagonal (`cube_diagonal`).
+0. **The straight line is the average of every way.** Fix the steps between two points (`n > 0`)
+   and take every distinct order of them, each counted once. After `k` of `n` steps the mean position
+   is exactly `k/n` of the way along the straight segment (`mean_position_straight`, stated as a
+   cross-multiplied sum identity). On the cube of possibility, the average of every corner-to-corner
+   walk is the main diagonal (`cube_diagonal`), and no single walk is the diagonal. When the steps use
+   only one direction (all ups, say) the one way is itself the segment; the claim that no way is the
+   line holds for step sets with at least two directions. This is a statement about the uniform
+   average over orderings with fixed counts, not about weighted histories or histories built by a
+   constrained successor rule.
 1. **The straight line law is one identity.** For any twist history `h`,
    `|x(h)|₁ + 2·turning(h) = |h|` (`straight_line_law`). A straight line is `turning = 0`; a ZFA
-   closure is `2·turning = |h|`. Straight and closed are the two ends of one scale.
-2. **On a finite field, Kakeya is two-dimensional.** A set in `F_q²` that holds a line of every slope
-   has at least `q(q+1)/2` points (`kakeya_plane`).
+   closure is `2·turning = |h|`, and a non-empty closure is never straight (`closure_not_straight`
+   needs `h ≠ []`). Straight and closed are the two ends of one scale.
+2. **On a finite field, Kakeya is two-dimensional.** A set in `F_q²` that holds a line of every
+   finite slope `m ∈ F_q` has at least `q(q+1)/2` points (`kakeya_plane`). The vertical direction,
+   the `(q+1)`-th projective direction, is not required by this statement.
 3. **On a finite field every straight line closes** (`straight_line_closes`). The straight line law
    (no closure is straight) is a fact about an unbounded substrate.
-4. **No way is irrational.** Every finite direction is a ratio of counts; an irrational direction is
-   approached by finite ways and reached by none (`no_way_irrational`, `every_direction_approached`).
+4. **No way is irrational.** In the up/right sector a history's slope is a ratio of counts; an
+   irrational positive slope is approached by finite ways and reached by none (`no_way_irrational`,
+   `every_direction_approached`).
 
-The Kakeya reading for physics (§4) is a conjecture and is labelled as one.
+The Kakeya reading for physics (§4), conjecture KL, is refuted as first stated (Aria's cross); §4
+records the counterexample and what survives.
 
 ---
 
@@ -69,7 +78,8 @@ the number of steps undone by a step the other way. Since `|n⁺ − n⁻| + 2·
 | Anything | `0 ≤ 2·turning ≤ |h|` | `two_turning_le_length` |
 | ZFA closure (count balanced, hence Pauli closed) | `|h|/2` | `closure_iff_full_turning` |
 
-S1 is `closure_not_straight` and S2 is `slower_iff_reversal`. S3 stays a counting formula,
+S1 is `closure_not_straight` (for non-empty `h`; the empty history is both closed and straight) and
+S2 is `slower_iff_reversal`. S3 stays a counting formula,
 brute-force checked; it is not in Lean.
 
 The reading this supports: **a closure is a fully turned history, and a straight line is an unturned
@@ -110,7 +120,7 @@ n(n−1) · Σ_ways visits² = [ k(n−1)·c + k(k−1)·c(c−1) ] · |ways|
 ```
 
 so the variance is `k·(c/n)·(1−c/n)·(n−k)/(n−1)`. On the cube (`c = N`, `n = 3N`), at the halfway point
-the typical deviation from the diagonal, in units of the cube side `N`, is
+the RMS deviation of one coordinate from its diagonal value, in units of the cube side `N`, is
 
 | `N` | 1 | 2 | 5 | 10 | 100 | 1000 |
 |---|---|---|---|---|---|---|
@@ -132,8 +142,9 @@ way's steps along one axis as a signal, `+1` for the twist, `−1` for its conju
   count sets how much leaves zero frequency: on a single axis a straight path keeps it all there,
   and a closure keeps none there.
 - **Averaged over every way the spectrum is white.** The averaged autocorrelation is the same for every
-  pair of distinct positions (`autocorrelation_flat`): a spike at lag zero plus a constant, whose
-  spectrum is flat away from zero frequency (Wiener–Khinchin). Parseval and Wiener–Khinchin are
+  pair of distinct positions (`autocorrelation_flat`): a spike at lag zero plus a constant, so the
+  expected power spectrum (cyclic DFT) is flat on the non-zero frequencies (Wiener–Khinchin). This is a
+  statement about the average over ways; a single way's Fourier amplitudes are not flat. Parseval and Wiener–Khinchin are
   standard and not restated in Lean; what is proved is the per-way sum and sum of squares and the
   pair symmetry they act on.
 
@@ -167,23 +178,32 @@ In the ladder of [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md), this is t
 straight line rendered from counts: at every step the mean is the rational `k/n` of a count, and the
 line is the name of where the ways go (Rung 7).
 
-**Reading.** This is the "ZFA first, then every way" rule applied to the straight line. The line is
-not one of the ways; it is what every way adds up to. Newton's first law is then a law about the
-mean of every way, held by no single way, which is the reading
-[`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §3 gave and which is now proved for any
-fixed endpoints.
+**Reading.** This is the "ZFA first, then every way" rule applied to the straight line. When the
+steps use at least two directions the line is not one of the ways; it is what every way adds up to
+(with one direction the single way is the segment). Newton's first law can then be read as a law
+about the mean of every way, which is the reading
+[`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §3 gave. What is proved is the moment
+identity for the uniform average over orderings of a fixed step set; that identity is not a derivation
+of inertial dynamics, which would also need the weighting of ways and the dynamics that selects them.
 
 ## 2b. No way is irrational; irrationals are approached
 
 Jim asked whether this shows irrationals cannot exist. The provable version is narrower and is now
 proved:
 
-- **No way is irrational.** A finite history's direction in the `^`/`>` plane is the ratio of two
-  counts, ups per right, so it is rational, and it never equals an irrational number
-  (`no_way_irrational`; `no_way_sqrt_two` for `√2`). The average over every way is rational at every
+- **No way is irrational.** For a history of `^` and `>` steps with at least one `>`, its direction is
+  the ratio of two counts, ups per right, so it is rational, and it never equals an irrational number
+  (`no_way_irrational`; `no_way_sqrt_two` for `√2`). The Lean `slope` is this count ratio, not the
+  net-displacement slope of a history with `v` or `<` steps (for `[^, ^, v, >]` the ratio is 2 and the
+  net slope 1), and division by zero gives an all-up history slope 0, so the physical reading is
+  restricted to the up/right sector with a positive right count. The net slope of a general history
+  is also a ratio of integer count differences, so the same argument applies to it; that version is
+  not stated in Lean. The average over every way is rational at every
   step as well (`mean_visits`: `k/n` of a count).
-- **Every direction is approached.** For every real slope `r > 0` and every tolerance `ε > 0` there is
-  a finite history whose slope is within `ε` of `r` (`every_direction_approached`). An irrational
+- **Every positive direction is approached.** For every real slope `r > 0` and every tolerance `ε > 0`
+  there is a finite history with a positive right count whose slope is within `ε` of `r`
+  (`every_direction_approached`). Negative slopes follow by the reflection `^ ↔ v` and the vertical
+  direction is the all-up history; neither is stated in Lean. An irrational
   direction is the limit of finite ways and the value of none.
 
 What this does **not** prove is that irrational numbers do not exist in mathematics. They exist as the
@@ -209,8 +229,9 @@ So the two halves of §2b read:
 - **Irrationals exist as possibilities.** The full set of ways includes, for every real direction,
   ways that come as close to it as one likes (`every_direction_approached`). An irrational direction
   is a feature of the possibility space, there without construction.
-- **No closure actualizes one.** Every finite way, and so every closure, has a rational direction
-  (`no_way_irrational`). What happens is rational; what is possible is not limited to that.
+- **No closure actualizes one.** The defined count ratio of every finite way is rational
+  (`no_way_irrational`); a closed history has zero net displacement and so no net geometric direction,
+  and what is rational for it is the count ratio of its steps. What happens is rational; what is possible is not limited to that.
 
 **What the Lean footprints say.** This is a separate question from the stance: whether the proofs use
 `Classical.choice`, the axiom of non-constructive existence. `propext` and `Quot.sound` are accepted in
@@ -235,7 +256,8 @@ Wang and Zahl proved it in three dimensions in 2025
 ([arXiv:2502.17655](https://arxiv.org/abs/2502.17655)). Over a finite field the analogue is a count:
 Dvir (2009) proved a set in `F_qⁿ` with a line in every direction has at least `C_n·qⁿ` points.
 
-**The plane case, proved.** In `F_q²` take one line of each slope `m ∈ F_q`. Two lines of different
+**The plane case, proved.** In `F_q²` take one line of each finite slope `m ∈ F_q` (the `q` slopes
+that `IsKakeya` requires; the vertical direction is not included). Two lines of different
 slopes meet at most once (`card_line_inter_le_one`), so the `k`-th line adds at least `q − k` new
 points, and
 
@@ -251,32 +273,44 @@ the polynomial method and is a follow-up target.
 **The substrate's own directions make Kakeya trivial.** The eight twists are eight directions. A star
 of eight segments of length `L` from one point contains a segment in each, with `8L + 1` points, so it
 is one-dimensional (elementary, not in Lean). Kakeya only has content once every rational direction
-is required, and those directions are composite straight words such as `^>^>^>`, which are straight
-by `straight_iff_no_turning` because they use no conjugate pair.
+is required. Composite words such as `^>^>^>` have `turning = 0` (`straight_iff_no_turning`), but a
+turning-zero word is an `ℓ¹` geodesic, not a segment: `^^^>>>` has the same counts and bends once. So
+"straight" in the sense of the turning count is weaker than Kakeya's segments (§4).
 
 **On a finite field every straight line closes.** Stepping `q` times along `(1, m)` returns to the
-start because `q = 0` in `F_q` (`straight_line_closes`). This is the contrast with S1: on the
+start because `q = 0` in `F_q` (`straight_line_closes`). The field size is a return time, not
+necessarily the least one: the least is the characteristic `p` of `F_q`. This is the contrast with S1: on the
 unbounded lattice `ℤ⁴` no closure is straight, while on a periodic space every straight line is a
 closure. The finite-field Kakeya problem lives where the straight line law fails, which may be why it
 is the tractable case.
 
-## 4. What Kakeya might say about QLF (conjecture)
+## 4. What Kakeya might say about QLF (KL refuted as stated)
 
-**Conjecture KL (isotropy costs volume).** On the substrate, a region that supports a straight
+**KL as first stated is refuted.** The first version read: a region that supports a straight
 (null, `turning = 0`) history in every rational direction up to `ℓ¹` length `N` has a number of sites
-growing like the full-dimensional count, not like the `8N + 1` of the axis star.
+growing like the full-dimensional count. Aria's counterexample (review of PR 390) refutes it in
+`d = 2`: the cross `K_N = {(x,0) : |x| ≤ N} ∪ {(0,y) : |y| ≤ N}` has `4N + 1` sites, and for every
+primitive `(a,b)` with `|a| + |b| ≤ N` the history of `|a|` horizontal steps from `(−a,0)` to the
+origin followed by `|b|` vertical steps to `(0,b)` lies in `K_N`, has displacement `(a,b)` and uses no
+conjugate pair, so `turning = 0`. A turning-zero history is an `ℓ¹` geodesic, and geodesics can bend
+at a corner; the old kill condition asked for lattice segments, a stronger requirement, so the
+conjecture and its falsifier did not match.
 
-Why it is plausible: it is the discrete form of the Kakeya conjecture, and Dvir's theorem is the
-periodic version. Why it matters: [`QLF_RelativityScale`](lean/QLF_RelativityScale.lean) shows the
-step-level census has a preferred frame and becomes isotropic only in the large. KL would put a price
-on that isotropy: straight motion available in every direction needs a full-dimensional region. It
-would also supply the line family that the failed D-MT diagnostic said it lacked
-([`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §5a: "a sharper design would include
-every rational lattice direction").
-
-**Kill condition.** A family of regions of `o(N^d)` sites in `ℤ^d`, `d ≥ 2`, each containing a
-lattice segment of length `N` in every primitive direction of `ℓ¹` norm at most `N`, refutes KL as
-stated.
+**What survives is the ordinary discrete Kakeya question.** Restated with segments: for a maximal
+`1/N`-separated net of directions in the unit sphere (up to sign), the discrete Kakeya dimension
+conjecture asks that the union of length-`N`, unit-width tubes, one in each net direction, have a
+unit-scale covering count at least `c(d,ε)·N^{d−ε}` for each `ε > 0`. (A separated set alone is not
+enough: a single tube is vacuously separated and has `O(N)` sites. And the count is the unit-scale
+covering number of the union, not its lattice points, unless a fixed thickening is used to transfer
+the volume estimate.) In the plane this is known: the area of such a union is at least of order
+`N²/log N` (the classical Córdoba bound for the `δ`-neighbourhood of a Kakeya set,
+`δ = 1/N`), and Keich (1999) constructed sets showing the `log` loss is needed, so `o(N²)` regions do
+exist and the full count `N²` is the wrong target. In three dimensions the dimension form follows
+from Wang and Zahl (2025); in four or more it is open. This is a statement about Euclidean segments
+and owes nothing to the turning count, so it is no longer a QLF conjecture. The QLF question that
+remains, whether straight motion in every direction prices isotropy on the substrate, needs a
+predicate between the two: histories within a bounded distance of their chord. That predicate and its
+conjecture are not yet stated.
 
 **Not claimed.** That QLF bears on the real-variable Kakeya conjecture, or that KL follows from ZFA.
 Kakeya is about straight lines, and S1 says closures are never straight; any route from Kakeya to
@@ -288,20 +322,22 @@ closures goes through the turning count, which is not yet built.
 |---|---|
 | `|x|₁ + 2·turning = |h|`; S1, S2 | **Proved**, `QLF_StraightLineKakeya`, no axioms, constructive (no `Classical.choice`) |
 | First step leaves the origin (the empty centre of the constructor) | **Proved** (`first_step_leaves_origin`) |
-| Plane finite-field Kakeya, `|K| ≥ q(q+1)/2` | **Proved** (`kakeya_plane`) |
+| Plane finite-field Kakeya, `|K| ≥ q(q+1)/2`, for the `q` finite slopes | **Proved** (`kakeya_plane`) |
 | Every straight line closes over `F_q` | **Proved** (`straight_line_closes`) |
 | Every way between two points averages to the straight segment, exactly, at every step | **Proved** (`mean_visits`, `mean_position_straight`) |
 | Cube of possibility: the average corner-to-corner walk is the main diagonal; 6 and 90 ways for `N = 1, 2` | **Proved** (`cube_diagonal`, `unit_cube_ways`, `cube_two_ways`) |
 | On twists: every way of a balanced step set is a ZFA closure, with one turning count, and their average stays at the origin | **Proved** (`ways_closed`, `ways_turning`, `closure_mean_at_origin`) |
-| No way has an irrational slope; every positive slope is approached within any `ε` by finite ways | **Proved** (`no_way_irrational`, `no_way_sqrt_two`, `every_direction_approached`) |
+| In the up/right sector (positive right count) no way has an irrational slope; every positive slope is approached within any `ε` | **Proved** (`no_way_irrational`, `no_way_sqrt_two`, `every_direction_approached`); signed net slope not in Lean |
 | Irrational numbers do not exist in mathematics | **Not claimed**: they exist as names of limits |
 | Every step opens a new box: the ways across a box are the sum over the first step (Pascal's pyramid); the average re-aims at every step | **Proved** (`ways_recursion`, `card_ways_first`) |
 | The eight twists are a cube's corners, conjugates one edge apart; `n`-step histories are corners of the `3n`-cube | **Proved** (`twistCube`, `corner_conj`, `histories_hypercube`) |
 | The ways converge on the line: exact second moment, RMS deviation / `N` ~ `1/√N` | **Proved** (`mean_sq_visits`, `pair_count`) |
-| Spectrum: every way has the same zero-frequency part and total energy; averaged over every way the autocorrelation is flat (white spectrum) | **Proved** (`way_dc`, `way_energy`, `autocorrelation_flat`); Parseval and Wiener–Khinchin cited |
+| Spectrum: every way has the same zero-frequency part and total energy; averaged over every way the autocorrelation is flat (expected power spectrum white on non-zero frequencies) | **Proved** (`way_dc`, `way_energy`, `autocorrelation_flat`); Parseval and Wiener–Khinchin cited |
 | Axis-star Kakeya set has `8L + 1` points | Elementary, not in Lean |
 | Dvir's bound in every dimension | Known theorem (Dvir 2009), not in Lean |
-| KL: isotropy of straight motion costs full dimension | **Conjecture** |
+| KL with straight = `turning = 0` histories | **Refuted** in `d = 2` (Aria's cross, `4N + 1` sites) |
+| Discrete Kakeya with segments: `≳ N²/log N` in the plane, sharp up to constants | Known (Córdoba; Keich 1999), not in Lean; not a QLF claim |
+| Isotropy price for histories within bounded distance of their chord | **Not yet stated** |
 
 ## References
 
@@ -311,6 +347,10 @@ closures goes through the turning count, which is not yet built.
 - T. Wolff, *Recent work connected with the Kakeya problem*, in *Prospects in Mathematics* (AMS, 1999)
   129–162 (introduces the finite-field version).
 - Z. Dvir, *On the size of Kakeya sets in finite fields*, J. Amer. Math. Soc. **22** (2009) 1093–1097.
+- A. Córdoba, *The Kakeya maximal function and the spherical summation multipliers*, Amer. J. Math.
+  **99** (1977): the plane Kakeya maximal bound, giving area `≳ 1/log(1/δ)` for `δ`-neighbourhoods.
+- U. Keich, *On `L^p` bounds for Kakeya maximal functions and the Minkowski dimension in `ℝ²`*,
+  Bull. London Math. Soc. **31** (1999): sets showing that bound is sharp.
 - H. Wang & J. Zahl, *Volume estimates for unions of convex sets, and the Kakeya set conjecture in
   three dimensions* (2025), [arXiv:2502.17655](https://arxiv.org/abs/2502.17655).
 
