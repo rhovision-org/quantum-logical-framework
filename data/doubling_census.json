@@ -1,0 +1,134 @@
+{
+ "registration": "data/doubling_registration.md",
+ "maxlen": 10,
+ "closures": 350,
+ "pairs": 122500,
+ "bound_attained": 116536,
+ "bound_not_attained": 5964,
+ "examples_not_attained": [
+  {
+   "u": "+-",
+   "v": "--+++---++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-+",
+   "v": "++---+++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "++--",
+   "v": "--+++---++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++----++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++-+----++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++--+---++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++---+++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++---+--++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++----+++-",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++----++-+",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "++----+-++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "+-++----++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "-+++----++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "+--+",
+   "v": "--+++---++",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "--++++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "++---+++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "+---++++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "-+--++++--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "--++++-+--",
+   "least": 2,
+   "bound": 1
+  },
+  {
+   "u": "-++-",
+   "v": "--++++--+-",
+   "least": 2,
+   "bound": 1
+  }
+ ],
+ "equal_even_depth_pairs": 32800,
+ "equal_even_depth_pairs_reaching_half": 19452,
+ "same_phase_pairs": 4096,
+ "same_phase_pairs_below_max_depth": 0
+}

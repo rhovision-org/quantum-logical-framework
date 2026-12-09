@@ -453,4 +453,41 @@ theorem proton_joint_non_product :
     twistMatrixFold protonJoint = -twistMatrixFold (protonW ++ protonCloser) := by
   rw [proton_joint_fold, proton_product_fold]
 
+/-! ### D4: a vacuum cascade stays non-injecting (registered: `data/doubling_registration.md`)
+
+A closed strand, whatever its depth and so whatever its frequency, merged with a word in any
+interleaving, leaves the word's displacement unchanged. So a doubling cascade of vacuum closures
+closes no nucleon and keeps the `D + T` entrance mixed, at every rung. -/
+
+theorem closed_strand_keeps_disp {w c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles w c) : QLF.ClosureChannels.disp h = QLF.ClosureChannels.disp w := by
+  have hp := mem_shuffles_perm w c h hh
+  have e : QLF.ClosureChannels.disp h = QLF.ClosureChannels.disp (w ++ c) := by
+    simp only [QLF.ClosureChannels.disp, hp.count_eq]
+  rw [e, QLF.ClosureChannels.disp_append, (QLF.ClosureChannels.balanced_iff_disp c).mp hc, add_zero]
+
+/-- A merger with a closed strand closes exactly when the word already did. -/
+theorem closed_strand_closes_iff {w c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles w c) : countBalanced h ↔ countBalanced w := by
+  rw [QLF.ClosureChannels.balanced_iff_disp, QLF.ClosureChannels.balanced_iff_disp,
+    closed_strand_keeps_disp hc hh]
+
+/-- **D4, nucleons.** No closed strand closes a nucleon word. -/
+theorem vacuum_cascade_closes_no_nucleon {c h : List Twist} (hc : countBalanced c) :
+    (h ∈ shuffles protonW c → ¬ countBalanced h) ∧ (h ∈ shuffles neutronW c → ¬ countBalanced h) := by
+  refine ⟨fun hh => ?_, fun hh => ?_⟩
+  · rw [closed_strand_closes_iff hc hh, QLF.ClosureChannels.balanced_iff_disp]
+    unfold protonW; decide
+  · rw [closed_strand_closes_iff hc hh, QLF.ClosureChannels.balanced_iff_disp]
+    unfold neutronW; decide
+
+/-- **D4, the `D + T` entrance.** Every merger of the entrance with a closed strand stays mixed, so
+    its channel vanishes at every length. -/
+theorem vacuum_cascade_keeps_dt_zero {c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles (deuteronW ++ tritonW) c) (L : ℕ) :
+    QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp h) ∧
+      QLF.ClosureChannels.chanAmp (QLF.ClosureChannels.disp h) L = 0 := by
+  rw [closed_strand_keeps_disp hc hh]
+  exact ⟨dt_entrance_mixed, dt_entrance_channel_zero L⟩
+
 end QLF.RogueFocusing

@@ -767,3 +767,94 @@ phases with a passing `N = 0` strand is the §22 route.
 **What it does not establish.** `ε` compares folds of classical histories. A gate acting on
 superposed presence states is the open step that `joint_closure_is_cz` also leaves open. The model
 has no energy scale, and nothing here touches #376 FE5 (joules).
+
+## 24. Frequency doubling from the vacuum grating (registered D1–D5)
+
+Jim's intuition: frequency doubling from the vacuum crystal grating is the path both to fusion and
+to free energy. Registration: [`data/doubling_registration.md`](data/doubling_registration.md),
+committed in a5da193 before any proof or code. Frequency is the reciprocal of closure depth
+(`internalFrequency`, [`QLF_FrequencyBridge`](lean/QLF_FrequencyBridge.lean)), so doubling means
+merging strands into a closure of half the depth.
+
+**What a vacuum crystal grating is in QLF terms.** The vacuum is closure synthesis
+([`VacuumEnergy.md`](VacuumEnergy.md) §1), and a vacuum closure is a closed strand. A vacuum crystal
+is then a periodic arrangement of closed strands. A closed block folds to a scalar wherever it sits
+(`closed_block_fold`, `closed_block_position_blind`), so as a dressing it belongs to the
+non-injecting class of §21. What it can change is depth, through how its strands interleave (D2),
+and the interleaving sign (§23). It cannot change signed action.
+
+| Gate | Registered | Outcome |
+|---|---|---|
+| D1: same-phase strands cannot double | proof | **Proved** (`same_phase_no_doubling`, `self_merger_no_doubling`, [`QLF_PerspectiveAction`](lean/QLF_PerspectiveAction.lean)): when neither strand's level goes negative, every merger is at least as deep as the deeper strand. Census: 0 exceptions among the 4,096 same-phase pairs |
+| D2: phase-matched strands double | proof | **Proved** (`phase_matched_doubling`): `nested (2k)` and its mirror `negs 2k ++ poss 2k`, both of depth `2k`, interleave into four copies of `nested k`, which has depth `k`. Census: 59% of pairs of equal even depth reach half depth (19,452 of 32,800) |
+| D3: least merger depth equals `max(1, P_u − N_v, P_v − N_u, N_u − P_v, N_v − P_u)` | census, null "always attained" | **Null fails.** The bound holds for all 122,500 pairs of closures of length ≤ 10 and is attained for 116,536. In the other 5,964 (4.9%) the merger is deeper, for example `+-` with `--+++---++`. Matching a peak is not enough: the partner must follow every swing, and a one-swing strand cannot cancel a two-swing one ([`doubling_census.py`](doubling_census.py), [`data/doubling_census.json`](data/doubling_census.json)) |
+| D4: a vacuum cascade stays non-injecting | proof | **Proved** (`closed_strand_keeps_disp`, `vacuum_cascade_closes_no_nucleon`, `vacuum_cascade_keeps_dt_zero`, [`QLF_RogueFocusing`](lean/QLF_RogueFocusing.lean)): a closed strand of any depth, merged with a word in any interleaving, leaves the word's displacement unchanged. It closes no nucleon word, and the `D + T` entrance stays mixed, so its channel stays zero at every length |
+| D5: photostripping a stuck muon | arithmetic, kill condition stated first | **Kill condition met** ([`muon_photostrip.py`](muon_photostrip.py), [`data/muon_photostrip.json`](data/muon_photostrip.json)); see below |
+
+**Doubling is real in the algebra, and the grating's job is phase matching.** D1 and D2 together
+make the textbook point in closure terms. A merger raises frequency only when the strands are
+supplied in opposite phase; in phase, it can only lower it. A grating that supplies the mirror
+strand at each rung could climb the depth hierarchy. From the vacuum scale `ρ_Λ^{1/4} ≈ 2.24 meV`
+([`Vacuum_Correlation.md`](Vacuum_Correlation.md) §1) that takes about 22 doublings to the 10.9 keV
+binding of `(αμ)⁺` and about 33 to 17.6 MeV. The model has no energy scale, so these counts use
+measured energies, not derived ones.
+
+**A climb carries frequency, not action (D4).** This answers whether doubling could carry action from
+vacuum closures up to the nuclear scale. Each rung merges closed strands, so the result is closed and
+its signed action is zero at every rung. It reaches the nuclear scale as a closed, non-injecting
+dressing. That is the class that lifts no protected zero (CH1–CH2, §18) and closes no nucleon
+(`no_lepton_closes_proton`). So the cascade escapes PR #395's smoothness premise, which concerns
+spatial scale, but is still caught by the action ledger, as the depth grating was (VG1,
+`splits_close_only_balanced`). The routes that reach a nucleon channel all carry action: the §22
+catalyst, odd on at least two spatial axes, and the §23 closing partner, with quark number −3. A
+closed vacuum strand is neither.
+
+**Measured data agree: the pump pays.** Each measured up- or down-conversion process takes its energy
+from a pump, and the vacuum supplies only the seed, which is the ledger statement in experimental form.
+- **Second-harmonic generation.** Conversion rises linearly with pump power at low power. The
+  best nanophotonic PPLN waveguides reach a normalized efficiency of about 2600 %/W·cm²
+  ([Wang et al., *Optica* 5, 1438 (2018)](https://arxiv.org/abs/1810.09235)). With no pump there is
+  no second harmonic.
+- **Cascaded harmonics to keV.** High-harmonic generation from mid-infrared femtosecond lasers
+  reaches beyond 1.6 keV ([Popmintchev et al., *Science* 336, 1287 (2012)](https://ui.adsabs.harvard.edu/abs/2012Sci...336.1287P/abstract)).
+  So frequency climbing to the muonic-binding decade is established physics, driven entirely by
+  the laser.
+- **Spontaneous parametric down-conversion.** Pairs are seeded by the vacuum but appear only in
+  proportion to the pump power, and each pair's energy is taken from a pump photon.
+- **Dynamical Casimir effect.** Photons appear at half the drive frequency only while a SQUID
+  modulates the boundary of a superconducting line
+  ([Wilson et al., *Nature* 479, 376 (2011)](https://doi.org/10.1038/nature10561)). The vacuum seeds
+  the pairs, and the drive pays for them.
+
+No measured process up-converts vacuum fluctuations without a pump. A passive vacuum crystal,
+which has no pump, is the case D4 covers.
+
+**D5: could a doubled field strip the stuck muon?** [`Muon_Economy.md`](https://github.com/rhovision-org/quantum-logical-framework/pull/399)
+(PR #399) leaves stripping the stuck muon from `(αμ)⁺` as the one lever. In ledger terms, the exit
+half needs an action-carrying partner. A photon at or above the binding energy is such a partner,
+whatever made it, but a closed vacuum cascade is not (D4). For photons the cost follows from measured
+inputs. Hydrogenic scaling of hydrogen's threshold cross-section `6.30 × 10⁻¹⁸ cm²` by `Z²` and the
+reduced mass (`201.07 mₑ`) gives a binding of 10.94 keV, matching the measured 10.9 keV, and
+`σ = 3.9 × 10⁻²³ cm²`. A 63% chance of stripping needs a fluence of `1/σ = 2.6 × 10²² photons/cm²`,
+which is `4.5 × 10⁷ J/cm²`. Even if a diffraction-limited spot, `(λ/2)² = 3.2 × 10⁻¹⁷ cm²`, sat
+exactly on the ion, that is **9.0 GeV of photons per strip**. A reactivated muon returns at most
+`200 × 17.59 MeV = 3.5 GeV` (the sticking ceiling) and costs 4.70 GeV to make. So photostripping
+loses by a factor of 2.6 before any conversion efficiency. It also assumes the ion's position is
+known to within an ångström, and it uses the threshold cross-section, which is the largest. With a
+10 nm spot the factor is 8 × 10⁴. The kill condition holds whether the photons come from doubling or
+anything else.
+
+The kill covers direct photoionization only. The resonant route, `2p ← 1s` at 8.2 keV followed by
+collisional stripping of the excited ion, is not computed here. That near-resonance form is the
+query [`Muon_Economy.md`](https://github.com/rhovision-org/quantum-logical-framework/pull/399) leaves
+open.
+
+**Verdict on the intuition.** The intuition is correct that phase-matched doubling is how frequency
+climbs. Measured physics climbs to keV this way, and the closure algebra has it (D2). But a climb of
+vacuum closures carries no action at any rung (D4). It cannot close a nucleon, cannot lift the
+`D + T` zero, and gains nothing in the ledger. Climbing with a pump is ordinary harmonic generation,
+paid for by the pump, and at the muonic scale the photons cost more than the reactivated muon
+returns (D5). Free energy from the cascade stays a #376 FE5 question; nothing here supplies joules.
+What remains open: whether some non-closed vacuum structure (an open strand the vacuum supplies
+without a pump) exists. In this model none does, since vacuum closures are closed by definition. A
+second open question is the resonant stripping route.
