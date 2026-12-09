@@ -733,3 +733,76 @@ about the ledger) and from #376 FE5 (joules).
 catalyst from a nuclear-scale one, and the `D + T` zero it lifts is itself a feature of the
 concatenated §30 words that disagrees with experiment (§20). No rate, no fusion claim. Muon
 catalysis remains the one physical case where a catalyst is known to work.
+
+## 23. The lepton catalyst: what a muon has to be (registered census, 2026-12-09)
+
+Registration: [`data/muon_catalyst_registration.md`](data/muon_catalyst_registration.md), committed
+before any code. Run with [`muon_catalyst_census.py`](muon_catalyst_census.py) (exact, under two
+seconds); output in [`data/muon_catalyst_census.json`](data/muon_catalyst_census.json). Lean:
+[`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean), no QLF axioms.
+
+**The question.** §22 left one physical case where a catalyst is known to work, muon catalysis, and
+found that the electron word cannot lift the `D + T` zero. The muon carries the electron's charge,
+so a closed muon loop fails in the same way. The test asks whether the muon can be built from the
+frozen lepton rungs `e = ^<v>`, `μ = ^^<vv>`, `τ = ^^</>vv\`
+([`lean/QLF_LeptonStageB.lean`](lean/QLF_LeptonStageB.lean)) so that it does what §22 requires.
+
+**The construction (a representation choice, labelled).** A lepton bound in the entrance molecule is
+read as a closed loop that straddles the reaction: a segment `a` of its cycle runs with the entrance
+and the rest leaves with the products. A cut of a closed loop leaves the ledger balanced with no
+further input (`cut_balances`), and only the entrance boundary changes, to `b + act a`. Every cyclic
+rotation and every split point is enumerated; none is chosen.
+
+| Question | Null | Outcome |
+|---|---|---|
+| M1: a whole rung, neutral or charged, lifts the zero | none | **Null holds** (`whole_rung_keeps_dt_zero`, `charged_rung_keeps_dt_zero`, every length) |
+| M2: some leptonic cut (`N(a) = 0`) lifts it, per generation | none | **Null fails, as predicted, for all three generations** |
+| M3: the leptonic lifting classes are the same for every generation | same | **`e` and `μ` identical**: `±(1, −1, 0)`, the half-cycle `^<`. `τ` adds six classes that use its `z` axis |
+| M4: a cut of the neutrino `^v` lifts it | none | **Null holds** (`neutrino_cuts_keep_dt_zero`) |
+| M5: fraction of cuts that are leptonic and lift (exploratory) | — | neutral: `e` 2/12, `μ` 4/30, `τ` 12/56; charged: `e` 4/20, `μ` 6/42, `τ` 12/72 |
+
+In every row of the census the channel is nonzero exactly when the boundary is unmixed, as in §22.
+
+**Two theorems behind the table.**
+
+- `unmixes_iff_two_odd`: an addition unmixes an entrance that is odd on all three spatial axes iff
+  it is odd on at least two. With `leptonic_not_three_odd` (a strand with `N = 0` is never odd on
+  all three), a leptonic catalyst is odd on exactly two. This turns the verbal argument of §21–§22
+  into a proof.
+- `catalytic_segment_generation_blind`: every generation's rung contains the half-cycle `^<` as the
+  first two twists of a rotation, the segment has `N = 0`, and it unmixes the entrance. The channel
+  amplitude is a function of the boundary alone, so the three generations give the same amplitude,
+  `102965940·σz` at the first allowed length (`274575840·σz` when the charge twist rides in the
+  segment).
+
+**What it means.**
+
+1. **The muon is synthesized as a cut loop, not a closed one.** In this model a catalyst works only
+   while its cycle is open across the reaction: half of a two-axis loop runs with the entrance and
+   the other half leaves with the products. A whole loop (any generation, either charge state) and a
+   one-axis loop (the neutrino) cannot do it. That fits the known cases: neutral particles do not
+   catalyze, and positive ones cannot be the partner (`no_dd_antimuon_closure`, §11).
+2. **The closure role does not distinguish the muon from the electron.** The catalytic segment, its
+   amplitude and its quark number are the same for `e` and `μ`. If anything the electron has the
+   larger fraction of catalytic cuts (1/6 against 2/15). So the reason the muon works and the
+   electron does not lies outside this model: the muon's reduced mass makes the molecule about 200
+   times smaller, and the twist model carries no mass or length scale. This counts against the
+   reading in [`Fusion.md`](Fusion.md) §3b that generation *depth*, as closure structure, is what
+   makes the muon a catalyst. The depth that matters is the mass, an input.
+3. **No cheaper, longer-lived or non-sticking catalyst follows from closure structure.** The
+   closure specification is: negative charge, no quark number, a segment odd on exactly two spatial
+   axes. The electron already meets it. Every axis along which a better catalyst would differ
+   (mass, hence molecule size; lifetime; the sticking probability; production cost) is an energy or
+   rate quantity the model lacks. In particular sticking is not representable: no strand with
+   `N = 0` closes a nucleus (`no_lepton_closes_proton`; ⁴He has `N = 12`, so the same count applies), and
+   the stuck exit `(μHe) + n` and the free exit `He + n + μ` have the same boundary, so a
+   boundary-only amplitude cannot tell them apart.
+
+**Principle and exception (for [`Principle_Ladder.md`](Principle_Ladder.md)'s taxonomy).**
+*Principle (proved, this representation):* a reversal-protected entrance zero is lifted only by a
+strand that is odd on two spatial axes, which for a lepton means a cut of a two-axis loop.
+*Known exception, physical:* the electron meets the closure specification and does not catalyze
+fusion. The exception restricts the principle's domain to what it says, accessibility of an
+amplitude, and marks the missing piece: a mass scale. *Status:* the §30 words' `D + T` zero itself
+disagrees with experiment (§20), so the whole construction is about these representations, not a
+rate. No fusion, rate or net-energy claim.

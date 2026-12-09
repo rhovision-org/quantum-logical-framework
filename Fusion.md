@@ -130,7 +130,18 @@ The ≈150-cycle cap is set by **α-sticking** (≈0.4–1% per cycle: the muon 
 product) plus the muon lifetime (2.2 µs). **α-sticking has a clean QLF reading**: the muon blanket is
 captured into the deep, doubly-magic ⁴He closure (muonic helium, [`Magic_numbers.md`](Magic_numbers.md))
 — a blanket-capture into a *deeper attractor*. The very depth that makes the muon a good catalyst is
-what lets ⁴He swallow it.
+what lets ⁴He swallow it. This is a reading only: in the twist model no strand without quark number closes a nucleus, and the
+stuck and free exits share one boundary, so sticking cannot be computed there
+([`Chemical_Fusion.md`](Chemical_Fusion.md) §23).
+
+**What the closure census says about the muon (2026-12-09).** A registered census
+([`Chemical_Fusion.md`](Chemical_Fusion.md) §23, [`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean))
+builds the muon catalyst from the frozen lepton rungs. A whole lepton loop cannot lift the `D + T`
+entrance zero of the §30 nucleon words; a loop cut across the reaction can, through the half-cycle
+`^<`, and that segment is the same for the electron, muon and tau rungs (`catalytic_segment_generation_blind`).
+So the closure role does not separate the muon from the electron. The muon's advantage is its mass,
+which sets the size of the molecule, and the twist model carries no mass scale. The density-by-depth
+reading above therefore rests on the mass as an input, not on closure depth.
 
 **Why not an antimuon.** A `μ⁺` has the nuclei's sign of charge, so it is repelled by them and binds an electron instead (muonium, electron-sized). In the twist algebra every closure is neutral, so positive nuclei and a positive catalyst never close among themselves (`no_dd_antimuon_closure`, [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean); [`Chemical_Fusion.md`](Chemical_Fusion.md) §11).
 
