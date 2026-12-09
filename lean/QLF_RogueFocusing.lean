@@ -415,4 +415,42 @@ theorem n0_completer_unmixes_dt :
   refine ⟨by decide, ?_⟩
   rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
 
+/-! ### A nucleon's joint closure carries a non-product phase (registered census, §23)
+
+The proton word `protonW = > ^ / +` closes with the mediator `- \\ v <`. Concatenated, the fold is
+`I`; interleaved as `> ^ - \\ v / + <` (each word's order kept), it is `−I`. So the interleaving
+phase of a nucleon closure is not fixed by the separated folds: the controlled-Z sign of
+`joint_closure_is_cz`, here on a nucleon word. A census fact on classical histories; a gate on
+superposed presence states is not shown. -/
+
+/-- The closing mediator of the witness. -/
+def protonCloser : List Twist := [Twist.minus, Twist.backslash, Twist.down, Twist.left]
+
+/-- The interleaving of the witness. -/
+def protonJoint : List Twist :=
+  [Twist.right, Twist.up, Twist.minus, Twist.backslash, Twist.down, Twist.slash, Twist.plus,
+    Twist.left]
+
+theorem protonJoint_mem_shuffles : protonJoint ∈ shuffles protonW protonCloser := by
+  unfold protonJoint protonW protonCloser; simp [shuffles]
+
+theorem proton_closer_closes : countBalanced (protonW ++ protonCloser) := by
+  unfold protonW protonCloser; refine ⟨?_, ?_, ?_, ?_⟩ <;> rfl
+
+theorem proton_closer_quark_number : QLF.QuarkSignature.nW protonCloser = -3 := by decide
+
+theorem proton_product_fold : twistMatrixFold (protonW ++ protonCloser) = 1 := by
+  simp [protonW, protonCloser, twistMatrixFold, Twist.toMatrix]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σx, σy, σz, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem proton_joint_fold : twistMatrixFold protonJoint = -1 := by
+  simp [protonJoint, twistMatrixFold, Twist.toMatrix]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σx, σy, σz, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Non-product joint closure of a nucleon**: an interleaving of the proton word with a closing
+    mediator folds to minus the separated fold. -/
+theorem proton_joint_non_product :
+    twistMatrixFold protonJoint = -twistMatrixFold (protonW ++ protonCloser) := by
+  rw [proton_joint_fold, proton_product_fold]
+
 end QLF.RogueFocusing

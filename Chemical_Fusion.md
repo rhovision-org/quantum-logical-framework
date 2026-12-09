@@ -733,3 +733,37 @@ about the ledger) and from #376 FE5 (joules).
 catalyst from a nuclear-scale one, and the `D + T` zero it lifts is itself a feature of the
 concatenated §30 words that disagrees with experiment (§20). No rate, no fusion claim. Muon
 catalysis remains the one physical case where a catalyst is known to work.
+
+## 23. Results of the registered non-product joint-closure census
+
+Registration: [`data/entanglement_census_registration.md`](data/entanglement_census_registration.md),
+committed in a22df99 before any code. Run with [`entanglement_census.py`](entanglement_census.py)
+(every mediator word `m` with `|u| + |m| ≤ 8` closing a nucleon word `u`, every interleaving,
+exact Pauli arithmetic); output in [`data/entanglement_census.json`](data/entanglement_census.json).
+The interleaving phase `ε(h)` is defined by `fold h = ε(h) · fold u · fold m`.
+
+| Question | Null | Outcome |
+|---|---|---|
+| Q1: a closing pair with a non-product interleaving (`ε = −1` for some `h`) | none | **Null fails, as predicted, for every pair.** The proton has 24 closing mediators, all of length 4; each has 70 interleavings, of which 22 to 36 carry `ε = −1` |
+| Q2: a closing pair for the neutron within the bound | none | **Null holds.** `\|act N\|₁ = 5` needs `\|m\| ≥ 5`, so `\|h\| ≥ 10` |
+| Q3: the interleaving sum `Σ_h ε(h)` | recorded | Never zero. Values `−2, 2, 6, 10, 14, 18, 22, 26`, all `≡ 2 (mod 4)`; one mediator (`<v-\`) sums to `−2`, the rest are positive |
+| Q4: a closing mediator with quark number `N = 0` | never | **Null holds.** Every one has `N = −3` (antiquark content), as `no_lepton_closes_proton` requires |
+
+Lean: `proton_joint_non_product` ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no
+QLF axiom) proves one witness. The proton word `> ^ / +` closes with `- \ v <`
+(`proton_closer_closes`, `proton_closer_quark_number`); concatenated the fold is `I`, and the
+interleaving `> ^ - \ v / + <` (`protonJoint_mem_shuffles`) folds to `−I`. The sign is the
+controlled-Z sign of `joint_closure_is_cz` (`QLF_QuantumComputer`), now on a nucleon word.
+
+**What this establishes.** Within the bound, the CZ-like phase is generic for nucleon closures, not
+rare: every closing pair carries it. A nucleon closes, and so carries this phase, only with a
+partner holding quark number, so in this model an entangling closure of a nucleon is with antiquark
+content. Chemistry and light (`N = 0`) never close a nucleon. §22 is the complementary result: `N = 0`
+strands reach a nucleon channel catalytically, entering and leaving, without closing it. So "engineer
+entanglement as a non-product joint closure" has two different meanings here. Closing a nucleon
+with an `N = 0` partner is ruled out by theorem. Reweighting a channel through interleaving
+phases with a passing `N = 0` strand is the §22 route.
+
+**What it does not establish.** `ε` compares folds of classical histories. A gate acting on
+superposed presence states is the open step that `joint_closure_is_cz` also leaves open. The model
+has no energy scale, and nothing here touches #376 FE5 (joules).

@@ -1,0 +1,176 @@
+{
+ "registration": "data/entanglement_census_registration.md",
+ "pairs": {
+  "P": [
+   {
+    "m": "v<\\-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 28,
+    "sum_eps": 14
+   },
+   {
+    "m": "v<-\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 26,
+    "sum_eps": 18
+   },
+   {
+    "m": "v\\<-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 30,
+    "sum_eps": 10
+   },
+   {
+    "m": "v\\-<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 32,
+    "sum_eps": 6
+   },
+   {
+    "m": "v-<\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 32,
+    "sum_eps": 6
+   },
+   {
+    "m": "v-\\<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 34,
+    "sum_eps": 2
+   },
+   {
+    "m": "<v\\-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 32,
+    "sum_eps": 6
+   },
+   {
+    "m": "<v-\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 36,
+    "sum_eps": -2
+   },
+   {
+    "m": "<\\v-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 26,
+    "sum_eps": 18
+   },
+   {
+    "m": "<\\-v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 30,
+    "sum_eps": 10
+   },
+   {
+    "m": "<-v\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 32,
+    "sum_eps": 6
+   },
+   {
+    "m": "<-\\v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 22,
+    "sum_eps": 26
+   },
+   {
+    "m": "\\v<-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 26,
+    "sum_eps": 18
+   },
+   {
+    "m": "\\v-<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 28,
+    "sum_eps": 14
+   },
+   {
+    "m": "\\<v-",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 30,
+    "sum_eps": 10
+   },
+   {
+    "m": "\\<-v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 30,
+    "sum_eps": 10
+   },
+   {
+    "m": "\\-v<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 28,
+    "sum_eps": 14
+   },
+   {
+    "m": "\\-<v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 28,
+    "sum_eps": 14
+   },
+   {
+    "m": "-v<\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 26,
+    "sum_eps": 18
+   },
+   {
+    "m": "-v\\<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 32,
+    "sum_eps": 6
+   },
+   {
+    "m": "-<v\\",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 28,
+    "sum_eps": 14
+   },
+   {
+    "m": "-<\\v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 26,
+    "sum_eps": 18
+   },
+   {
+    "m": "-\\v<",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 22,
+    "sum_eps": 26
+   },
+   {
+    "m": "-\\<v",
+    "N_m": -3,
+    "n_shuffles": 70,
+    "n_minus": 24,
+    "sum_eps": 22
+   }
+  ],
+  "N": []
+ }
+}
