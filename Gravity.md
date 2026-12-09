@@ -7,7 +7,8 @@
 > QLF and *why* it emerges. The companion [`Gravity_From_Delay.md`](Gravity_From_Delay.md) is the
 > **quantitative engine** — Newton's law, `G`, the strength of gravity `α_G`, horizon temperatures,
 > and the Bekenstein-bound derivation, all Lean-anchored. Read this for the picture; read that for the
-> arithmetic. The two are complementary, not redundant.
+> arithmetic. The two are complementary, not redundant. Why antimatter falls like matter, and why
+> antigravity is ZFA's own ledger: [`Antigravity.md`](Antigravity.md).
 
 ## Abstract
 

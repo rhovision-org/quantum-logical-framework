@@ -259,6 +259,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Antigravity.annihilation_doubles_even": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.antimatter_falls_like_matter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.closure_iff_odd_sources_vanish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.no_repulsive_antimatter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.odd_source_vanishes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.universality_iff_proportional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.AssemblyIndex.assemblyIndexClosed_le_length_sub_one": [
     "Classical.choice",
     "Quot.sound",

@@ -230,6 +230,7 @@ import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 import QLF_AccessQuotient
 import QLF_TargetRecovery
+import QLF_Antigravity
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1872,3 +1873,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.TargetRecovery.residual_permanent_for_pruning
 #print axioms QLF.TargetRecovery.horizon_family_iff
 #print axioms QLF.TargetRecovery.shallow_verdict_not_permanent
+-- Antigravity first, then gravity from it (antimatter falls like matter).
+#print axioms QLF.Antigravity.antimatter_falls_like_matter
+#print axioms QLF.Antigravity.closure_iff_odd_sources_vanish
+#print axioms QLF.Antigravity.odd_source_vanishes
+#print axioms QLF.Antigravity.annihilation_doubles_even
+#print axioms QLF.Antigravity.no_repulsive_antimatter
+#print axioms QLF.Antigravity.universality_iff_proportional
