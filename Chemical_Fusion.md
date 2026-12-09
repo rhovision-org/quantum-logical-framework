@@ -665,7 +665,7 @@ emitter–absorber closure, and [`Annihilation.md`](Annihilation.md) §4.1 write
 
 | Class | What the environment does | Governed by |
 |---|---|---|
-| Non-injecting dressing | Reweights or rephases histories; adds no signed action (a grating, a lattice phase, gauge-only chemistry) | [`lean/QLF_QuantumGrating.lean`](lean/QLF_QuantumGrating.lean) (PR #395; the QG2.5 bound is conditional on smoothness), CH1, CH5 |
+| Non-injecting dressing | Reweights or rephases histories; adds no signed action (a grating, a lattice phase, gauge-only chemistry) | `QLF_QuantumGrating` ([PR #395](https://github.com/rhovision-org/quantum-logical-framework/pull/395); the QG2.5 bound is conditional on smoothness), CH1, CH5 |
 | Action-exchanging mediator | Joins the history as a strand and supplies signed action (the crystal in sum-frequency generation; a muon; a photon absorbed in the entrance channel) | `merger_closes_iff` below |
 
 **Proved** in [`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no QLF axioms. A merger
