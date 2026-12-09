@@ -141,7 +141,8 @@ entrance zero of the §30 nucleon words; a loop cut across the reaction can, thr
 `^<`, and that segment is the same for the electron, muon and tau rungs (`catalytic_segment_generation_blind`).
 So the closure role does not separate the muon from the electron. The muon's advantage is its mass,
 which sets the size of the molecule, and the twist model carries no mass scale. The density-by-depth
-reading above therefore rests on the mass as an input, not on closure depth.
+reading above therefore rests on the mass as an input, not on closure depth. The measured economy (cycling, sticking, muon cost) and what break-even would need are worked
+through in [`Muon_Economy.md`](Muon_Economy.md).
 
 **Why not an antimuon.** A `μ⁺` has the nuclei's sign of charge, so it is repelled by them and binds an electron instead (muonium, electron-sized). In the twist algebra every closure is neutral, so positive nuclei and a positive catalyst never close among themselves (`no_dd_antimuon_closure`, [`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean); [`Chemical_Fusion.md`](Chemical_Fusion.md) §11).
 
