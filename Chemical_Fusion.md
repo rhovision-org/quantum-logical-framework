@@ -10,7 +10,7 @@ twist algebra gives two strands, is derived in [`lean/QLF_CrossCoupling.lean`](l
 ([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean), §9). Colour-blind
 coupling is proved gauge-only ([`lean/QLF_ColourBlindCoupling.lean`](lean/QLF_ColourBlindCoupling.lean),
 §15), and CH6 is worked as a rogue wave ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean),
-§16–§17). None of the modules has an axiom. CH5, CH7 and CH8, which carry the physics, are open; CH6 is decided for colour-blind chemistry (§17). No fusion-enabling chemistry is claimed, and no fusion number is registered.
+§16–§17). None of the modules has an axiom. CH5 is proved (§18); CH7 and CH8, which carry the physics, are open; CH6 is decided for colour-blind chemistry (§17). No fusion-enabling chemistry is claimed, and no fusion number is registered.
 
 ## 1. The question
 
@@ -109,7 +109,7 @@ theorems, not a theorem about nuclei.
 | CH2 | Classify when nonuniform dressing changes zeros without breaking symmetries | **Proved** for finite channels and involutive symmetries (`preserves_all_zeros_iff_uniform`, `preserves_protected_zeros_iff_invariant`, `equivariant_coupling_keeps_symmetry`) |
 | CH3 | Derive chemical and nuclear state representations independently | **Partial** (§9): existing nucleon and electron words evaluated; blocked on a derived ordering of nucleon words |
 | CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
-| CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
+| CH5 | Prove conservation and symmetry preservation under those couplings | **Proved** (§18): the coupling conserves signed action history by history; colour-equivariant chemistry is gauge-only and keeps every zero protected by a length-preserving symmetry. Fixed-length channels are a no-go for it |
 | CH6 | Decide whether the nuclear response distinguishes chemical organizations | **Decided for colour-blind chemistry** (§17): it sees only its gauge count and reweights nuclear histories by length, which lifts no zero in a fixed-length channel and can lift one across lengths; non-colour-blind words are distinguished by axis content |
 | CH7 | Recover the conventional limit (screening, lattice recoil) | Open |
 | CH8 | An independently testable materials-dependent prediction, or a no-go | Open |
@@ -565,3 +565,171 @@ chemical environment supplies the gauge count `m` that lifts it, are not decided
 screening reading stays conditional on fixed-length channels. RW4's threshold reading (the longer
 history outweighs the shorter once `m > 7(n+1)`) concerns how often histories occur, not which
 closes first.
+
+## 18. CH5: what the derived coupling conserves (proved, 2026-12-09)
+
+In [`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no axioms (issue
+[#396](https://github.com/rhovision-org/quantum-logical-framework/issues/396)):
+
+- **The ledger** (`shuffle_conserves_action`): every interleaving of a nuclear history `u` with a
+  chemical word `v` carries exactly `act u + act v`. The CH4 coupling conserves signed action
+  history by history, not only on average.
+- **Colour** (`colour_equivariant_iff_gauge`, `colour_equivariant_shuffles`): the chemical words
+  fixed by the colour relabeling `cycTwist` are exactly the gauge-only words, and dressing by one
+  commutes with relabeling the nuclear histories.
+- **Protected zeros** (`gauge_dressing_keeps_protected_zero`): a gauge-only word keeps every zero
+  protected by a length-preserving involution of the channel. `cross_length_channel_lifted` is the
+  boundary: its protecting swap (`[] ↔ [+, −]`) changes length.
+
+**Verdict on the T4 kill condition** ([`Free_Action_Research_Plan.md`](Free_Action_Research_Plan.md)):
+for colour-equivariant chemistry on fixed-length channels, every ledger-conserving coupling is
+uniform, so CH1 applies and no zero is lifted. That class is closed as a no-go. Two routes stay
+open, both named by CH2: channels of mixed length (CH6b, §19), and chemistry that breaks colour
+(the electron word is not colour-blind, §11).
+
+**Census question (a) of the Grok/Gemini plan is answered by theorem, not census.** No word with
+`N = 0` (leptons, gauge-only chemistry, any strand without quark number) closes the §30 proton
+(`no_lepton_closes_proton`), the particle words are open on their own (`particle_words_open`,
+[`lean/QLF_PerspectiveAction.lean`](lean/QLF_PerspectiveAction.lean)), and a perspective can only
+resolve strands that close (`splits_close_only_balanced`).
+
+## 19. Registered before computing (2026-12-09): the cross-length census (CH6b)
+
+**Model space.** Twist histories on the eight-letter alphabet with `fold` from `Twist.toMatrix`.
+Words fixed in advance from the repository: proton `P = >^/+` and neutron `N = >^+/+`
+([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean) `protonW`,
+`neutronW`). Deuteron boundary `b_D = act P + act N`; triton boundary `b_T = act P + 2·act N`
+(composition by concatenation of signed action, a representation choice: CH3 is open). Entrance
+boundaries: `D–D` is `2·b_D`, `D–T` is `b_D + b_T`.
+
+**Quantity.** For a boundary `b` and a length `n`, the stratum sum `S_n(b) = Σ fold h` over every
+history `h` of length `n` with `act h = b` (all orderings, so no ordering rule is needed). By
+`gauge_interleaved_eq`, a gauge-only chemical word of length `m` weights stratum `n` by
+`C(n+m, n)`, which strictly increases with `n` for `m ≥ 1`.
+
+**Lengths.** `n = |b|₁, |b|₁ + 2, …, |b|₁ + 8` (five strata per boundary; parity is fixed by `b`).
+
+**Questions, with nulls.**
+- **Q1 (primary).** Is there a pair `n < n'` with `S_n(b) = −S_{n'}(b) ≠ 0`? Such a pair is a
+  two-stratum channel that cancels bare and that every gauge-only word lifts. **Null: none, for
+  both boundaries.**
+- **Q2 (secondary).** Is there any set of two or more strata whose sums add to zero with not all of
+  them zero? **Null: none.**
+- **Q3 (bookkeeping).** Is any single `S_n(b)` zero? A zero stratum is a fixed-length cancellation,
+  which gauge chemistry cannot lift (`colour_blind_preserves_zero`).
+
+**Method.** Exact integer dynamic programming over (position in `ℤ⁴`, Pauli group element), in
+`cross_length_census.py`, checked against brute-force enumeration on a small boundary before the
+registered boundaries are run. Results go to `data/cross_length_census.json`.
+
+**Scope, fixed in advance.** Passive representations only. A beam-driven channel (an incident
+particle of MeV energy) has no representation here, because the twist model carries no energy
+scale, so it is not counted and not compared. A positive Q1 or Q2 would show that the substrate's
+channel space contains cancellations across lengths that colour-blind chemistry can lift; it would
+not show that a physical environment supplies the gauge count `m`, and it would not be a fusion
+rate. A null closes CH6b for these words at these lengths.
+
+## 20. Results of the §19 census
+
+Run with [`cross_length_census.py`](cross_length_census.py) (exact integers, about one second;
+checked against brute force on three small boundaries first); output in
+[`data/cross_length_census.json`](data/cross_length_census.json). With `act P = (1, 1, 1, 1)` and
+`act N = (1, 1, 1, 2)` on the axes (y, x, z, gauge): `b_D = (2, 2, 2, 3)`, `b_T = (3, 3, 3, 5)`.
+
+| Entrance | Boundary | Strata `n` | `S_n` | Q1 | Q2 | Q3 |
+|---|---|---|---|---|---|---|
+| D–D | `(4, 4, 4, 6)` | 18 … 26 | `1670760·I`, `−237211200·I`, `19433701980·I`, `−1207003089600·I`, `63168297192000·I` | null | null | null |
+| D–T | `(5, 5, 5, 8)` | 23 … 31 | `0` in every stratum | null | null | **every stratum is zero** |
+
+**Q1 and Q2: the nulls hold.** In D–D the strata alternate in sign and grow by about two orders of
+magnitude per step, so no pair and no subset cancels. There is no cross-length cancellation for a
+gauge-only completer to lift. CH6b is closed for these words at these lengths.
+
+**Q3 was not anticipated in the registration, and an existing theorem explains it.** `D–T` is odd
+on all three spatial axes, so its boundary is *mixed* in the sense of
+[`lean/QLF_ChannelZeros.lean`](lean/QLF_ChannelZeros.lean), and `mixed_channel_zero` already proves
+that a mixed channel vanishes at every length: reversal maps the channel to itself and flips every
+fold. The census reproduces that theorem. Reversal preserves length, so by §18 no colour-equivariant
+chemistry lifts this zero.
+
+**Reading, labelled.** In this model the D–T entrance channel cancels at every length while D–D
+does not. Physically D–T is the easier reaction. So the stratum sum on concatenated §30 words is
+not a proxy for a fusion rate, and the disagreement counts against using these words or this
+amplitude for nuclear rates. It is not a prediction. It sharpens what CH3 has to supply:
+representations whose channel amplitudes rank reactions the way experiment does.
+
+## 21. Two coupling classes, and the merger (sum-frequency analogue)
+
+Proposed in review (Grok and Gemini, relayed 2026-12-09): time-reversed down-conversion is
+sum-frequency generation, where a crystal merges two photons into one. The claims it rests on check
+out: [`Photon_Energy_Bits.md`](Photon_Energy_Bits.md) §1 reads a photon as a gauge-free joint
+emitter–absorber closure, and [`Annihilation.md`](Annihilation.md) §4.1 writes the photon half as
+`^>`. Two coupling classes have to be kept apart:
+
+| Class | What the environment does | Governed by |
+|---|---|---|
+| Non-injecting dressing | Reweights or rephases histories; adds no signed action (a grating, a lattice phase, gauge-only chemistry) | `QLF_QuantumGrating` ([PR #395](https://github.com/rhovision-org/quantum-logical-framework/pull/395); the QG2.5 bound is conditional on smoothness), CH1, CH5 |
+| Action-exchanging mediator | Joins the history as a strand and supplies signed action (the crystal in sum-frequency generation; a muon; a photon absorbed in the entrance channel) | `merger_closes_iff` below |
+
+**Proved** in [`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no QLF axioms. A merger
+of inputs `u₁`, `u₂` into output `u₃` with mediator `m` is the history `u₁ ++ u₂ ++ m ++ conj (reverse u₃)`.
+
+- `merger_closes_iff`: it closes iff `act m = act u₃ − act u₁ − act u₂`. The mediator supplies
+  exactly the mismatch (quasi-phase matching in the photonic case).
+- `photon_merger_phase_matched`, `photon_merger_needs_mediator`: two photon halves `^>` merge with
+  no mediator into an output carrying their summed action, and into a single `^>` only with the
+  gauge-free mediator `<v`.
+- `dt_fusion_ledger_closes`: with nuclei as concatenated §30 words, `D + T → ⁴He + n` closes with
+  no mediator. **The ledger is not the obstacle to the nuclear merger.**
+- `dt_entrance_channel_zero`: the obstacle in this model is the amplitude. The `D + T` boundary is
+  mixed, so its channel vanishes at every length (the §20 finding, from `mixed_channel_zero`).
+- `gauge_mediator_keeps_mixed`: a gauge-only mediator never unmixes a boundary, so it never lifts
+  that zero. With CH5, no colour-equivariant chemistry does.
+- `spatial_pair_unmixes_dt`: a mediator carrying one twist on each of two spatial axes (the photon
+  half `^>`) unmixes the `D + T` boundary. **Post hoc, computed** (not registered): the unmixed
+  channel `(6, 6, 5, 8)` is nonzero, `605682000·σz` at length 25.
+
+**Verdict.** The merger exists for nucleon words in the ledger, as it does for photons. What
+separates them in this model is the reversal-protected zero of the mixed `D + T` entrance, and only
+an action-exchanging mediator with odd action on at least two spatial axes lifts it (the boundary is odd on all three, so the mediator must leave at most one odd; with `N = 0`, exactly two, since three odd components cannot sum to zero). That is the QLF form of
+the parity-breaking mediator the review asked for: the gauge-only class cannot do it, a photon-like
+strand can. The `p + p` keystone (`pp_join_requires_distinguishability`) does not bear on `D + T`,
+whose inputs differ.
+
+**What is not decided.** The twist model carries no energy scale, so it cannot say whether the
+mediating strand is an optical photon or a gamma ray. The scale mismatch Gemini raises (a 1 μm
+photon against a 2 fm nucleus) is a physical question this model does not answer, and the witness
+above is no evidence that a laser lifts anything. The `D + T` zero itself counts against the §30
+words as a model of nuclear rates (§20). The physical reading of a photon-absorbing entrance is
+radiative capture run backwards, which conventional physics already has at MeV energies.
+
+## 22. Results of the registered completer census
+
+Registration: [`data/merger_census_registration.md`](data/merger_census_registration.md), committed
+in 12f71cd before any code. Run with [`merger_census.py`](merger_census.py) (4,680 completer words
+of length 1–4 plus the electron, 321 action classes, exact, about six seconds); output in
+[`data/merger_census.json`](data/merger_census.json).
+
+| Question | Null | Outcome |
+|---|---|---|
+| Q1: an `N = 0` word closes the proton residue | none | **Null holds.** 24 words close it, every one with `N ≠ 0`, as `no_lepton_closes_proton` requires |
+| Q2: an `N = 0` catalytic completer lifts the `D + T` entrance zero | none | **Null fails, as predicted.** 36 of the 321 classes have `N = 0` and lift it; the shortest is `v>` |
+| Q3: an unmixed boundary with a zero channel | none | **Null holds.** Over all 321 classes, the channel is nonzero exactly when the boundary is unmixed |
+| Q4: the electron lifts the zero | no | **Null holds.** Its spatial action is zero, so the boundary stays mixed |
+
+In all, 132 classes (2,136 words) lift the zero. Lean:
+`n0_completer_unmixes_dt` ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean)) proves
+that `v>` has `N = 0` and unmixes the entrance; the nonzero amplitude is the exact computation.
+
+**What this establishes.** In the signed-action ledger, nothing without quark number closes a
+nucleon (Q1, a theorem). In the amplitude, a strand without quark number that enters and leaves
+with the reaction (a catalyst in the ledger sense) does lift the `D + T` zero, and Q3 shows the
+mixed-boundary parity is the whole obstruction at these lengths. So the accessible route is
+catalytic, not closing. The catalyst must carry odd action on at least two spatial axes; with `N = 0` that means exactly two, and the census also lifts the zero with `N ≠ 0` mediators odd on all three. The electron
+does not. This is accessibility of an amplitude, kept apart from `cross_closure_exists` (which is
+about the ledger) and from #376 FE5 (joules).
+
+**What it does not establish.** The model has no energy scale, so the census cannot tell an optical
+catalyst from a nuclear-scale one, and the `D + T` zero it lifts is itself a feature of the
+concatenated §30 words that disagrees with experiment (§20). No rate, no fusion claim. Muon
+catalysis remains the one physical case where a catalyst is known to work.

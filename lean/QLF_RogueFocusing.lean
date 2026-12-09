@@ -1,4 +1,5 @@
 import QLF_ColourBlindCoupling
+import QLF_ChannelZeros
 
 /-!
 # QLF_RogueFocusing — CH6 as a rogue wave: when the ways of a coupling arrive in phase
@@ -191,5 +192,227 @@ theorem cross_length_channel_lifted :
       List.length_cons, fold_nil, hf, h42]
     norm_num
     module
+
+/-! ## CH5: what the derived coupling conserves
+
+The CH4 coupling interleaves a chemical word `v` into each nuclear history `u`. CH5 asks what that
+conserves. Three results:
+
+* `shuffle_conserves_action` — every interleaving carries exactly `act u + act v`: the action
+  ledger is conserved history by history.
+* `colour_equivariant_iff_gauge`, `colour_equivariant_shuffles` — the chemical words fixed by the
+  colour relabeling `cycTwist` are exactly the gauge-only words, and dressing by such a word
+  commutes with relabeling the nuclear histories.
+* `gauge_dressing_keeps_protected_zero` — a gauge-only word keeps every zero protected by a
+  length-preserving involution of the channel. With `cross_length_channel_lifted` (whose protecting
+  swap changes length) this is CH2 made concrete: colour-equivariant chemistry lifts a protected zero
+  only when the protecting symmetry changes length. On fixed-length channels (every order channel)
+  it lifts nothing, which is the kill condition of `Free_Action_Research_Plan.md` T4 met for that
+  class. -/
+
+theorem mem_shuffles_perm (u v : List Twist) : ∀ h ∈ shuffles u v, h.Perm (u ++ v) := by
+  induction u generalizing v with
+  | nil => intro h hh; simp [shuffles] at hh; subst hh; simp
+  | cons a u ihu =>
+    induction v with
+    | nil => intro h hh; rw [shuffles_nil_right] at hh; simp at hh; subst hh; simp
+    | cons b v ihv =>
+      intro h hh
+      simp only [shuffles, List.mem_append, List.mem_map] at hh
+      rcases hh with ⟨h', hm, rfl⟩ | ⟨h', hm, rfl⟩
+      · exact (ihu (b :: v) h' hm).cons a
+      · exact ((ihv h' hm).cons b).trans List.perm_middle.symm
+
+/-- **CH5, the ledger.** Every interleaving of `u` with `v` carries `act u + act v`. -/
+theorem shuffle_conserves_action (u v h : List Twist) (hh : h ∈ shuffles u v) :
+    act h = act u + act v := by
+  rw [act_perm (mem_shuffles_perm u v h hh), act_append]
+
+theorem cyc_fixed_iff_gauge (t : Twist) : QLF.BaryonWinding.cycTwist t = t ↔ axisOf t = 3 := by
+  cases t <;> decide
+
+/-- **CH5, colour.** The chemical words the colour relabeling fixes are exactly the gauge-only ones. -/
+theorem colour_equivariant_iff_gauge (v : List Twist) :
+    v.map QLF.BaryonWinding.cycTwist = v ↔ ∀ t ∈ v, axisOf t = 3 := by
+  induction v with
+  | nil => simp
+  | cons t v ih =>
+    rw [List.map_cons, List.cons.injEq, ih, cyc_fixed_iff_gauge, List.forall_mem_cons]
+
+theorem shuffles_map (f : Twist → Twist) (u v : List Twist) :
+    shuffles (u.map f) (v.map f) = (shuffles u v).map (List.map f) := by
+  induction u generalizing v with
+  | nil => simp [shuffles]
+  | cons a u ihu =>
+    induction v with
+    | nil => simp [shuffles_nil_right]
+    | cons b v ihv =>
+      have h1 := ihu (b :: v)
+      simp only [List.map_cons] at h1 ihv
+      simp only [List.map_cons, shuffles, List.map_append, List.map_map, h1, ihv]
+      rfl
+
+/-- **CH5, colour.** Dressing by a colour-fixed word commutes with relabeling the nuclear history. -/
+theorem colour_equivariant_shuffles (u v : List Twist)
+    (hv : v.map QLF.BaryonWinding.cycTwist = v) :
+    shuffles (u.map QLF.BaryonWinding.cycTwist) v =
+      (shuffles u v).map (List.map QLF.BaryonWinding.cycTwist) := by
+  conv_lhs => rw [← hv]
+  exact shuffles_map _ u v
+
+/-- **CH5, protected zeros.** If an involution `σ` of a channel preserves length and flips each
+    history's fold, every gauge-only chemical word leaves the channel's dressed amplitude zero. -/
+theorem gauge_dressing_keeps_protected_zero (U : Finset (List Twist)) (v : List Twist)
+    (hv : ∀ t ∈ v, axisOf t = 3) (σ : List Twist → List Twist)
+    (hmem : ∀ u ∈ U, σ u ∈ U) (hinv : ∀ u ∈ U, σ (σ u) = u)
+    (hlen : ∀ u ∈ U, (σ u).length = u.length) (hodd : ∀ u ∈ U, fold (σ u) = -fold u) :
+    ∑ u ∈ U, ((shuffles u v).map fold).sum = 0 := by
+  have step : ∀ u, ((shuffles u v).map fold).sum =
+      (Nat.choose (u.length + v.length) u.length : ℂ) • (fold u * fold v) := by
+    intro u
+    rw [interleaved_single_eq_weight, gauge_weight_eq_choose u v hv]
+    norm_cast
+  simp only [step]
+  refine Finset.sum_involution (fun u _ => σ u) ?_ ?_ (fun u hu => hmem u hu)
+    (fun u hu => hinv u hu)
+  · intro u hu
+    rw [hlen u hu, hodd u hu, neg_mul, smul_neg, add_neg_cancel]
+  · intro u hu hne heq
+    apply hne
+    have h2 := hodd u hu
+    rw [heq] at h2
+    have h0 : fold u = 0 := by
+      have h3 : (2 : ℂ) • fold u = 0 := by
+        rw [two_smul]
+        nth_rewrite 1 [h2]
+        exact neg_add_cancel _
+      exact (smul_eq_zero.mp h3).resolve_left two_ne_zero
+    rw [h0, zero_mul, smul_zero]
+
+/-! ## Merging closures: the sum-frequency analogue (issue #396)
+
+Two coupling classes are kept apart. A **non-injecting dressing** (a grating, a lattice phase) adds
+no signed action and is bounded by `QLF_QuantumGrating` (PR #395). An **action-exchanging
+mediator** is a strand `m` that joins the history and supplies signed action. Sum-frequency
+generation is the photonic case: two photons merge into one, and the crystal supplies what the
+output does not carry (quasi-phase matching).
+
+A merger of inputs `u₁`, `u₂` into an output `u₃` with mediator `m` is the history
+`u₁ ++ u₂ ++ m ++ conj (reverse u₃)`, the output read backward as its conjugate.
+
+* `merger_closes_iff` — it closes iff the mediator supplies exactly `act u₃ − act u₁ − act u₂`.
+* `photon_merger_phase_matched`, `photon_merger_needs_mediator` — two photon halves `^>` merge with
+  no mediator into an output carrying their summed action; into a single `^>` they merge only with
+  the gauge-free mediator `<v`.
+* `dt_fusion_ledger_closes` — with nuclei as concatenated §30 words, `D + T → ⁴He + n` closes in the
+  ledger with no mediator. The ledger is not the obstacle.
+* `dt_entrance_mixed` — the obstacle in this model is the amplitude: the `D + T` boundary is mixed,
+  so its channel vanishes at every length (`mixed_channel_zero`).
+* `gauge_mediator_keeps_mixed` — a gauge-only mediator never unmixes a boundary, so it never lifts
+  that zero (with CH5: neither does any colour-equivariant chemistry).
+* `spatial_pair_unmixes_dt` — a mediator carrying one twist on each of two spatial axes (`^>`, a
+  photon half) unmixes the `D + T` boundary. -/
+
+theorem act_conj_reverse (u : List Twist) : act (u.reverse.map Twist.conj) = -act u := by
+  induction u with
+  | nil => simp [act_nil]
+  | cons t u ih =>
+    rw [List.reverse_cons, List.map_append, act_append, ih, act_cons]
+    have : act [t.conj] = -axisVal t := by
+      funext a
+      cases t <;> fin_cases a <;> rfl
+    rw [show List.map Twist.conj [t] = [t.conj] from rfl, this]
+    abel
+
+/-- The merger of `u₁` and `u₂` into `u₃`, with mediator `m`. -/
+def mergerHistory (u₁ u₂ m u₃ : List Twist) : List Twist :=
+  u₁ ++ u₂ ++ m ++ u₃.reverse.map Twist.conj
+
+theorem merger_closes_iff (u₁ u₂ m u₃ : List Twist) :
+    countBalanced (mergerHistory u₁ u₂ m u₃) ↔ act m = act u₃ - act u₁ - act u₂ := by
+  rw [countBalanced_iff_act_zero, mergerHistory, act_append, act_append, act_append,
+    act_conj_reverse]
+  constructor
+  · intro h; rw [← sub_eq_zero]; rw [← h]; abel
+  · intro h; rw [h]; abel
+
+/-- The photon half `^>` ([`Annihilation.md`](../Annihilation.md) §4.1). -/
+def photonHalf : List Twist := [Twist.up, Twist.right]
+
+theorem photon_merger_phase_matched :
+    countBalanced (mergerHistory photonHalf photonHalf [] (photonHalf ++ photonHalf)) := by
+  unfold countBalanced mergerHistory photonHalf; decide
+
+theorem photon_merger_needs_mediator :
+    ¬ countBalanced (mergerHistory photonHalf photonHalf [] photonHalf) ∧
+      countBalanced (mergerHistory photonHalf photonHalf [Twist.left, Twist.down] photonHalf) := by
+  unfold countBalanced mergerHistory photonHalf; decide
+
+def deuteronW : List Twist := protonW ++ neutronW
+def tritonW : List Twist := protonW ++ neutronW ++ neutronW
+def heliumW : List Twist := protonW ++ protonW ++ neutronW ++ neutronW
+
+theorem dt_fusion_ledger_closes :
+    countBalanced (mergerHistory deuteronW tritonW [] (heliumW ++ neutronW)) := by
+  unfold countBalanced mergerHistory deuteronW tritonW heliumW protonW neutronW; decide
+
+theorem dt_entrance_disp :
+    QLF.ClosureChannels.disp (deuteronW ++ tritonW) = (5, -5, 5, 8) := by
+  unfold deuteronW tritonW protonW neutronW; decide
+
+theorem dt_entrance_mixed : QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp (deuteronW ++ tritonW)) := by
+  rw [dt_entrance_disp, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
+
+/-- **The `D + T` entrance channel vanishes at every length** in this representation. -/
+theorem dt_entrance_channel_zero (L : ℕ) :
+    QLF.ClosureChannels.chanAmp (QLF.ClosureChannels.disp (deuteronW ++ tritonW)) L = 0 :=
+  QLF.ClosureChannels.mixed_channel_zero dt_entrance_mixed L
+
+theorem count_spatial_of_gauge : ∀ (m : List Twist), (∀ s ∈ m, axisOf s = 3) →
+    ∀ t, axisOf t ≠ 3 → m.count t = 0
+  | [], _, _, _ => rfl
+  | s :: m, hm, t, ht => by
+      have hs := hm s (by simp)
+      have hb : (s == t) = false := by revert hs ht; cases s <;> cases t <;> decide
+      rw [List.count_cons, count_spatial_of_gauge m (fun x hx => hm x (by simp [hx])) t ht, hb]
+      simp
+
+theorem gauge_disp_spatial_zero (m : List Twist) (hm : ∀ t ∈ m, axisOf t = 3) :
+    (QLF.ClosureChannels.disp m).1 = 0 ∧ (QLF.ClosureChannels.disp m).2.1 = 0 ∧
+      (QLF.ClosureChannels.disp m).2.2.1 = 0 := by
+  have h : ∀ t, axisOf t ≠ 3 → m.count t = 0 := count_spatial_of_gauge m hm
+  simp only [QLF.ClosureChannels.disp, h Twist.up (by decide), h Twist.down (by decide),
+    h Twist.left (by decide), h Twist.right (by decide), h Twist.slash (by decide),
+    h Twist.backslash (by decide)]
+  simp
+
+/-- **A gauge-only mediator never unmixes a boundary.** -/
+theorem gauge_mediator_keeps_mixed (v : ℤ × ℤ × ℤ × ℤ) (m : List Twist)
+    (hm : ∀ t ∈ m, axisOf t = 3) :
+    QLF.ClosureChannels.Mixed (v + QLF.ClosureChannels.disp m) ↔ QLF.ClosureChannels.Mixed v := by
+  obtain ⟨h1, h2, h3⟩ := gauge_disp_spatial_zero m hm
+  simp only [QLF.ClosureChannels.Mixed, Prod.fst_add, Prod.snd_add, h1, h2, h3, add_zero]
+
+/-- **A photon half unmixes the `D + T` boundary.** -/
+theorem spatial_pair_unmixes_dt :
+    ¬ QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ photonHalf)) := by
+  have : QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ photonHalf) = (6, -6, 5, 8) := by
+    unfold deuteronW tritonW protonW neutronW photonHalf; decide
+  rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
+
+/-- **A completer with no quark number unmixes the `D + T` entrance** (the registered census of
+    [`data/merger_census_registration.md`](../data/merger_census_registration.md), Q2). The word
+    `v>` has `N = 0`, so it cannot close a nucleon residue (`no_lepton_closes_proton`), yet as a
+    catalytic strand it unmixes the entrance boundary. That the unmixed channel is nonzero is an
+    exact computation (`merger_census.py`), not a Lean theorem. -/
+theorem n0_completer_unmixes_dt :
+    QLF.QuarkSignature.nW [Twist.down, Twist.right] = 0 ∧
+      ¬ QLF.ClosureChannels.Mixed
+        (QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ [Twist.down, Twist.right])) := by
+  have : QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ [Twist.down, Twist.right]) =
+      (4, -6, 5, 8) := by
+    unfold deuteronW tritonW protonW neutronW; decide
+  refine ⟨by decide, ?_⟩
+  rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
 
 end QLF.RogueFocusing
