@@ -10,7 +10,7 @@ twist algebra gives two strands, is derived in [`lean/QLF_CrossCoupling.lean`](l
 ([`lean/QLF_ChemicalRepresentation.lean`](lean/QLF_ChemicalRepresentation.lean), §9). Colour-blind
 coupling is proved gauge-only ([`lean/QLF_ColourBlindCoupling.lean`](lean/QLF_ColourBlindCoupling.lean),
 §15), and CH6 is worked as a rogue wave ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean),
-§16–§17). None of the modules has an axiom. CH5, CH7 and CH8, which carry the physics, are open; CH6 is decided for colour-blind chemistry (§17). No fusion-enabling chemistry is claimed, and no fusion number is registered.
+§16–§17). None of the modules has an axiom. CH5 is proved (§18); CH7 and CH8, which carry the physics, are open; CH6 is decided for colour-blind chemistry (§17). No fusion-enabling chemistry is claimed, and no fusion number is registered.
 
 ## 1. The question
 
@@ -109,7 +109,7 @@ theorems, not a theorem about nuclei.
 | CH2 | Classify when nonuniform dressing changes zeros without breaking symmetries | **Proved** for finite channels and involutive symmetries (`preserves_all_zeros_iff_uniform`, `preserves_protected_zeros_iff_invariant`, `equivariant_coupling_keeps_symmetry`) |
 | CH3 | Derive chemical and nuclear state representations independently | **Partial** (§9): existing nucleon and electron words evaluated; blocked on a derived ordering of nucleon words |
 | CH4 | Derive the cross-sector couplings `V`, `W` from the primitive twist operations | **Derived** for two strands of twist words (§8): the coupling is the exchange of signed action; it changes a cancellation only through interleaved, anticommuting twists. Label-blind, so it does not single out chemistry |
-| CH5 | Prove conservation and symmetry preservation under those couplings | Open; CH2 says what preservation will cost CH6 |
+| CH5 | Prove conservation and symmetry preservation under those couplings | **Proved** (§18): the coupling conserves signed action history by history; colour-equivariant chemistry is gauge-only and keeps every zero protected by a length-preserving symmetry. Fixed-length channels are a no-go for it |
 | CH6 | Decide whether the nuclear response distinguishes chemical organizations | **Decided for colour-blind chemistry** (§17): it sees only its gauge count and reweights nuclear histories by length, which lifts no zero in a fixed-length channel and can lift one across lengths; non-colour-blind words are distinguished by axis content |
 | CH7 | Recover the conventional limit (screening, lattice recoil) | Open |
 | CH8 | An independently testable materials-dependent prediction, or a no-go | Open |
@@ -625,3 +625,32 @@ scale, so it is not counted and not compared. A positive Q1 or Q2 would show tha
 channel space contains cancellations across lengths that colour-blind chemistry can lift; it would
 not show that a physical environment supplies the gauge count `m`, and it would not be a fusion
 rate. A null closes CH6b for these words at these lengths.
+
+## 20. Results of the §19 census
+
+Run with [`cross_length_census.py`](cross_length_census.py) (exact integers, about one second;
+checked against brute force on three small boundaries first); output in
+[`data/cross_length_census.json`](data/cross_length_census.json). With `act P = (1, 1, 1, 1)` and
+`act N = (1, 1, 1, 2)` on the axes (y, x, z, gauge): `b_D = (2, 2, 2, 3)`, `b_T = (3, 3, 3, 5)`.
+
+| Entrance | Boundary | Strata `n` | `S_n` | Q1 | Q2 | Q3 |
+|---|---|---|---|---|---|---|
+| D–D | `(4, 4, 4, 6)` | 18 … 26 | `1670760·I`, `−237211200·I`, `19433701980·I`, `−1207003089600·I`, `63168297192000·I` | null | null | null |
+| D–T | `(5, 5, 5, 8)` | 23 … 31 | `0` in every stratum | null | null | **every stratum is zero** |
+
+**Q1 and Q2: the nulls hold.** In D–D the strata alternate in sign and grow by about two orders of
+magnitude per step, so no pair and no subset cancels. There is no cross-length cancellation for a
+gauge-only completer to lift. CH6b is closed for these words at these lengths.
+
+**Q3 was not anticipated in the registration, and an existing theorem explains it.** `D–T` is odd
+on all three spatial axes, so its boundary is *mixed* in the sense of
+[`lean/QLF_ChannelZeros.lean`](lean/QLF_ChannelZeros.lean), and `mixed_channel_zero` already proves
+that a mixed channel vanishes at every length: reversal maps the channel to itself and flips every
+fold. The census reproduces that theorem. Reversal preserves length, so by §18 no colour-equivariant
+chemistry lifts this zero.
+
+**Reading, labelled.** In this model the D–T entrance channel cancels at every length while D–D
+does not. Physically D–T is the easier reaction. So the stratum sum on concatenated §30 words is
+not a proxy for a fusion rate, and the disagreement counts against using these words or this
+amplitude for nuclear rates. It is not a prediction. It sharpens what CH3 has to supply:
+representations whose channel amplitudes rank reactions the way experiment does.

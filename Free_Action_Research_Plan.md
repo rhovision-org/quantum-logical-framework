@@ -185,10 +185,10 @@ nucleus-in-atom-in-lattice level of T1. It runs on the existing gates.
 
 | Gate | Next step | Depends on |
 |---|---|---|
-| CH5 | Prove that the CH4 exchange couplings conserve the action ledger and the symmetries CH2 protects; CH2 then says exactly which zeros chemistry can lift | CH4 (done) |
+| CH5 | Prove that the CH4 exchange couplings conserve the action ledger and the symmetries CH2 protects; CH2 then says exactly which zeros chemistry can lift | **Proved** ([`Chemical_Fusion.md`](Chemical_Fusion.md) §18): fixed-length channels are a no-go for colour-equivariant chemistry |
 | CH3 | Independent nucleon and lattice representations that close as atoms (`hydrogen_words_not_closed` is the current blocker) | — |
 | CH7 | Recover electron screening as the conventional limit of the gauge-only coupling; compare to measured screening potentials | CH3, CH5 |
-| CH6b | Mixed-length channels (`cross_length_channel_lifted`): find a physical channel pair of different lengths that the lattice can reweight | CH5 |
+| CH6b | Mixed-length channels (`cross_length_channel_lifted`): find a physical channel pair of different lengths that the lattice can reweight | Registered census null for D–D and D–T on the §30 words ([`Chemical_Fusion.md`](Chemical_Fusion.md) §19–§20); D–T vanishes at every length (`mixed_channel_zero`) |
 | CH8 | One materials-dependent prediction, e.g. the CF7 ratio `R(E,B) = σ_pair/(σ_n + σ_p)`, or a no-go | CH5–CH7 |
 
 Energy accounting for T4 is the ordinary one: nuclear binding energy is a real, known resource. A
