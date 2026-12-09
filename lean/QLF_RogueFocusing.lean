@@ -1,4 +1,5 @@
 import QLF_ColourBlindCoupling
+import QLF_ChannelZeros
 
 /-!
 # QLF_RogueFocusing — CH6 as a rogue wave: when the ways of a coupling arrive in phase
@@ -287,5 +288,116 @@ theorem gauge_dressing_keeps_protected_zero (U : Finset (List Twist)) (v : List 
         exact neg_add_cancel _
       exact (smul_eq_zero.mp h3).resolve_left two_ne_zero
     rw [h0, zero_mul, smul_zero]
+
+/-! ## Merging closures: the sum-frequency analogue (issue #396)
+
+Two coupling classes are kept apart. A **non-injecting dressing** (a grating, a lattice phase) adds
+no signed action and is bounded by `QLF_QuantumGrating` (PR #395). An **action-exchanging
+mediator** is a strand `m` that joins the history and supplies signed action. Sum-frequency
+generation is the photonic case: two photons merge into one, and the crystal supplies what the
+output does not carry (quasi-phase matching).
+
+A merger of inputs `u₁`, `u₂` into an output `u₃` with mediator `m` is the history
+`u₁ ++ u₂ ++ m ++ conj (reverse u₃)`, the output read backward as its conjugate.
+
+* `merger_closes_iff` — it closes iff the mediator supplies exactly `act u₃ − act u₁ − act u₂`.
+* `photon_merger_phase_matched`, `photon_merger_needs_mediator` — two photon halves `^>` merge with
+  no mediator into an output carrying their summed action; into a single `^>` they merge only with
+  the gauge-free mediator `<v`.
+* `dt_fusion_ledger_closes` — with nuclei as concatenated §30 words, `D + T → ⁴He + n` closes in the
+  ledger with no mediator. The ledger is not the obstacle.
+* `dt_entrance_mixed` — the obstacle in this model is the amplitude: the `D + T` boundary is mixed,
+  so its channel vanishes at every length (`mixed_channel_zero`).
+* `gauge_mediator_keeps_mixed` — a gauge-only mediator never unmixes a boundary, so it never lifts
+  that zero (with CH5: neither does any colour-equivariant chemistry).
+* `spatial_pair_unmixes_dt` — a mediator carrying one twist on each of two spatial axes (`^>`, a
+  photon half) unmixes the `D + T` boundary. -/
+
+theorem act_conj_reverse (u : List Twist) : act (u.reverse.map Twist.conj) = -act u := by
+  induction u with
+  | nil => simp [act_nil]
+  | cons t u ih =>
+    rw [List.reverse_cons, List.map_append, act_append, ih, act_cons]
+    have : act [t.conj] = -axisVal t := by
+      funext a
+      cases t <;> fin_cases a <;> rfl
+    rw [show List.map Twist.conj [t] = [t.conj] from rfl, this]
+    abel
+
+/-- The merger of `u₁` and `u₂` into `u₃`, with mediator `m`. -/
+def mergerHistory (u₁ u₂ m u₃ : List Twist) : List Twist :=
+  u₁ ++ u₂ ++ m ++ u₃.reverse.map Twist.conj
+
+theorem merger_closes_iff (u₁ u₂ m u₃ : List Twist) :
+    countBalanced (mergerHistory u₁ u₂ m u₃) ↔ act m = act u₃ - act u₁ - act u₂ := by
+  rw [countBalanced_iff_act_zero, mergerHistory, act_append, act_append, act_append,
+    act_conj_reverse]
+  constructor
+  · intro h; rw [← sub_eq_zero]; rw [← h]; abel
+  · intro h; rw [h]; abel
+
+/-- The photon half `^>` ([`Annihilation.md`](../Annihilation.md) §4.1). -/
+def photonHalf : List Twist := [Twist.up, Twist.right]
+
+theorem photon_merger_phase_matched :
+    countBalanced (mergerHistory photonHalf photonHalf [] (photonHalf ++ photonHalf)) := by
+  unfold countBalanced mergerHistory photonHalf; decide
+
+theorem photon_merger_needs_mediator :
+    ¬ countBalanced (mergerHistory photonHalf photonHalf [] photonHalf) ∧
+      countBalanced (mergerHistory photonHalf photonHalf [Twist.left, Twist.down] photonHalf) := by
+  unfold countBalanced mergerHistory photonHalf; decide
+
+def deuteronW : List Twist := protonW ++ neutronW
+def tritonW : List Twist := protonW ++ neutronW ++ neutronW
+def heliumW : List Twist := protonW ++ protonW ++ neutronW ++ neutronW
+
+theorem dt_fusion_ledger_closes :
+    countBalanced (mergerHistory deuteronW tritonW [] (heliumW ++ neutronW)) := by
+  unfold countBalanced mergerHistory deuteronW tritonW heliumW protonW neutronW; decide
+
+theorem dt_entrance_disp :
+    QLF.ClosureChannels.disp (deuteronW ++ tritonW) = (5, -5, 5, 8) := by
+  unfold deuteronW tritonW protonW neutronW; decide
+
+theorem dt_entrance_mixed : QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp (deuteronW ++ tritonW)) := by
+  rw [dt_entrance_disp, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
+
+/-- **The `D + T` entrance channel vanishes at every length** in this representation. -/
+theorem dt_entrance_channel_zero (L : ℕ) :
+    QLF.ClosureChannels.chanAmp (QLF.ClosureChannels.disp (deuteronW ++ tritonW)) L = 0 :=
+  QLF.ClosureChannels.mixed_channel_zero dt_entrance_mixed L
+
+theorem count_spatial_of_gauge : ∀ (m : List Twist), (∀ s ∈ m, axisOf s = 3) →
+    ∀ t, axisOf t ≠ 3 → m.count t = 0
+  | [], _, _, _ => rfl
+  | s :: m, hm, t, ht => by
+      have hs := hm s (by simp)
+      have hb : (s == t) = false := by revert hs ht; cases s <;> cases t <;> decide
+      rw [List.count_cons, count_spatial_of_gauge m (fun x hx => hm x (by simp [hx])) t ht, hb]
+      simp
+
+theorem gauge_disp_spatial_zero (m : List Twist) (hm : ∀ t ∈ m, axisOf t = 3) :
+    (QLF.ClosureChannels.disp m).1 = 0 ∧ (QLF.ClosureChannels.disp m).2.1 = 0 ∧
+      (QLF.ClosureChannels.disp m).2.2.1 = 0 := by
+  have h : ∀ t, axisOf t ≠ 3 → m.count t = 0 := count_spatial_of_gauge m hm
+  simp only [QLF.ClosureChannels.disp, h Twist.up (by decide), h Twist.down (by decide),
+    h Twist.left (by decide), h Twist.right (by decide), h Twist.slash (by decide),
+    h Twist.backslash (by decide)]
+  simp
+
+/-- **A gauge-only mediator never unmixes a boundary.** -/
+theorem gauge_mediator_keeps_mixed (v : ℤ × ℤ × ℤ × ℤ) (m : List Twist)
+    (hm : ∀ t ∈ m, axisOf t = 3) :
+    QLF.ClosureChannels.Mixed (v + QLF.ClosureChannels.disp m) ↔ QLF.ClosureChannels.Mixed v := by
+  obtain ⟨h1, h2, h3⟩ := gauge_disp_spatial_zero m hm
+  simp only [QLF.ClosureChannels.Mixed, Prod.fst_add, Prod.snd_add, h1, h2, h3, add_zero]
+
+/-- **A photon half unmixes the `D + T` boundary.** -/
+theorem spatial_pair_unmixes_dt :
+    ¬ QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ photonHalf)) := by
+  have : QLF.ClosureChannels.disp (deuteronW ++ tritonW ++ photonHalf) = (6, -6, 5, 8) := by
+    unfold deuteronW tritonW protonW neutronW photonHalf; decide
+  rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
 
 end QLF.RogueFocusing

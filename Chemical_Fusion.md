@@ -654,3 +654,48 @@ does not. Physically D–T is the easier reaction. So the stratum sum on concate
 not a proxy for a fusion rate, and the disagreement counts against using these words or this
 amplitude for nuclear rates. It is not a prediction. It sharpens what CH3 has to supply:
 representations whose channel amplitudes rank reactions the way experiment does.
+
+## 21. Two coupling classes, and the merger (sum-frequency analogue)
+
+Proposed in review (Grok and Gemini, relayed 2026-12-09): time-reversed down-conversion is
+sum-frequency generation, where a crystal merges two photons into one. The claims it rests on check
+out: [`Photon_Energy_Bits.md`](Photon_Energy_Bits.md) §1 reads a photon as a gauge-free joint
+emitter–absorber closure, and [`Annihilation.md`](Annihilation.md) §4.1 writes the photon half as
+`^>`. Two coupling classes have to be kept apart:
+
+| Class | What the environment does | Governed by |
+|---|---|---|
+| Non-injecting dressing | Reweights or rephases histories; adds no signed action (a grating, a lattice phase, gauge-only chemistry) | [`lean/QLF_QuantumGrating.lean`](lean/QLF_QuantumGrating.lean) (PR #395; the QG2.5 bound is conditional on smoothness), CH1, CH5 |
+| Action-exchanging mediator | Joins the history as a strand and supplies signed action (the crystal in sum-frequency generation; a muon; a photon absorbed in the entrance channel) | `merger_closes_iff` below |
+
+**Proved** in [`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no QLF axioms. A merger
+of inputs `u₁`, `u₂` into output `u₃` with mediator `m` is the history `u₁ ++ u₂ ++ m ++ conj (reverse u₃)`.
+
+- `merger_closes_iff`: it closes iff `act m = act u₃ − act u₁ − act u₂`. The mediator supplies
+  exactly the mismatch (quasi-phase matching in the photonic case).
+- `photon_merger_phase_matched`, `photon_merger_needs_mediator`: two photon halves `^>` merge with
+  no mediator into an output carrying their summed action, and into a single `^>` only with the
+  gauge-free mediator `<v`.
+- `dt_fusion_ledger_closes`: with nuclei as concatenated §30 words, `D + T → ⁴He + n` closes with
+  no mediator. **The ledger is not the obstacle to the nuclear merger.**
+- `dt_entrance_channel_zero`: the obstacle in this model is the amplitude. The `D + T` boundary is
+  mixed, so its channel vanishes at every length (the §20 finding, from `mixed_channel_zero`).
+- `gauge_mediator_keeps_mixed`: a gauge-only mediator never unmixes a boundary, so it never lifts
+  that zero. With CH5, no colour-equivariant chemistry does.
+- `spatial_pair_unmixes_dt`: a mediator carrying one twist on each of two spatial axes (the photon
+  half `^>`) unmixes the `D + T` boundary. **Post hoc, computed** (not registered): the unmixed
+  channel `(6, 6, 5, 8)` is nonzero, `605682000·σz` at length 25.
+
+**Verdict.** The merger exists for nucleon words in the ledger, as it does for photons. What
+separates them in this model is the reversal-protected zero of the mixed `D + T` entrance, and only
+an action-exchanging mediator with odd action on two spatial axes lifts it. That is the QLF form of
+the parity-breaking mediator the review asked for: the gauge-only class cannot do it, a photon-like
+strand can. The `p + p` keystone (`pp_join_requires_distinguishability`) does not bear on `D + T`,
+whose inputs differ.
+
+**What is not decided.** The twist model carries no energy scale, so it cannot say whether the
+mediating strand is an optical photon or a gamma ray. The scale mismatch Gemini raises (a 1 μm
+photon against a 2 fm nucleus) is a physical question this model does not answer, and the witness
+above is no evidence that a laser lifts anything. The `D + T` zero itself counts against the §30
+words as a model of nuclear rates (§20). The physical reading of a photon-absorbing entrance is
+radiative capture run backwards, which conventional physics already has at MeV energies.
