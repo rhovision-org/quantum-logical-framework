@@ -51,6 +51,19 @@ closure depth is not, so here a perspective holds an order-preserving strand (`I
 * `refinement_can_break_closure` — splitting `+ −` into `[+]` and `[−]` leaves strands no capacity
   closes, so a finer split is not a more capable one.
 
+**VG1 on four axes.** `depth4` is the largest `ℓ¹` distance a twist history's walk on `ℤ⁴` reaches
+(the capacity reading of [`Closure_Walk.md`](../Closure_Walk.md); a four-axis pruning depth law is
+not proved, so this is the definition of capacity used).
+
+* `depth4_interleave_le`, `split_resolves4` — the same additive bound for count-balanced twist
+  strands; the merged history is count-balanced, so Pauli-closed by `count_balanced_pauli_closed`.
+* `nest_depth_le` — any word closed by its conjugate, `w ++ conj (reverse w)`, splits into `|w|`
+  Hermitian pairs of depth `1`, so its depth is at most `|w|`.
+* `particle_words_open` — the proton, neutron and electron words of
+  [`QLF_QuarkSignature`](QLF_QuarkSignature.lean) are open, so none can be a closing strand.
+* `particle_nest_depths` — the bound is attained for the nucleons (`4`, `5`) and slack for the
+  electron (`2 < 5`), whose word contains the closed plaquette `^<v>`.
+
 All of this is about the signed-action ledger. None of it is a statement about joules: a residue is
 not work until an energy rendering is derived (#376 FE5). No axioms.
 -/
@@ -260,9 +273,9 @@ theorem split_capacity_adds {a b h : TopoString} (hi : Interleave a b h)
   exact (maxExcursion_interleave_le hi).trans (Nat.add_le_add ca cb)
 
 /-- `Splits ss h`: `h` is the strands `ss` merged, each in its own order. -/
-inductive Splits : List TopoString → TopoString → Prop
+inductive Splits {α : Type} : List (List α) → List α → Prop
   | nil : Splits [] []
-  | cons {s h h' : TopoString} {ss : List TopoString} :
+  | cons {s h h' : List α} {ss : List (List α)} :
       Interleave s h h' → Splits ss h → Splits (s :: ss) h'
 
 /-- **VG1, `N` perspectives.** `N` gauge-free closing strands of depth at most `R` merge into a
@@ -372,5 +385,147 @@ theorem refinement_can_break_closure :
   refine ⟨.left _ (.right _ .nil), pair_closes.2.2, fun R hR => ?_, fun R hR => ?_⟩
   · have := closed_level_zero hR; simp [level, imb] at this
   · have := closed_level_zero hR; simp [level, imb] at this
+
+/-! ## VG1 on four axes: the `ℓ¹` depth of a twist history
+
+A twist history is a walk on `ℤ⁴` (`disp` of each prefix). Its four-axis depth `depth4` is the
+largest `ℓ¹` distance from the origin the walk reaches: the capacity reading of
+[`Closure_Walk.md`](../Closure_Walk.md), where a capacity-`R` horizon is the `ℓ¹` ball of radius
+`R`. The one-axis depth law (`closedAtHorizon_iff_maxExcursion_le`) is proved for the pruning
+horizon; for four axes `depth4` is the definition of capacity used here, not a derived pruning law. -/
+
+/-- The `ℓ¹` norm of a four-axis boundary state. -/
+def l1nat (v : ℤ × ℤ × ℤ × ℤ) : ℕ :=
+  v.1.natAbs + v.2.1.natAbs + v.2.2.1.natAbs + v.2.2.2.natAbs
+
+theorem l1nat_add_le (u v : ℤ × ℤ × ℤ × ℤ) : l1nat (u + v) ≤ l1nat u + l1nat v := by
+  obtain ⟨a, b, c, d⟩ := u
+  obtain ⟨e, f, g, k⟩ := v
+  simp only [l1nat, Prod.mk_add_mk]
+  have := Int.natAbs_add_le a e
+  have := Int.natAbs_add_le b f
+  have := Int.natAbs_add_le c g
+  have := Int.natAbs_add_le d k
+  omega
+
+/-- Running maximum of the `ℓ¹` distance, walking from `c`. -/
+def exc4 : ℤ × ℤ × ℤ × ℤ → List Twist → ℕ
+  | c, [] => l1nat c
+  | c, x :: t => max (l1nat c) (exc4 (c + disp [x]) t)
+
+/-- **Four-axis depth**: the largest `ℓ¹` distance the walk of `h` reaches. -/
+def depth4 (h : List Twist) : ℕ := exc4 0 h
+
+theorem l1nat_le_exc4 (c : ℤ × ℤ × ℤ × ℤ) (s : List Twist) : l1nat c ≤ exc4 c s := by
+  cases s with
+  | nil => simp [exc4]
+  | cons x t => simp only [exc4]; exact le_max_left _ _
+
+theorem exc4_interleave {a b h : List Twist} (hi : Interleave a b h) :
+    ∀ c₁ c₂ : ℤ × ℤ × ℤ × ℤ, exc4 (c₁ + c₂) h ≤ exc4 c₁ a + exc4 c₂ b := by
+  induction hi with
+  | nil => intro c₁ c₂; simp only [exc4]; exact l1nat_add_le c₁ c₂
+  | @left x a b h _ ih =>
+      intro c₁ c₂
+      simp only [exc4]
+      have h1 := ih (c₁ + disp [x]) c₂
+      have e : c₁ + disp [x] + c₂ = c₁ + c₂ + disp [x] := add_right_comm _ _ _
+      rw [e] at h1
+      refine max_le ?_ ?_
+      · exact (l1nat_add_le c₁ c₂).trans
+          (Nat.add_le_add (le_max_left _ _) (l1nat_le_exc4 c₂ b))
+      · exact h1.trans (Nat.add_le_add_right (le_max_right _ _) _)
+  | @right x a b h _ ih =>
+      intro c₁ c₂
+      simp only [exc4]
+      have h1 := ih c₁ (c₂ + disp [x])
+      have e : c₁ + (c₂ + disp [x]) = c₁ + c₂ + disp [x] := (add_assoc _ _ _).symm
+      rw [e] at h1
+      refine max_le ?_ ?_
+      · exact (l1nat_add_le c₁ c₂).trans
+          (Nat.add_le_add (l1nat_le_exc4 c₁ a) (le_max_left _ _))
+      · exact h1.trans (Nat.add_le_add_left (le_max_right _ _) _)
+
+/-- **VG1, four axes.** Merging two twist strands raises the `ℓ¹` depth by at most the sum. -/
+theorem depth4_interleave_le {a b h : List Twist} (hi : Interleave a b h) :
+    depth4 h ≤ depth4 a + depth4 b := by
+  simpa [depth4] using exc4_interleave hi 0 0
+
+/-- An interleaving is a rearrangement of the two strands. -/
+theorem interleave_perm {α : Type} {a b h : List α} (hi : Interleave a b h) :
+    h.Perm (a ++ b) := by
+  induction hi with
+  | nil => exact List.Perm.nil
+  | @left x a b h _ ih => exact ih.cons x
+  | @right x a b h _ ih => exact (ih.cons x).trans List.perm_middle.symm
+
+/-- **VG1, four axes, `N` perspectives.** `N` count-balanced strands of `ℓ¹` depth at most `R`
+    merge into a count-balanced history (so Pauli-closed, `count_balanced_pauli_closed`) of depth
+    at most `N · R`. -/
+theorem split_resolves4 {ss : List (List Twist)} {h : List Twist} (hs : Splits ss h) (R : ℕ) :
+    (∀ s ∈ ss, countBalanced s ∧ depth4 s ≤ R) →
+      countBalanced h ∧ depth4 h ≤ ss.length * R := by
+  induction hs with
+  | nil => intro _; exact ⟨by unfold countBalanced; simp, by simp [depth4, exc4, l1nat]⟩
+  | @cons s h h' ss hi _ ih =>
+      intro hall
+      have hs' := hall s (by simp)
+      obtain ⟨b, e⟩ := ih (fun t ht => hall t (by simp [ht]))
+      refine ⟨?_, ?_⟩
+      · rw [balanced_iff_disp] at b hs'
+        rw [balanced_iff_disp, perspective_action_additive (interleave_perm hi), hs'.1, b, add_zero]
+      · calc depth4 h' ≤ depth4 s + depth4 h := depth4_interleave_le hi
+          _ ≤ R + ss.length * R := Nat.add_le_add hs'.2 e
+          _ = (s :: ss).length * R := by simp only [List.length_cons]; ring
+
+/-! ### Witness on the nucleon and electron words of `QLF_QuarkSignature`
+
+The word `w` closed by its Hermitian conjugate, nested: `nest w = w ++ conj (reverse w)`. It splits
+into one Hermitian pair `[t, t†]` per twist, each of depth `1`, so `depth4 (nest w) ≤ |w|`. -/
+
+def hpair (t : Twist) : List Twist := [t, t.conj]
+
+def nest (w : List Twist) : List Twist := w ++ (w.reverse.map Twist.conj)
+
+theorem nest_cons (t : Twist) (w : List Twist) :
+    nest (t :: w) = t :: (nest w ++ [t.conj]) := by
+  simp [nest, List.reverse_cons, List.map_append, List.append_assoc]
+
+theorem hpair_closes (t : Twist) : countBalanced (hpair t) ∧ depth4 (hpair t) = 1 := by
+  cases t <;> exact ⟨by unfold countBalanced hpair; decide, by decide⟩
+
+theorem nest_splits_into_pairs : ∀ w : List Twist, Splits (w.map hpair) (nest w)
+  | [] => by simpa [nest] using (Splits.nil : Splits ([] : List (List Twist)) [])
+  | t :: w => by
+      rw [List.map_cons, nest_cons]
+      exact .cons (.left t (interleave_single_right _ _)) (nest_splits_into_pairs w)
+
+/-- **The split bound on every word.** A word closed by its conjugate is resolved by `|w|`
+    perspectives of depth `1`, one Hermitian pair each. -/
+theorem nest_depth_le (w : List Twist) : countBalanced (nest w) ∧ depth4 (nest w) ≤ w.length := by
+  have := split_resolves4 (nest_splits_into_pairs w) 1 (fun s hs => by
+    obtain ⟨t, -, rfl⟩ := List.mem_map.1 hs
+    exact ⟨(hpair_closes t).1, (hpair_closes t).2.le⟩)
+  simpa using this
+
+/-- Proton `uud`, neutron `udd`, charged electron, as in `QLF_QuarkSignature.nucleon_charges` and
+    `lepton_charges`. -/
+def protonWord : List Twist := [Twist.right, Twist.up, Twist.slash, Twist.plus]
+def neutronWord : List Twist := [Twist.right, Twist.up, Twist.plus, Twist.slash, Twist.plus]
+def electronWord : List Twist := [Twist.up, Twist.left, Twist.down, Twist.right, Twist.plus]
+
+/-- **The words are open.** None of the three closes on its own, so none can be a closing strand:
+    a perspective holding a nucleon or the electron holds a residue, not a closure. -/
+theorem particle_words_open :
+    ¬ countBalanced protonWord ∧ ¬ countBalanced neutronWord ∧ ¬ countBalanced electronWord := by
+  unfold countBalanced protonWord neutronWord electronWord; decide
+
+/-- **Attained for the nucleons, slack for the electron.** The nucleon words carry no internal
+    closure, so their conjugate closures reach the full split bound (`4` and `5`); the electron
+    word contains the closed plaquette `^<v>`, so its conjugate closure reaches only `2 < 5`. -/
+theorem particle_nest_depths :
+    depth4 (nest protonWord) = 4 ∧ depth4 (nest neutronWord) = 5 ∧
+      depth4 (nest electronWord) = 2 := by
+  decide
 
 end QLF.PerspectiveAction
