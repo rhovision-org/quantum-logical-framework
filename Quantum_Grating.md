@@ -176,6 +176,20 @@ long-wavelength expectation; that heuristic is not a QLF prediction and does not
 | A cancellation among closed nuclear channels | The §8 census found none through length 6; a longer search, registered first, could find one for CH6's length reweighting to act on |
 | A dressing that is not smooth, or a coupling that is not a dressing | QG2.5's bound holds for scalar dressings with a variation bound `K`; a dressing varying sharply on the nuclear scale is not bounded by `2πℓ/λ`. A coupling that changes the nuclear words themselves is CH3's open question, not a grating |
 
+**Scope: two coupling classes.** Everything proved here is about one class, the **non-injecting
+scalar dressing**: an environment that reweights or rephases nuclear histories and adds no signed action.
+QG2.5 bounds it, under the stated smoothness assumption. The second class, an **action-exchanging
+mediator** that joins the history as a strand and supplies complementary signed action (the analogue
+of sum-frequency generation, where the crystal supplies the phase mismatch; a muon or an absorbed photon
+are physical cases), is **not addressed** by the theorems in
+[`lean/QLF_QuantumGrating.lean`](lean/QLF_QuantumGrating.lean). It is being worked on
+[PR #397](https://github.com/rhovision-org/quantum-logical-framework/pull/397) (§21–§22 of
+`Chemical_Fusion.md` there, not yet merged): in that model the repository's nucleon words are open, no
+strand without quark number closes a nucleon, and a catalytic strand carrying odd action on two
+spatial axes (shortest `v>`) lifts the mixed `D + T` entrance zero, while gauge-only and
+colour-equivariant chemistry (CH5) cannot. That model has no energy scale, so it does not say
+whether such a mediator is an optical photon or a nuclear-scale one, and it makes no rate claim.
+
 ## 7. What was not done, and why
 
 - **No census and no simulator.** The draft asked for a periodic extension of
