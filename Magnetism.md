@@ -57,7 +57,7 @@ A body is a list of up and down units, so magnetic classes are counts: a **ferro
 ### 10. What QLF does not yet explain
 
 - **Bar magnets end to end.** The proofs cover two moments facing each other across a gap, and flux quanta side by side. Two bar magnets stacked head to tail along their axis is a different geometry, not yet covered.
-- **Force from space.** That "space made between two bodies" is the distance between them is a reading. When both ledgers are derived from the same twist steps, the per-event orientation ledger predicts the **opposite** of contraction on average (Part 3, exception E1). A selection rule, such as weighting by first closure, would be needed to recover attraction.
+- **Force from space, per event.** Between two magnets the space contracting and expanding is observed: unlike poles close the gap and like poles open it, the sign `2 · m_A · m_B` gives. That agreement is what promotes the principle (Part 3). What is not proved is the step-by-step version: when the gap is derived from the same twist steps, the per-event ledger predicts the **opposite** on average (exception E1), so the observed behaviour comes from which events happen, not from every step alike.
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
 - **Strength and distance laws.** No neighbour coupling constant `J` is derived, there is no `1/r³` dipole law, and the plane's long-range order needs a contour map that is not proved.
 
@@ -190,7 +190,7 @@ The orientation-blind count `n_A · n_B` between balanced bodies (`allPairings_l
 
 ## Part 3. Principle and known exceptions
 
-**Principle (B04, [`Principles.md`](Principles.md)).** Like orientation makes space, opposite orientation destroys it, and two bodies make `2 · m_A · m_B`. Substrate anchor: `like_poles_expand`, `opposite_poles_destroy`, `netSpace_allPairings`. Empirical agreement: none recorded yet, and no distance law, so it is not yet promoted to a physical principle ([`Principle_Ladder.md`](Principle_Ladder.md)).
+**Principle (B04, [`Principles.md`](Principles.md)).** Like orientation makes space, opposite orientation destroys it, and two bodies make `2 · m_A · m_B`. Substrate anchor: `like_poles_expand`, `opposite_poles_destroy`, `netSpace_allPairings`. **Promoted for the supported statement (retrospective):** two magnets facing across a gap move apart when their poles are alike and together when they are unlike, the sign of `2 · m_A · m_B` with the space made read as the gap (Gilbert, *De Magnete*, 1600). The broader identification, that binding contracts space in general, is reused elsewhere untested; there is no distance law ([`Principle_Ladder.md`](Principle_Ladder.md), [`Framing.md`](Framing.md) §2a).
 
 **Known exceptions and limits.**
 
@@ -222,4 +222,5 @@ Lean modules: [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean), [`
 - K. G. Wilson, *Confinement of quarks*, Phys. Rev. D **10**, 2445 (1974): link phases, plaquettes, the lattice Bianchi identity.
 - G. L. J. A. Rikken & E. Raupach, *Observation of magneto-chiral dichroism*, Nature **390**, 493 (1997), [doi:10.1038/37323](https://doi.org/10.1038/37323).
 - B. Bertotti, L. Iess & P. Tortora, *A test of general relativity using radio links with the Cassini spacecraft*, Nature **425**, 374 (2003).
+- W. Gilbert, *De Magnete* (London, 1600): like poles repel, unlike attract.
 - W. Gerlach & O. Stern, Z. Phys. **9**, 349 (1922).

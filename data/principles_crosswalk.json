@@ -373,6 +373,7 @@
   "promoted_rows_without_record": {
     "B01": "Photon-timing null; no claim record yet",
     "B05": "Shares B01's comparator; no claim record yet",
-    "B08": "Bérut et al. (2012); no claim record yet"
+    "B08": "Bérut et al. (2012); no claim record yet",
+    "B04": "Magnet pole-sign observation (Gilbert 1600); no claim record yet"
   }
 }
