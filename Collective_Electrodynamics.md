@@ -131,6 +131,8 @@ Item 1 is the one that would change a count: the exchange census of [`Carbon_Sup
 
 ## 7. Events create space with an orientation
 
+> Collected with the rest of QLF's magnetism, in plain words first, in [Magnetism.md](Magnetism.md).
+
 Jim, 2026-11-11: *"its simple, events create space with an orientation"*, the orientation being binary, up or down. [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean) (no axioms) proves what follows from that.
 
 Every closure casts a signed shadow on each of the three spatial planes ([`QLF_PlaquetteArea`](lean/QLF_PlaquetteArea.lean), `projArea`). The sign is the orientation of the space the event made: counter-clockwise or clockwise, which seen along the plane's normal is a moment pointing **up or down**. The three signed shadows together are the event's oriented area vector, the substrate form of a magnetic moment.

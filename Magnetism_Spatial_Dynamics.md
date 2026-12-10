@@ -1,5 +1,7 @@
 # Magnetism as spatial dynamics from spin-spin interactions
 
+> The consolidated account of QLF magnetism, with every proof graded, is [Magnetism.md](Magnetism.md). This earlier scoping doc keeps the hyperfine and α route.
+
 **Scoping doc — a structural reframe of magnetism in [QLF](README.md).** Magnetism is not (only) a static field on spacetime; it is the spatial-dynamics signature of substrate spin-spin interactions. Three mechanisms unify the standard physical effects (Pauli exclusion, pair annihilation, Stern-Gerlach, hyperfine splitting) under a single QLF substrate principle. The fine-structure constant α appears explicitly in the resulting bound-state structure — most directly in the hyperfine formula `ΔE_HFS = α⁴ × Ry × (m_e/m_p) × g_p` — and is a candidate Tier-3 close (α from QLF closure structure alone, no observable input) once the substrate expansion/contraction rates are computed.
 
 This doc parallels [`Proton_Resonance_R_e.md`](Proton_Resonance_R_e.md) in form: a structural articulation of the mechanism, named Tier-3 sub-targets, an honest accounting of what closes and what doesn't.
