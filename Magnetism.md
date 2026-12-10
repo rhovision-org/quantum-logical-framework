@@ -52,13 +52,18 @@ Spatial planes that include time are the electric planes; planes between two spa
 
 ### 9. Magnetic materials
 
-A body is a list of up and down units, so magnetic classes are counts: a **ferromagnet** has all units aligned, an **antiferromagnet** alternates, a **ferrimagnet** has two unequal opposite sublattices, and a **paramagnet** has no order and is the most numerous class. A **magnon** is one flipped unit. Exchanging photons with a vacuum tilted by a field gives the paramagnet's average moment `n · tanh(βh)`, and one exchanged photon is one magnon. A chain of units never orders, because a wall between domains can sit anywhere. In a plane, cold enough, walls lose.
+A body is a list of up and down units, so magnetic classes are counts: a **ferromagnet** has all units aligned, an **antiferromagnet** alternates, a **ferrimagnet** has two unequal opposite sublattices, and a **paramagnet** has no order and is the most numerous class. A **magnon** is one flipped unit.
+
+**Paramagnetism: alignment by an outside field.** Left alone, a paramagnet's units point every way, and because the arrangements with moment near zero are by far the most numerous, its moment averages to zero. A field tilts the vacuum: a unit along the field exchanges photons at rate `e^{βh}`, one against it at `e^{−βh}`. Counting every arrangement with those weights gives the average moment `n · tanh(βh)`. It grows with the field, falls with temperature, and saturates at `n`. In a weak field `tanh(βh) ≈ βh`, so the moment goes as field over temperature, which is Curie's law. Turn the field off and the tilt goes, so the moment goes too. Each unit flipped against the field is one magnon, and one exchanged photon is one magnon.
+
+**Ferromagnetism: alignment with no outside field.** Iron stays magnetized with no field applied. Each atom's "field" is its neighbours, so what decides is the sign of the neighbour pairing, like or opposite. Given a sign that favours like pairs, a chain still never orders, because a wall between domains can sit anywhere and walls always win. A plane orders when it is cold enough, because walls cost more than they gain. So spontaneous order needs no outside field. It needs only the neighbour sign, and deriving that sign from closure counts is the open independent test (§10).
 
 ### 10. What QLF does not yet explain
 
 - **Bar magnets end to end.** The proofs cover two moments facing each other across a gap, and flux quanta side by side. Two bar magnets stacked head to tail along their axis is a different geometry, not yet covered.
 - **Force from space, per event.** Between two magnets the space contracting and expanding is observed: unlike poles close the gap and like poles open it, the sign `2 · m_A · m_B` gives. That agreement is what promotes the principle (Part 3). What is not proved is the step-by-step version: when the gap is derived from the same twist steps, the per-event ledger predicts the **opposite** on average (exception E1), so the observed behaviour comes from which events happen, not from every step alike.
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
+- **The neighbour sign.** Whether neighbouring atoms pair like (iron, cobalt, nickel) or opposite (chromium, manganese) is not yet derived from closure counts. That is the independent test of the alignment picture, to be written down before comparison with the measured metals.
 - **Strength and distance laws.** No neighbour coupling constant `J` is derived, there is no `1/r³` dipole law, and the plane's long-range order needs a contour map that is not proved.
 
 ---
@@ -169,7 +174,8 @@ The orientation-blind count `n_A · n_B` between balanced bodies (`allPairings_l
 | The paramagnet is the mode; the ferromagnet is one way each direction | `paramagnet_most_ways`, `ferromagnet_one_way` | proved; a count |
 | A magnon lowers the moment by one unit; `C(n, k)` ways for `k` magnons | `magnon_lowers_moment`, `waysWithMagnons_eq_choose`, `one_magnon_ways` | proved; a count |
 | Over every way the moment sums to zero, its square to `n · 2ⁿ` | `sum_moment_bodies`, `sum_moment_sq_bodies` | proved; a count |
-| Symmetric vacuum gives zero moment; a tilted one gives `n · tanh(βh)` | `symmetric_vacuum_zero_moment`, `tilted_average_tanh` | proved; the exchange weights `e^{±βh}` are an input |
+| Symmetric vacuum gives zero moment; a tilted one gives `n · tanh(βh)` (paramagnet) | `symmetric_vacuum_zero_moment`, `tilted_average_tanh` | proved; the exchange weights `e^{±βh}` are an input |
+| Weak field: moment `≈ nβh`, Curie's `1/T` law | small-`x` limit of `tanh x`, standard calculus | not in Lean; agrees with Curie (1895) for dilute paramagnets |
 | One exchanged photon is one magnon; occupancy `n/(e^{2βh} + 1)` | `weight_eq_magnons`, `flip_weight`, `magnon_occupancy` | proved, same input |
 | A chain always has walls at finite temperature | `chain_partition`, `chain_walls`, `chain_has_walls` | proved |
 | In the plane, wall weight is bounded and loses when cold (`x ≤ 1/12`) | `nbWalks_length`, `plane_wall_weight`, `plane_walls_lose` | proved; the contour map from this to long-range order is **open** |
@@ -223,4 +229,5 @@ Lean modules: [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean), [`
 - G. L. J. A. Rikken & E. Raupach, *Observation of magneto-chiral dichroism*, Nature **390**, 493 (1997), [doi:10.1038/37323](https://doi.org/10.1038/37323).
 - B. Bertotti, L. Iess & P. Tortora, *A test of general relativity using radio links with the Cassini spacecraft*, Nature **425**, 374 (2003).
 - W. Gilbert, *De Magnete* (London, 1600): like poles repel, unlike attract.
+- P. Curie, *Propriétés magnétiques des corps à diverses températures*, Ann. Chim. Phys. **5**, 289 (1895): paramagnetic susceptibility falls as `1/T`.
 - W. Gerlach & O. Stern, Z. Phys. **9**, 349 (1922).
