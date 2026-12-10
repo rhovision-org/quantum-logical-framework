@@ -1,0 +1,32 @@
+{
+ "registration": "data/doubling_registration.md",
+ "reduced_mass_me": 201.06867782490124,
+ "binding_eV": 10942.714809606057,
+ "threshold_wavelength_nm": 0.11330296014948733,
+ "sigma_threshold_cm2": 3.895755691941945e-23,
+ "fluence_photons_per_cm2": 2.5668960763335827e+22,
+ "fluence_J_per_cm2": 45003237.797330156,
+ "return_per_reactivated_muon_eV": {
+  "record_150": 2638500000.0,
+  "ceiling_200": 3518000000.0
+ },
+ "muon_cost_eV": 4700000000.0,
+ "spots": {
+  "diffraction (lambda/2)^2": {
+   "area_cm2": 3.2093901946590786e-17,
+   "photon_energy_per_strip_eV": 9014795687.91803,
+   "ratio_to_ceiling_return": 2.5624774553490703
+  },
+  "10 nm x 10 nm": {
+   "area_cm2": 1e-12,
+   "photon_energy_per_strip_eV": 280888117092151.75,
+   "ratio_to_ceiling_return": 79843.12595001471
+  },
+  "1 um x 1 um": {
+   "area_cm2": 1e-08,
+   "photon_energy_per_strip_eV": 2.8088811709215176e+18,
+   "ratio_to_ceiling_return": 798431259.5001471
+  }
+ },
+ "kill_condition_met_at_diffraction_limit": true
+}

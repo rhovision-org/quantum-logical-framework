@@ -528,4 +528,188 @@ theorem particle_nest_depths :
       depth4 (nest electronWord) = 2 := by
   decide
 
+/-! ## Frequency doubling by merger (registered: `data/doubling_registration.md`)
+
+Frequency is the reciprocal of closure depth (`QLF_FrequencyBridge.internalFrequency`), so doubling
+is a merger whose depth is half its strands' depth. **D1**: strands of the same phase (levels never
+negative) cannot be merged to a shallower closure than the deeper strand. **D2**: phase-matched
+strands, a closure and its mirror profile, merge from depth `2k` to depth `k`. The phase matching
+is the grating's whole job; a merger adds no signed action (`level_interleave`). -/
+
+theorem interleave_swap {α : Type} {a b h : List α} (hi : Interleave a b h) : Interleave b a h := by
+  induction hi with
+  | nil => exact .nil
+  | left x _ ih => exact .right x ih
+  | right x _ ih => exact .left x ih
+
+theorem interleave_nil_right {α : Type} : ∀ a : List α, Interleave a [] a
+  | [] => .nil
+  | x :: a => .left x (interleave_nil_right a)
+
+theorem interleave_nil_left {α : Type} (b : List α) : Interleave [] b b :=
+  interleave_swap (interleave_nil_right b)
+
+theorem interleave_append {α : Type} {a₁ b₁ h₁ a₂ b₂ h₂ : List α} (h1 : Interleave a₁ b₁ h₁)
+    (h2 : Interleave a₂ b₂ h₂) : Interleave (a₁ ++ a₂) (b₁ ++ b₂) (h₁ ++ h₂) := by
+  induction h1 with
+  | nil => simpa using h2
+  | left x _ ih => exact .left x ih
+  | right x _ ih => exact .right x ih
+
+/-- Every prefix of the left strand sits inside some prefix of the merger. -/
+theorem interleave_prefix_left {a b h : TopoString} (hi : Interleave a b h) :
+    ∀ i : ℕ, ∃ k j : ℕ, Interleave (a.take i) (b.take j) (h.take k) := by
+  induction hi with
+  | nil => intro i; exact ⟨0, 0, by simpa using Interleave.nil⟩
+  | @left x a b h _ ih =>
+      intro i
+      cases i with
+      | zero => exact ⟨0, 0, by simpa using Interleave.nil⟩
+      | succ i =>
+          obtain ⟨k, j, hk⟩ := ih i
+          exact ⟨k + 1, j, by simpa using Interleave.left x hk⟩
+  | @right x a b h _ ih =>
+      intro i
+      obtain ⟨k, j, hk⟩ := ih i
+      exact ⟨k + 1, j + 1, by simpa using Interleave.right x hk⟩
+
+/-- Same phase: every prefix level is non-negative. -/
+def SamePhase (s : TopoString) : Prop := ∀ n : ℕ, 0 ≤ level (s.take n)
+
+/-- **D1.** A merger of same-phase strands is at least as deep as the left strand. -/
+theorem same_phase_merger_ge_left {a b h : TopoString} (hi : Interleave a b h)
+    (ha : SamePhase a) (hb : SamePhase b) : maxExcursion a ≤ maxExcursion h := by
+  obtain ⟨n, hn⟩ := excursion_attained a
+  obtain ⟨k, j, hk⟩ := interleave_prefix_left hi n
+  have hl := level_interleave hk
+  have h1 := ha n
+  have h2 := hb j
+  have h3 := prefix_residue_le_excursion h k
+  rw [← hn]
+  rw [hl] at h3
+  omega
+
+/-- **D1, no doubling in phase.** Merging same-phase closures never raises frequency: the merger is
+    at least as deep as the deeper strand. -/
+theorem same_phase_no_doubling {a b h : TopoString} (hi : Interleave a b h)
+    (ha : SamePhase a) (hb : SamePhase b) :
+    max (maxExcursion a) (maxExcursion b) ≤ maxExcursion h :=
+  max_le (same_phase_merger_ge_left hi ha hb) (same_phase_merger_ge_left (interleave_swap hi) hb ha)
+
+theorem exc_append : ∀ (c : Int) (s t : TopoString),
+    exc c (s ++ t) = max (exc c s) (exc (c + level s) t)
+  | c, [], t => by
+      simp only [List.nil_append, exc, level, add_zero]
+      exact (max_eq_right (natAbs_le_exc c t)).symm
+  | c, x :: s, t => by
+      simp only [List.cons_append, exc, level_cons]
+      rw [exc_append (c + imb x) s t, show c + (imb x + level s) = c + imb x + level s by ring,
+        max_assoc]
+
+theorem exc_closed_block (c : Int) (s : TopoString) (hs : level s = 0) (t : TopoString) :
+    exc c (s ++ t) = max (exc c s) (exc c t) := by
+  rw [exc_append, hs, add_zero]
+
+/-- The mirror profile of `nested d`: down first, then up. -/
+def mirror (d : ℕ) : TopoString := negs d ++ poss d
+
+theorem exc_negs : ∀ (n : ℕ) (c : Int), c ≤ 0 → exc c (negs n) = c.natAbs + n
+  | 0, c, _ => by simp [negs, exc]
+  | n + 1, c, hc => by
+      have e : negs (n + 1) = TopoElement.phase LogicPhase.neg :: negs n := rfl
+      rw [e]
+      simp only [exc, imb]
+      rw [exc_negs n (c + -1) (by omega)]
+      omega
+
+theorem exc_poss_up : ∀ (n : ℕ) (c : Int), c + n ≤ 0 → exc c (poss n) = c.natAbs
+  | 0, c, _ => by simp [poss, exc]
+  | n + 1, c, hc => by
+      have e : poss (n + 1) = TopoElement.phase LogicPhase.pos :: poss n := rfl
+      rw [e]
+      simp only [exc, imb]
+      rw [exc_poss_up n (c + 1) (by push_cast at hc; omega)]
+      omega
+
+theorem maxExcursion_mirror (d : ℕ) : maxExcursion (mirror d) = d := by
+  unfold maxExcursion mirror
+  rw [exc_append, exc_negs d 0 le_rfl, level_negs, exc_poss_up d _ (by simp)]
+  simp
+
+theorem level_mirror (d : ℕ) : level (mirror d) = 0 := by
+  simp [mirror, level_append, level_poss, level_negs]
+
+theorem poss_add (m n : ℕ) : poss (m + n) = poss m ++ poss n :=
+  List.replicate_add m n _
+
+theorem negs_add (m n : ℕ) : negs (m + n) = negs m ++ negs n :=
+  List.replicate_add m n _
+
+/-- The doubled closure: four copies of `nested k`. -/
+def doubled (k : ℕ) : TopoString := nested k ++ nested k ++ nested k ++ nested k
+
+/-- **D2, the merger.** `nested (2k)` and its mirror interleave, each in its own order, into four
+    copies of `nested k`. -/
+theorem doubling_interleave (k : ℕ) : Interleave (nested (2 * k)) (mirror (2 * k)) (doubled k) := by
+  have hu : nested (2 * k) = poss k ++ [] ++ (poss k ++ []) ++ ([] ++ negs k) ++ ([] ++ negs k) := by
+    simp [nested, two_mul, poss_add, negs_add]
+  have hv : mirror (2 * k) = [] ++ negs k ++ ([] ++ negs k) ++ (poss k ++ []) ++ (poss k ++ []) := by
+    simp [mirror, two_mul, poss_add, negs_add]
+  have hd : doubled k = poss k ++ negs k ++ (poss k ++ negs k) ++ (poss k ++ negs k) ++
+      (poss k ++ negs k) := by
+    simp [doubled, nested]
+  rw [hu, hv, hd]
+  have A : Interleave (poss k ++ []) ([] ++ negs k) (poss k ++ negs k) :=
+    interleave_append (interleave_nil_right _) (interleave_nil_left _)
+  have B : Interleave ([] ++ negs k) (poss k ++ []) (poss k ++ negs k) :=
+    interleave_swap A
+  exact interleave_append (interleave_append (interleave_append (by simpa using A) A) B) B
+
+theorem maxExcursion_doubled (k : ℕ) : maxExcursion (doubled k) = k := by
+  unfold maxExcursion doubled
+  rw [exc_closed_block 0 _ (by simp [level_append, level_nested]),
+    exc_closed_block 0 _ (by simp [level_append, level_nested]),
+    exc_closed_block 0 _ (level_nested k)]
+  have := maxExcursion_nested k
+  unfold maxExcursion at this
+  simp [this]
+
+/-- **D2, doubling.** Two closures of depth `2k`, one the mirror profile of the other, merge into a
+    closure of depth `k`: frequency doubles. -/
+theorem phase_matched_doubling (k : ℕ) :
+    maxExcursion (nested (2 * k)) = 2 * k ∧ maxExcursion (mirror (2 * k)) = 2 * k ∧
+      Interleave (nested (2 * k)) (mirror (2 * k)) (doubled k) ∧
+      level (doubled k) = 0 ∧ maxExcursion (doubled k) = k :=
+  ⟨maxExcursion_nested _, maxExcursion_mirror _, doubling_interleave k,
+    by simp [doubled, level_append, level_nested], maxExcursion_doubled k⟩
+
+theorem level_take_wedge : ∀ (a b c : ℕ), b ≤ a + c → ∀ n : ℕ,
+    -(c : Int) ≤ level ((poss a ++ negs b).take n)
+  | 0, b, c, hb, n => by
+      simp only [poss, List.replicate_zero, List.nil_append]
+      rw [show negs b = List.replicate b (TopoElement.phase LogicPhase.neg) from rfl,
+        List.take_replicate, ← show negs (min n b) = List.replicate (min n b)
+          (TopoElement.phase LogicPhase.neg) from rfl, level_negs]
+      omega
+  | a + 1, b, c, hb, 0 => by simp [level]
+  | a + 1, b, c, hb, n + 1 => by
+      have e : poss (a + 1) ++ negs b = TopoElement.phase LogicPhase.pos :: (poss a ++ negs b) := rfl
+      rw [e, List.take_succ_cons, level_cons_pos]
+      have := level_take_wedge a b (c + 1) (by omega) n
+      push_cast at this
+      omega
+
+/-- `nested d` never goes below its start. -/
+theorem nested_same_phase (d : ℕ) : SamePhase (nested d) := by
+  intro n
+  have := level_take_wedge d d 0 (by omega) n
+  simpa [nested] using this
+
+/-- **D1 bites on the same pair.** `nested (2k)` merged with itself, in any order, is at least `2k`
+    deep: without the mirror there is no doubling. -/
+theorem self_merger_no_doubling (k : ℕ) {h : TopoString}
+    (hi : Interleave (nested (2 * k)) (nested (2 * k)) h) : 2 * k ≤ maxExcursion h := by
+  have := same_phase_merger_ge_left hi (nested_same_phase _) (nested_same_phase _)
+  rwa [maxExcursion_nested] at this
+
 end QLF.PerspectiveAction

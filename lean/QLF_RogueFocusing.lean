@@ -415,4 +415,79 @@ theorem n0_completer_unmixes_dt :
   refine ⟨by decide, ?_⟩
   rw [this, QLF.ClosureChannels.Mixed, Int.odd_iff]; norm_num
 
+/-! ### A nucleon's joint closure carries a non-product phase (registered census, §23)
+
+The proton word `protonW = > ^ / +` closes with the mediator `- \\ v <`. Concatenated, the fold is
+`I`; interleaved as `> ^ - \\ v / + <` (each word's order kept), it is `−I`. So the interleaving
+phase of a nucleon closure is not fixed by the separated folds: the controlled-Z sign of
+`joint_closure_is_cz`, here on a nucleon word. A census fact on classical histories; a gate on
+superposed presence states is not shown. -/
+
+/-- The closing mediator of the witness. -/
+def protonCloser : List Twist := [Twist.minus, Twist.backslash, Twist.down, Twist.left]
+
+/-- The interleaving of the witness. -/
+def protonJoint : List Twist :=
+  [Twist.right, Twist.up, Twist.minus, Twist.backslash, Twist.down, Twist.slash, Twist.plus,
+    Twist.left]
+
+theorem protonJoint_mem_shuffles : protonJoint ∈ shuffles protonW protonCloser := by
+  unfold protonJoint protonW protonCloser; simp [shuffles]
+
+theorem proton_closer_closes : countBalanced (protonW ++ protonCloser) := by
+  unfold protonW protonCloser; refine ⟨?_, ?_, ?_, ?_⟩ <;> rfl
+
+theorem proton_closer_quark_number : QLF.QuarkSignature.nW protonCloser = -3 := by decide
+
+theorem proton_product_fold : twistMatrixFold (protonW ++ protonCloser) = 1 := by
+  simp [protonW, protonCloser, twistMatrixFold, Twist.toMatrix]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σx, σy, σz, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem proton_joint_fold : twistMatrixFold protonJoint = -1 := by
+  simp [protonJoint, twistMatrixFold, Twist.toMatrix]
+  ext i j; fin_cases i <;> fin_cases j <;> simp [σx, σy, σz, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Non-product joint closure of a nucleon**: an interleaving of the proton word with a closing
+    mediator folds to minus the separated fold. -/
+theorem proton_joint_non_product :
+    twistMatrixFold protonJoint = -twistMatrixFold (protonW ++ protonCloser) := by
+  rw [proton_joint_fold, proton_product_fold]
+
+/-! ### D4: a vacuum cascade stays non-injecting (registered: `data/doubling_registration.md`)
+
+A closed strand, whatever its depth and so whatever its frequency, merged with a word in any
+interleaving, leaves the word's displacement unchanged. So a doubling cascade of vacuum closures
+closes no nucleon and keeps the `D + T` entrance mixed, at every rung. -/
+
+theorem closed_strand_keeps_disp {w c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles w c) : QLF.ClosureChannels.disp h = QLF.ClosureChannels.disp w := by
+  have hp := mem_shuffles_perm w c h hh
+  have e : QLF.ClosureChannels.disp h = QLF.ClosureChannels.disp (w ++ c) := by
+    simp only [QLF.ClosureChannels.disp, hp.count_eq]
+  rw [e, QLF.ClosureChannels.disp_append, (QLF.ClosureChannels.balanced_iff_disp c).mp hc, add_zero]
+
+/-- A merger with a closed strand closes exactly when the word already did. -/
+theorem closed_strand_closes_iff {w c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles w c) : countBalanced h ↔ countBalanced w := by
+  rw [QLF.ClosureChannels.balanced_iff_disp, QLF.ClosureChannels.balanced_iff_disp,
+    closed_strand_keeps_disp hc hh]
+
+/-- **D4, nucleons.** No closed strand closes a nucleon word. -/
+theorem vacuum_cascade_closes_no_nucleon {c h : List Twist} (hc : countBalanced c) :
+    (h ∈ shuffles protonW c → ¬ countBalanced h) ∧ (h ∈ shuffles neutronW c → ¬ countBalanced h) := by
+  refine ⟨fun hh => ?_, fun hh => ?_⟩
+  · rw [closed_strand_closes_iff hc hh, QLF.ClosureChannels.balanced_iff_disp]
+    unfold protonW; decide
+  · rw [closed_strand_closes_iff hc hh, QLF.ClosureChannels.balanced_iff_disp]
+    unfold neutronW; decide
+
+/-- **D4, the `D + T` entrance.** Every merger of the entrance with a closed strand stays mixed, so
+    its channel vanishes at every length. -/
+theorem vacuum_cascade_keeps_dt_zero {c h : List Twist} (hc : countBalanced c)
+    (hh : h ∈ shuffles (deuteronW ++ tritonW) c) (L : ℕ) :
+    QLF.ClosureChannels.Mixed (QLF.ClosureChannels.disp h) ∧
+      QLF.ClosureChannels.chanAmp (QLF.ClosureChannels.disp h) L = 0 := by
+  rw [closed_strand_keeps_disp hc hh]
+  exact ⟨dt_entrance_mixed, dt_entrance_channel_zero L⟩
+
 end QLF.RogueFocusing
