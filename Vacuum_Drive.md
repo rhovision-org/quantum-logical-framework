@@ -78,6 +78,64 @@ object and shows no weight change. `fixed_distance_iff` says a held gap has as m
 opposite ones, so a static stack's gaps net to zero. The drive needs each gap *driven* to an unbalanced
 event rate at frequency `f`. How to drive that, and how `f` relates to the hover flow, is the open bridge.
 
+## A travelling grating: sorting the vacuum so the whole craft flies
+
+Lean: [`lean/QLF_SortingGrating.lean`](lean/QLF_SortingGrating.lean), no axioms. Jim, 2026-12-10:
+*"unless the whole apparatus flies this is useless"*, then *"how about a quantum grating?"*
+
+**Why the partners must be outside.** In a stack built inside the craft, the space each gap makes is
+that gap's own change in width (`fixed_distance_iff`). The balanced ledger then opens the bottom gap as
+much as it closes the top one: the middle body slides inside the craft and the craft goes nowhere. To fly,
+the craft must be the middle body, and its partners the vacuum above and below it. The vacuum is
+balanced (`vacuum_net_orientation_zero`), and a body paired with a balanced partner makes no space
+(`neutral_holds_distance`), so the vacuum must be **sorted**: down-orientation gathered above the
+craft, up-orientation below, net zero.
+
+| Theorem | Statement |
+|---|---|
+| `standing_pumps_nothing` | any standing modulation `a(i)·b(t)` pumps nothing, whatever `a` and `b` are: a static or merely oscillating grating sorts nothing |
+| `mirror_reverses` | turning the grating over reverses the pump |
+| `travelling_pump_eq`, `travelling_pumps` | a pattern travelling up, `f(i − t)`, pumps `(N/2)·Σ (f j − f(j−2))²`, strictly positive unless `f` repeats every two cells |
+| `reverse_travel_reverses` | travelling down pumps the other way |
+| `sort_ledger` | moving up-units down and down-units up at rate `J` moves no vacuum and moves moment `−2J`: sorting is net zero |
+| `sorted_vacuum_drives`, `sorted_vacuum_signs` | with `s` down-units above and `s` up-units below a craft of moment `m`, the craft is the pole drive of strength `2f·m·s`: its top destroys space, its bottom makes it, the ledger closes |
+| `unsorted_vacuum_no_drive` | balanced, unsorted vacuum gives no drive at all |
+
+The pump `Σ g(i,t)·(g(i+1,t+1) − g(i−1,t+1))` is the lowest-order directional coupling of a modulated
+medium; reading it as the orientation current the grating drives is the model's step, not proved. The
+theorem that a standing modulation pumps nothing and a travelling one does matches established physics:
+travelling-wave modulation gives one-way behaviour with no magnets (magnet-free optical isolation,
+[Yu and Fan, *Nature Photonics* **3**, 91 (2009)](https://doi.org/10.1038/nphoton.2008.273)). The
+travelling modulation supplies up versus down; nothing rotates, so no anchor is needed; the pump that
+drives the modulation is the power source.
+
+**Design numbers at the dominant vacuum frequency.** Jim, 2026-12-10: *"the energy scale is constant
+across frequencies in a perfect vacuum; we start with the dominant frequency at the vacuum
+temperature."* Read with the measured background temperature `2.7255 K`
+([Fixsen, *ApJ* **707**, 916 (2009)](https://arxiv.org/abs/0911.1955)) and its Planck spectrum:
+
+| Quantity | Value |
+|---|---|
+| peak frequency (`5.879×10¹⁰ Hz/K × T`) | `160 GHz` |
+| wavelength | `1.87 mm` |
+| quantum `hν` | `6.6×10⁻⁴ eV` |
+| first-order Bragg period (`λ/2`) | `≈ 0.94 mm` |
+| quanta per volume | `411 cm⁻³` |
+| energy density `aT⁴` | `4.2×10⁻¹⁴ J/m³` |
+| vacuum moved to hover, per m² of craft | `1.1×10⁴ m³/s` (at `11.2 km/s`) |
+| quanta sorted, per m² | `4.6×10¹² s⁻¹` |
+| energy throughput, per m² | `≈ 0.5 nW` gross; net zero (balanced), so power covers losses only |
+
+Two steps in this table are readings, not results: that the background band is the vacuum the drive
+moves, and that destroying a unit of it costs its energy density. This band count also replaces the
+Planck-cell density used in "What hovering takes"; the two assume very different closure densities, and
+only one can be the right picture. If the reading holds, energy is not the obstacle; the open quantity is
+the **coupling**: whether a travelling millimetre-wave grating can sort `4.6×10¹²` background quanta per
+second per square metre. Phase-matched periods add as amplitudes (about `N²` in strength for `N` periods,
+against `N` unmatched), which is the lever against weak per-period coupling. Lab fields polarize the
+vacuum very weakly in known physics (the PVLAS search has not yet detected vacuum magnetic
+birefringence), so the coupling is the measurement that decides the idea.
+
 ## Bridges and premises (stated, not proved)
 
 1. **Flowing vacuum.** Gravity is a body being carried with the vacuum's flow. This is a reading of the
@@ -103,10 +161,11 @@ No known process destroys vacuum *volume*. Two known processes change the vacuum
   ([Wilson et al., *Nature* **479**, 376 (2011)](https://doi.org/10.1038/nature10561)).
 
 A Casimir stack does not test the drive: it holds the vacuum at a fixed lower level, and the drive
-needs a *rate* of destruction, not a static deficit. The test should be the pole stack of the section
-above, with the gaps driven at one frequency: measure the middle body's weight with the drive on and
-off, with the stack inverted (the flow should reverse, `inverted_stack_reverses`), and with the outer
-moments unequal (vacuum should leak and the effect change, `two_frequency_balance_iff`).
+needs a *rate* of destruction, not a static deficit. The test is a travelling millimetre-wave grating
+(period near `0.94 mm`, modulation travelling along the vertical axis) as the craft itself, on a
+precision balance: weigh it with the modulation travelling up, travelling down (the sign should reverse,
+`reverse_travel_reverses`), standing (no effect, `standing_pumps_nothing`), and off. A three-body pole
+stack driven at one frequency is a bench check of the ledger, not a flight test: its effect is internal.
 
 The earlier design, kept for reference: a test mass on a precision balance, with a switchable Casimir
 stack above it ("destroy") and a dynamical-Casimir source below it ("regenerate"), run in the four

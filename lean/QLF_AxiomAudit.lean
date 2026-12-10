@@ -233,6 +233,7 @@ import QLF_TargetRecovery
 import QLF_Antigravity
 import QLF_VacuumDrive
 import QLF_PoleDrive
+import QLF_SortingGrating
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1895,3 +1896,12 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.PoleDrive.one_frequency_hovers
 #print axioms QLF.PoleDrive.inverted_stack_reverses
 #print axioms QLF.PoleDrive.two_frequency_balance_iff
+#print axioms QLF.SortingGrating.standing_pumps_nothing
+#print axioms QLF.SortingGrating.mirror_reverses
+#print axioms QLF.SortingGrating.travelling_pump_eq
+#print axioms QLF.SortingGrating.travelling_pumps
+#print axioms QLF.SortingGrating.reverse_travel_reverses
+#print axioms QLF.SortingGrating.sort_ledger
+#print axioms QLF.SortingGrating.sorted_vacuum_drives
+#print axioms QLF.SortingGrating.sorted_vacuum_signs
+#print axioms QLF.SortingGrating.unsorted_vacuum_no_drive

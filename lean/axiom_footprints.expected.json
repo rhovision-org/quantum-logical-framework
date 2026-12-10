@@ -5208,6 +5208,51 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SortingGrating.mirror_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.reverse_travel_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sort_ledger": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sorted_vacuum_drives": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sorted_vacuum_signs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.standing_pumps_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_pump_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_pumps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.unsorted_vacuum_no_drive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SpatialResponseDerived.joint_step_identity": [
     "Classical.choice",
     "Quot.sound",
