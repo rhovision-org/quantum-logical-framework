@@ -3,7 +3,8 @@
 Part of the [Quantum Logical Framework (QLF)](../README.md). Context:
 [`Vacuum_Drive.md`](../Vacuum_Drive.md) (candidate exception, laser drive),
 [`lean/QLF_CavityCurrent.lean`](../lean/QLF_CavityCurrent.lean). This file fixes the test and the
-predictions before any data are taken or read.
+predictions before any data are taken or read. Amended 2026-12-10 after review (paired contrasts,
+equivalence nulls, clustering), still before any data.
 
 Jim, 2026-12-10: *"Casimir creates a lower energy where electrons can be routed. It powers the
 ratchet."* *"But I still think we need a grating."*
@@ -18,45 +19,76 @@ cavity). Over 1,000 devices from 21 batches showed it, it was stable for 4 h, an
 were negative. The mechanism is the authors' conjecture: suppressed vacuum modes on one side unbalance
 electron injection.
 
-## Two readings, two predictions
+## Three things kept apart
 
-| Reading | Predicts |
+1. **The observable:** a short-circuit current `I_sc` at zero applied bias, measured as a paired
+   contrast between a cavity device and its control on the same die.
+2. **The physical source** that supplies that current (heat flow, light, chemistry, charge relaxation,
+   or something unidentified).
+3. **The vacuum bridge:** whether the device removes vacuum, in the sense of this program's "destroy
+   above" (bridge 3 of [`Vacuum_Drive.md`](../Vacuum_Drive.md)).
+
+A measured current settles only the first. It does not by itself identify its source, and it does not
+by itself establish a vacuum sink. `standing_pumps_nothing` is an exact identity about the pump of a
+separable field and `vacuum_supply_feeds_nothing` a theorem about the model's ledger; no measurement is
+an exception to either. What a measurement can restrict is the *reading* that maps them onto devices.
+
+## Two readings, and what each implies
+
+| Reading | Implies |
 |---|---|
-| **R0 (closure vacuum, QLF as proved):** vacuum-induced transfers are closed classes. A cavity reweights them (`reweighting_changes_nothing`). Any current is carried by an open strand (`current_needs_open_class`, `current_is_open_part`) | short-circuit current → 0 when every open strand is removed; what remains tracks an identified open strand (heat flow, light, chemistry, charge relaxation) |
-| **R1 (vacuum-fed, Moddel's conjecture):** zero-point fluctuations feed the current | current persists with every open strand removed, independent of temperature, scaling with cavity thickness as reported |
+| **R0 (closure vacuum):** vacuum-induced transfers are closed classes. A cavity reweights them (`reweighting_changes_nothing`). Any current is carried by an open class (`current_needs_open_class`, `current_is_open_part`) | the paired contrast vanishes once every identified open strand is removed; any residual tracks an open strand when one is found. R0 does **not** predict how fast a current decays, nor that it decays at all while an open strand is present |
+| **R1 (vacuum-fed, the authors' conjecture):** zero-point fluctuations feed the current | a paired contrast that persists with every identified open strand removed. R1 as published does **not** fix a temperature dependence: diode barrier, cavity thickness and dielectric constant all change with temperature |
 
-R0 is what QLF currently says. R1 surviving every control is an **exception** to
-`vacuum_supply_feeds_nothing` and to the static-grating no-go (`standing_pumps_nothing`), and under
-the principle-and-exception method it restricts their domain. Both outcomes are progress.
+A contrast that persists through every control is an **unexplained residual**, not a proof of R1. It
+would restrict the domain of R0's reading (vacuum transfers as closed classes) and open the source
+question; the vacuum bridge would remain a separate step.
 
 ## Stage 1: replicate the diode (independent lab)
 
-Devices are built to the published recipe, with three thicknesses including 33 nm. Every die carries
-paired controls, so device-to-device spread does not stand in for an effect.
+Devices are built to the published recipe, with three cavity thicknesses including 33 nm. Every die
+carries the cavity device and its controls side by side.
 
-| Control | Removes | R0 expects | R1 expects |
-|---|---|---|---|
-| **C1** Same stack, mirror present but cavity replaced by a thick (≫ 1 µm) spacer | the Casimir cavity only | same as cavity device (both ~0) | ~0 (cavity gone) while cavity device persists |
-| **C2** Dark, light-tight, radiation shields at the device temperature | stray light and thermal radiation imbalance | current → 0 | unchanged |
-| **C3** Cryogenic run: device and shields at 4 K, then 300 K, same device | thermally excited carriers (rates fall as `exp(−Φ/kT)`) | current falls with `T` (or tracks residual gradient) | unchanged across `T` (zero-point is temperature-independent) |
-| **C4** Isothermal check: thermocouples on both electrodes, gradient nulled actively | thermoelectric open strand | current → 0 at zero gradient, sign follows gradient | unchanged at zero gradient |
-| **C5** Long run (≥ 30 days) with charge integrated | chemical or charge-relaxation strand (one-shot settling) | total charge bounded and the current decays | steady with no decay; integrated charge grows without bound |
-| **C6** Reverse the cavity side (cavity on the other electrode) | — | — | sign reverses |
+**Primary contrast.** `Δ = I_sc(cavity) − I_sc(C1 control)` on the same die, same run, same wiring.
+Device spread never stands in for an effect.
 
-**Kill condition for R0:** a current that survives C1 through C5 and reverses under C6. That is a
-measured exception, and it would be recorded in [`Vacuum_Drive.md`](../Vacuum_Drive.md) and the principle
-table. **Kill condition for R1:** any of C2–C5 driving the current to zero within error, with C1 matching
-the cavity device.
+| Control | Removes | Response model it rejects if `Δ` stays nonzero | R0 expects | R1 expects |
+|---|---|---|---|---|
+| **C1** Same stack and mirror, cavity replaced by a thick (≫ 1 µm) spacer | the Casimir cavity only | any current not tied to the cavity (it is subtracted in `Δ`) | `Δ` = 0 once C2–C4 hold | `Δ` ≠ 0, growing as the cavity thins |
+| **C2** Dark, light-tight, radiation shields at the device temperature | stray light, radiative imbalance | photocurrent and radiative-rectification models | `Δ` → 0 if light or radiation was the strand | `Δ` unchanged |
+| **C3** Same devices at 4 K and 300 K | most thermally excited carriers | thermionic-emission models with the measured barrier (rates `∝ exp(−Φ/kT)`) | `Δ` follows the identified thermal strand | no prediction fixed by R1; recorded, not decisive |
+| **C4** Thermocouples on both electrodes, gradient nulled actively, then reversed | thermoelectric strand | Seebeck models with the measured coefficient | `Δ` → 0 at zero gradient, sign follows gradient | `Δ` unchanged at zero gradient |
+| **C5** Run ≥ 30 days with charge integrated | one-shot charge relaxation | relaxation models with a bounded total charge | a decaying current would identify relaxation; a steady one leaves R0 needing another strand | steady |
+| **C6** Cavity moved to the other electrode | — | models blind to cavity side | — | `Δ` reverses sign |
 
-Pre-stated analysis: one figure per control, `I_sc` with 95% intervals over at least 20 devices per
-cell. No device is excluded after unblinding. Thresholds are set before data: "→ 0" means an
-interval containing zero and an upper bound below 10% of the uncontrolled mean.
+**Pre-stated analysis.**
 
-## Stage 2: a cavity grating (only if Stage 1 shows R1)
+- **Unit and clustering.** The unit is the per-die paired contrast `Δ`. Intervals are cluster-robust
+  by device and by batch (at least 20 devices in at least 4 batches per cell), so a single good batch
+  cannot carry the result.
+- **Baseline.** Each `Δ` is referenced to a shorted-input reading taken in the same run, with the same
+  instrument, immediately before and after the device.
+- **Equivalence-margin nulls.** A control "removes" the effect only if **both** 95% confidence limits
+  of `Δ` under that control lie within a margin of ±10% of the uncontrolled mean `Δ` (two one-sided
+  tests). An interval that merely contains zero is not a null.
+- **Persistence.** "Survives" means the lower 95% limit of `Δ` stays above the margin under every
+  control C1–C5, with the sign reversal under C6.
+- No device or batch is excluded after unblinding.
 
-A row of cavities is a grating. The drive results apply directly: a static cavity grating is a
-standing modulation, and so is excluded by `standing_pumps_nothing` *unless* Stage 1 has excepted that
-result. With the exception in hand, the step toward a drive is a cavity grating whose thickness
+**Outcomes.**
+
+- **R0 consistent:** `Δ` inside the equivalence margin under C2–C4, or tracking an identified strand.
+- **Unexplained residual:** `Δ` survives C1–C5 and reverses under C6. Recorded in
+  [`Vacuum_Drive.md`](../Vacuum_Drive.md) as a residual that restricts R0's reading; the source and the
+  vacuum bridge are the next questions, not answers.
+- **Inconclusive:** anything else (for example, intervals wider than the margin).
+
+## Stage 2: a cavity grating (only after an unexplained residual)
+
+A row of cavities is a grating. In the model a static cavity grating is a separable standing
+modulation, so its pump is zero (`standing_pumps_nothing`, an identity); a Stage 1 residual would not
+change that identity, only show that a device does something the model's pump does not describe. The
+step toward a drive is a cavity grating whose thickness
 pattern travels (piezo or electrostatic modulation of the gap, phase-shifted along the row), paired with
 an orientation-coupled grating as `cotravelling_sorts` requires. Prediction under the coupling rule: the
 sorting signal goes as the product of the two amplitudes (`sortCurrent_amplitudes`), reverses with the
@@ -67,5 +99,9 @@ detailed predictions will be fixed in a follow-up registration before Stage 2 is
 
 - No outcome bears on the energy readings of [`Vacuum_Drive.md`](../Vacuum_Drive.md) (the CMB band, the
   energy per volume) or on craft dynamics.
+- A persistent current is not a measured vacuum sink, and not an exception to any theorem; it is an
+  observable that a reading must account for.
+- In Stage 2, a force null bounds only the force component measured, in that configuration; it does
+  not bound the coupling in general.
 - R0's prediction rests on reading vacuum-induced transfers as closed classes. That reading is the thing
   under test, not a theorem.

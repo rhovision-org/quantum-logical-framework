@@ -29,8 +29,9 @@ each can fail cleanly, and they run cheapest first. Every link is conditional as
    deficit carries the gravitational sign this reading needs.
 3. **Can the deficit keep working?** Replicate the Casimir-cavity diode under the registered controls
    ([`data/casimir_diode_registration.md`](data/casimir_diode_registration.md)). A current surviving
-   them would make a cavity a vacuum sink with a rate (bridge 3), and an exception to
-   `closed_classes_carry_no_current`'s reading.
+   them would be an unexplained residual that restricts the reading behind
+   `closed_classes_carry_no_current`. Its physical source and whether it removes vacuum (bridge 3)
+   are separate questions; the current alone settles neither.
 4. **A travelling cavity grating** with an orientation-coupled partner (`cotravelling_sorts`), sorting
    the vacuum around a craft (`sorted_vacuum_drives`): deficit above, regeneration below. In the model
    that is the antigravity side of the ledger, the restorative balance, not antimatter
@@ -273,8 +274,21 @@ with amplitudes `cos θ` and `sin θ`, and under this doc's coupling rule:
 | `laser_angle_signature` | for lin-θ-lin, sorting is `2 sin 2θ` times the pump |
 | `laser_angle_parallel`, `laser_angle_crossed` | zero for parallel (`θ = 0`, intensity only) and crossed (`θ = π/2`, polarization only) beams |
 | `laser_angle_reverses` | reversed by `θ ↦ −θ` |
+| `sortCurrent_travelling` | for two co-travelling profiles `f`, `k`: sorting is `2N Σ_j (f_j(k_j − k_{j−2}) + k_j(f_j − f_{j−2}))`, so it depends on their relative phase |
+| `quadrature_no_sort`, `quadrature_each_pumps` | two gratings a quarter period apart sort nothing, although each pumps on its own |
 
-Under the coupling rule this gives a candidate test with a distinctive angle law. Two equal
+**The `sin 2θ` law is a same-profile identity.** `laser_angle_signature` assumes `g` and `h` share one
+profile. For sinusoidal profiles with relative phase `ψ`, `sortCurrent_travelling` gives sorting
+proportional to `cos ψ` (a direct sum, not a separate Lean theorem), and `quadrature_no_sort` is the
+`ψ = π/2` case. In an ordinary lin-θ-lin lattice the intensity modulation goes as `cos θ · cos φ` and
+the circular-polarization modulation as `sin θ · sin φ`, where `φ` is the travelling lattice phase:
+they are in quadrature. So, under the coupling rule, an ordinary lin-θ-lin lattice sorts nothing. The
+`sin 2θ` law needs the two gratings brought in phase (for example by a quarter-period offset between
+an intensity lattice and a separately formed polarization lattice). Which optical quantities play `g`
+and `h`, with what phase and what vacuum response, is an **additional unvalidated premise**, on top of
+the coupling rule.
+
+Under the coupling rule, with in-phase gratings, this gives a candidate test with a distinctive angle law. Two equal
 counter-propagating beams ideally cancel their radiation pressure, and for an isotropic target the
 residual is not expected to depend on `θ` at fixed power, while the modelled sorting goes as `sin 2θ`:
 zero at 0° and 90°, largest at 45°, opposite at −45°. The angle law is a prediction of the rule, not of
@@ -302,14 +316,17 @@ megawatts at `170 GHz` for fusion plasma heating, so source power is not the lim
 3. **Temperature enters only through a perspective.** Action is what closes; energy, and with it
    temperature, appears only where a perspective cuts a closure ("action, not energy"). In that energy
    perspective the same conclusions read as the textbook ones: a ratchet in a single bath yields no work
-   (Feynman, *Lectures* I, ch. 46), the 2.7 K background delivers only `σT⁴ = 3.1 µW/m²`, and sorting
-   costs at least `kT ln 2` per quantum (Landauer), about `1.2 × 10⁻¹⁰ W/m²` at the conditional hover
-   rate. These figures are the energy perspective's price, not part of the action ledger.
+   (Feynman, *Lectures* I, ch. 46) and the 2.7 K background delivers only `σT⁴ = 3.1 µW/m²`. Landauer's
+   `kT ln 2` prices *erasure*; if sorting erased one bit per quantum it would come to about
+   `1.2 × 10⁻¹⁰ W/m²` at the conditional hover rate, but whether sorting erases anything is not
+   established here. These figures are the energy perspective's reference numbers, not part of the
+   action ledger and not an operating cost.
 
-So the ratchet cannot be the source, and it does not need to be: the laser's supply drives the grating,
-and under the conditional readings the cost is tiny. The open quantity is the coupling, not the energy.
+So the ratchet cannot be the source: the laser's supply drives the grating. The operating cost is
+whatever that supply and its losses take, which no result here models. The coupling, the constitutive
+premise (bridge 5), the optical phase premise above and craft dynamics (bridge 4) all remain open.
 
-**Candidate exception: Casimir-cavity diodes.** Jim, 2026-12-10: *"Casimir creates a lower energy where
+**Candidate residual: Casimir-cavity diodes.** Jim, 2026-12-10: *"Casimir creates a lower energy where
 electrons can be routed."* Moddel and co-workers report exactly this
 ([Moddel et al., *Symmetry* **13**, 517 (2021)](https://doi.org/10.3390/sym13030517),
 [arXiv:2101.03085](https://arxiv.org/abs/2101.03085)): a metal–insulator–metal diode with a Casimir
@@ -317,17 +334,19 @@ cavity on one side gives a steady current with no applied voltage, larger for th
 `1.4 pW` from `0.02 µm²` (about `70 W/m²` of active area), in over 1,000 devices from 21 batches, stable
 for four hours, scaling with area and with arrays, appearing only once the cavity mirror is added, and
 passing eight artifact tests (pickup, leakage, thermoelectric). The authors call their mechanism
-conjectural: suppressed vacuum modes on one side unbalance electron injection. A steady current from a
-static cavity would be an exception to `vacuum_supply_feeds_nothing` and to this doc's
-`standing_pumps_nothing` reading, which is why it matters: per the principle-and-exception method it
-restricts the domain of those results if it holds. As found here it is one group's measurement, not
-independently replicated, and replication is far cheaper than the grating test. The replication is registered in
+conjectural: suppressed vacuum modes on one side unbalance electron injection. Three things are kept
+apart: the current (the observable), the physical source that supplies it, and whether the cavity
+removes vacuum (bridge 3). `standing_pumps_nothing` and `vacuum_supply_feeds_nothing` are identities
+about the model, so no measurement is an exception to them; a current that survives every control would
+be an unexplained residual that restricts the *reading* mapping them onto devices, and would leave the
+source and the vacuum bridge open. As found here it is one group's measurement, not independently
+replicated, and replication is far cheaper than the grating test. The replication is registered in
 [`data/casimir_diode_registration.md`](data/casimir_diode_registration.md), with the closure reading's
 prediction from [`QLF_CavityCurrent`](lean/QLF_CavityCurrent.lean): a cavity reweights closed classes
 and cannot make a current by itself (`closed_classes_carry_no_current`); any current is carried by an
-open strand (`current_needs_open_class`). The decisive controls are a cryogenic run (zero-point
-fluctuations do not depend on temperature, thermal carriers do), an actively nulled thermal gradient,
-darkness with shields at the device temperature, and a 30-day charge integral. If the current survives
+open strand (`current_needs_open_class`). The registration uses a paired cavity-minus-control contrast
+on each die, equivalence-margin nulls, clustering by device and batch, and states which response model
+each control rejects (light, thermionic, thermoelectric, charge relaxation). If the contrast survives
 them, a cavity grating with a travelling thickness pattern is the next step toward the drive.
 
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
@@ -338,15 +357,15 @@ rule the candidate signature is a `sin 2θ` term that reverses with `θ ↦ −�
 detuning, and vanishes with zero detuning (a standing lattice). Radiation pressure, heating and
 electrostatic systematics are not expected to follow that combined pattern, but they must be measured in
 the same runs (polarization-dependent absorption can mimic part of it), and the lifter from the
-previous section serves as the null control. A null
-bounds the coupling; it says nothing about the conditional energy readings.
+previous section serves as the null control. A null bounds only the measured force component in that
+configuration, not the coupling in general, and says nothing about the conditional energy readings.
 
 **One apparatus family, two bands** (coordinated with [PR 402](https://github.com/rhovision-org/quantum-logical-framework/pull/402)).
 The vacuum-receiver registration ([`data/vacuum_receiver_registration.md`](https://github.com/rhovision-org/quantum-logical-framework/blob/main/data/vacuum_receiver_registration.md)
 §5) uses the same law in a 50 mK superconducting circuit. Its A/B sublattices are the `±` orientation
 classes here; a uniform drive is `g` and an antiphase B drive is `h`, with `g = cos θ`, `h = sin θ`
 travelling along a SQUID line. Its prediction V7 is a forward–backward asymmetry in dynamical-Casimir
-pair emission `∝ sin 2θ × pump`, with the same controls (zero at 0° and 90°, reversed by `−θ` and by
+pair emission `∝ sin 2θ × pump`, which likewise needs the two drives in phase (`quadrature_no_sort`), with the same controls (zero at 0° and 90°, reversed by `−θ` and by
 the direction of travel, absent for a standing drive), conditional on this doc's coupling rule. So the
 `160 GHz` force test and the circuit pair-statistics test check one law in two bands. The clock side is
 consistent with the no-ratchet result above: in
@@ -398,6 +417,6 @@ lifter on the same balance in the same chamber should read zero.
 | Flux cancellation needs flow `√(r_s/R)·c` | `3.7 × 10⁻⁵ c` at Earth's surface | `hover_iff`, `hover_fraction` | flux cancellation is not physical hovering; needs craft/field dynamics and a vacuum sink (bridge 3) | conjecture: no sink known |
 | A travelling grating has a directional pump; a separable standing one has none | correlation identity on a periodic ring | `travelling_pump_eq`, `standing_pumps_nothing` | pump → current → sorted state is an unvalidated premise | proved (identity); bridge open |
 | A lone grating cannot sort; two co-travelling gratings can | under the rule `+` feels `g+h`, `−` feels `g−h`, sorting is the cross pump | `lone_scalar_no_sort`, `cotravelling_sorts`, `sortCurrent_eq` | the rule is a premise | proved (model) |
-| A laser lattice sorts as `sin 2θ` | lin-θ-lin amplitudes `cos θ`, `sin θ` | `laser_angle_signature` | same premise; vacuum response unmeasured | proved (model); candidate test |
+| A laser lattice sorts as `sin 2θ` | in-phase gratings with amplitudes `cos θ`, `sin θ` | `laser_angle_signature`, `quadrature_no_sort` | same premise; ordinary lin-θ-lin is in quadrature and sorts nothing; optical identification and vacuum response are premises | proved (same-profile identity); candidate test |
 | Lifters are not vacuum drives | DC single field: no pump, no sort | `standing_pumps_nothing`, `lone_scalar_no_sort` | retrospective, agrees with vacuum nulls (Tajmar 2004, Talley 1990); force is ion drift | agreement (retrospective, null) |
-| No vacuum ratchet powers the drive | a closed cycle is not a source; a load is fed only by its supply | `clock_residue_bounded`, `open_ticks_disp` (`QLF_PerpetualClock`); `load_fed_by_supply` (PR 402) | a junction or Casimir gap settles once (Forward's vacuum battery, *Phys. Rev. B* **30**, 1700 (1984)); Casimir ratchets need an external drive (Emig, arXiv:cond-mat/0701641); **candidate exception:** Moddel's Casimir-cavity diode current (2021), unreplicated | proved (action); agrees with measured junctions |
+| No vacuum ratchet powers the drive | a closed cycle is not a source; a load is fed only by its supply | `clock_residue_bounded`, `open_ticks_disp` (`QLF_PerpetualClock`); `load_fed_by_supply` (PR 402) | a junction or Casimir gap settles once (Forward's vacuum battery, *Phys. Rev. B* **30**, 1700 (1984)); Casimir ratchets need an external drive (Emig, arXiv:cond-mat/0701641); **candidate residual:** Moddel's Casimir-cavity diode current (2021), unreplicated; source and vacuum bridge open | proved (action); agrees with measured junctions |

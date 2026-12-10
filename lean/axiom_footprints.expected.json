@@ -5291,6 +5291,16 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SortingGrating.quadrature_each_pumps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.quadrature_no_sort": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SortingGrating.reverse_travel_reverses": [
     "Classical.choice",
     "Quot.sound",
@@ -5302,6 +5312,11 @@
     "propext"
   ],
   "QLF.SortingGrating.sortCurrent_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sortCurrent_travelling": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -5322,6 +5337,11 @@
     "propext"
   ],
   "QLF.SortingGrating.standing_pumps_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_cross_eq": [
     "Classical.choice",
     "Quot.sound",
     "propext"

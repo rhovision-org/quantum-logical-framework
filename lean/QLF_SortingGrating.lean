@@ -51,8 +51,15 @@ by the pump of what it feels, with `g` orientation-blind and `h` orientation-cou
 * `cotravelling_sorts` — a scalar and an orientation-coupled grating travelling together sort, strictly.
 
 * `sortCurrent_amplitudes`, `laser_angle_signature` — sorting is bilinear in the two amplitudes; for a
-  lin-θ-lin laser lattice it is `2 sin 2θ` times the pump: zero for parallel and crossed polarizations
+  same-profile (in-phase) pair with amplitudes `cos θ`, `sin θ` it is `2 sin 2θ` times the pump: zero for parallel and crossed polarizations
   (`laser_angle_parallel`, `laser_angle_crossed`), reversed by `θ ↦ −θ` (`laser_angle_reverses`).
+
+* `travelling_cross_eq`, `sortCurrent_travelling` — for co-travelling profiles `f`, `k` sorting is
+  `2N Σ (f j (k j − k(j−2)) + k j (f j − f(j−2)))`: it depends on their relative phase.
+  `quadrature_no_sort` — profiles in quadrature sort nothing although each pumps
+  (`quadrature_each_pumps`). So `laser_angle_signature` is a **same-profile** identity; in an ordinary
+  lin-θ-lin pattern the intensity and circular-polarization terms are in quadrature, and which optical
+  quantity is `h`, with what phase, is a further unvalidated premise.
 
 What is not here: a derivation of that rule, the current → state law, craft/field dynamics (force, trajectory, momentum),
 any energy budget, the coupling strength of a real grating, and the identification of a vacuum band with
@@ -272,9 +279,11 @@ theorem cotravelling_sorts (f : ZMod N → ℝ) (hf : ∃ j, f j ≠ f (j - 2)) 
 /-! ## Two amplitudes: the polarization-angle signature of a laser grating
 
 Two counter-propagating beams make a moving lattice. Its intensity pattern is the scalar grating and
-its polarization pattern is the orientation-coupled grating; in a lin-θ-lin arrangement they share one
-travelling profile with amplitudes `cos θ` and `sin θ`. Under the module's rule, the sorting current is
-bilinear in the two amplitudes. -/
+its polarization pattern is the orientation-coupled grating. *Assuming* they share one travelling
+profile (in phase) with amplitudes `cos θ` and `sin θ`, the sorting current under the module's rule is
+bilinear in the two amplitudes. An ordinary lin-θ-lin lattice does not satisfy that assumption: its
+intensity and circular-polarization terms are in quadrature (see `quadrature_no_sort` below), and the
+identification of optical quantities with `g` and `h` is itself an unvalidated premise. -/
 
 theorem cross_smul (a b : ℝ) (g h : ZMod N → ZMod N → ℝ) :
     cross (fun i t => a * g i t) (fun i t => b * h i t) = a * b * cross g h := by
@@ -317,5 +326,67 @@ theorem laser_angle_reverses (θ : ℝ) (f : ZMod N → ℝ) :
       - sortCurrent (fun i t => Real.cos θ * f (i - t)) (fun i t => Real.sin θ * f (i - t)) := by
   rw [laser_angle_signature, laser_angle_signature]
   rw [show 2 * -θ = -(2 * θ) by ring, Real.sin_neg]; ring
+
+/-! ## Relative phase between the two gratings
+
+Two gratings that travel together need not share a profile. With profiles `f` and `k` the cross pump
+depends on their relative phase, and gratings in quadrature sort nothing. -/
+
+/-- **Cross pump of two co-travelling profiles.** -/
+theorem travelling_cross_eq (f k : ZMod N → ℝ) :
+    cross (fun i t => f (i - t)) (fun i t => k (i - t)) =
+      (N : ℝ) * ∑ j, f j * (k j - k (j - 2)) := by
+  unfold cross
+  have inner : ∀ t : ZMod N, ∑ i, f (i - t) * (k (i + 1 - (t + 1)) - k (i - 1 - (t + 1))) =
+      ∑ j, f j * (k j - k (j - 2)) := by
+    intro t
+    rw [← sum_shift (fun j => f j * (k j - k (j - 2))) (-t)]
+    apply Finset.sum_congr rfl; intro i _
+    congr 1 <;> [congr 1; congr 1] <;> ring_nf
+  rw [Finset.sum_comm]
+  simp only [inner, Finset.sum_const, Finset.card_univ, ZMod.card, nsmul_eq_mul]
+
+/-- **Sorting by two co-travelling profiles.** -/
+theorem sortCurrent_travelling (f k : ZMod N → ℝ) :
+    sortCurrent (fun i t => f (i - t)) (fun i t => k (i - t)) =
+      2 * (N : ℝ) * ∑ j, (f j * (k j - k (j - 2)) + k j * (f j - f (j - 2))) := by
+  rw [sortCurrent_eq, travelling_cross_eq, travelling_cross_eq, Finset.sum_add_distrib]; ring
+
+/-- The quadrature pair on four cells (the review's counterexample): `f = [1,0,−1,0]`, `k = [0,1,0,−1]`. -/
+def quadF : ZMod 4 → ℝ := ![1, 0, -1, 0]
+def quadK : ZMod 4 → ℝ := ![0, 1, 0, -1]
+
+private theorem univ4 : (Finset.univ : Finset (ZMod 4)) = {0, 1, 2, 3} := by decide
+private theorem quadF_vals : quadF 0 = 1 ∧ quadF 1 = 0 ∧ quadF 2 = -1 ∧ quadF 3 = 0 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+private theorem quadK_vals : quadK 0 = 0 ∧ quadK 1 = 1 ∧ quadK 2 = 0 ∧ quadK 3 = -1 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+private theorem sub2 : ((0 : ZMod 4) - 2) = 2 ∧ ((1 : ZMod 4) - 2) = 3 ∧ ((2 : ZMod 4) - 2) = 0 ∧
+    ((3 : ZMod 4) - 2) = 1 := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- **Gratings in quadrature sort nothing**, although both travel together and each pumps. -/
+theorem quadrature_no_sort :
+    sortCurrent (N := 4) (fun i t => quadF (i - t)) (fun i t => quadK (i - t)) = 0 := by
+  rw [sortCurrent_travelling]
+  have : ∑ j : ZMod 4, (quadF j * (quadK j - quadK (j - 2)) + quadK j * (quadF j - quadF (j - 2))) = 0 := by
+    rw [univ4, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton]
+    simp only [sub2.1, sub2.2.1, sub2.2.2.1, sub2.2.2.2, quadF_vals.1, quadF_vals.2.1,
+      quadF_vals.2.2.1, quadF_vals.2.2.2, quadK_vals.1, quadK_vals.2.1, quadK_vals.2.2.1,
+      quadK_vals.2.2.2]
+    norm_num
+  rw [this]; ring
+
+/-- Each grating of the quadrature pair pumps on its own (pump `16` each). -/
+theorem quadrature_each_pumps :
+    pump (N := 4) (fun i t => quadF (i - t)) = 16 ∧ pump (N := 4) (fun i t => quadK (i - t)) = 16 := by
+  rw [travelling_pump_eq, travelling_pump_eq]
+  constructor <;>
+  · rw [univ4, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+      Finset.sum_insert (by decide), Finset.sum_singleton]
+    simp only [sub2.1, sub2.2.1, sub2.2.2.1, sub2.2.2.2, quadF_vals.1, quadF_vals.2.1,
+      quadF_vals.2.2.1, quadF_vals.2.2.2, quadK_vals.1, quadK_vals.2.1, quadK_vals.2.2.1,
+      quadK_vals.2.2.2]
+    norm_num
 
 end QLF.SortingGrating

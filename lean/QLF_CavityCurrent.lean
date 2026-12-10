@@ -26,11 +26,16 @@ changes the weights: which classes occur and how often (the mode spectrum). The 
 * `reweighting_changes_nothing` — two cavities (two weightings) over the same closed classes give the
   same current, zero.
 
-So the closure reading predicts: a steady current from a static cavity must be carried by an open
-strand (an external flow such as heat, light or chemistry), and vanishes when every open strand is
-removed. That is the registered prediction. The identification of vacuum-induced transfers with closed
-classes is the reading under test; a current that survives with all open strands removed would be an
-exception to it. No axioms.
+**Three things kept apart.** (1) The *observable*: a net current in this ledger. (2) The *physical
+source* that supplies it. (3) The *vacuum bridge*: whether a device removes vacuum (bridge 3 of
+`Vacuum_Drive.md`). These theorems are about (1) in the model only: an open class is how the ledger
+represents a source, and nothing here says what that source physically is or that it is a vacuum.
+
+Under the reading that vacuum-induced transfers are closed classes, a steady current from a static
+cavity is carried by an open strand and vanishes when every open strand is removed. That reading is
+under test, not a theorem. A measured current that survives every registered control would be an
+unexplained residual restricting the reading; it would not contradict these identities, identify its
+source, or by itself establish a vacuum sink. No axioms.
 -/
 
 namespace QLF.CavityCurrent
