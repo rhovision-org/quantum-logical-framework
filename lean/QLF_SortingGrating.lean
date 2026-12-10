@@ -40,7 +40,17 @@ pump → `J` → `s` is the missing bridge.
   craft of moment `m`, the ledger is the pole drive with strength `2f·m·s` (zero when `m = 0`).
 * `unsorted_vacuum_no_drive` — unsorted (balanced) vacuum gives no drive at all.
 
-What is not here: the pump → current → state law, craft/field dynamics (force, trajectory, momentum),
+**Which gratings can sort** (under the rule that `+` feels `g + h`, `−` feels `g − h`, and each drifts
+by the pump of what it feels, with `g` orientation-blind and `h` orientation-coupled):
+
+* `pump_neg` — the pump is even in the modulation, so
+* `lone_scalar_no_sort`, `lone_coupled_no_sort` — **a single grating cannot sort**: both orientations
+  drift the same way;
+* `sortCurrent_eq` — the sorting current is `2(cross g h + cross h g)`, the cross pump of the two;
+* `flip_coupled_reverses` — flipping the orientation-coupled grating reverses the sorting;
+* `cotravelling_sorts` — a scalar and an orientation-coupled grating travelling together sort, strictly.
+
+What is not here: a derivation of that rule, the current → state law, craft/field dynamics (force, trajectory, momentum),
 any energy budget, the coupling strength of a real grating, and the identification of a vacuum band with
 the drive's vacuum. These are conditional mathematical results. No axioms.
 -/
@@ -173,5 +183,86 @@ theorem unsorted_vacuum_no_drive (f : ℝ) (A craft C : List Bool) (b a : ℕ)
   unfold poleDrive
   rw [netSpace_allPairings, netSpace_allPairings, hA, hC]
   split_ifs <;> simp
+
+/-! ## Which gratings can sort at all
+
+Premise (the constitutive rule, still unvalidated): a unit of orientation `+` feels the modulation
+`g + h` and a unit `−` feels `g − h`, where `g` is a scalar (orientation-blind) grating and `h` couples
+to orientation, as a field couples to a moment; each unit drifts by the pump of what it feels. Sorting
+is the difference of the two drifts. -/
+
+/-- Cross pump of two modulations. -/
+def cross (g h : ZMod N → ZMod N → ℝ) : ℝ :=
+  ∑ i, ∑ t, g i t * (h (i + 1) (t + 1) - h (i - 1) (t + 1))
+
+/-- **The pump is even.** Reversing the modulation's sign leaves the pump unchanged. -/
+theorem pump_neg (g : ZMod N → ZMod N → ℝ) : pump (fun i t => - g i t) = pump g := by
+  unfold pump
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro t _
+  ring
+
+theorem pump_add (g h : ZMod N → ZMod N → ℝ) :
+    pump (fun i t => g i t + h i t) = pump g + pump h + cross g h + cross h g := by
+  unfold pump cross
+  simp only [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro t _
+  ring
+
+/-- The sorting current: drift of `+` units minus drift of `−` units. -/
+def sortCurrent (g h : ZMod N → ZMod N → ℝ) : ℝ :=
+  pump (fun i t => g i t + h i t) - pump (fun i t => g i t - h i t)
+
+/-- **The sorting current is the cross pump.** -/
+theorem sortCurrent_eq (g h : ZMod N → ZMod N → ℝ) :
+    sortCurrent g h = 2 * (cross g h + cross h g) := by
+  have e : (fun i t => g i t - h i t) = (fun i t => g i t + (fun i t => - h i t) i t) := by
+    funext i t; ring
+  unfold sortCurrent
+  rw [e, pump_add, pump_add]
+  have hn : pump (fun i t => - h i t) = pump h := pump_neg h
+  have c1 : cross g (fun i t => - h i t) = - cross g h := by
+    unfold cross; rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl; intro i _; rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl; intro t _; ring
+  have c2 : cross (fun i t => - h i t) g = - cross h g := by
+    unfold cross; rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl; intro i _; rw [← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl; intro t _; ring
+  rw [hn, c1, c2]; ring
+
+/-- **A single grating cannot sort.** If only the scalar grating is present (`h = 0`), or only the
+    orientation-coupled one (`g = 0`), both orientations drift the same way and the sorting current is
+    zero: a lone grating moves vacuum, it does not sort it. -/
+theorem lone_scalar_no_sort (g : ZMod N → ZMod N → ℝ) : sortCurrent g (fun _ _ => 0) = 0 := by
+  rw [sortCurrent_eq]; simp [cross]
+
+theorem lone_coupled_no_sort (h : ZMod N → ZMod N → ℝ) : sortCurrent (fun _ _ => 0) h = 0 := by
+  rw [sortCurrent_eq]; simp [cross]
+
+/-- **Flipping the orientation-coupled grating reverses the sorting.** -/
+theorem flip_coupled_reverses (g h : ZMod N → ZMod N → ℝ) :
+    sortCurrent g (fun i t => - h i t) = - sortCurrent g h := by
+  unfold sortCurrent
+  have e1 : (fun i t => g i t + (fun i t => - h i t) i t) = (fun i t => g i t - h i t) := by
+    funext i t; ring
+  have e2 : (fun i t => g i t - (fun i t => - h i t) i t) = (fun i t => g i t + h i t) := by
+    funext i t; ring
+  rw [e1, e2]; ring
+
+/-- **Two co-travelling gratings do sort.** A scalar grating and an orientation-coupled grating with
+    the same travelling profile give sorting current `2N · Σ (f j − f(j−2))²` (four times the pump), strictly positive unless
+    the profile repeats every two cells. -/
+theorem cotravelling_sorts (f : ZMod N → ℝ) (hf : ∃ j, f j ≠ f (j - 2)) :
+    0 < sortCurrent (fun i t => f (i - t)) (fun i t => f (i - t)) := by
+  have h0 : sortCurrent (fun i t => f (i - t)) (fun i t => f (i - t)) =
+      4 * pump (fun i t => f (i - t)) := by
+    rw [sortCurrent_eq]
+    have : cross (fun i t => f (i - t)) (fun i t => f (i - t)) = pump (fun i t => f (i - t)) := rfl
+    rw [this]; ring
+  rw [h0]
+  have := travelling_pumps f hf
+  linarith
 
 end QLF.SortingGrating

@@ -1905,3 +1905,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SortingGrating.sorted_vacuum_drives
 #print axioms QLF.SortingGrating.sorted_vacuum_signs
 #print axioms QLF.SortingGrating.unsorted_vacuum_no_drive
+#print axioms QLF.SortingGrating.pump_neg
+#print axioms QLF.SortingGrating.pump_add
+#print axioms QLF.SortingGrating.sortCurrent_eq
+#print axioms QLF.SortingGrating.lone_scalar_no_sort
+#print axioms QLF.SortingGrating.lone_coupled_no_sort
+#print axioms QLF.SortingGrating.flip_coupled_reverses
+#print axioms QLF.SortingGrating.cotravelling_sorts

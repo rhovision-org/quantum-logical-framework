@@ -118,6 +118,24 @@ craft, up-orientation below, net zero.
 | `sorted_vacuum_drives`, `sorted_vacuum_signs` | *given* `s` down-units above and `s` up-units below a craft of moment `m`, the ledger is the pole drive of strength `2f·m·s` (zero when `m = 0`): top destroys space, bottom makes it |
 | `unsorted_vacuum_no_drive` | balanced, unsorted vacuum gives no drive at all |
 
+**Which gratings can sort at all.** Take the simplest coupling rule: a `+` unit feels `g + h`, a `−`
+unit feels `g − h`, where `g` is an orientation-blind grating and `h` couples to orientation (as a field
+couples to a moment), and each unit drifts by the pump of what it feels. The rule is a premise; what
+follows from it is proved:
+
+| Theorem | Statement |
+|---|---|
+| `pump_neg` | the pump is even: reversing a modulation's sign leaves it unchanged |
+| `lone_scalar_no_sort`, `lone_coupled_no_sort` | **a single grating cannot sort**: with only `g` or only `h`, both orientations drift the same way; a lone grating moves vacuum, it does not sort it |
+| `sortCurrent_eq` | the sorting current is `2(cross g h + cross h g)`, the cross pump of the two gratings |
+| `flip_coupled_reverses` | flipping the orientation-coupled grating reverses the sorting |
+| `cotravelling_sorts` | a scalar and an orientation-coupled grating travelling together sort, strictly (current `2N·Σ(f j − f(j−2))²` for a shared profile) |
+
+So a sorter needs **two superposed gratings**: one orientation-blind and one that couples to orientation
+(a chiral or magnetic grating), travelling together. That is where magnets or chirality re-enter: not as
+the drive, but as the second grating. Sorting reversing with the coupled grating's sign is a control
+the single-grating design lacked.
+
 **Unvalidated constitutive premise.** No evolution law here maps the pump `Σ g(i,t)·(g(i+1,t+1) −
 g(i−1,t+1))` to a current `J`, or `J` to a sorted state `s`. The pump is a directional correlation of
 the modulation, and a nonzero pump is **not** evidence that any vacuum is sorted. The chain
@@ -174,7 +192,9 @@ birefringence), so the coupling is the measurement that decides the idea.
 4. **Craft/field dynamics.** A law that turns modelled flux (or a sorted state) into force, trajectory
    and momentum balance for the whole apparatus. Not stated anywhere here; this is the decisive open item.
 5. **Pump → current → state.** A constitutive law from the grating modulation to an orientation current
-   `J` and a sorted state `s`. Unvalidated premise.
+   `J` and a sorted state `s`. Unvalidated premise. Under the simplest rule (`+` feels `g + h`, `−` feels
+   `g − h`) a single grating cannot sort and two co-travelling gratings can (`lone_scalar_no_sort`,
+   `cotravelling_sorts`); the rule itself is not derived, and the current → state step is still open.
 
 ## Preliminary tabletop test
 
