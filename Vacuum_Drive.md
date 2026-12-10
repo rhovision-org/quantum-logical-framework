@@ -16,6 +16,27 @@ opposite quantum logical action with zero free energy, the principle of QLF. Lea
 > missing and are named as premises where they are used. The tests at the end are candidate tests, not
 > derived predictions.
 
+## The program in one chain
+
+Jim, 2026-12-10: *"And this circles back to antigravity."* Each step supplies the next missing piece,
+each can fail cleanly, and they run cheapest first. Every link is conditional as scoped above.
+
+1. **A Casimir cavity is destroyed vacuum**: a region with vacuum modes removed, the "destroy above"
+   half of the drive (see "Preliminary tabletop test").
+2. **Does the deficit weigh?** The Archimedes experiment weighs a Casimir cavity's missing vacuum
+   energy, in its authors' framing a buoyancy of the cavity in the surrounding vacuum
+   ([Calloni et al.](https://arxiv.org/abs/1511.00609)). A measured result would show whether a vacuum
+   deficit carries the gravitational sign this reading needs.
+3. **Can the deficit keep working?** Replicate the Casimir-cavity diode under the registered controls
+   ([`data/casimir_diode_registration.md`](data/casimir_diode_registration.md)). A current surviving
+   them would make a cavity a vacuum sink with a rate (bridge 3), and an exception to
+   `closed_classes_carry_no_current`'s reading.
+4. **A travelling cavity grating** with an orientation-coupled partner (`cotravelling_sorts`), sorting
+   the vacuum around a craft (`sorted_vacuum_drives`): deficit above, regeneration below. In the model
+   that is the antigravity side of the ledger, the restorative balance, not antimatter
+   ([Antigravity.md](Antigravity.md): antimatter falls like matter).
+5. **Craft dynamics** (bridge 4) decide whether a sorted vacuum moves the craft. Only then is it a drive.
+
 ## The design
 
 Vacuum is made of closures. Gravity is restorative contraction: matter destroys vacuum around it, the
