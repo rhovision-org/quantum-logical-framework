@@ -154,4 +154,53 @@ theorem bounded_memory_forgets {n M : ℕ} (hM : M < 2 ^ n) (rec : (Fin n → Bo
   apply Fintype.exists_ne_map_eq_of_card_lt
   simpa using hM
 
+/-! ## FE3: the clock as a transistor gate
+
+Jim: *"Quantum action takes no energy, like a transistor."* A **supply** strand `s`, a **gate** `g`
+(the clock's closed tick history) and a **load** `r`; the circuit is any ordering of the three.
+The gate is free (X1), the load is fed only by the supply (X2, X3, X5), and a free gate decides whether
+a resource that neither part reaches alone is reached (X4). -/
+
+open QLF.ClosureChannels
+
+theorem disp_of_perm {h h' : List Twist} (hp : h.Perm h') : disp h = disp h' := by
+  simp only [disp, hp.count_eq]
+
+/-- **X1.** A closed gate, in any order, adds no signed action. -/
+theorem gate_free {w g h : List Twist} (hg : countBalanced g) (hp : h.Perm (w ++ g)) :
+    disp h = disp w := by
+  rw [disp_of_perm hp, disp_append, (balanced_iff_disp g).mp hg, add_zero]
+
+/-- **X2.** If the circuit closes, the load receives exactly the supply's action. -/
+theorem load_fed_by_supply {s g r h : List Twist} (hg : countBalanced g)
+    (hp : h.Perm (s ++ g ++ r)) (hc : countBalanced h) : disp r = - disp s := by
+  have h0 := (balanced_iff_disp h).mp hc
+  rw [disp_of_perm hp, disp_append, disp_append, (balanced_iff_disp g).mp hg, add_zero] at h0
+  exact (neg_eq_of_add_eq_zero_right h0).symm
+
+/-- **X3.** No supply, no load: with a closed supply a closing circuit gives the load nothing. -/
+theorem vacuum_supply_feeds_nothing {s g r h : List Twist} (hs : countBalanced s)
+    (hg : countBalanced g) (hp : h.Perm (s ++ g ++ r)) (hc : countBalanced h) : disp r = 0 := by
+  rw [load_fed_by_supply hg hp hc, (balanced_iff_disp s).mp hs, neg_zero]
+
+/-- **X4, the switch.** Supply `[^]`, any number of gate ticks, load `[v]`: connected, the circuit
+    closes; unconnected, it stays open. The gate's action is zero in both states. -/
+theorem clock_switch (k : ℕ) :
+    disp (vacuum k) = 0 ∧ countBalanced ([Twist.up] ++ vacuum k ++ [Twist.down]) ∧
+      ¬ countBalanced ([Twist.up] ++ vacuum k) ∧ ¬ countBalanced [Twist.up] ∧
+        ¬ countBalanced [Twist.down] := by
+  have hv := (balanced_iff_disp _).mp (vacuum_closed k)
+  refine ⟨hv, ?_, ?_, ?_, ?_⟩
+  · rw [balanced_iff_disp, disp_append, disp_append, hv, add_zero]; decide
+  · rw [balanced_iff_disp, disp_append, hv, add_zero]; decide
+  · rw [balanced_iff_disp]; decide
+  · rw [balanced_iff_disp]; decide
+
+/-- **X5.** `k` supply quanta through any gate deliver `k` quanta's action to the load, whatever the
+    number of ticks. -/
+theorem load_scales_with_supply {u g r h : List Twist} (k : ℕ) (hg : countBalanced g)
+    (hp : h.Perm (QLF.PerpetualClock.ticks u k ++ g ++ r)) (hc : countBalanced h) :
+    disp r = - (k • disp u) := by
+  rw [load_fed_by_supply hg hp hc, QLF.PerpetualClock.open_ticks_disp]
+
 end QLF.WhitescarverClock

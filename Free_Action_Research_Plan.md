@@ -181,8 +181,16 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   environment the clock ticks `2k` times at zero signed action (`vacuum_ratchet_ticks`). The side
   stays with the environment, so the clock has none of it to forget. A clock that kept the sides
   itself would need `2ⁿ` records and with finite memory must merge histories
-  (`bounded_memory_forgets`). All four registered predictions held. Open: FE3 (work to a load), and
-  whether the environment's side records must ever be renewed, which is where FE5–FE6 apply.
+  (`bounded_memory_forgets`). All four registered predictions held.
+- **FE3 as a transistor** (Jim: *"Quantum action takes no energy, like a transistor"*; registered X1–X5
+  in the same file). A supply strand, the clock's closed tick history as the gate, and a load, in any
+  order. The gate is free (`gate_free`). If the circuit closes, the load receives exactly the supply's
+  action (`load_fed_by_supply`), `k` supply quanta deliver `k` quanta whatever the tick count
+  (`load_scales_with_supply`), and a vacuum supply feeds nothing (`vacuum_supply_feeds_nothing`). The
+  switch: with supply `[^]` and load `[v]`, neither of which closes alone, a zero-action gate decides
+  whether the circuit closes (`clock_switch`). So, as with a transistor, the gate costs nothing and
+  directs the flow, while the supply pays for it. All five predictions held. Open: what the supply is
+  physically, and whether the environment's side records must ever be renewed (FE5–FE6).
 - **FE5** (energy rendering of the `log 2` quantum) gates every statement in joules.
 - **FE8** (exceptions to emergent energy conservation) must start from PC3: any candidate has to name
   an open resource and show where it is replenished, or exhibit a closed organisation that escapes
