@@ -1,0 +1,156 @@
+[
+ {
+  "rule": "R0",
+  "N": 0,
+  "like": 0,
+  "opposite": 0,
+  "sign": "undetermined"
+ },
+ {
+  "rule": "R0",
+  "N": 1,
+  "like": 200,
+  "opposite": 250,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 2,
+  "like": 1200,
+  "opposite": 2000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 3,
+  "like": 1200,
+  "opposite": 3000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 4,
+  "like": 200,
+  "opposite": 1000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 5,
+  "like": 0,
+  "opposite": 50,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 6,
+  "like": 200,
+  "opposite": 1000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 7,
+  "like": 1200,
+  "opposite": 3000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 8,
+  "like": 1200,
+  "opposite": 2000,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 9,
+  "like": 200,
+  "opposite": 250,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R0",
+  "N": 10,
+  "like": 0,
+  "opposite": 0,
+  "sign": "undetermined"
+ },
+ {
+  "rule": "R1",
+  "N": 0,
+  "like": 0,
+  "opposite": 0,
+  "sign": "undetermined"
+ },
+ {
+  "rule": "R1",
+  "N": 1,
+  "like": 200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 2,
+  "like": 1200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 3,
+  "like": 1200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 4,
+  "like": 200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 5,
+  "like": 0,
+  "opposite": 50,
+  "sign": "opposite"
+ },
+ {
+  "rule": "R1",
+  "N": 6,
+  "like": 200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 7,
+  "like": 1200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 8,
+  "like": 1200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 9,
+  "like": 200,
+  "opposite": 0,
+  "sign": "like"
+ },
+ {
+  "rule": "R1",
+  "N": 10,
+  "like": 0,
+  "opposite": 0,
+  "sign": "undetermined"
+ }
+]

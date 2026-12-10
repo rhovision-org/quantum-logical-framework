@@ -63,7 +63,7 @@ A body is a list of up and down units, so magnetic classes are counts: a **ferro
 - **Bar magnets end to end.** The proofs cover two moments facing each other across a gap, and flux quanta side by side. Two bar magnets stacked head to tail along their axis is a different geometry, not yet covered.
 - **Force from space, per event.** Between two magnets the space contracting and expanding is observed: unlike poles close the gap and like poles open it, the sign `2 · m_A · m_B` gives. That agreement is what promotes the principle (Part 3). What is not proved is the step-by-step version: when the gap is derived from the same twist steps, the per-event ledger predicts the **opposite** on average (exception E1), so the observed behaviour comes from which events happen, not from every step alike.
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
-- **The neighbour sign.** Whether neighbouring atoms pair like (iron, cobalt, nickel) or opposite (chromium, manganese) is not yet derived from closure counts. That is the independent test of the alignment picture, to be written down before comparison with the measured metals.
+- **The neighbour sign (first census done, §2.8b).** Exclusion alone always favours opposite neighbours, so it cannot make iron. Adding each atom's own preference for like alignment (Hund's rule) gives opposite exactly at a half-filled shell and like otherwise, which matches chromium and manganese (opposite) and iron, cobalt and nickel (like). That agreement is retrospective, and the within-atom like-preference is an input, not derived.
 - **Permanence.** Two steps make a permanent magnet. (1) Order survives with no field: in the plane wall cost is bounded and walls lose when cold (`plane_walls_lose`), the first half of Peierls' argument; the contour map that gives one direction across the whole sample is not proved. Binary up/down matters here: two orientations can order in a plane, a freely turning spin cannot (Mermin–Wagner). (2) Memory, **now proved**: reversing a region needs a wall around it, and in the plane that wall grows with the region (`w ≥ 4√n`), while on a chain it is always two walls. So a large planar magnet keeps the direction a field left it, and a chain forgets. Coercive field values and pinning are not proved.
 - **Strength and distance laws.** No neighbour coupling constant `J` is derived, there is no `1/r³` dipole law, and the plane's long-range order needs a contour map that is not proved.
 
@@ -194,6 +194,19 @@ The orientation-blind count `n_A · n_B` between balanced bodies (`allPairings_l
 | **Reversing a plane region of `n` units makes `w` walls with `16n ≤ w²`** | `plane_reversal_barrier` | proved; the isoperimetric bound on `ℤ²` in its simplest form |
 | With `0 ≤ x ≤ 1`, the reversed region weighs at most `x^m` whenever `m² ≤ 16n` | `barrier_weight`, `plane_reversal_weight` | proved; that like neighbours are favoured (`x < 1`) is the neighbour-sign input |
 
+### 2.8b The neighbour sign: a first census
+
+[`neighbour_sign_census.py`](neighbour_sign_census.py), output [`data/neighbour_sign_census.json`](data/neighbour_sign_census.json). Two neighbouring atoms, each a shell of 5 positions × 2 orientations holding `N` units in its maximally aligned ground state. A neighbour event moves one unit to an empty slot of the same orientation on the other atom. Count the events for the like-aligned pair and for the opposite pair, every ground state enumerated, exact integers.
+
+| Rule | What counts | Result |
+|---|---|---|
+| R0 | every move exclusion allows | opposite wins at every `N` from 1 to 9 (e.g. `N = 6`: 200 like, 1000 opposite). **Exclusion alone cannot make a ferromagnet** |
+| R1 | only moves that leave both atoms maximally aligned (each atom keeps its own like-preference) | opposite only at `N = 5` (0 like, 50 opposite); like at every other `N` from 1 to 9; `N = 0, 10` undetermined |
+
+Free-atom `3d` counts: Cr 5, Mn 5, Fe 6, Co 7, Ni 8. R1 gives opposite, opposite, like, like, like, which is the measured pattern (Cr and Mn antiferromagnetic, Fe, Co, Ni ferromagnetic).
+
+**Status.** R1 agrees with the five metals, but the agreement is **retrospective** and R1 was written after R0 failed, so this is not a blind test. R1 is the textbook kinetic-exchange argument with Hund's rule (Anderson 1959; Goodenough 1955, Kanamori 1959), here as a count. The within-atom like-preference is an **input**: that like units on one atom keep apart (`like_spin_excludes`) is proved, that this lowers their cost is the reading of §3. **Exceptions:** R1 says like for `N = 1–4`, but Sc, Ti and V are not magnetic. R1 gives a sign, not whether order forms; that needs a magnitude (band width), which is not here. Whether the metal's `d` count or the free atom's should be used is a further choice; R1's sign is the same for any `N` from 6 to 9. A blind test needs cases whose answer was not known when the rule was fixed.
+
 ### 2.9 Applications
 
 | Topic | Where | Status |
@@ -242,5 +255,7 @@ Lean modules: [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean), [`
 - G. L. J. A. Rikken & E. Raupach, *Observation of magneto-chiral dichroism*, Nature **390**, 493 (1997), [doi:10.1038/37323](https://doi.org/10.1038/37323).
 - B. Bertotti, L. Iess & P. Tortora, *A test of general relativity using radio links with the Cassini spacecraft*, Nature **425**, 374 (2003).
 - W. Gilbert, *De Magnete* (London, 1600): like poles repel, unlike attract.
+- P. W. Anderson, *New approach to the theory of superexchange interactions*, Phys. Rev. **115**, 2 (1959).
+- J. B. Goodenough, *Theory of the role of covalence in the perovskite-type manganites*, Phys. Rev. **100**, 564 (1955); J. Kanamori, *Superexchange interaction and symmetry properties of electron orbitals*, J. Phys. Chem. Solids **10**, 87 (1959).
 - P. Curie, *Propriétés magnétiques des corps à diverses températures*, Ann. Chim. Phys. **5**, 289 (1895): paramagnetic susceptibility falls as `1/T`.
 - W. Gerlach & O. Stern, Z. Phys. **9**, 349 (1922).
