@@ -229,6 +229,41 @@ from the linear flux equation without further assumptions and is withdrawn. The 
 is not predicted, because the conversion from vacuum *energy* removed to vacuum *volume* destroyed is
 the open bridge 3. Interpreting any outcome needs the response model above.
 
+## Prior attempts: electrogravitics and lifters
+
+Jim, 2026-12-10, asked whether the Biefeld–Brown "lifter" literature (asymmetric high-voltage
+capacitors, called electrogravitics since T. T. Brown's 1920s work) is useful here, and whether any of it
+can be tested. Three levels:
+
+**1. In the model (decided).** Every lifter variant, DC, pulsed or AC, applies one field whose pattern
+stands still and changes only in strength: a separable modulation `a(i)·b(t)`, which has zero pump
+(`standing_pumps_nothing`). Even a single travelling field cannot sort, because a lone grating drives
+both orientations the same way (`lone_scalar_no_sort`). Under this module's coupling rule, lifters
+cannot be a vacuum drive. That agrees with the vacuum nulls below; the agreement is retrospective and
+concerns a null, so it supports the rule only weakly.
+
+**2. Against published data (conventional physics).** The force is ion drift. Ions made by corona at the
+thin electrode cross the gap `d` at drift speed `μE` and hand their momentum to the air, giving thrust
+`F = I·d/μ`, with no free constant (`μ` the ion mobility, `I` the current; the voltage cancels).
+
+| Source | Data | Check |
+|---|---|---|
+| [Bahder and Fazi, ARL-TR-3005 (2003), *Force on an Asymmetric Capacitor*](https://arxiv.org/abs/physics/0211001) | triangular lifter, about 5 g, ~37 kV, ~1.5 mA, 3 cm gap; lifted | `F = I·d/μ` with N₂⁺ mobility `2.5 cm²/V·s` gives `0.18 N` (18 g-force), 3.7× the weight: enough, as a drift upper bound (their own Eq. 14 estimate, within a factor of 3) |
+| [Masuyama and Barrett, *Proc. R. Soc. A* **469**, 20120623 (2013)](https://doi.org/10.1098/rspa.2012.0623) | single-stage EHD thrusters, both polarities, gaps to 21 cm | measured thrust matches one-dimensional ion-drift theory ([MIT record](https://dspace.mit.edu/handle/1721.1/77114)) |
+| [Tajmar, *AIAA J.* **42**, 315 (2004)](https://doi.org/10.2514/1.9095) | lifter sealed in a grounded box hung on wires, so ion wind cannot leave | no linear thrust, below 10 µN against a calculated corona-wind maximum of 163 mN; any non-wind effect is at least four orders below the wind |
+| [Talley, PL-TR-91-3009 (1990)](https://apps.dtic.mil/sti/html/tr/ADA237853/) | Brown-type electrodes in vacuum to `10⁻⁶` Torr | no thrust under static DC; force only during electrical breakdown |
+| [Canning, Melcher and Winet, NASA/CR-2004-213312](https://ntrs.nasa.gov/citations/20040171929) | asymmetric capacitors at atmospheric and reduced pressure | modelled as ions transferring momentum to air |
+
+So the lifter force is accounted for by ion drift in air and vanishes when the air cannot carry it away.
+
+**3. On a bench.** A lifter costs little (balsa, foil, a 20–30 kV supply), but in air it shows only ion
+wind, which no one disputes; it means something only in hard vacuum, where the expected reading is zero.
+High voltage and ozone are hazards. Its value here is as a **null control and a systematics catalogue**
+for the grating test: ion wind, electrostatic attraction to nearby surfaces and forces through the
+leads all reverse with polarity, exactly like the reversal signal the grating test looks for. The grating
+test therefore belongs in hard vacuum, inside a symmetric grounded enclosure, below corona onset, and a
+lifter on the same balance in the same chamber should read zero.
+
 ## Principle and exceptions
 
 | Principle | What it says about closures | Proved | Exception / limit | Status |
