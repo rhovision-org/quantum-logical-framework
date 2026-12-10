@@ -229,6 +229,65 @@ from the linear flux equation without further assumptions and is withdrawn. The 
 is not predicted, because the conversion from vacuum *energy* removed to vacuum *volume* destroyed is
 the open bridge 3. Interpreting any outcome needs the response model above.
 
+## The laser drive: ideal case, a vacuum ratchet, and a practical step
+
+Jim, 2026-12-10: *"consider the ideal case of a laser drive"*, then *"my hope would be to drive the laser
+with a vacuum ratchet. A practical laser drive would be a good step."*
+
+**Ideal photon drive (established physics).** A laser that pushes by its own light gets thrust `P/c`
+(`2P/c` off a perfect mirror). Hovering 1 kg at Earth's surface takes `P = mgc = 2.9 GW` (`1.5 GW` with
+a ground beam reflected off the craft). A 1 mW beam pushes with `3.3 pN`. Photon pressure is practical
+only in space, at small thrust: solar sails have flown (JAXA's IKAROS, 2010), and beamed sails are the
+laser version. For lift on Earth it is out of reach by many orders.
+
+**The laser as the grating, not the thruster.** In this doc's design the laser does a different job:
+two counter-propagating beams detuned by `Δf` make a lattice of period `λ/2` that travels at `λΔf/2`.
+Its intensity pattern is the scalar grating `g` and its polarization pattern the orientation-coupled
+grating `h`. With linear polarizations at angle `θ` (lin-θ-lin), they share one travelling profile
+with amplitudes `cos θ` and `sin θ`, and under this doc's coupling rule:
+
+| Theorem | Statement |
+|---|---|
+| `sortCurrent_amplitudes` | sorting is bilinear in the two amplitudes: `4ab` times the profile's pump |
+| `laser_angle_signature` | for lin-θ-lin, sorting is `2 sin 2θ` times the pump |
+| `laser_angle_parallel`, `laser_angle_crossed` | zero for parallel (`θ = 0`, intensity only) and crossed (`θ = π/2`, polarization only) beams |
+| `laser_angle_reverses` | reversed by `θ ↦ −θ` |
+
+This is the cleanest test the model offers. Two equal counter-propagating beams cancel their radiation
+pressure, and what is left does not depend on `θ` at fixed power, while the sorting goes as `sin 2θ`:
+zero at 0° and 90°, largest at 45°, opposite at −45°. The lin-θ-lin arrangement is real optics: in
+cold-atom lattices, state-selective potentials of this kind carry opposite spin states in opposite
+directions ([Mandel et al., *Phys. Rev. Lett.* **91**, 010407 (2003)](https://arxiv.org/abs/cond-mat/0301169)).
+That is atoms, not vacuum; it shows the optics exists, not that the vacuum responds. At the
+conditional design band of `160 GHz` the "laser" is a millimetre-wave source; gyrotrons deliver
+megawatts at `170 GHz` for fusion plasma heating, so source power is not the limit.
+
+**Can a vacuum ratchet drive the laser?** No, by established thermodynamics, for three reasons.
+
+1. **The vacuum ground state yields no work.** A ratchet in equilibrium with a single bath cannot run
+   (Feynman's ratchet-and-pawl, *Feynman Lectures* I, ch. 46), and the ground state is the coldest bath
+   there is. QLF says the same in its own terms: closed clocks tick forever but are not sources
+   ([`QLF_PerpetualClock`](lean/QLF_PerpetualClock.lean), [Free_Action_Research_Plan.md](Free_Action_Research_Plan.md)).
+2. **The 2.7 K background is a bath, and a cold one.** All of it arriving on a surface is
+   `σT⁴ = 3.1 µW/m²`, usable only against a colder sink, and on Earth the ground (300 K) is the hot side
+   and the sky the cold one. Powering a 1 kg photon hover from it would take `9 × 10¹⁴ m²` of collector.
+3. **Sorting has a minimum cost.** Sorting lowers entropy, so at the background temperature it costs at
+   least `kT ln 2 = 2.6 × 10⁻²³ J` per sorted quantum (Landauer), paid from outside the bath. For the
+   conditional hover rate of `4.6 × 10¹²` quanta per second per m² that is `1.2 × 10⁻¹⁰ W/m²`.
+
+So the ratchet cannot be the power source, and it does not need to be: under the conditional readings,
+the minimum sorting power is a tenth of a nanowatt per square metre, which any ordinary source covers
+many times over. The open quantity is again the coupling, not the energy.
+
+**A practical first step.** A tabletop version of the laser grating: two counter-propagating
+millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and
+polarization angle, crossing above a test mass on a torsion balance in hard vacuum, inside a symmetric
+grounded enclosure. Measure the force against `θ` at fixed total power. The model's signature is a
+`sin 2θ` term that reverses with `θ ↦ −θ` and with the sign of the detuning, and vanishes with zero
+detuning (a standing lattice). Radiation pressure, heating and electrostatic systematics do not follow
+`sin 2θ` at fixed power, and the lifter from the previous section serves as the null control. A null
+bounds the coupling; it says nothing about the conditional energy readings.
+
 ## Prior attempts: electrogravitics and lifters
 
 Jim, 2026-12-10, asked whether the Biefeld–Brown "lifter" literature (asymmetric high-voltage
@@ -272,3 +331,7 @@ lifter on the same balance in the same chamber should read zero.
 | Contraction gravity is Newtonian only if contraction is distributed | carried acceleration is `−GM/r²` for `v² = 2GM/r`, not for a point sink | `river_newton`, `point_sink_not_newton` | reading of gravity as flow is a bridge | proved (model) |
 | Flux cancellation needs flow `√(r_s/R)·c` | `3.7 × 10⁻⁵ c` at Earth's surface | `hover_iff`, `hover_fraction` | flux cancellation is not physical hovering; needs craft/field dynamics and a vacuum sink (bridge 3) | conjecture: no sink known |
 | A travelling grating has a directional pump; a separable standing one has none | correlation identity on a periodic ring | `travelling_pump_eq`, `standing_pumps_nothing` | pump → current → sorted state is an unvalidated premise | proved (identity); bridge open |
+| A lone grating cannot sort; two co-travelling gratings can | under the rule `+` feels `g+h`, `−` feels `g−h`, sorting is the cross pump | `lone_scalar_no_sort`, `cotravelling_sorts`, `sortCurrent_eq` | the rule is a premise | proved (model) |
+| A laser lattice sorts as `sin 2θ` | lin-θ-lin amplitudes `cos θ`, `sin θ` | `laser_angle_signature` | same premise; vacuum response unmeasured | proved (model); candidate test |
+| Lifters are not vacuum drives | DC single field: no pump, no sort | `standing_pumps_nothing`, `lone_scalar_no_sort` | retrospective, agrees with vacuum nulls (Tajmar 2004, Talley 1990); force is ion drift | agreement (retrospective, null) |
+| No vacuum ratchet powers the drive | single-bath ratchet yields no work; sorting costs `kT ln 2` per quantum | Feynman ratchet; Landauer; `QLF_PerpetualClock` (clocks not sources) | the CMB is usable only against a colder sink | established physics |

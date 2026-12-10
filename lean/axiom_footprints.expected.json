@@ -5213,7 +5213,32 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SortingGrating.cross_smul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SortingGrating.flip_coupled_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_crossed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_parallel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_signature": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -5244,6 +5269,11 @@
     "propext"
   ],
   "QLF.SortingGrating.reverse_travel_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sortCurrent_amplitudes": [
     "Classical.choice",
     "Quot.sound",
     "propext"

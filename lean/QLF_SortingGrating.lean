@@ -50,6 +50,10 @@ by the pump of what it feels, with `g` orientation-blind and `h` orientation-cou
 * `flip_coupled_reverses` — flipping the orientation-coupled grating reverses the sorting;
 * `cotravelling_sorts` — a scalar and an orientation-coupled grating travelling together sort, strictly.
 
+* `sortCurrent_amplitudes`, `laser_angle_signature` — sorting is bilinear in the two amplitudes; for a
+  lin-θ-lin laser lattice it is `2 sin 2θ` times the pump: zero for parallel and crossed polarizations
+  (`laser_angle_parallel`, `laser_angle_crossed`), reversed by `θ ↦ −θ` (`laser_angle_reverses`).
+
 What is not here: a derivation of that rule, the current → state law, craft/field dynamics (force, trajectory, momentum),
 any energy budget, the coupling strength of a real grating, and the identification of a vacuum band with
 the drive's vacuum. These are conditional mathematical results. No axioms.
@@ -264,5 +268,54 @@ theorem cotravelling_sorts (f : ZMod N → ℝ) (hf : ∃ j, f j ≠ f (j - 2)) 
   rw [h0]
   have := travelling_pumps f hf
   linarith
+
+/-! ## Two amplitudes: the polarization-angle signature of a laser grating
+
+Two counter-propagating beams make a moving lattice. Its intensity pattern is the scalar grating and
+its polarization pattern is the orientation-coupled grating; in a lin-θ-lin arrangement they share one
+travelling profile with amplitudes `cos θ` and `sin θ`. Under the module's rule, the sorting current is
+bilinear in the two amplitudes. -/
+
+theorem cross_smul (a b : ℝ) (g h : ZMod N → ZMod N → ℝ) :
+    cross (fun i t => a * g i t) (fun i t => b * h i t) = a * b * cross g h := by
+  unfold cross
+  rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _
+  rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro t _
+  ring
+
+/-- **Sorting is the product of the two amplitudes.** A scalar grating of amplitude `a` and an
+    orientation-coupled grating of amplitude `b`, sharing one travelling profile, sort at
+    `4ab` times the profile's pump. -/
+theorem sortCurrent_amplitudes (a b : ℝ) (f : ZMod N → ℝ) :
+    sortCurrent (fun i t => a * f (i - t)) (fun i t => b * f (i - t)) =
+      4 * (a * b) * pump (fun i t => f (i - t)) := by
+  rw [sortCurrent_eq, cross_smul, cross_smul]
+  have : cross (fun i t => f (i - t)) (fun i t => f (i - t)) = pump (fun i t => f (i - t)) := rfl
+  rw [this]; ring
+
+/-- **The polarization-angle signature.** With amplitudes `cos θ` and `sin θ` the sorting current is
+    `2 sin 2θ` times the pump: zero for parallel (`θ = 0`) and crossed (`θ = π/2`) polarizations,
+    largest at `θ = π/4`, and reversed by `θ ↦ −θ`. -/
+theorem laser_angle_signature (θ : ℝ) (f : ZMod N → ℝ) :
+    sortCurrent (fun i t => Real.cos θ * f (i - t)) (fun i t => Real.sin θ * f (i - t)) =
+      2 * Real.sin (2 * θ) * pump (fun i t => f (i - t)) := by
+  rw [sortCurrent_amplitudes, Real.sin_two_mul]; ring
+
+theorem laser_angle_parallel (f : ZMod N → ℝ) :
+    sortCurrent (fun i t => Real.cos 0 * f (i - t)) (fun i t => Real.sin 0 * f (i - t)) = 0 := by
+  rw [laser_angle_signature]; simp
+
+theorem laser_angle_crossed (f : ZMod N → ℝ) :
+    sortCurrent (fun i t => Real.cos (Real.pi / 2) * f (i - t))
+      (fun i t => Real.sin (Real.pi / 2) * f (i - t)) = 0 := by
+  rw [laser_angle_signature]
+  have : 2 * (Real.pi / 2) = Real.pi := by ring
+  rw [this, Real.sin_pi]; ring
+
+theorem laser_angle_reverses (θ : ℝ) (f : ZMod N → ℝ) :
+    sortCurrent (fun i t => Real.cos (-θ) * f (i - t)) (fun i t => Real.sin (-θ) * f (i - t)) =
+      - sortCurrent (fun i t => Real.cos θ * f (i - t)) (fun i t => Real.sin θ * f (i - t)) := by
+  rw [laser_angle_signature, laser_angle_signature]
+  rw [show 2 * -θ = -(2 * θ) by ring, Real.sin_neg]; ring
 
 end QLF.SortingGrating

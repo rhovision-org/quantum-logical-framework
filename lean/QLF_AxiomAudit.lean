@@ -1912,3 +1912,9 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SortingGrating.lone_coupled_no_sort
 #print axioms QLF.SortingGrating.flip_coupled_reverses
 #print axioms QLF.SortingGrating.cotravelling_sorts
+#print axioms QLF.SortingGrating.cross_smul
+#print axioms QLF.SortingGrating.sortCurrent_amplitudes
+#print axioms QLF.SortingGrating.laser_angle_signature
+#print axioms QLF.SortingGrating.laser_angle_parallel
+#print axioms QLF.SortingGrating.laser_angle_crossed
+#print axioms QLF.SortingGrating.laser_angle_reverses
