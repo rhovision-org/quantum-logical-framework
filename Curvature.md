@@ -178,6 +178,8 @@ Their **sum, `2.7307×10⁻³ m/s² = 8.9592×10⁻³ ft/s²`, is the relative o
 
 ## 4. Magnetism — differential, two-signed curvature
 
+> The consolidated account, including the proved `1/R²`, `1/R³` and `1/R⁴` falloff and the force between two magnets, is [Magnetism.md](Magnetism.md) §4a–§4b.
+
 Magnetism is what happens when the two deformations of §2 are split *by spin orientation along an axis* ([`Magnetism_Spatial_Dynamics.md`](Magnetism_Spatial_Dynamics.md) §1–§4). Where the vacuum carries a net spin-orientation bias along ẑ:
 
 - a **spin-up** (like-bias) closure meets like-spin exclusion → its substrate **expands** along ẑ;

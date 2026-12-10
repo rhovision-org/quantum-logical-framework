@@ -377,6 +377,8 @@ lean_lib QLF where
     `QLF_ConsciousUpdateRule,
     `QLF_MeadTransaction,
     `QLF_MagneticOrientation,
+    `QLF_MagnetMemory,
+    `QLF_MagnetGradient,
     `QLF_ClockRedshift,
     `QLF_ClockDomains,
     `QLF_ClockPairing,
