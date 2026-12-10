@@ -286,6 +286,20 @@ megawatts at `170 GHz` for fusion plasma heating, so source power is not the lim
 So the ratchet cannot be the source, and it does not need to be: the laser's supply drives the grating,
 and under the conditional readings the cost is tiny. The open quantity is the coupling, not the energy.
 
+**Candidate exception: Casimir-cavity diodes.** Jim, 2026-12-10: *"Casimir creates a lower energy where
+electrons can be routed."* Moddel and co-workers report exactly this
+([Moddel et al., *Symmetry* **13**, 517 (2021)](https://doi.org/10.3390/sym13030517),
+[arXiv:2101.03085](https://arxiv.org/abs/2101.03085)): a metal–insulator–metal diode with a Casimir
+cavity on one side gives a steady current with no applied voltage, larger for thinner cavities, up to
+`1.4 pW` from `0.02 µm²` (about `70 W/m²` of active area), in over 1,000 devices from 21 batches, stable
+for four hours, scaling with area and with arrays, appearing only once the cavity mirror is added, and
+passing eight artifact tests (pickup, leakage, thermoelectric). The authors call their mechanism
+conjectural: suppressed vacuum modes on one side unbalance electron injection. A steady current from a
+static cavity would be an exception to `vacuum_supply_feeds_nothing` and to this doc's
+`standing_pumps_nothing` reading, which is why it matters: per the principle-and-exception method it
+restricts the domain of those results if it holds. As found here it is one group's measurement, not
+independently replicated, and replication is far cheaper than the grating test.
+
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
 millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and
 polarization angle, crossing above a test mass on a torsion balance in hard vacuum, inside a symmetric
@@ -354,4 +368,4 @@ lifter on the same balance in the same chamber should read zero.
 | A lone grating cannot sort; two co-travelling gratings can | under the rule `+` feels `g+h`, `−` feels `g−h`, sorting is the cross pump | `lone_scalar_no_sort`, `cotravelling_sorts`, `sortCurrent_eq` | the rule is a premise | proved (model) |
 | A laser lattice sorts as `sin 2θ` | lin-θ-lin amplitudes `cos θ`, `sin θ` | `laser_angle_signature` | same premise; vacuum response unmeasured | proved (model); candidate test |
 | Lifters are not vacuum drives | DC single field: no pump, no sort | `standing_pumps_nothing`, `lone_scalar_no_sort` | retrospective, agrees with vacuum nulls (Tajmar 2004, Talley 1990); force is ion drift | agreement (retrospective, null) |
-| No vacuum ratchet powers the drive | a closed cycle is not a source; a load is fed only by its supply | `clock_residue_bounded`, `open_ticks_disp` (`QLF_PerpetualClock`); `load_fed_by_supply` (PR 402) | a junction ratchets once (settling), then stops; energy-perspective form: Feynman ratchet, Landauer | proved (action); agrees with measured junctions |
+| No vacuum ratchet powers the drive | a closed cycle is not a source; a load is fed only by its supply | `clock_residue_bounded`, `open_ticks_disp` (`QLF_PerpetualClock`); `load_fed_by_supply` (PR 402) | a junction or Casimir gap settles once (Forward's vacuum battery, *Phys. Rev. B* **30**, 1700 (1984)); Casimir ratchets need an external drive (Emig, arXiv:cond-mat/0701641); **candidate exception:** Moddel's Casimir-cavity diode current (2021), unreplicated | proved (action); agrees with measured junctions |
