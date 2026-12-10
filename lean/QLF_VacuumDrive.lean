@@ -32,7 +32,11 @@ annihilation); `flow s n` is the vacuum crossing the face above cell `n - 1`, th
   Newtonian inflow destroys vacuum throughout the surrounding space.
 * `hover_fraction` — the flow that cancels Earth's inflow, in units of `c`, is `√(r_s/R)`.
 
-No axioms.
+**Scope.** These are conditional results about a 1-D flux model: prefix sums and their cancellation,
+and the derivative of an assumed river profile. They establish no craft trajectory, force, proper
+acceleration or momentum balance, no physical vacuum-destruction mechanism, and no 3-D exterior field
+(a zero integrated source does not make the exterior field vanish in 3-D). "Hover" means cancellation
+of the modelled flux. No axioms.
 -/
 
 namespace QLF.VacuumDrive

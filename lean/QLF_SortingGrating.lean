@@ -1,7 +1,7 @@
 import QLF_PoleDrive
 
 /-!
-# QLF_SortingGrating — a travelling grating sorts the vacuum's orientation, and the craft flies
+# QLF_SortingGrating — a directional pump identity for travelling gratings, and the ledger of an assumed sorted vacuum (conditional)
 
 Part of the [Quantum Logical Framework (QLF)](../README.md). **ZFA** (Zero Free Action) is equal and
 opposite quantum logical action with zero free energy, the principle of QLF. Companion doc:
@@ -23,24 +23,26 @@ tick later,
 
   `pump g = Σ_{i,t} g(i,t) · (g(i+1, t+1) − g(i−1, t+1))`.
 
-That this functional is the orientation current the grating drives is the model's reading (the
-discrete form of the time-averaged pumping of a modulated medium); the theorems are what follows.
+**Unvalidated constitutive premise.** Nothing here maps `pump g` to an orientation current `J`, or
+`J` to a sorted state `s`: `sort_ledger` takes `J` as an input and `sorted_vacuum_drives` assumes the
+sorted lists. A nonzero pump is a property of the modulation, not evidence of sorting. The chain
+pump → `J` → `s` is the missing bridge.
 
-* `standing_pumps_nothing` — any standing modulation `a(i)·b(t)` pumps nothing, whatever `a` and `b`
-  are. A static or merely oscillating grating sorts nothing.
+* `standing_pumps_nothing` — any **separable** standing modulation `a(i)·b(t)` has zero pump,
+  whatever `a` and `b` are. Non-separable, non-travelling fields are not covered.
 * `mirror_reverses` — turning the grating over reverses the pump.
 * `travelling_pump_eq` — a pattern travelling up, `f(i − t)`, pumps
   `(N/2)·Σ_j (f j − f(j−2))²`; `travelling_pumps` — strictly positive unless `f` repeats every two
   cells. `reverse_travel_reverses` — travelling down pumps the opposite way.
-* `sort_ledger` — moving `+` units down and `−` units up at the same rate moves no vacuum (count flux
-  zero) and moves moment `−2J`: sorting is net zero.
-* `sorted_vacuum_drives` — with sorted vacuum (`s` down-units above, `s` up-units below) and a craft
-  of moment `m`, the craft is the pole drive with strength `2f·m·s`: its top destroys space, its
-  bottom makes it, and the ledger closes.
+* `sort_ledger` — *given* a rate `J`, moving `+` units down and `−` units up moves no vacuum count and
+  moves moment `−2J`.
+* `sorted_vacuum_drives` — *given* sorted vacuum (`s` down-units above, `s` up-units below) and a
+  craft of moment `m`, the ledger is the pole drive with strength `2f·m·s` (zero when `m = 0`).
 * `unsorted_vacuum_no_drive` — unsorted (balanced) vacuum gives no drive at all.
 
-What is not here: the coupling strength of a real grating to vacuum orientation, and the identification
-of the vacuum band with the drive's vacuum. No axioms.
+What is not here: the pump → current → state law, craft/field dynamics (force, trajectory, momentum),
+any energy budget, the coupling strength of a real grating, and the identification of a vacuum band with
+the drive's vacuum. These are conditional mathematical results. No axioms.
 -/
 
 namespace QLF.SortingGrating
@@ -57,7 +59,7 @@ def pump (g : ZMod N → ZMod N → ℝ) : ℝ :=
 theorem sum_shift (h : ZMod N → ℝ) (c : ZMod N) : ∑ i, h (i + c) = ∑ i, h i :=
   Fintype.sum_equiv (Equiv.addRight c) _ _ (fun _ => rfl)
 
-/-- **A standing grating pumps nothing.** -/
+/-- **A separable standing grating has zero pump.** -/
 theorem standing_pumps_nothing (a b : ZMod N → ℝ) :
     pump (fun i t => a i * b t) = 0 := by
   unfold pump
@@ -103,7 +105,8 @@ theorem travelling_pump_eq (f : ZMod N → ℝ) :
       ← Finset.mul_sum]
   rw [expand]; ring
 
-/-- **A travelling grating sorts**: it pumps strictly unless its profile repeats every two cells. -/
+/-- **A travelling grating has a strictly positive pump** unless its profile repeats every two cells.
+    (Whether a pump sorts anything is the unvalidated premise of the module header.) -/
 theorem travelling_pumps (f : ZMod N → ℝ) (hf : ∃ j, f j ≠ f (j - 2)) :
     0 < pump (fun i t => f (i - t)) := by
   rw [travelling_pump_eq]
@@ -124,7 +127,7 @@ theorem reverse_travel_reverses (f : ZMod N → ℝ) :
     funext i t; congr 1; ring
   rw [e]; exact h
 
-/-- **Sorting is net zero.** Moving `+` units down and `−` units up at rate `J`: no vacuum is moved
+/-- **Given a rate `J`, sorting moves no count.** Moving `+` units down and `−` units up at rate `J`: no vacuum is moved
     (count flux `J − J = 0`), and moment `−2J` is moved (each `+` going down and each `−` going up
     carries moment down). -/
 theorem sort_ledger (J : ℝ) :
@@ -143,8 +146,9 @@ theorem moment_above (s : ℕ) : moment (above s) = - s := by
 theorem moment_below (s : ℕ) : moment (below s) = s := by
   rw [below, moment_replicate]; simp [unitArea]
 
-/-- **With sorted vacuum the craft is the pole drive.** A craft of moment `m` between `s` down-units
-    above and `s` up-units below is the vacuum drive of strength `2f·m·s`. -/
+/-- **Given sorted vacuum, the ledger is the pole drive.** A craft of moment `m` between `s` down-units
+    above and `s` up-units below has the ledger of the vacuum drive of strength `2f·m·s`. The sorted
+    lists are assumed, not derived from any modulation. -/
 theorem sorted_vacuum_drives (f : ℝ) (craft : List Bool) (s : ℕ) {b a : ℕ} (hba : b < a) :
     poleDrive f (above s) craft (below s) b a =
       drive (2 * f * ((moment craft : ℝ) * s)) b a := by

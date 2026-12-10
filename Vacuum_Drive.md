@@ -6,13 +6,24 @@ opposite quantum logical action with zero free energy, the principle of QLF. Lea
 [Gravity.md](Gravity.md), [GR_From_Delay.md](GR_From_Delay.md),
 [Gravity_From_Delay.md](Gravity_From_Delay.md), [Antigravity.md](Antigravity.md).
 
+> **Scope.** Every Lean result here is a conditional mathematical statement about a model: a 1-D column
+> whose flux is the prefix sum of a source, an orientation ledger, and a directional correlation on a
+> periodic ring. None of them is a craft trajectory, a force, a proper acceleration, a momentum balance
+> or an energy budget, and none derives a physical mechanism that destroys vacuum. "Hover" below means
+> **cancellation of the modelled flux**, not physical hovering. The craft/field dynamics that would turn
+> flux cancellation into lift, the 3-D field of a balanced source (a zero integrated source does not
+> make the exterior field vanish in 3-D), and the step from grating modulation to sorted vacuum are
+> missing and are named as premises where they are used. The tests at the end are candidate tests, not
+> derived predictions.
+
 ## The design
 
 Vacuum is made of closures. Gravity is restorative contraction: matter destroys vacuum around it, the
 network contracts, and a free body is carried inward with the contracting vacuum. Antigravity is the
 equal and opposite act, regenerating vacuum. A drive destroys vacuum above a craft and regenerates the
-same amount below it. Its ledger is balanced, so it is a ZFA device, and the vacuum between the two
-sides flows upward, carrying the craft with it.
+same amount below it. Its ledger is balanced, so it is a ZFA device, and in the reading the vacuum
+between the two sides flows upward, carrying the craft with it. That carrying is the premise under test.
+
 
 ## What is proved
 
@@ -26,9 +37,14 @@ sides flows upward, carrying the craft with it.
 | `point_sink_not_newton` | if matter destroyed vacuum only at its own location (incompressible point sink, `v = −k/r²`), the carried acceleration would be `−2k²/r⁵`, not inverse-square |
 | `hover_fraction` | the hover flow in units of `c` is `√(r_s/R)`, with `r_s = 2GM/c²` |
 
-A consequence of `drive_flow` and `balanced_no_far_flow` for a craft: the drive's effect is confined
-between its plates (on the column, nothing leaks outside), because the ledger closes inside the device.
-Whether momentum is carried away, and by what, is not addressed by these theorems.
+On the 1-D column, `drive_flow` and `balanced_no_far_flow` confine the modelled flux between the plates.
+In 3-D a zero integrated source does not imply a vanishing exterior field (a dipole has one), so this
+confinement is a property of the column model only. Whether momentum is carried away, and by what, is
+not addressed by these theorems.
+
+`river_newton` differentiates an *assumed* river profile `v² = 2GM/r` (Schwarzschild in
+Painlevé–Gullstrand form); it shows the profile gives Newton's law, not that a vacuum-destruction
+mechanism produces the profile, and flows in general relativity are not freely superposable.
 
 `river_newton` is the Painlevé–Gullstrand form of the Schwarzschild solution read as flowing space
 (the "river model", [Hamilton and Lisle, *Am. J. Phys.* **76**, 519 (2008)](https://arxiv.org/abs/gr-qc/0411060)).
@@ -65,53 +81,59 @@ and let both gaps exchange joint events at one frequency `f`.
 | `poleDrive_eq_drive` | if the outer moments are opposite (`mA = −mC`), the stack **is** the vacuum drive above, with strength `q = 2f·mB·mC`: its ledger closes |
 | `poleDrive_signs` | with `mB·mC > 0` the bottom gap pairs like poles and makes space, the top gap pairs opposite poles and destroys the same amount |
 | `poleDrive_flow` | the vacuum flows at `q` through the middle body and nowhere else |
-| `one_frequency_hovers` | for any downward ambient flow, one positive frequency makes the middle body hover |
+| `one_frequency_hovers` | for any downward ambient flow, one positive frequency cancels the modelled flux at the middle body |
 | `inverted_stack_reverses` | turning the stack over reverses the flow (the sign flip on inversion) |
 | `two_frequency_balance_iff` | if the gaps run at different frequencies `fa`, `fb`, the ledger closes only when `fa·mA = −fb·mC`; otherwise vacuum leaks beyond the drive |
 
 So in the model one frequency suffices, and opposite poles on top with like poles below is a three-body
-stack with orientations down, up, up. Space made in the ledger is space, not a frequency band, so the
-middle body is carried whatever it is made of; the drive acts on every material the same way.
+stack with orientations down, up, up. The strength `2f·mB·mC` depends on the middle body's own moment:
+a body of zero moment makes no space with its partners, so the drive does **not** act on every
+material the same way; it acts on oriented bodies, in proportion to their moment.
 
 What this does not settle, and what the experiment must: a static stack of three magnets is an everyday
 object and shows no weight change. `fixed_distance_iff` says a held gap has as many like events as
 opposite ones, so a static stack's gaps net to zero. The drive needs each gap *driven* to an unbalanced
 event rate at frequency `f`. How to drive that, and how `f` relates to the hover flow, is the open bridge.
 
-## A travelling grating: sorting the vacuum so the whole craft flies
+## A travelling grating, and sorted vacuum (conditional)
 
 Lean: [`lean/QLF_SortingGrating.lean`](lean/QLF_SortingGrating.lean), no axioms. Jim, 2026-12-10:
 *"unless the whole apparatus flies this is useless"*, then *"how about a quantum grating?"*
 
-**Why the partners must be outside.** In a stack built inside the craft, the space each gap makes is
+**Why the partners would have to be outside.** In a stack built inside the craft, the space each gap makes is
 that gap's own change in width (`fixed_distance_iff`). The balanced ledger then opens the bottom gap as
-much as it closes the top one: the middle body slides inside the craft and the craft goes nowhere. To fly,
-the craft must be the middle body, and its partners the vacuum above and below it. The vacuum is
+much as it closes the top one: the middle body slides inside the craft. For the ledger to say anything
+about the craft as a whole, the craft must be the middle body, and its partners the vacuum above and below it. The vacuum is
 balanced (`vacuum_net_orientation_zero`), and a body paired with a balanced partner makes no space
 (`neutral_holds_distance`), so the vacuum must be **sorted**: down-orientation gathered above the
 craft, up-orientation below, net zero.
 
 | Theorem | Statement |
 |---|---|
-| `standing_pumps_nothing` | any standing modulation `a(i)·b(t)` pumps nothing, whatever `a` and `b` are: a static or merely oscillating grating sorts nothing |
+| `standing_pumps_nothing` | any **separable** standing modulation `a(i)·b(t)` has zero pump, whatever `a` and `b` are (non-separable, non-travelling fields are not covered) |
 | `mirror_reverses` | turning the grating over reverses the pump |
 | `travelling_pump_eq`, `travelling_pumps` | a pattern travelling up, `f(i − t)`, pumps `(N/2)·Σ (f j − f(j−2))²`, strictly positive unless `f` repeats every two cells |
 | `reverse_travel_reverses` | travelling down pumps the other way |
-| `sort_ledger` | moving up-units down and down-units up at rate `J` moves no vacuum and moves moment `−2J`: sorting is net zero |
-| `sorted_vacuum_drives`, `sorted_vacuum_signs` | with `s` down-units above and `s` up-units below a craft of moment `m`, the craft is the pole drive of strength `2f·m·s`: its top destroys space, its bottom makes it, the ledger closes |
+| `sort_ledger` | *given* a rate `J`, moving up-units down and down-units up moves no vacuum count and moves moment `−2J` (`J` is an input, not derived from the pump) |
+| `sorted_vacuum_drives`, `sorted_vacuum_signs` | *given* `s` down-units above and `s` up-units below a craft of moment `m`, the ledger is the pole drive of strength `2f·m·s` (zero when `m = 0`): top destroys space, bottom makes it |
 | `unsorted_vacuum_no_drive` | balanced, unsorted vacuum gives no drive at all |
 
-The pump `Σ g(i,t)·(g(i+1,t+1) − g(i−1,t+1))` is the lowest-order directional coupling of a modulated
-medium; reading it as the orientation current the grating drives is the model's step, not proved. The
+**Unvalidated constitutive premise.** No evolution law here maps the pump `Σ g(i,t)·(g(i+1,t+1) −
+g(i−1,t+1))` to a current `J`, or `J` to a sorted state `s`. The pump is a directional correlation of
+the modulation, and a nonzero pump is **not** evidence that any vacuum is sorted. The chain
+pump → `J` → `s` is a premise, stated here and in the module header, and it is the missing bridge. The
 theorem that a standing modulation pumps nothing and a travelling one does matches established physics:
 travelling-wave modulation gives one-way behaviour with no magnets (magnet-free optical isolation,
 [Yu and Fan, *Nature Photonics* **3**, 91 (2009)](https://doi.org/10.1038/nphoton.2008.273)). The
-travelling modulation supplies up versus down; nothing rotates, so no anchor is needed; the pump that
-drives the modulation is the power source.
+travelling modulation would supply up versus down without anything rotating; whether that removes the
+need for an anchor is a statement about momentum, which no result here addresses.
 
 **Design numbers at the dominant vacuum frequency.** Jim, 2026-12-10: *"the energy scale is constant
 across frequencies in a perfect vacuum; we start with the dominant frequency at the vacuum
-temperature."* Read with the measured background temperature `2.7255 K`
+temperature."* **Hypothetical input:** identify the vacuum's dominant band with the cosmic microwave
+background. The CMB is radiation; its measured spectrum is not a measurement of vacuum-closure density,
+so every number below is conditional on this identification and on an energy-per-volume conversion.
+Background temperature `2.7255 K`
 ([Fixsen, *ApJ* **707**, 916 (2009)](https://arxiv.org/abs/0911.1955)) and its Planck spectrum:
 
 | Quantity | Value |
@@ -124,15 +146,18 @@ temperature."* Read with the measured background temperature `2.7255 K`
 | energy density `aT⁴` | `4.2×10⁻¹⁴ J/m³` |
 | vacuum moved to hover, per m² of craft | `1.1×10⁴ m³/s` (at `11.2 km/s`) |
 | quanta sorted, per m² | `4.6×10¹² s⁻¹` |
-| energy throughput, per m² | `≈ 0.5 nW` gross; net zero (balanced), so power covers losses only |
+| energy throughput, per m² (if destroying a volume costs its CMB energy density) | `≈ 0.5 nW` |
 
 Two steps in this table are readings, not results: that the background band is the vacuum the drive
-moves, and that destroying a unit of it costs its energy density. This band count also replaces the
-Planck-cell density used in "What hovering takes"; the two assume very different closure densities, and
-only one can be the right picture. If the reading holds, energy is not the obstacle; the open quantity is
-the **coupling**: whether a travelling millimetre-wave grating can sort `4.6×10¹²` background quanta per
-second per square metre. Phase-matched periods add as amplitudes (about `N²` in strength for `N` periods,
-against `N` unmatched), which is the lever against weak per-period coupling. Lab fields polarize the
+moves, and that destroying a unit of it costs its energy density. A balanced count ledger is not an
+energy or work theorem: it does not show zero net work, a budget limited to losses, or momentum
+conservation, and no such conclusion is drawn here. This band count also differs from the Planck-cell
+density used in "What hovering takes"; the two assume very different closure densities, and only one can
+be the right picture. The open quantity is the **coupling**: whether a travelling millimetre-wave grating
+can sort `4.6×10¹²` background quanta per second per square metre, if the identification holds.
+**Conjecture:** for a coupling that is weak per period and phase matched across `N` periods, amplitudes
+add and the response scales as `N²` against `N` unmatched (the standard domain of coherent scattering);
+the pump identity alone does not establish this for the present observable. Lab fields polarize the
 vacuum very weakly in known physics (the PVLAS search has not yet detected vacuum magnetic
 birefringence), so the coupling is the measurement that decides the idea.
 
@@ -145,8 +170,11 @@ birefringence), so the coupling is the measurement that decides the idea.
    divergence is linear, so this holds there; in general relativity flows do not add exactly.
 3. **A vacuum sink exists.** Some process destroys vacuum closures at a controllable rate. In the
    orientation ledger, opposite-pole joint events are that sink (`opposite_poles_destroy`); what is not
-   identified is a way to drive a gap's events out of balance at a chosen rate. This is the decisive
-   open item.
+   identified is a way to drive a gap's events out of balance at a chosen rate.
+4. **Craft/field dynamics.** A law that turns modelled flux (or a sorted state) into force, trajectory
+   and momentum balance for the whole apparatus. Not stated anywhere here; this is the decisive open item.
+5. **Pump → current → state.** A constitutive law from the grating modulation to an orientation current
+   `J` and a sorted state `s`. Unvalidated premise.
 
 ## Preliminary tabletop test
 
@@ -161,19 +189,21 @@ No known process destroys vacuum *volume*. Two known processes change the vacuum
   ([Wilson et al., *Nature* **479**, 376 (2011)](https://doi.org/10.1038/nature10561)).
 
 A Casimir stack does not test the drive: it holds the vacuum at a fixed lower level, and the drive
-needs a *rate* of destruction, not a static deficit. The test is a travelling millimetre-wave grating
+needs a *rate* of destruction, not a static deficit. A **candidate** test is a travelling millimetre-wave grating
 (period near `0.94 mm`, modulation travelling along the vertical axis) as the craft itself, on a
-precision balance: weigh it with the modulation travelling up, travelling down (the sign should reverse,
-`reverse_travel_reverses`), standing (no effect, `standing_pumps_nothing`), and off. A three-body pole
+precision balance: weigh it with the modulation travelling up, travelling down, standing, and off. The
+controls mirror `reverse_travel_reverses` and `standing_pumps_nothing`, but a sign-reversing weight
+signal is not unique to the proposed coupling (thermal, radiation-pressure and electromagnetic
+systematics can reverse with travel direction). Without a calibrated response model and a
+systematic-error budget, neither a positive nor a null result identifies or bounds the vacuum bridge. A three-body pole
 stack driven at one frequency is a bench check of the ledger, not a flight test: its effect is internal.
 
 The earlier design, kept for reference: a test mass on a precision balance, with a switchable Casimir
 stack above it ("destroy") and a dynamical-Casimir source below it ("regenerate"), run in the four
-on/off combinations. The drive
-predicts a weight change only in the configuration with both on, and with the sign of lift. The size
+on/off combinations. The earlier claim that only the both-on configuration responds does not follow
+from the linear flux equation without further assumptions and is withdrawn. The size
 is not predicted, because the conversion from vacuum *energy* removed to vacuum *volume* destroyed is
-the open bridge 3. A null at the balance's sensitivity bounds that conversion; a correlated weight
-change in the both-on configuration would be the first evidence for it.
+the open bridge 3. Interpreting any outcome needs the response model above.
 
 ## Principle and exceptions
 
@@ -181,4 +211,5 @@ change in the both-on configuration would be the first evidence for it.
 |---|---|---|---|---|
 | A balanced vacuum drive acts only between its plates | destroyed = regenerated leaves no flow outside | `balanced_no_far_flow`, `drive_flow` | 1-D column; 3-D far field not computed | proved (model) |
 | Contraction gravity is Newtonian only if contraction is distributed | carried acceleration is `−GM/r²` for `v² = 2GM/r`, not for a point sink | `river_newton`, `point_sink_not_newton` | reading of gravity as flow is a bridge | proved (model) |
-| Hover needs flow `√(r_s/R)·c` | `3.7 × 10⁻⁵ c` at Earth's surface | `hover_iff`, `hover_fraction` | needs a vacuum sink (bridge 3) | conjecture: no sink known |
+| Flux cancellation needs flow `√(r_s/R)·c` | `3.7 × 10⁻⁵ c` at Earth's surface | `hover_iff`, `hover_fraction` | flux cancellation is not physical hovering; needs craft/field dynamics and a vacuum sink (bridge 3) | conjecture: no sink known |
+| A travelling grating has a directional pump; a separable standing one has none | correlation identity on a periodic ring | `travelling_pump_eq`, `standing_pumps_nothing` | pump → current → sorted state is an unvalidated premise | proved (identity); bridge open |
