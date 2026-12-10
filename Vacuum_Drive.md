@@ -48,6 +48,36 @@ The action budget is open. The device's ledger is balanced, so the net free acti
 perspective sees as energy depends on where it cuts the closures ([Free_Action_Research_Plan.md](Free_Action_Research_Plan.md)).
 No energy figure is claimed here.
 
+## The drive from poles, at one frequency
+
+Lean: [`lean/QLF_PoleDrive.lean`](lean/QLF_PoleDrive.lean), no axioms. Jim, 2026-12-10: *"we already
+proved like poles create space and unlike annihilates it. I don't see the problem doing it for one
+frequency in the model."*
+
+[`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean) proves that a joint event between like
+poles makes two units of space and one between opposite poles destroys two (`like_poles_expand`,
+`opposite_poles_destroy`), and that two bodies paired unit by unit make `2·mA·mB`, the product of their
+moments (`netSpace_allPairings`). Stack three bodies, `C` at the bottom, `B` in the middle, `A` on top,
+and let both gaps exchange joint events at one frequency `f`.
+
+| Theorem | Statement |
+|---|---|
+| `poleDrive_eq_drive` | if the outer moments are opposite (`mA = −mC`), the stack **is** the vacuum drive above, with strength `q = 2f·mB·mC`: its ledger closes |
+| `poleDrive_signs` | with `mB·mC > 0` the bottom gap pairs like poles and makes space, the top gap pairs opposite poles and destroys the same amount |
+| `poleDrive_flow` | the vacuum flows at `q` through the middle body and nowhere else |
+| `one_frequency_hovers` | for any downward ambient flow, one positive frequency makes the middle body hover |
+| `inverted_stack_reverses` | turning the stack over reverses the flow (the sign flip on inversion) |
+| `two_frequency_balance_iff` | if the gaps run at different frequencies `fa`, `fb`, the ledger closes only when `fa·mA = −fb·mC`; otherwise vacuum leaks beyond the drive |
+
+So in the model one frequency suffices, and opposite poles on top with like poles below is a three-body
+stack with orientations down, up, up. Space made in the ledger is space, not a frequency band, so the
+middle body is carried whatever it is made of; the drive acts on every material the same way.
+
+What this does not settle, and what the experiment must: a static stack of three magnets is an everyday
+object and shows no weight change. `fixed_distance_iff` says a held gap has as many like events as
+opposite ones, so a static stack's gaps net to zero. The drive needs each gap *driven* to an unbalanced
+event rate at frequency `f`. How to drive that, and how `f` relates to the hover flow, is the open bridge.
+
 ## Bridges and premises (stated, not proved)
 
 1. **Flowing vacuum.** Gravity is a body being carried with the vacuum's flow. This is a reading of the
@@ -55,8 +85,10 @@ No energy figure is claimed here.
    is built this way.
 2. **Superposition.** The drive's flow adds to the ambient inflow (`flow_add`). On the lattice the
    divergence is linear, so this holds there; in general relativity flows do not add exactly.
-3. **A vacuum sink exists.** Some process destroys vacuum closures at a controllable rate. None is
-   identified. This is the decisive open item.
+3. **A vacuum sink exists.** Some process destroys vacuum closures at a controllable rate. In the
+   orientation ledger, opposite-pole joint events are that sink (`opposite_poles_destroy`); what is not
+   identified is a way to drive a gap's events out of balance at a chosen rate. This is the decisive
+   open item.
 
 ## Preliminary tabletop test
 
@@ -70,8 +102,15 @@ No known process destroys vacuum *volume*. Two known processes change the vacuum
   pairs, observed in a superconducting circuit
   ([Wilson et al., *Nature* **479**, 376 (2011)](https://doi.org/10.1038/nature10561)).
 
-Design: a test mass on a precision balance, with a switchable Casimir stack above it ("destroy") and a
-dynamical-Casimir source below it ("regenerate"), run in the four on/off combinations. The drive
+A Casimir stack does not test the drive: it holds the vacuum at a fixed lower level, and the drive
+needs a *rate* of destruction, not a static deficit. The test should be the pole stack of the section
+above, with the gaps driven at one frequency: measure the middle body's weight with the drive on and
+off, with the stack inverted (the flow should reverse, `inverted_stack_reverses`), and with the outer
+moments unequal (vacuum should leak and the effect change, `two_frequency_balance_iff`).
+
+The earlier design, kept for reference: a test mass on a precision balance, with a switchable Casimir
+stack above it ("destroy") and a dynamical-Casimir source below it ("regenerate"), run in the four
+on/off combinations. The drive
 predicts a weight change only in the configuration with both on, and with the sign of lift. The size
 is not predicted, because the conversion from vacuum *energy* removed to vacuum *volume* destroyed is
 the open bridge 3. A null at the balance's sensitivity bounds that conversion; a correlated weight

@@ -232,6 +232,7 @@ import QLF_AccessQuotient
 import QLF_TargetRecovery
 import QLF_Antigravity
 import QLF_VacuumDrive
+import QLF_PoleDrive
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1888,3 +1889,9 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.VacuumDrive.river_newton
 #print axioms QLF.VacuumDrive.point_sink_not_newton
 #print axioms QLF.VacuumDrive.hover_fraction
+#print axioms QLF.PoleDrive.poleDrive_eq_drive
+#print axioms QLF.PoleDrive.poleDrive_signs
+#print axioms QLF.PoleDrive.poleDrive_flow
+#print axioms QLF.PoleDrive.one_frequency_hovers
+#print axioms QLF.PoleDrive.inverted_stack_reverses
+#print axioms QLF.PoleDrive.two_frequency_balance_iff

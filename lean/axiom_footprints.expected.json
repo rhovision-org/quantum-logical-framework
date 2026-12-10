@@ -4214,6 +4214,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.PoleDrive.inverted_stack_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.one_frequency_hovers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_eq_drive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_signs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.two_frequency_balance_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.PoleFactorization.eig_unit": [
     "Classical.choice",
     "Quot.sound",
