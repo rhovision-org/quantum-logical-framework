@@ -169,6 +169,20 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   completion reachable that no part reaches alone (#376 `cooperative_accessibility_exists`; the
   witness `[^]`, `[v]` already exists in `cross_closure_exists`). That is focusing in the honest
   sense: organisation changes *which* resource can be reached, not how much exists.
+- **FE1–FE2, the Whitescarver Clock as the vacuum ratchet** (Jim, 2026-12-10: *"The vacuum ratchet
+  is an or gate that ticks when it gets an up or down"*; *"Bits are synthesized by logical
+  operations"*). Registered in [`data/whitescarver_clock_registration.md`](data/whitescarver_clock_registration.md);
+  proved in [`QLF_WhitescarverClock`](lean/QLF_WhitescarverClock.lean), no axioms. Listener `A` hears
+  an up and `B` a down. On every event exactly one fires, so `A ⊕ B = 1` (`listeners_complementary`) and
+  the tick is their OR (`tick_is_or`). The logical operation synthesizes a certain bit from two
+  indeterminate ones (`tick_synthesizes_bit`, `relation_certain_sides_open`). The record does not
+  select the side (`xor_record_does_not_select_side`); a side record does
+  (`side_record_resolves_binary`). Ticks are the unsigned count, not action: on a closed (vacuum)
+  environment the clock ticks `2k` times at zero signed action (`vacuum_ratchet_ticks`). The side
+  stays with the environment, so the clock has none of it to forget. A clock that kept the sides
+  itself would need `2ⁿ` records and with finite memory must merge histories
+  (`bounded_memory_forgets`). All four registered predictions held. Open: FE3 (work to a load), and
+  whether the environment's side records must ever be renewed, which is where FE5–FE6 apply.
 - **FE5** (energy rendering of the `log 2` quantum) gates every statement in joules.
 - **FE8** (exceptions to emergent energy conservation) must start from PC3: any candidate has to name
   an open resource and show where it is replenished, or exhibit a closed organisation that escapes
