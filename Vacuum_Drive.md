@@ -298,7 +298,14 @@ conjectural: suppressed vacuum modes on one side unbalance electron injection. A
 static cavity would be an exception to `vacuum_supply_feeds_nothing` and to this doc's
 `standing_pumps_nothing` reading, which is why it matters: per the principle-and-exception method it
 restricts the domain of those results if it holds. As found here it is one group's measurement, not
-independently replicated, and replication is far cheaper than the grating test.
+independently replicated, and replication is far cheaper than the grating test. The replication is registered in
+[`data/casimir_diode_registration.md`](data/casimir_diode_registration.md), with the closure reading's
+prediction from [`QLF_CavityCurrent`](lean/QLF_CavityCurrent.lean): a cavity reweights closed classes
+and cannot make a current by itself (`closed_classes_carry_no_current`); any current is carried by an
+open strand (`current_needs_open_class`). The decisive controls are a cryogenic run (zero-point
+fluctuations do not depend on temperature, thermal carriers do), an actively nulled thermal gradient,
+darkness with shields at the device temperature, and a 30-day charge integral. If the current survives
+them, a cavity grating with a travelling thickness pattern is the next step toward the drive.
 
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
 millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and

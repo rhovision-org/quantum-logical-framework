@@ -380,6 +380,7 @@ lean_lib QLF where
     `QLF_MagneticOrientation,
     `QLF_PoleDrive,
     `QLF_SortingGrating,
+    `QLF_CavityCurrent,
     `QLF_ClockRedshift,
     `QLF_ClockDomains,
     `QLF_ClockPairing,

@@ -234,6 +234,7 @@ import QLF_Antigravity
 import QLF_VacuumDrive
 import QLF_PoleDrive
 import QLF_SortingGrating
+import QLF_CavityCurrent
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1918,3 +1919,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SortingGrating.laser_angle_parallel
 #print axioms QLF.SortingGrating.laser_angle_crossed
 #print axioms QLF.SortingGrating.laser_angle_reverses
+#print axioms QLF.CavityCurrent.closed_classes_carry_no_current
+#print axioms QLF.CavityCurrent.reweighting_changes_nothing
+#print axioms QLF.CavityCurrent.current_needs_open_class
+#print axioms QLF.CavityCurrent.current_is_open_part
+#print axioms QLF.CavityCurrent.hop_and_return_closed

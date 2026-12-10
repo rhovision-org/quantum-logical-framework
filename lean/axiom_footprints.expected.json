@@ -704,6 +704,29 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CavityCurrent.closed_classes_carry_no_current": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.current_is_open_part": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.current_needs_open_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.hop_and_return_closed": [
+    "propext"
+  ],
+  "QLF.CavityCurrent.reweighting_changes_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CensusActionLimit.censusCost_curvature_limit": [
     "Classical.choice",
     "Quot.sound",
