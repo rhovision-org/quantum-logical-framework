@@ -40,3 +40,24 @@ a candidate source in the ledger.
 
 Ledger and information results only. No energy scale, no work claim. FE3 (work transfer), FE5
 (energy rendering) and FE6–FE7 stay open.
+
+## Addendum, 2026-12-10: FE3 as a transistor (registered before proving)
+
+Jim: *"Quantum action takes no energy, like a transistor."* Then *"Do it."* Model: a **supply**
+strand `s` (open, carrying signed action), a **gate** `g` (the clock's closed tick history), and a
+**load** `r`. The circuit is the joint history of all three in any order.
+
+- **X1 (the gate is free).** A closed gate, interleaved in any order, adds no signed action to the
+  circuit. Prediction: provable.
+- **X2 (the load is fed only by the supply).** If the circuit closes, the load receives exactly the
+  supply's action, `disp r = −disp s`, whatever the gate did. Prediction: provable.
+- **X3 (no supply, no load).** With a closed supply (the vacuum), a closing circuit gives the load
+  zero action. Prediction: provable.
+- **X4 (the switch).** With supply `[^]` and load `[v]`, a gate that connects the load closes the
+  circuit, and one that does not leaves it open. The gate costs zero action in both states, so a
+  free gate decides whether a resource that neither part reaches alone is reached. Prediction:
+  provable, from `cross_closure_exists`.
+- **X5 (repetition).** `k` supply quanta gated through any number of ticks deliver `k` times one
+  quantum's action, independent of the tick count. Prediction: provable.
+
+What would count against the reading: X2 or X5 failing, which would mean the gate supplies action.
