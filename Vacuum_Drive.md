@@ -26,9 +26,9 @@ sides flows upward, carrying the craft with it.
 | `point_sink_not_newton` | if matter destroyed vacuum only at its own location (incompressible point sink, `v = −k/r²`), the carried acceleration would be `−2k²/r⁵`, not inverse-square |
 | `hover_fraction` | the hover flow in units of `c` is `√(r_s/R)`, with `r_s = 2GM/c²` |
 
-Two consequences of `drive_flow` and `balanced_no_far_flow` matter for a craft: the drive's effect is
-confined between its plates (on the column, nothing leaks outside), and it needs no reaction mass,
-because the ledger closes inside the device.
+A consequence of `drive_flow` and `balanced_no_far_flow` for a craft: the drive's effect is confined
+between its plates (on the column, nothing leaks outside), because the ledger closes inside the device.
+Whether momentum is carried away, and by what, is not addressed by these theorems.
 
 `river_newton` is the Painlevé–Gullstrand form of the Schwarzschild solution read as flowing space
 (the "river model", [Hamilton and Lisle, *Am. J. Phys.* **76**, 519 (2008)](https://arxiv.org/abs/gr-qc/0411060)).
