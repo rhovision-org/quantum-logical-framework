@@ -73,7 +73,11 @@ frequency in the model."*
 [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean) proves that a joint event between like
 poles makes two units of space and one between opposite poles destroys two (`like_poles_expand`,
 `opposite_poles_destroy`), and that two bodies paired unit by unit make `2·mA·mB`, the product of their
-moments (`netSpace_allPairings`). Stack three bodies, `C` at the bottom, `B` in the middle, `A` on top,
+moments (`netSpace_allPairings`). Read along the axis between them, this is two-signed curvature: like
+poles add space, unlike poles remove it (`2·mA·mB`); the ledger is proved, the curvature reading is a
+reading, with no curvature tensor derived ([Magnetism.md §4a, "Two magnets curve the space between
+them"](https://github.com/rhovision-org/quantum-logical-framework/blob/main/Magnetism.md#4a-two-magnets-curve-the-space-between-them)).
+Stack three bodies, `C` at the bottom, `B` in the middle, `A` on top,
 and let both gaps exchange joint events at one frequency `f`.
 
 | Theorem | Statement |
