@@ -1,7 +1,7 @@
 # The muon economy: measured inputs, the break-even arithmetic, and which lever QLF leaves
 
 Part of the [Quantum Logical Framework (QLF)](README.md). Follows
-[`Chemical_Fusion.md`](Chemical_Fusion.md) §23 and [`Fusion.md`](Fusion.md) §3b. Arithmetic:
+[`Chemical_Fusion.md`](Chemical_Fusion.md) §25 and [`Fusion.md`](Fusion.md) §3b. Arithmetic:
 [`muon_economy.py`](muon_economy.py) (exact rationals), output
 [`data/muon_economy.json`](data/muon_economy.json).
 
@@ -77,7 +77,7 @@ Put the closure layer against the data:
   On the conditional estimate of §3.1 they act on the roughly 25% of the loss that is lifetime.
 - **What remains is sticking, and the closure layer says where it lives.** A stuck exit `(αμ)⁺ + n`
   and a free exit `α + n + μ` have the same boundary, so the ledger does not distinguish them
-  (`Chemical_Fusion.md` §23). Whether the muon is kept is not a question of which history closes
+  (`Chemical_Fusion.md` §25). Whether the muon is kept is not a question of which history closes
   but of what happens after: the exit piece of the muon's cycle is carried away with the 3.5 MeV
   alpha, and reactivation is the stripping of that piece before the ion stops. In QLF terms the
   lever is to give the exit piece another strand to close with before `(αμ)⁺` thermalises. The

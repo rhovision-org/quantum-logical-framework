@@ -132,10 +132,10 @@ captured into the deep, doubly-magic ⁴He closure (muonic helium, [`Magic_numbe
 — a blanket-capture into a *deeper attractor*. The very depth that makes the muon a good catalyst is
 what lets ⁴He swallow it. This is a reading only: in the twist model no strand without quark number closes a nucleus, and the
 stuck and free exits share one boundary, so sticking cannot be computed there
-([`Chemical_Fusion.md`](Chemical_Fusion.md) §23).
+([`Chemical_Fusion.md`](Chemical_Fusion.md) §25).
 
 **What the closure census says about the muon (2026-12-09).** A registered census
-([`Chemical_Fusion.md`](Chemical_Fusion.md) §23, [`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean))
+([`Chemical_Fusion.md`](Chemical_Fusion.md) §25, [`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean))
 builds the muon catalyst from the frozen lepton rungs. A whole lepton loop cannot lift the `D + T`
 entrance zero of the §30 nucleon words; a loop cut across the reaction can, through the two-twist
 segment `^<`, and that segment is the same for the electron, muon and tau rungs (`catalytic_segment_generation_blind`).
