@@ -64,7 +64,7 @@ A body is a list of up and down units, so magnetic classes are counts: a **ferro
 - **Force from space, per event.** Between two magnets the space contracting and expanding is observed: unlike poles close the gap and like poles open it, the sign `2 · m_A · m_B` gives. That agreement is what promotes the principle (Part 3). What is not proved is the step-by-step version: when the gap is derived from the same twist steps, the per-event ledger predicts the **opposite** on average (exception E1), so the observed behaviour comes from which events happen, not from every step alike.
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
 - **The neighbour sign.** Whether neighbouring atoms pair like (iron, cobalt, nickel) or opposite (chromium, manganese) is not yet derived from closure counts. That is the independent test of the alignment picture, to be written down before comparison with the measured metals.
-- **Permanence.** Two steps make a permanent magnet. (1) Order survives with no field: in the plane wall cost is bounded and walls lose when cold (`plane_walls_lose`), the first half of Peierls' argument; the contour map that gives one direction across the whole sample is not proved. Binary up/down matters here: two orientations can order in a plane, a freely turning spin cannot (Mermin–Wagner). (2) Memory: reversing a region needs a wall around it whose cost grows with the region, so a large magnet keeps the direction a field left it. That barrier, hysteresis, coercivity and pinning are not proved.
+- **Permanence.** Two steps make a permanent magnet. (1) Order survives with no field: in the plane wall cost is bounded and walls lose when cold (`plane_walls_lose`), the first half of Peierls' argument; the contour map that gives one direction across the whole sample is not proved. Binary up/down matters here: two orientations can order in a plane, a freely turning spin cannot (Mermin–Wagner). (2) Memory, **now proved**: reversing a region needs a wall around it, and in the plane that wall grows with the region (`w ≥ 4√n`), while on a chain it is always two walls. So a large planar magnet keeps the direction a field left it, and a chain forgets. Coercive field values and pinning are not proved.
 - **Strength and distance laws.** No neighbour coupling constant `J` is derived, there is no `1/r³` dipole law, and the plane's long-range order needs a contour map that is not proved.
 
 ---
@@ -181,6 +181,18 @@ The orientation-blind count `n_A · n_B` between balanced bodies (`allPairings_l
 | A chain always has walls at finite temperature | `chain_partition`, `chain_walls`, `chain_has_walls` | proved |
 | In the plane, wall weight is bounded and loses when cold (`x ≤ 1/12`) | `nbWalks_length`, `plane_wall_weight`, `plane_walls_lose` | proved; the contour map from this to long-range order is **open** |
 | The magnon is a wave with energy `2 − 2cos k`, zero at `k = 0`, at most `k²` | `magnon_mode`, `magnon_ring_modes`, `magnon_zero_mode`, `magnon_dispersion` | proved |
+
+### 2.8a Memory: why a magnet keeps its direction
+
+[`QLF_MagnetMemory`](lean/QLF_MagnetMemory.lean). Reversing a region turns every bond across its edge into a wall, and each wall costs a factor `x` of the weight (§2.8).
+
+| Statement | Theorem | Status |
+|---|---|---|
+| Reversing a chain segment makes exactly two walls, whatever its length | `chain_reversal_walls`, `chain_reversal_weight` | proved: a chain has no memory |
+| Every occupied row and column has two ends: `w ≥ 2(rows + columns)` | `walls_ge_rows_add_cols` | proved |
+| A region fits in its box: `n ≤ rows × columns` | `card_le_rows_mul_cols` | proved |
+| **Reversing a plane region of `n` units makes `w` walls with `16n ≤ w²`** | `plane_reversal_barrier` | proved; the isoperimetric bound on `ℤ²` in its simplest form |
+| With `0 ≤ x ≤ 1`, the reversed region weighs at most `x^m` whenever `m² ≤ 16n` | `barrier_weight`, `plane_reversal_weight` | proved; that like neighbours are favoured (`x < 1`) is the neighbour-sign input |
 
 ### 2.9 Applications
 
