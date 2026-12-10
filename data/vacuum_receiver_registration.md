@@ -93,7 +93,7 @@ lin-θ-lin lattice sorts as `2 sin 2θ` times the pump (`laser_angle_signature`)
 single-bath vacuum ratchet supplies no power. That agrees with §1 here: the ticks are bookkeeping, and
 the load is fed only by the supply (FE3).
 
-**Term map.** The `A`/`B` sublattices are the two orientation classes `+` and `−`. Driving the cells
+**Term map (premise).** The `A`/`B` sublattices are the two orientation classes `+` and `−`. Driving the cells
 uniformly is `g`; driving `B` in antiphase to `A` (mirror phase) is `h`. A drive with amplitudes
 `g = cos θ` and `h = sin θ`, travelling along the line, is the circuit form of the lin-θ-lin
 lattice. The direction of travel (the sign of the phase gradient) plays the role of the detuning sign.
@@ -104,6 +104,16 @@ lattice. The direction of travel (the sign of the phase gradient) plays the role
   travel is reversed, and vanishes for a standing drive (`standing_pumps_nothing`). *Not a standard-
   theory prediction in this form. Whether circuit QED gives the same angle law is to be computed, and
   the coupling rule is PR #400's stated premise.*
+
+  *Amendment (2026-12-10, before any comparison, following Aria's review of PR #400).* The
+  `sin 2θ` law holds only when `g` and `h` share one travelling profile and are in phase along the
+  line. With relative phase `ψ` the sorting goes as `cos ψ` for sinusoidal drives
+  (`sortCurrent_travelling`), and two drives a quarter period apart sort nothing, although each
+  pumps on its own (`quadrature_no_sort`, PR #400 commit e53f4ea). V7 therefore **requires** the
+  uniform drive and the antiphase-`B` drive to be in phase along the SQUID line, and predicts an
+  asymmetry `∝ sin 2θ · cos ψ`, which vanishes at `ψ = 90°`. That gives a third control. The
+  identification of the uniform drive with `g` and the antiphase drive with `h` is a **premise**,
+  not a derived result.
 
 **One apparatus, two bands.** The `θ` and travel-sign controls are shared. PR #400's mm-wave lattice
 at 160 GHz with a torsion balance looks for a force. This circuit version looks for the same `sin 2θ`
