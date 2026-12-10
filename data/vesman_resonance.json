@@ -1,0 +1,53 @@
+{
+ "mu_D2": 1.0067765,
+ "mu_complex": 1.446982940756865,
+ "lab_factor": 1.7767557334422033,
+ "levels": [
+  {
+   "nu": 0,
+   "E_cm_eV": -0.6918,
+   "E_lab_tmu_eV": -1.2291,
+   "accessible": false
+  },
+  {
+   "nu": 1,
+   "E_cm_eV": -0.3802,
+   "E_lab_tmu_eV": -0.6756,
+   "accessible": false
+  },
+  {
+   "nu": 2,
+   "E_cm_eV": -0.0794,
+   "E_lab_tmu_eV": -0.141,
+   "accessible": false
+  },
+  {
+   "nu": 3,
+   "E_cm_eV": 0.2108,
+   "E_lab_tmu_eV": 0.3746,
+   "accessible": true
+  },
+  {
+   "nu": 4,
+   "E_cm_eV": 0.4904,
+   "E_lab_tmu_eV": 0.8713,
+   "accessible": true
+  },
+  {
+   "nu": 5,
+   "E_cm_eV": 0.7592,
+   "E_lab_tmu_eV": 1.349,
+   "accessible": true
+  }
+ ],
+ "measured_main_resonance_nu3": {
+  "F=1": [
+   0.423,
+   0.037
+  ],
+  "F=0": [
+   0.508,
+   0.047
+  ]
+ }
+}
