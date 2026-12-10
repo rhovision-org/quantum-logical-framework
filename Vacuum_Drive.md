@@ -288,6 +288,19 @@ detuning (a standing lattice). Radiation pressure, heating and electrostatic sys
 `sin 2θ` at fixed power, and the lifter from the previous section serves as the null control. A null
 bounds the coupling; it says nothing about the conditional energy readings.
 
+**One apparatus family, two bands** (coordinated with [PR 402](https://github.com/rhovision-org/quantum-logical-framework/pull/402)).
+The vacuum-receiver registration ([`data/vacuum_receiver_registration.md`](https://github.com/rhovision-org/quantum-logical-framework/blob/main/data/vacuum_receiver_registration.md)
+§5) uses the same law in a 50 mK superconducting circuit. Its A/B sublattices are the `±` orientation
+classes here; a uniform drive is `g` and an antiphase B drive is `h`, with `g = cos θ`, `h = sin θ`
+travelling along a SQUID line. Its prediction V7 is a forward–backward asymmetry in dynamical-Casimir
+pair emission `∝ sin 2θ × pump`, with the same controls (zero at 0° and 90°, reversed by `−θ` and by
+the direction of travel, absent for a standing drive), conditional on this doc's coupling rule. So the
+`160 GHz` force test and the circuit pair-statistics test check one law in two bands. The clock side is
+consistent with the no-ratchet result above: in
+[`QLF_WhitescarverClock`](https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_WhitescarverClock.lean)
+the vacuum ratchet's ticks carry zero signed action (`vacuum_ratchet_ticks`) and a load is fed only by
+its supply (`load_fed_by_supply`, `vacuum_supply_feeds_nothing`).
+
 ## Prior attempts: electrogravitics and lifters
 
 Jim, 2026-12-10, asked whether the Biefeld–Brown "lifter" literature (asymmetric high-voltage
