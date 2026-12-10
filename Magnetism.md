@@ -24,7 +24,7 @@ Now take two bodies that exchange joint events across the gap between them. Each
 
 > **space made = 2 × (moment of A) × (moment of B)**,
 
-where a body's moment is its number of up units minus its number of down units. Like moments make space between the bodies, which pushes them apart. Opposite moments destroy space between them, which pulls them together. **That is why like poles repel and unlike poles attract.**
+where a body's moment is its number of up units minus its number of down units. Like moments make space between the bodies, which pushes them apart. Opposite moments destroy space between them, which pulls them together. **That is why like poles repel and unlike poles attract.** And it is what two magnets show: the gap between them opens or closes with exactly the sign `2 · m_A · m_B` gives. The proof says which way space changes; the magnets confirm it is the space we see. Together they make this a physical principle (Part 3), not just a counting identity.
 
 A gap that stays the same width is a gap where as many like pairings happen as opposite ones. A held distance is itself balanced: it is a ZFA closure of relative orientation.
 
@@ -190,7 +190,7 @@ The orientation-blind count `n_A · n_B` between balanced bodies (`allPairings_l
 
 ## Part 3. Principle and known exceptions
 
-**Principle (B04, [`Principles.md`](Principles.md)).** Like orientation makes space, opposite orientation destroys it, and two bodies make `2 · m_A · m_B`. Substrate anchor: `like_poles_expand`, `opposite_poles_destroy`, `netSpace_allPairings`. **Promoted for the supported statement (retrospective):** two magnets facing across a gap move apart when their poles are alike and together when they are unlike, the sign of `2 · m_A · m_B` with the space made read as the gap (Gilbert, *De Magnete*, 1600). The broader identification, that binding contracts space in general, is reused elsewhere untested; there is no distance law ([`Principle_Ladder.md`](Principle_Ladder.md), [`Framing.md`](Framing.md) §2a).
+**Principle (B04, [`Principles.md`](Principles.md)).** Like orientation makes space, opposite orientation destroys it, and two bodies make `2 · m_A · m_B`. Substrate anchor: `like_poles_expand`, `opposite_poles_destroy`, `netSpace_allPairings`. **Promoted for the supported statement.** The registry marks it *retrospective* only because magnets were observed long before the theorem was written; a retrospective agreement promotes exactly as a predicted one does. The supported statement: two magnets facing across a gap move apart when their poles are alike and together when they are unlike, the sign of `2 · m_A · m_B` with the space made read as the gap (Gilbert, *De Magnete*, 1600). The broader identification, that binding contracts space in general, is reused elsewhere untested; there is no distance law ([`Principle_Ladder.md`](Principle_Ladder.md), [`Framing.md`](Framing.md) §2a).
 
 **Known exceptions and limits.**
 
