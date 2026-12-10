@@ -29,8 +29,9 @@ each can fail cleanly, and they run cheapest first. Every link is conditional as
    deficit carries the gravitational sign this reading needs.
 3. **Can the deficit keep working?** Replicate the Casimir-cavity diode under the registered controls
    ([`data/casimir_diode_registration.md`](data/casimir_diode_registration.md)). A current surviving
-   them would be an unexplained residual that restricts the reading behind
-   `closed_classes_carry_no_current`. Its physical source and whether it removes vacuum (bridge 3)
+   them would be an unexplained residual that challenges the tested device model (known open
+   strands removed), not necessarily the vacuum-closure reading behind `closed_classes_carry_no_current`,
+   since unknown conventional sources are not excluded. Its physical source and whether it removes vacuum (bridge 3)
    are separate questions; the current alone settles neither.
 4. **A travelling cavity grating** with an orientation-coupled partner (`cotravelling_sorts`), sorting
    the vacuum around a craft (`sorted_vacuum_drives`): deficit above, regeneration below. In the model
@@ -275,7 +276,7 @@ with amplitudes `cos θ` and `sin θ`, and under this doc's coupling rule:
 | `laser_angle_parallel`, `laser_angle_crossed` | zero for parallel (`θ = 0`, intensity only) and crossed (`θ = π/2`, polarization only) beams |
 | `laser_angle_reverses` | reversed by `θ ↦ −θ` |
 | `sortCurrent_travelling` | for two co-travelling profiles `f`, `k`: sorting is `2N Σ_j (f_j(k_j − k_{j−2}) + k_j(f_j − f_{j−2}))`, so it depends on their relative phase |
-| `quadrature_no_sort`, `quadrature_each_pumps` | two gratings a quarter period apart sort nothing, although each pumps on its own |
+| `quadrature_no_sort`, `quadrature_each_pumps` | an example on four cells: two gratings a quarter period apart sort nothing, although each pumps on its own (the general phase dependence is `sortCurrent_travelling`) |
 
 **The `sin 2θ` law is a same-profile identity.** `laser_angle_signature` assumes `g` and `h` share one
 profile. For sinusoidal profiles with relative phase `ψ`, `sortCurrent_travelling` gives sorting
@@ -338,8 +339,9 @@ conjectural: suppressed vacuum modes on one side unbalance electron injection. T
 apart: the current (the observable), the physical source that supplies it, and whether the cavity
 removes vacuum (bridge 3). `standing_pumps_nothing` and `vacuum_supply_feeds_nothing` are identities
 about the model, so no measurement is an exception to them; a current that survives every control would
-be an unexplained residual that restricts the *reading* mapping them onto devices, and would leave the
-source and the vacuum bridge open. As found here it is one group's measurement, not independently
+be an unexplained residual that challenges the tested device model (unknown conventional sources are
+not excluded by removing known ones), and would leave the source, the vacuum-closure reading and the
+vacuum bridge open. As found here it is one group's measurement, not independently
 replicated, and replication is far cheaper than the grating test. The replication is registered in
 [`data/casimir_diode_registration.md`](data/casimir_diode_registration.md), with the closure reading's
 prediction from [`QLF_CavityCurrent`](lean/QLF_CavityCurrent.lean): a cavity reweights closed classes
@@ -352,7 +354,9 @@ them, a cavity grating with a travelling thickness pattern is the next step towa
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
 millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and
 polarization angle, crossing above a test mass on a torsion balance in hard vacuum, inside a symmetric
-grounded enclosure. Measure the force against `θ` at fixed total power. Under the coupling
+grounded enclosure. The intensity and polarization gratings must be calibrated independently and
+phase-aligned; an ordinary lin-θ-lin lattice is the null case under this model (`quadrature_no_sort`),
+so it serves as a further control. Measure the force against `θ` at fixed total power. Under the coupling
 rule the candidate signature is a `sin 2θ` term that reverses with `θ ↦ −θ` and with the sign of the
 detuning, and vanishes with zero detuning (a standing lattice). Radiation pressure, heating and
 electrostatic systematics are not expected to follow that combined pattern, but they must be measured in

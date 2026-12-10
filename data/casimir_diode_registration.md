@@ -4,7 +4,8 @@ Part of the [Quantum Logical Framework (QLF)](../README.md). Context:
 [`Vacuum_Drive.md`](../Vacuum_Drive.md) (candidate exception, laser drive),
 [`lean/QLF_CavityCurrent.lean`](../lean/QLF_CavityCurrent.lean). This file fixes the test and the
 predictions before any data are taken or read. Amended 2026-12-10 after review (paired contrasts,
-equivalence nulls, clustering), still before any data.
+equivalence nulls with an absolute margin, oriented contrasts, batch-level inference), still before
+any data.
 
 Jim, 2026-12-10: *"Casimir creates a lower energy where electrons can be routed. It powers the
 ratchet."* *"But I still think we need a grating."*
@@ -37,12 +38,13 @@ an exception to either. What a measurement can restrict is the *reading* that ma
 
 | Reading | Implies |
 |---|---|
-| **R0 (closure vacuum):** vacuum-induced transfers are closed classes. A cavity reweights them (`reweighting_changes_nothing`). Any current is carried by an open class (`current_needs_open_class`, `current_is_open_part`) | the paired contrast vanishes once every identified open strand is removed; any residual tracks an open strand when one is found. R0 does **not** predict how fast a current decays, nor that it decays at all while an open strand is present |
-| **R1 (vacuum-fed, the authors' conjecture):** zero-point fluctuations feed the current | a paired contrast that persists with every identified open strand removed. R1 as published does **not** fix a temperature dependence: diode barrier, cavity thickness and dielectric constant all change with temperature |
+| **R0 (closure vacuum):** vacuum-induced transfers are closed classes. A cavity reweights them (`reweighting_changes_nothing`). Any current is carried by an open class (`current_needs_open_class`, `current_is_open_part`) | the paired contrast vanishes once all contributing open classes are removed; any residual is carried by some open class, identified or not. R0 does **not** predict how fast a current decays, nor that it decays at all while an open strand is present |
+| **R1 (vacuum-fed, the authors' conjecture):** zero-point fluctuations feed the current | a paired contrast that persists with every *identified* open strand removed. R1 as published does **not** fix a temperature dependence: diode barrier, cavity thickness and dielectric constant all change with temperature |
 
-A contrast that persists through every control is an **unexplained residual**, not a proof of R1. It
-would restrict the domain of R0's reading (vacuum transfers as closed classes) and open the source
-question; the vacuum bridge would remain a separate step.
+A contrast that persists through every control is an **unexplained residual**, not a proof of R1.
+Removing the known sources does not exclude unknown conventional ones, so a residual challenges the
+tested device model (R0 together with this registration's list of open classes), not necessarily the
+vacuum-closure premise itself. It opens the source question; the vacuum bridge remains a separate step.
 
 ## Stage 1: replicate the diode (independent lab)
 
@@ -63,24 +65,40 @@ Device spread never stands in for an effect.
 
 **Pre-stated analysis.**
 
-- **Unit and clustering.** The unit is the per-die paired contrast `Δ`. Intervals are cluster-robust
-  by device and by batch (at least 20 devices in at least 4 batches per cell), so a single good batch
-  cannot carry the result.
+- **Unit and batch-level inference.** The unit is the per-die paired contrast `Δ`. Each cell needs at
+  least 20 devices in at least **8 independent fabrication batches**. Inference is at the batch level:
+  per-batch mean `Δ`, then a t-interval on the batch means with `B − 1` degrees of freedom (`B` =
+  number of batches), so device counts cannot inflate precision and a single good batch cannot carry
+  the result. A wild cluster bootstrap by batch is reported alongside as a check, not as the decision.
 - **Baseline.** Each `Δ` is referenced to a shorted-input reading taken in the same run, with the same
   instrument, immediately before and after the device.
+- **Noise floor and absolute margin.** Before any device data, a calibration run of shorted inputs
+  and dummy dies (no diode) on the same setup fixes the noise floor `σ₀` (batch-level standard
+  deviation of the baseline-referenced reading). The equivalence margin is
+  `M = max(m₀, 0.1·|Δ̄_unc|)` with the absolute floor `m₀ = 3σ₀`, recorded before unblinding. `M` is
+  never zero.
+- **Orientation.** One pilot batch per cell, analysed first and then excluded from every later test,
+  fixes the polarity `s = sign(Δ̄_pilot)` for each cavity side. All tests use the oriented contrast
+  `Δ* = s·Δ`. If the pilot `|Δ̄|` is below `m₀`, the published polarity (cavity side as reported) is
+  used instead.
+- **Effect gate.** Controls are interpreted only if the uncontrolled oriented contrast clears the
+  gate: lower 95% limit of `Δ*` above `M`. Otherwise the outcome is **no replicated effect**, and no
+  control is read.
 - **Equivalence-margin nulls.** A control "removes" the effect only if **both** 95% confidence limits
-  of `Δ` under that control lie within a margin of ±10% of the uncontrolled mean `Δ` (two one-sided
-  tests). An interval that merely contains zero is not a null.
-- **Persistence.** "Survives" means the lower 95% limit of `Δ` stays above the margin under every
-  control C1–C5, with the sign reversal under C6.
+  of `Δ*` under that control lie within `±M` (two one-sided tests). An interval that merely contains
+  zero is not a null.
+- **Persistence and reversal (sign-symmetric).** "Survives" means the lower 95% limit of `Δ*` stays
+  above `M` under every control C1–C5. "Reverses" under C6 means the upper 95% limit of `Δ*` with the
+  cavity moved lies below `−M`, using the same `s`.
 - No device or batch is excluded after unblinding.
 
 **Outcomes.**
 
-- **R0 consistent:** `Δ` inside the equivalence margin under C2–C4, or tracking an identified strand.
-- **Unexplained residual:** `Δ` survives C1–C5 and reverses under C6. Recorded in
-  [`Vacuum_Drive.md`](../Vacuum_Drive.md) as a residual that restricts R0's reading; the source and the
-  vacuum bridge are the next questions, not answers.
+- **No replicated effect:** the uncontrolled contrast fails the effect gate.
+- **R0 consistent:** `Δ*` inside `±M` under C2–C4, or tracking an identified strand.
+- **Unexplained residual:** `Δ*` survives C1–C5 and reverses under C6. Recorded in
+  [`Vacuum_Drive.md`](../Vacuum_Drive.md) as a residual that challenges the tested device model; the
+  source, the vacuum-closure premise and the vacuum bridge are the next questions, not answers.
 - **Inconclusive:** anything else (for example, intervals wider than the margin).
 
 ## Stage 2: a cavity grating (only after an unexplained residual)

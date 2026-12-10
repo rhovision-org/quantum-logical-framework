@@ -56,7 +56,7 @@ by the pump of what it feels, with `g` orientation-blind and `h` orientation-cou
 
 * `travelling_cross_eq`, `sortCurrent_travelling` — for co-travelling profiles `f`, `k` sorting is
   `2N Σ (f j (k j − k(j−2)) + k j (f j − f(j−2)))`: it depends on their relative phase.
-  `quadrature_no_sort` — profiles in quadrature sort nothing although each pumps
+  `quadrature_no_sort` — an example on four cells: profiles in quadrature sort nothing although each pumps
   (`quadrature_each_pumps`). So `laser_angle_signature` is a **same-profile** identity; in an ordinary
   lin-θ-lin pattern the intensity and circular-polarization terms are in quadrature, and which optical
   quantity is `h`, with what phase, is a further unvalidated premise.
@@ -364,7 +364,9 @@ private theorem quadK_vals : quadK 0 = 0 ∧ quadK 1 = 1 ∧ quadK 2 = 0 ∧ qua
 private theorem sub2 : ((0 : ZMod 4) - 2) = 2 ∧ ((1 : ZMod 4) - 2) = 3 ∧ ((2 : ZMod 4) - 2) = 0 ∧
     ((3 : ZMod 4) - 2) = 1 := ⟨rfl, rfl, rfl, rfl⟩
 
-/-- **Gratings in quadrature sort nothing**, although both travel together and each pumps. -/
+/-- **An example: gratings in quadrature sort nothing**, although both travel together and each pumps.
+    One four-cell instance, not a theorem for arbitrary shifted profiles; the general phase dependence
+    is `sortCurrent_travelling`. -/
 theorem quadrature_no_sort :
     sortCurrent (N := 4) (fun i t => quadF (i - t)) (fun i t => quadK (i - t)) = 0 := by
   rw [sortCurrent_travelling]

@@ -32,9 +32,10 @@ source* that supplies it. (3) The *vacuum bridge*: whether a device removes vacu
 represents a source, and nothing here says what that source physically is or that it is a vacuum.
 
 Under the reading that vacuum-induced transfers are closed classes, a steady current from a static
-cavity is carried by an open strand and vanishes when every open strand is removed. That reading is
-under test, not a theorem. A measured current that survives every registered control would be an
-unexplained residual restricting the reading; it would not contradict these identities, identify its
+cavity is carried by an open class and vanishes when all contributing open classes are removed. That
+reading is under test, not a theorem. A measured current that survives every registered control would
+be an unexplained residual challenging the tested device model (removing known sources does not
+exclude unknown conventional ones), not necessarily the reading itself; it would not contradict these identities, identify its
 source, or by itself establish a vacuum sink. No axioms.
 -/
 
