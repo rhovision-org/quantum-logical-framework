@@ -262,22 +262,29 @@ That is atoms, not vacuum; it shows the optics exists, not that the vacuum respo
 conditional design band of `160 GHz` the "laser" is a millimetre-wave source; gyrotrons deliver
 megawatts at `170 GHz` for fusion plasma heating, so source power is not the limit.
 
-**Can a vacuum ratchet drive the laser?** No, by established thermodynamics, for three reasons.
+**Can a vacuum ratchet drive the laser?** Stated in action, as QLF counts it, with no temperature:
 
-1. **The vacuum ground state yields no work.** A ratchet in equilibrium with a single bath cannot run
-   (Feynman's ratchet-and-pawl, *Feynman Lectures* I, ch. 46), and the ground state is the coldest bath
-   there is. QLF says the same in its own terms: closed clocks tick forever but are not sources
-   ([`QLF_PerpetualClock`](lean/QLF_PerpetualClock.lean), [Free_Action_Research_Plan.md](Free_Action_Research_Plan.md)).
-2. **The 2.7 K background is a bath, and a cold one.** All of it arriving on a surface is
-   `σT⁴ = 3.1 µW/m²`, usable only against a colder sink, and on Earth the ground (300 K) is the hot side
-   and the sky the cold one. Powering a 1 kg photon hover from it would take `9 × 10¹⁴ m²` of collector.
-3. **Sorting has a minimum cost.** Sorting lowers entropy, so at the background temperature it costs at
-   least `kT ln 2 = 2.6 × 10⁻²³ J` per sorted quantum (Landauer), paid from outside the bath. For the
-   conditional hover rate of `4.6 × 10¹²` quanta per second per m² that is `1.2 × 10⁻¹⁰ W/m²`.
+1. **A closed cycle is not a source.** A closed clock ticks forever, but its residue stays bounded at
+   every moment ([`QLF_PerpetualClock`](lean/QLF_PerpetualClock.lean), `clock_residue_bounded`), and a
+   source is an open strand, spent one for one (`open_ticks_disp`). The vacuum ratchet of the clock
+   thread ticks at zero signed action, and its load is fed only by its supply, never by the vacuum
+   (`vacuum_ratchet_ticks`, `load_fed_by_supply`, `vacuum_supply_feeds_nothing` in
+   [`QLF_WhitescarverClock`](https://github.com/rhovision-org/quantum-logical-framework/blob/main/lean/QLF_WhitescarverClock.lean),
+   [PR 402](https://github.com/rhovision-org/quantum-logical-framework/pull/402)).
+2. **A transistor or diode junction agrees.** Electrons do flow into the holes when the junction forms,
+   and that is a real ratchet step, but it is a one-time settling: the charge it moves builds the
+   junction's own field, which then stops the flow. An unbiased junction then carries no steady current
+   (measured; the junction's own noise is not rectified). The current a transistor switches comes from
+   its supply, which is `load_fed_by_supply` in circuit form.
+3. **Temperature enters only through a perspective.** Action is what closes; energy, and with it
+   temperature, appears only where a perspective cuts a closure ("action, not energy"). In that energy
+   perspective the same conclusions read as the textbook ones: a ratchet in a single bath yields no work
+   (Feynman, *Lectures* I, ch. 46), the 2.7 K background delivers only `σT⁴ = 3.1 µW/m²`, and sorting
+   costs at least `kT ln 2` per quantum (Landauer), about `1.2 × 10⁻¹⁰ W/m²` at the conditional hover
+   rate. These figures are the energy perspective's price, not part of the action ledger.
 
-So the ratchet cannot be the power source, and it does not need to be: under the conditional readings,
-the minimum sorting power is a tenth of a nanowatt per square metre, which any ordinary source covers
-many times over. The open quantity is again the coupling, not the energy.
+So the ratchet cannot be the source, and it does not need to be: the laser's supply drives the grating,
+and under the conditional readings the cost is tiny. The open quantity is the coupling, not the energy.
 
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
 millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and
@@ -347,4 +354,4 @@ lifter on the same balance in the same chamber should read zero.
 | A lone grating cannot sort; two co-travelling gratings can | under the rule `+` feels `g+h`, `−` feels `g−h`, sorting is the cross pump | `lone_scalar_no_sort`, `cotravelling_sorts`, `sortCurrent_eq` | the rule is a premise | proved (model) |
 | A laser lattice sorts as `sin 2θ` | lin-θ-lin amplitudes `cos θ`, `sin θ` | `laser_angle_signature` | same premise; vacuum response unmeasured | proved (model); candidate test |
 | Lifters are not vacuum drives | DC single field: no pump, no sort | `standing_pumps_nothing`, `lone_scalar_no_sort` | retrospective, agrees with vacuum nulls (Tajmar 2004, Talley 1990); force is ion drift | agreement (retrospective, null) |
-| No vacuum ratchet powers the drive | single-bath ratchet yields no work; sorting costs `kT ln 2` per quantum | Feynman ratchet; Landauer; `QLF_PerpetualClock` (clocks not sources) | the CMB is usable only against a colder sink | established physics |
+| No vacuum ratchet powers the drive | a closed cycle is not a source; a load is fed only by its supply | `clock_residue_bounded`, `open_ticks_disp` (`QLF_PerpetualClock`); `load_fed_by_supply` (PR 402) | a junction ratchets once (settling), then stops; energy-perspective form: Feynman ratchet, Landauer | proved (action); agrees with measured junctions |
