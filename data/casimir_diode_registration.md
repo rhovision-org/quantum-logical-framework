@@ -82,8 +82,10 @@ Device spread never stands in for an effect.
   `Δ* = s·Δ`. If the pilot `|Δ̄|` is below `m₀`, the published polarity (cavity side as reported) is
   used instead.
 - **Effect gate.** Controls are interpreted only if the uncontrolled oriented contrast clears the
-  gate: lower 95% limit of `Δ*` above `M`. Otherwise the outcome is **no replicated effect**, and no
-  control is read.
+  gate: lower 95% limit of `Δ*` above `M`. Otherwise the outcome is **effect not established at the
+  registered threshold** (not evidence of absence), and no control is read. Before any confirmatory
+  control analysis, `σ₀` and the reference contrast `Δ̄_unc` used for the relative margin are frozen and
+  recorded.
 - **Equivalence-margin nulls.** A control "removes" the effect only if **both** 95% confidence limits
   of `Δ*` under that control lie within `±M` (two one-sided tests). An interval that merely contains
   zero is not a null.
@@ -94,7 +96,7 @@ Device spread never stands in for an effect.
 
 **Outcomes.**
 
-- **No replicated effect:** the uncontrolled contrast fails the effect gate.
+- **Effect not established:** the uncontrolled contrast fails the effect gate (not evidence of absence).
 - **R0 consistent:** `Δ*` inside `±M` under C2–C4, or tracking an identified strand.
 - **Unexplained residual:** `Δ*` survives C1–C5 and reverses under C6. Recorded in
   [`Vacuum_Drive.md`](../Vacuum_Drive.md) as a residual that challenges the tested device model; the
