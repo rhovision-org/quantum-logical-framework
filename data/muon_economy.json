@@ -1,0 +1,54 @@
+{
+ "implied_phi_lambda_c_per_s": 273102030.7821492,
+ "sticking_ceiling_X": 200.0,
+ "lifetime_share_of_loss_at_record": 0.25,
+ "X_scientific": {
+  "47/10": 267.04545454545456,
+  "5": 284.09090909090907,
+  "6": 340.90909090909093
+ },
+ "electrical_breakeven": {
+  "acc0.18_th0.4_dt": {
+   "X_needed": 3708.9646464646466,
+   "omega_s_max_if_lifetime_free": 0.00026961702127659576,
+   "R_needed_from_initial_0.88pct": 0.9693617021276596
+  },
+  "acc0.18_th0.4_dt+Li6": {
+   "X_needed": 2914.186507936508,
+   "omega_s_max_if_lifetime_free": 0.0003431489361702128,
+   "R_needed_from_initial_0.88pct": 0.9610058027079303
+  },
+  "acc0.18_th0.6_dt": {
+   "X_needed": 2472.6430976430975,
+   "omega_s_max_if_lifetime_free": 0.0004044255319148936,
+   "R_needed_from_initial_0.88pct": 0.9540425531914893
+  },
+  "acc0.18_th0.6_dt+Li6": {
+   "X_needed": 1942.7910052910054,
+   "omega_s_max_if_lifetime_free": 0.0005147234042553191,
+   "R_needed_from_initial_0.88pct": 0.9415087040618956
+  },
+  "acc0.4_th0.4_dt": {
+   "X_needed": 1669.034090909091,
+   "omega_s_max_if_lifetime_free": 0.0005991489361702127,
+   "R_needed_from_initial_0.88pct": 0.9319148936170213
+  },
+  "acc0.4_th0.4_dt+Li6": {
+   "X_needed": 1311.3839285714287,
+   "omega_s_max_if_lifetime_free": 0.0007625531914893617,
+   "R_needed_from_initial_0.88pct": 0.9133462282398452
+  },
+  "acc0.4_th0.6_dt": {
+   "X_needed": 1112.689393939394,
+   "omega_s_max_if_lifetime_free": 0.0008987234042553191,
+   "R_needed_from_initial_0.88pct": 0.8978723404255319
+  },
+  "acc0.4_th0.6_dt+Li6": {
+   "X_needed": 874.2559523809524,
+   "omega_s_max_if_lifetime_free": 0.0011438297872340426,
+   "R_needed_from_initial_0.88pct": 0.8700193423597679
+  }
+ },
+ "Q_sci_at_record_4.7GeV": 0.5617021276595745,
+ "Q_sci_at_sticking_ceiling_4.7GeV": 0.7489361702127659
+}

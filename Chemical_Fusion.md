@@ -733,3 +733,210 @@ about the ledger) and from #376 FE5 (joules).
 catalyst from a nuclear-scale one, and the `D + T` zero it lifts is itself a feature of the
 concatenated §30 words that disagrees with experiment (§20). No rate, no fusion claim. Muon
 catalysis remains the one physical case where a catalyst is known to work.
+
+## 23. Results of the registered non-product joint-closure census
+
+Registration: [`data/entanglement_census_registration.md`](data/entanglement_census_registration.md),
+committed in a22df99 before any code. Run with [`entanglement_census.py`](entanglement_census.py)
+(every mediator word `m` with `|u| + |m| ≤ 8` closing a nucleon word `u`, every interleaving,
+exact Pauli arithmetic); output in [`data/entanglement_census.json`](data/entanglement_census.json).
+The interleaving phase `ε(h)` is defined by `fold h = ε(h) · fold u · fold m`.
+
+| Question | Null | Outcome |
+|---|---|---|
+| Q1: a closing pair with a non-product interleaving (`ε = −1` for some `h`) | none | **Null fails, as predicted, for every pair.** The proton has 24 closing mediators, all of length 4; each has 70 interleavings, of which 22 to 36 carry `ε = −1` |
+| Q2: a closing pair for the neutron within the bound | none | **Null holds.** `\|act N\|₁ = 5` needs `\|m\| ≥ 5`, so `\|h\| ≥ 10` |
+| Q3: the interleaving sum `Σ_h ε(h)` | recorded | Never zero. Values `−2, 2, 6, 10, 14, 18, 22, 26`, all `≡ 2 (mod 4)`; one mediator (`<v-\`) sums to `−2`, the rest are positive |
+| Q4: a closing mediator with quark number `N = 0` | never | **Null holds.** Every one has `N = −3` (antiquark content), as `no_lepton_closes_proton` requires |
+
+Lean: `proton_joint_non_product` ([`lean/QLF_RogueFocusing.lean`](lean/QLF_RogueFocusing.lean), no
+QLF axiom) proves one witness. The proton word `> ^ / +` closes with `- \ v <`
+(`proton_closer_closes`, `proton_closer_quark_number`); concatenated the fold is `I`, and the
+interleaving `> ^ - \ v / + <` (`protonJoint_mem_shuffles`) folds to `−I`. The sign is the
+controlled-Z sign of `joint_closure_is_cz` (`QLF_QuantumComputer`), now on a nucleon word.
+
+**What this establishes.** Within the bound, the CZ-like phase is generic for nucleon closures, not
+rare: every closing pair carries it. A nucleon closes, and so carries this phase, only with a
+partner holding quark number, so in this model an entangling closure of a nucleon is with antiquark
+content. Chemistry and light (`N = 0`) never close a nucleon. §22 is the complementary result: `N = 0`
+strands reach a nucleon channel catalytically, entering and leaving, without closing it. So "engineer
+entanglement as a non-product joint closure" has two different meanings here. Closing a nucleon
+with an `N = 0` partner is ruled out by theorem. Reweighting a channel through interleaving
+phases with a passing `N = 0` strand is the §22 route.
+
+**What it does not establish.** `ε` compares folds of classical histories. A gate acting on
+superposed presence states is the open step that `joint_closure_is_cz` also leaves open. The model
+has no energy scale, and nothing here touches #376 FE5 (joules).
+
+## 24. Frequency doubling from the vacuum grating (registered D1–D5)
+
+Jim's intuition: frequency doubling from the vacuum crystal grating is the path both to fusion and
+to free energy. Registration: [`data/doubling_registration.md`](data/doubling_registration.md),
+committed in a5da193 before any proof or code. Frequency is the reciprocal of closure depth
+(`internalFrequency`, [`QLF_FrequencyBridge`](lean/QLF_FrequencyBridge.lean)), so doubling means
+merging strands into a closure of half the depth.
+
+**What a vacuum crystal grating is in QLF terms.** The vacuum is closure synthesis
+([`VacuumEnergy.md`](VacuumEnergy.md) §1), and a vacuum closure is a closed strand. A vacuum crystal
+is then a periodic arrangement of closed strands. A closed block folds to a scalar wherever it sits
+(`closed_block_fold`, `closed_block_position_blind`), so as a dressing it belongs to the
+non-injecting class of §21. What it can change is depth, through how its strands interleave (D2),
+and the interleaving sign (§23). It cannot change signed action.
+
+| Gate | Registered | Outcome |
+|---|---|---|
+| D1: same-phase strands cannot double | proof | **Proved** (`same_phase_no_doubling`, `self_merger_no_doubling`, [`QLF_PerspectiveAction`](lean/QLF_PerspectiveAction.lean)): when neither strand's level goes negative, every merger is at least as deep as the deeper strand. Census: 0 exceptions among the 4,096 same-phase pairs |
+| D2: phase-matched strands double | proof | **Proved** (`phase_matched_doubling`): `nested (2k)` and its mirror `negs 2k ++ poss 2k`, both of depth `2k`, interleave into four copies of `nested k`, which has depth `k`. Census: 59% of pairs of equal even depth reach half depth (19,452 of 32,800) |
+| D3: least merger depth equals `max(1, P_u − N_v, P_v − N_u, N_u − P_v, N_v − P_u)` | census, null "always attained" | **Null fails.** The bound holds for all 122,500 pairs of closures of length ≤ 10 and is attained for 116,536. In the other 5,964 (4.9%) the merger is deeper, for example `+-` with `--+++---++`. Matching a peak is not enough: the partner must follow every swing, and a one-swing strand cannot cancel a two-swing one ([`doubling_census.py`](doubling_census.py), [`data/doubling_census.json`](data/doubling_census.json)) |
+| D4: a vacuum cascade stays non-injecting | proof | **Proved** (`closed_strand_keeps_disp`, `vacuum_cascade_closes_no_nucleon`, `vacuum_cascade_keeps_dt_zero`, [`QLF_RogueFocusing`](lean/QLF_RogueFocusing.lean)): a closed strand of any depth, merged with a word in any interleaving, leaves the word's displacement unchanged. It closes no nucleon word, and the `D + T` entrance stays mixed, so its channel stays zero at every length |
+| D5: photostripping a stuck muon | arithmetic, kill condition stated first | **Kill condition met** ([`muon_photostrip.py`](muon_photostrip.py), [`data/muon_photostrip.json`](data/muon_photostrip.json)); see below |
+
+**Doubling is real in the algebra, and the grating's job is phase matching.** D1 and D2 together
+make the textbook point in closure terms. A merger raises frequency only when the strands are
+supplied in opposite phase; in phase, it can only lower it. A grating that supplies the mirror
+strand at each rung could climb the depth hierarchy. From the vacuum scale `ρ_Λ^{1/4} ≈ 2.24 meV`
+([`Vacuum_Correlation.md`](Vacuum_Correlation.md) §1) that takes about 22 doublings to the 10.9 keV
+binding of `(αμ)⁺` and about 33 to 17.6 MeV. The model has no energy scale, so these counts use
+measured energies, not derived ones.
+
+**A climb carries frequency, not action (D4).** This answers whether doubling could carry action from
+vacuum closures up to the nuclear scale. Each rung merges closed strands, so the result is closed and
+its signed action is zero at every rung. It reaches the nuclear scale as a closed, non-injecting
+dressing. That is the class that lifts no protected zero (CH1–CH2, §18) and closes no nucleon
+(`no_lepton_closes_proton`). So the cascade escapes PR #395's smoothness premise, which concerns
+spatial scale, but is still caught by the action ledger, as the depth grating was (VG1,
+`splits_close_only_balanced`). The routes that reach a nucleon channel all carry action: the §22
+catalyst, odd on at least two spatial axes, and the §23 closing partner, with quark number −3. A
+closed vacuum strand is neither.
+
+**Measured data agree: the pump pays.** Each measured up- or down-conversion process takes its energy
+from a pump, and the vacuum supplies only the seed, which is the ledger statement in experimental form.
+- **Second-harmonic generation.** Conversion rises linearly with pump power at low power. The
+  best nanophotonic PPLN waveguides reach a normalized efficiency of about 2600 %/W·cm²
+  ([Wang et al., *Optica* 5, 1438 (2018)](https://arxiv.org/abs/1810.09235)). With no pump there is
+  no second harmonic.
+- **Cascaded harmonics to keV.** High-harmonic generation from mid-infrared femtosecond lasers
+  reaches beyond 1.6 keV ([Popmintchev et al., *Science* 336, 1287 (2012)](https://ui.adsabs.harvard.edu/abs/2012Sci...336.1287P/abstract)).
+  So frequency climbing to the muonic-binding decade is established physics, driven entirely by
+  the laser.
+- **Spontaneous parametric down-conversion.** Pairs are seeded by the vacuum but appear only in
+  proportion to the pump power, and each pair's energy is taken from a pump photon.
+- **Dynamical Casimir effect.** Photons appear at half the drive frequency only while a SQUID
+  modulates the boundary of a superconducting line
+  ([Wilson et al., *Nature* 479, 376 (2011)](https://doi.org/10.1038/nature10561)). The vacuum seeds
+  the pairs, and the drive pays for them.
+
+No measured process up-converts vacuum fluctuations without a pump. A passive vacuum crystal,
+which has no pump, is the case D4 covers.
+
+**D5: could a doubled field strip the stuck muon?** [`Muon_Economy.md`](https://github.com/rhovision-org/quantum-logical-framework/pull/399)
+(PR #399) leaves stripping the stuck muon from `(αμ)⁺` as the one lever. In ledger terms, the exit
+half needs an action-carrying partner. A photon at or above the binding energy is such a partner,
+whatever made it, but a closed vacuum cascade is not (D4). For photons the cost follows from measured
+inputs. Hydrogenic scaling of hydrogen's threshold cross-section `6.30 × 10⁻¹⁸ cm²` by `Z²` and the
+reduced mass (`201.07 mₑ`) gives a binding of 10.94 keV, matching the measured 10.9 keV, and
+`σ = 3.9 × 10⁻²³ cm²`. A 63% chance of stripping needs a fluence of `1/σ = 2.6 × 10²² photons/cm²`,
+which is `4.5 × 10⁷ J/cm²`. Even if a diffraction-limited spot, `(λ/2)² = 3.2 × 10⁻¹⁷ cm²`, sat
+exactly on the ion, that is **9.0 GeV of photons per strip**. A reactivated muon returns at most
+`200 × 17.59 MeV = 3.5 GeV` (the sticking ceiling) and costs 4.70 GeV to make. So photostripping
+loses by a factor of 2.6 before any conversion efficiency. It also assumes the ion's position is
+known to within an ångström, and it uses the threshold cross-section, which is the largest. With a
+10 nm spot the factor is 8 × 10⁴. The kill condition holds whether the photons come from doubling or
+anything else.
+
+The kill covers direct photoionization only. The resonant route, `2p ← 1s` at 8.2 keV followed by
+collisional stripping of the excited ion, is not computed here. That near-resonance form is the
+query [`Muon_Economy.md`](https://github.com/rhovision-org/quantum-logical-framework/pull/399) leaves
+open.
+
+**Verdict on the intuition.** The intuition is correct that phase-matched doubling is how frequency
+climbs. Measured physics climbs to keV this way, and the closure algebra has it (D2). But a climb of
+vacuum closures carries no action at any rung (D4). It cannot close a nucleon, cannot lift the
+`D + T` zero, and gains nothing in the ledger. Climbing with a pump is ordinary harmonic generation,
+paid for by the pump, and at the muonic scale the photons cost more than the reactivated muon
+returns (D5). Free energy from the cascade stays a #376 FE5 question; nothing here supplies joules.
+What remains open: whether some non-closed vacuum structure (an open strand the vacuum supplies
+without a pump) exists. In this model none does, since vacuum closures are closed by definition. A
+second open question is the resonant stripping route.
+
+## 25. The lepton catalyst: what a muon has to be (registered census, 2026-12-09)
+
+Registration: [`data/muon_catalyst_registration.md`](data/muon_catalyst_registration.md), committed
+before any code. Run with [`muon_catalyst_census.py`](muon_catalyst_census.py) (exact, under two
+seconds); output in [`data/muon_catalyst_census.json`](data/muon_catalyst_census.json). Lean:
+[`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean), no QLF axioms.
+
+**The question.** §22 left one physical case where a catalyst is known to work, muon catalysis, and
+found that the electron word cannot lift the `D + T` zero. The muon carries the electron's charge,
+so a closed muon loop fails in the same way. The test asks whether the muon can be built from the
+frozen lepton rungs `e = ^<v>`, `μ = ^^<vv>`, `τ = ^^</>vv\`
+([`lean/QLF_LeptonStageB.lean`](lean/QLF_LeptonStageB.lean)) so that it does what §22 requires.
+
+**The construction (a representation choice, labelled).** A lepton bound in the entrance molecule is
+read as a closed loop that straddles the reaction: a segment `a` of its cycle runs with the entrance
+and the rest leaves with the products. For a neutral rung the two pieces have opposite boundaries
+(`cut_balances`), so the ledger balances with no further input. A charged rung carries boundary
+`(0, 0, 0, 1)` (`charged_rung_disp`), so its pieces sum to that charge (`cut_sum`): the ledger
+balances with the lepton's charge counted once, not with zero. (The registration's sentence
+"`act a = −act c`" holds for the neutral rungs only.) In both cases only the entrance boundary
+changes, to `b + act a`. Every cyclic rotation and every split point is enumerated; none is chosen.
+
+| Question | Null | Outcome |
+|---|---|---|
+| M1: a whole rung, neutral or charged, lifts the zero | none | **Null holds** (`whole_rung_keeps_dt_zero`, `charged_rung_keeps_dt_zero`, every length) |
+| M2: some leptonic cut (`N(a) = 0`) lifts it, per generation | none | **Null fails, as predicted, for all three generations** |
+| M3: the leptonic lifting classes are the same for every generation | same | **`e` and `μ` identical**: `±(1, −1, 0)`, the two-twist segment `^<`. `τ` adds six classes that use its `z` axis |
+| M4: a cut of the neutrino `^v` lifts it | none | **Null holds** (`neutrino_cuts_keep_dt_zero`) |
+| M5: fraction of cuts that are leptonic and lift (exploratory) | — | neutral: `e` 2/12, `μ` 4/30, `τ` 12/56; charged: `e` 4/20, `μ` 6/42, `τ` 12/72 |
+
+In every row of the census the channel is nonzero exactly when the boundary is unmixed, as in §22.
+That is an exact computation at the first allowed length for these boundaries, not a theorem:
+unmixing alone does not prove a nonzero amplitude.
+
+**Two theorems behind the table.**
+
+- `unmixes_iff_two_odd`: an addition unmixes an entrance that is odd on all three spatial axes iff
+  it is odd on at least two. With `leptonic_not_three_odd` (a strand with `N = 0` is never odd on
+  all three), a leptonic catalyst is odd on exactly two. This turns the verbal argument of §21–§22
+  into a proof.
+- `catalytic_segment_generation_blind`: every generation's rung contains the two-twist segment `^<`
+  (half of the electron cycle, a shorter piece of the muon and tau rungs) as the first two twists of
+  a rotation, the segment has `N = 0`, and it unmixes the entrance. The channel
+  amplitude is a function of the boundary alone, so the three generations give the same amplitude,
+  `102965940·σz` at the first allowed length (`274575840·σz` when the charge twist rides in the
+  segment; both computed, not proved).
+
+**What it means.**
+
+1. **The muon is synthesized as a cut loop, not a closed one.** In this model a catalyst works only
+   while its cycle is open across the reaction: a two-twist piece of a two-axis loop runs with the
+   entrance and the rest leaves with the products. A whole loop (any generation, either charge state) and a
+   one-axis loop (the neutrino) cannot do it. That fits the known cases: neutral particles do not
+   catalyze, and positive ones cannot be the partner (`no_dd_antimuon_closure`, §11).
+2. **Within this representation, the closure role does not distinguish the muon from the electron**
+   (non-identifiability in the model, not a physical statement that they are equivalent). The catalytic segment, its
+   amplitude and its quark number are the same for `e` and `μ`. If anything the electron has the
+   larger fraction of catalytic cuts (1/6 against 2/15). So the reason the muon works and the
+   electron does not lies outside this model: the muon's reduced mass makes the molecule about 200
+   times smaller, and the twist model carries no mass or length scale. This counts against the
+   reading in [`Fusion.md`](Fusion.md) §3b that generation *depth*, as closure structure, is what
+   makes the muon a catalyst. The depth that matters is the mass, an input.
+3. **The model cannot identify a cheaper, longer-lived or non-sticking catalyst.** The closure
+   specification is: negative charge, no quark number, a segment odd on exactly two spatial axes.
+   The electron already meets it, so the specification does not separate candidates. That is a
+   limit of the model, not an exclusion of physical alternatives: every axis along which a better
+   catalyst would differ
+   (mass, hence molecule size; lifetime; the sticking probability; production cost) is an energy or
+   rate quantity the model lacks. In particular sticking is not representable: no strand with
+   `N = 0` closes a nucleus (`no_lepton_closes_proton`; ⁴He has `N = 12`, so the same count applies), and
+   the stuck exit `(μHe) + n` and the free exit `He + n + μ` have the same boundary, so a
+   boundary-only amplitude cannot tell them apart.
+
+**Principle and exception (for [`Principle_Ladder.md`](Principle_Ladder.md)'s taxonomy).**
+*Principle (proved, this representation):* a reversal-protected entrance zero is lifted only by a
+strand that is odd on two spatial axes, which for a lepton means a cut of a two-axis loop.
+*Known exception, physical:* the electron meets the closure specification and does not catalyze
+fusion. The exception restricts the principle's domain to what it says, accessibility of an
+amplitude, and marks the missing piece: a mass scale. *Status:* the §30 words' `D + T` zero itself
+disagrees with experiment (§20), so the whole construction is about these representations, not a
+rate. No fusion, rate or net-energy claim.

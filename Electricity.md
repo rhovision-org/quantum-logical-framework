@@ -30,6 +30,8 @@ with `v_d` the mean forward drift of the carriers' history strings per tick. No 
 
 ## 1a. Current and the magnetic field
 
+> All of QLF's magnetism, with each claim graded, is collected in [Magnetism.md](Magnetism.md).
+
 A current doesn't just move charge — it builds a magnetic field, and QLF says why. The magnetic field here is a **net spatial-axis twist count**, `B_x = count(>) − count(<)` (and likewise y, z; [Maxwell.md](Maxwell.md) §1) — the same per-axis count that is a history's *momentum* ([Conservation.md](Conservation.md) §3). A current is gauge-folded carriers drifting along an axis; that directed transport imprints a **circulating** spatial-axis bias on the surrounding vacuum, and that circulation *is* B. Ampère's law,
 
 $$\nabla\times\mathbf{B} = \mu_0\mathbf{J}\ \;(+\,\mu_0\varepsilon_0\,\partial_t\mathbf{E}),$$
