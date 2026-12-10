@@ -38,7 +38,17 @@ Magnetic order is also rare by count. Of all the ways a body of `n` units can be
 
 Space in QLF is not a stage the magnets sit in. It is made by events, and two magnets change how much of it there is between them: like poles add space to the gap, unlike poles take it away, by `2 · m_A · m_B`. Space that is added or removed in one place and not another is curved space. So two magnets facing each other curve the space between them, with a sign: like poles curve it outward (more space), unlike poles inward (less), and only along the line joining them. Gravity's curvature has one sign and points every way; magnetism's has two signs and one direction ([`Curvature.md`](Curvature.md) §4, §6).
 
-**Status.** The amount of space made or destroyed is proved (`netSpace_allPairings`, `like_poles_expand`, `opposite_poles_destroy`) and its sign agrees with what two magnets do (B04, Part 3). Calling that change of space *curvature* is a reading, and no curvature tensor has been built from it yet. The test that would make it more than a reading: the magnets' curvature should bend the path of light or particles passing through the gap, beyond what the field's energy does in general relativity. Nothing here predicts its size.
+That magnetic fields curve spacetime is established theory: in general relativity a field's energy and stress are sources of curvature, and there are exact solutions built from a magnetic field alone (Melvin 1964). QLF's account says where that curvature comes from: the space the poles' events make and destroy. The amount is proved (`netSpace_allPairings`, `like_poles_expand`, `opposite_poles_destroy`) and its sign agrees with what two magnets do (B04, Part 3). Two things are still open: identifying this ledger with GR's curvature term for term (no curvature tensor has been built from it), and the size of the effect.
+
+### 4b. The clock/space gradient between two magnets, and the force
+
+Space made is delay added (distance equals delay), so the space two magnets make in their gap sets a clock/space gradient across it. The force is that gradient: how much the space in the gap changes when the gap closes by one step.
+
+- **One pole.** A pole's events spread over shells around it. On the lattice the shell at distance `R` has exactly `4R² + 2` sites, so the share per site falls as `1/R²`.
+- **One magnet.** A magnet is a balanced pair of poles (no monopole). Seen from a distance the two nearly cancel, and what is left falls as `1/R³`.
+- **Two magnets.** A second magnet in that field makes `2 · m_A · m_B` times the first magnet's residue of space. As the gap closes, that space changes by an amount that falls as `1/R⁴`, with the sign of `m_A · m_B`. Like poles gain space as they approach, so they are pushed apart. Unlike poles lose it, so they are pulled together.
+
+Those three powers, `1/R²`, `1/R³` and `1/R⁴`, are the pole, dipole and coaxial dipole–dipole laws of magnetostatics, reached here by counting lattice sites ([`QLF_MagnetGradient`](lean/QLF_MagnetGradient.lean), §2.2a). The premise is that a pole's events spread evenly over each shell. The step from a gradient of space to a push on the magnet is the reading that differential delay is force, the same reading [`GR_From_Delay.md`](GR_From_Delay.md) uses for gravity.
 
 ### 5. What is left when orientation cancels
 
@@ -71,7 +81,7 @@ A body is a list of up and down units, so magnetic classes are counts: a **ferro
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
 - **The neighbour sign (first census done, §2.8b).** Exclusion alone always favours opposite neighbours, so it cannot make iron. Adding each atom's own preference for like alignment (Hund's rule) gives opposite exactly at a half-filled shell and like otherwise, which matches chromium and manganese (opposite) and iron, cobalt and nickel (like). That agreement is retrospective, and the within-atom like-preference is an input, not derived.
 - **Permanence.** Two steps make a permanent magnet. (1) Order survives with no field: in the plane wall cost is bounded and walls lose when cold (`plane_walls_lose`), the first half of Peierls' argument; the contour map that gives one direction across the whole sample is not proved. Binary up/down matters here: two orientations can order in a plane, a freely turning spin cannot (Mermin–Wagner). (2) Memory, **now proved**: reversing a region needs a wall around it, and in the plane that wall grows with the region (`w ≥ 4√n`), while on a chain it is always two walls. So a large planar magnet keeps the direction a field left it, and a chain forgets. Coercive field values and pinning are not proved.
-- **Strength and distance laws.** No neighbour coupling constant `J` is derived, there is no `1/r³` dipole law, and the plane's long-range order needs a contour map that is not proved.
+- **Strength and distance laws.** No neighbour coupling constant `J` is derived, the falloff laws rest on an even-spread premise and give powers and bounds, not the SI prefactor (§4b), and the plane's long-range order needs a contour map that is not proved.
 
 ---
 
@@ -111,6 +121,23 @@ Modules are in [`lean/`](lean/). None of the modules below adds an axiom.
 | Carrying orientation round a bend keeps balance | `bending_preserves_balance`, `transport_pair` | proved |
 | The space between poles is the running sum of joint terms | (none) | reading |
 | Same-sense flux quanta repel, opposite attract and annihilate (type-II vortices) | uses `joint_cost_pos_iff`, `annihilation` | conditional on an **imported** quadratic action |
+
+### 2.2a Gradient and force: the falloff laws
+
+[`QLF_MagnetGradient`](lean/QLF_MagnetGradient.lean), built on `sphere3_card` ([`QLF_SphereCount`](lean/QLF_SphereCount.lean): the `ℓ¹` shell of radius `R ≥ 1` has `4R² + 2` sites). Premise: a pole's flux spreads evenly over each shell.
+
+| Statement | Theorem | Status |
+|---|---|---|
+| Every shell carries the whole flux | `shell_flux_conserved` | proved, given the premise |
+| A pole's density lies between `Q/(6R²)` and `Q/(4R²)` | `pole_inverse_square` | proved: `1/R²` |
+| A magnet (`+Q`, `−Q` one step apart) leaves `4Q(2R+1)/((4R²+2)(4(R+1)²+2))` on its axis | `dipole_axis_eq` | proved |
+| That residue lies between `Q/(18R³)` and `3Q/(4R³)`, and falls with distance | `dipole_inverse_cube`, `dipole_gradient_falls` | proved: `1/R³` |
+| The force between two coaxial magnets is `2 · mA · mB` times the second difference of the shell density | `pairForce_eq`, `secondDiff_eq` | proved |
+| It has the sign of `mA · mB`: like repel, unlike attract | `pairForce_sign` | proved |
+| Its size lies between `\|mA mB\|/(10R⁴)` and `4\|mA mB\|/R⁴` | `secondDiff_inverse_fourth`, `pairForce_inverse_fourth` | proved: `1/R⁴`, the coaxial dipole–dipole law of magnetostatics (agreement in the power, retrospective) |
+| The gradient of space is a force on the magnet | (none) | reading: distance equals delay, differential delay is force |
+
+`QLF_GravityFromDelay.newton_exponent` defines the exponent as `d − 1`. The site count above is what actually carries the `1/R²`.
 
 ### 2.3 The balanced vacuum and the census
 
@@ -264,4 +291,5 @@ Lean modules: [`QLF_MagneticOrientation`](lean/QLF_MagneticOrientation.lean), [`
 - P. W. Anderson, *New approach to the theory of superexchange interactions*, Phys. Rev. **115**, 2 (1959).
 - J. B. Goodenough, *Theory of the role of covalence in the perovskite-type manganites*, Phys. Rev. **100**, 564 (1955); J. Kanamori, *Superexchange interaction and symmetry properties of electron orbitals*, J. Phys. Chem. Solids **10**, 87 (1959).
 - P. Curie, *Propriétés magnétiques des corps à diverses températures*, Ann. Chim. Phys. **5**, 289 (1895): paramagnetic susceptibility falls as `1/T`.
+- M. A. Melvin, *Pure magnetic and electric geons*, Phys. Lett. **8**, 65 (1964): a static spacetime curved by a magnetic field alone.
 - W. Gerlach & O. Stern, Z. Phys. **9**, 349 (1922).
