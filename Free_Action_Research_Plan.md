@@ -191,6 +191,12 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   whether the circuit closes (`clock_switch`). So, as with a transistor, the gate costs nothing and
   directs the flow, while the supply pays for it. All five predictions held. Open: what the supply is
   physically, and whether the environment's side records must ever be renewed (FE5–FE6).
+- **The receiving grating** (Jim: *"how do we design the grating to receive vacuum fluctuations?"*).
+  Design spec and predictions V1–V6 are in [`data/vacuum_receiver_registration.md`](data/vacuum_receiver_registration.md).
+  The design is a time-modulated line of mirror-phase `A`/`B` sublattices: the dynamical Casimir effect
+  with the clock's two listeners. The measured single-phase devices (Wilson 2011; Lähteenmäki 2013)
+  already agree with V1–V3. V4–V5 are the new measurements. Every prediction except the FE3 gating
+  reading is shared with standard theory, so none of them is evidence for QLF on its own.
 - **FE5** (energy rendering of the `log 2` quantum) gates every statement in joules.
 - **FE8** (exceptions to emergent energy conservation) must start from PC3: any candidate has to name
   an open resource and show where it is replenished, or exhibit a closed organisation that escapes
