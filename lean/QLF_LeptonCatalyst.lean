@@ -18,11 +18,16 @@ be to do the job, using the frozen lepton rungs of [`QLF_LeptonStageB`](QLF_Lept
   three axes, so a leptonic catalyst is odd on exactly two.
 * `whole_rung_keeps_dt_zero`, `charged_rung_keeps_dt_zero` — no whole lepton rung, neutral or with
   one charge twist, lifts the zero at any length. A closed loop exchanges no spatial action.
-* `cut_balances` — cutting a closed loop at any point gives a segment and a remainder with opposite
-  boundaries, so a loop that straddles the reaction leaves the ledger balanced.
+* `cut_balances` — cutting a *neutral* closed loop (`disp = 0`) at any point gives a segment and a
+  remainder with opposite boundaries, so it straddles the reaction with the ledger balanced.
+  `cut_sum`, `charged_rung_disp` — for a charged rung the two pieces sum to the lepton's own boundary
+  `(0, 0, 0, 1)`, so the ledger balances with that charge counted once; `cut_balances` does not apply.
 * `catalytic_segment_generation_blind` — every generation's rung contains the same leptonic
-  half-cycle `^<` as a segment of a rotation, and that segment unmixes the entrance. The channel
-  amplitude is a function of the boundary alone, so the three generations give the same amplitude.
+  two-twist segment `^<` (half of the electron cycle, a shorter piece of the longer rungs) at the
+  start of a rotation, and that segment unmixes the entrance. The channel amplitude is a function of
+  the boundary alone, so the three generations give the same amplitude for it. This is
+  non-identifiability within the representation, not uniqueness of a physical catalyst; and
+  unmixing is not a nonzero-amplitude theorem.
 * `neutrino_cuts_keep_dt_zero` — the one-axis neutrino `^v` has no cut that lifts the zero.
 
 That the unmixed channel is nonzero is the exact computation of the census, not a theorem here.
@@ -82,27 +87,37 @@ theorem charged_rung_keeps_dt_zero (k : Fin 3) (L : ℕ) :
     fin_cases k <;> (unfold rung deuteronW tritonW protonW neutronW; decide)
   rw [this, Mixed, Int.odd_iff]; norm_num
 
-/-- **A loop cut anywhere balances.** -/
+/-- **A neutral loop cut anywhere balances.** The hypothesis is zero total displacement; a charged
+    rung does not satisfy it (see `charged_rung_disp`). -/
 theorem cut_balances (a c : List Twist) (h : disp (a ++ c) = 0) : disp a = -disp c := by
   rw [disp_append] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- The leptonic half-cycle. -/
-def halfCycle : List Twist := [Twist.up, Twist.left]
+/-- **Cut pieces sum to the loop's boundary**, whatever it is. -/
+theorem cut_sum (a c : List Twist) : disp a + disp c = disp (a ++ c) := (disp_append a c).symm
+
+/-- **A charged rung carries boundary `(0, 0, 0, 1)`**, so its two cut pieces sum to that charge,
+    not to zero. -/
+theorem charged_rung_disp (k : Fin 3) : disp (rung k ++ [Twist.plus]) = (0, 0, 0, 1) := by
+  fin_cases k <;> (unfold rung; decide)
+
+/-- The leptonic two-twist catalytic segment `^<`. -/
+def catSegment : List Twist := [Twist.up, Twist.left]
 
 /-- **The catalytic segment is the same in every generation.** Each rung has `^<` as the first two
-    twists of a rotation; the segment has `N = 0`, and it unmixes the `D + T` entrance. -/
+    twists of a rotation (half of the electron cycle, a shorter piece of the longer rungs); the
+    segment has `N = 0`, and it unmixes the `D + T` entrance. -/
 theorem catalytic_segment_generation_blind (k : Fin 3) :
-    (∃ r, ((rung k).rotate r).take 2 = halfCycle) ∧
-      QLF.QuarkSignature.nW halfCycle = 0 ∧
-      ¬ Mixed (disp (deuteronW ++ tritonW ++ halfCycle)) := by
+    (∃ r, ((rung k).rotate r).take 2 = catSegment) ∧
+      QLF.QuarkSignature.nW catSegment = 0 ∧
+      ¬ Mixed (disp (deuteronW ++ tritonW ++ catSegment)) := by
   refine ⟨?_, by decide, ?_⟩
   · fin_cases k
     · exact ⟨0, by decide⟩
     · exact ⟨1, by decide⟩
     · exact ⟨1, by decide⟩
-  · have : disp (deuteronW ++ tritonW ++ halfCycle) = (6, -4, 5, 8) := by
-      unfold deuteronW tritonW protonW neutronW halfCycle; decide
+  · have : disp (deuteronW ++ tritonW ++ catSegment) = (6, -4, 5, 8) := by
+      unfold deuteronW tritonW protonW neutronW catSegment; decide
     rw [this, Mixed, Int.odd_iff]; norm_num
 
 /-- **The neutrino has no catalytic cut.** Both cuts of `^v` leave the entrance mixed. -/

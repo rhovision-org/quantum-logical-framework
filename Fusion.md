@@ -137,9 +137,9 @@ stuck and free exits share one boundary, so sticking cannot be computed there
 **What the closure census says about the muon (2026-12-09).** A registered census
 ([`Chemical_Fusion.md`](Chemical_Fusion.md) §23, [`lean/QLF_LeptonCatalyst.lean`](lean/QLF_LeptonCatalyst.lean))
 builds the muon catalyst from the frozen lepton rungs. A whole lepton loop cannot lift the `D + T`
-entrance zero of the §30 nucleon words; a loop cut across the reaction can, through the half-cycle
-`^<`, and that segment is the same for the electron, muon and tau rungs (`catalytic_segment_generation_blind`).
-So the closure role does not separate the muon from the electron. The muon's advantage is its mass,
+entrance zero of the §30 nucleon words; a loop cut across the reaction can, through the two-twist
+segment `^<`, and that segment is the same for the electron, muon and tau rungs (`catalytic_segment_generation_blind`).
+So, within the representation, the closure role does not separate the muon from the electron. The muon's advantage is its mass,
 which sets the size of the molecule, and the twist model carries no mass scale. The density-by-depth
 reading above therefore rests on the mass as an input, not on closure depth. The measured economy (cycling, sticking, muon cost) and what break-even would need are worked
 through in [`Muon_Economy.md`](Muon_Economy.md).
