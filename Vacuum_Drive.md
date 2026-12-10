@@ -274,9 +274,11 @@ with amplitudes `cos θ` and `sin θ`, and under this doc's coupling rule:
 | `laser_angle_parallel`, `laser_angle_crossed` | zero for parallel (`θ = 0`, intensity only) and crossed (`θ = π/2`, polarization only) beams |
 | `laser_angle_reverses` | reversed by `θ ↦ −θ` |
 
-This is the cleanest test the model offers. Two equal counter-propagating beams cancel their radiation
-pressure, and what is left does not depend on `θ` at fixed power, while the sorting goes as `sin 2θ`:
-zero at 0° and 90°, largest at 45°, opposite at −45°. The lin-θ-lin arrangement is real optics: in
+Under the coupling rule this gives a candidate test with a distinctive angle law. Two equal
+counter-propagating beams ideally cancel their radiation pressure, and for an isotropic target the
+residual is not expected to depend on `θ` at fixed power, while the modelled sorting goes as `sin 2θ`:
+zero at 0° and 90°, largest at 45°, opposite at −45°. The angle law is a prediction of the rule, not of
+the vacuum; anisotropic absorption or birefringence in the target or optics can also depend on `θ`. The lin-θ-lin arrangement is real optics: in
 cold-atom lattices, state-selective potentials of this kind carry opposite spin states in opposite
 directions ([Mandel et al., *Phys. Rev. Lett.* **91**, 010407 (2003)](https://arxiv.org/abs/cond-mat/0301169)).
 That is atoms, not vacuum; it shows the optics exists, not that the vacuum responds. At the
@@ -331,10 +333,12 @@ them, a cavity grating with a travelling thickness pattern is the next step towa
 **A practical first step.** A tabletop version of the laser grating: two counter-propagating
 millimetre-wave beams (or, as a cheaper optical analogue, two lasers) with adjustable detuning and
 polarization angle, crossing above a test mass on a torsion balance in hard vacuum, inside a symmetric
-grounded enclosure. Measure the force against `θ` at fixed total power. The model's signature is a
-`sin 2θ` term that reverses with `θ ↦ −θ` and with the sign of the detuning, and vanishes with zero
-detuning (a standing lattice). Radiation pressure, heating and electrostatic systematics do not follow
-`sin 2θ` at fixed power, and the lifter from the previous section serves as the null control. A null
+grounded enclosure. Measure the force against `θ` at fixed total power. Under the coupling
+rule the candidate signature is a `sin 2θ` term that reverses with `θ ↦ −θ` and with the sign of the
+detuning, and vanishes with zero detuning (a standing lattice). Radiation pressure, heating and
+electrostatic systematics are not expected to follow that combined pattern, but they must be measured in
+the same runs (polarization-dependent absorption can mimic part of it), and the lifter from the
+previous section serves as the null control. A null
 bounds the coupling; it says nothing about the conditional energy readings.
 
 **One apparatus family, two bands** (coordinated with [PR 402](https://github.com/rhovision-org/quantum-logical-framework/pull/402)).
