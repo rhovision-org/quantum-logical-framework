@@ -34,6 +34,12 @@ The vacuum is balanced. For every closure with one orientation there is its mirr
 
 Magnetic order is also rare by count. Of all the ways a body of `n` units can be arranged, the ways with moment near zero are by far the most numerous, and the fully aligned arrangement is a single way in each direction. A magnet is the unusual case where something (an applied field, or coupling between neighbours) tilts the count towards one orientation.
 
+### 4a. Two magnets curve the space between them
+
+Space in QLF is not a stage the magnets sit in. It is made by events, and two magnets change how much of it there is between them: like poles add space to the gap, unlike poles take it away, by `2 · m_A · m_B`. Space that is added or removed in one place and not another is curved space. So two magnets facing each other curve the space between them, with a sign: like poles curve it outward (more space), unlike poles inward (less), and only along the line joining them. Gravity's curvature has one sign and points every way; magnetism's has two signs and one direction ([`Curvature.md`](Curvature.md) §4, §6).
+
+**Status.** The amount of space made or destroyed is proved (`netSpace_allPairings`, `like_poles_expand`, `opposite_poles_destroy`) and its sign agrees with what two magnets do (B04, Part 3). Calling that change of space *curvature* is a reading, and no curvature tensor has been built from it yet. The test that would make it more than a reading: the magnets' curvature should bend the path of light or particles passing through the gap, beyond what the field's energy does in general relativity. Nothing here predicts its size.
+
 ### 5. What is left when orientation cancels
 
 Between balanced bodies the orientation term is exactly zero, but the number of pairings is still the product of the two sizes. That orientation-blind count has the form of Newton's numerator. Jim's line is *"magnetism from orientation, gravity from balance, cosmic expansion by delay."* That the count is gravity is a **reading**, not a theorem (§2.4 below).
