@@ -231,6 +231,7 @@ import QLF_ConsciousFacets
 import QLF_AccessQuotient
 import QLF_TargetRecovery
 import QLF_Antigravity
+import QLF_VacuumDrive
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1880,3 +1881,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Antigravity.annihilation_doubles_even
 #print axioms QLF.Antigravity.no_repulsive_antimatter
 #print axioms QLF.Antigravity.universality_iff_proportional
+-- Gravity propulsion: destroy vacuum above, regenerate below.
+#print axioms QLF.VacuumDrive.drive_flow
+#print axioms QLF.VacuumDrive.balanced_no_far_flow
+#print axioms QLF.VacuumDrive.hover_iff
+#print axioms QLF.VacuumDrive.river_newton
+#print axioms QLF.VacuumDrive.point_sink_not_newton
+#print axioms QLF.VacuumDrive.hover_fraction

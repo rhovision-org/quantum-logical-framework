@@ -6141,6 +6141,36 @@
   "QLF.VacuumCorrelation.two_axis_classification": [
     "propext"
   ],
+  "QLF.VacuumDrive.balanced_no_far_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.drive_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.hover_fraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.hover_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.point_sink_not_newton": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.river_newton": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumResolvent.chain_tendsto": [
     "Classical.choice",
     "Quot.sound",

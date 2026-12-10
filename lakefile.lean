@@ -82,6 +82,7 @@ lean_lib QLF where
     `QLF_ElectronClosure,
     `QLF_Handedness,
     `QLF_Antigravity,
+    `QLF_VacuumDrive,
     `QLF_ExpansionCharge,
     `QLF_PionMassRatio,
     `QLF_QuantumBlackHole,

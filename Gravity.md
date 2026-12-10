@@ -8,7 +8,8 @@
 > **quantitative engine** — Newton's law, `G`, the strength of gravity `α_G`, horizon temperatures,
 > and the Bekenstein-bound derivation, all Lean-anchored. Read this for the picture; read that for the
 > arithmetic. The two are complementary, not redundant. Why antimatter falls like matter, and why
-> antigravity is ZFA's own ledger: [`Antigravity.md`](Antigravity.md).
+> antigravity is ZFA's own ledger: [`Antigravity.md`](Antigravity.md). A drive that destroys vacuum above
+> and regenerates it below: [`Vacuum_Drive.md`](Vacuum_Drive.md).
 
 ## Abstract
 
