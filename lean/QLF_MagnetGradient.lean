@@ -1,7 +1,7 @@
 import QLF_SphereCount
 
 /-!
-# QLF_MagnetGradient — how a pole's and a magnet's effect falls off with distance
+# QLF_MagnetGradient — a lattice model of magnetic falloff and of the force between two magnets
 
 Part of the [Quantum Logical Framework (QLF)](../README.md). **ZFA** (Zero Free Action) is equal and
 opposite quantum logical action with zero free energy, the principle of QLF. Companion doc:
@@ -12,33 +12,34 @@ Jim, 2026-12-10: *"can we say something about the gradient? I thought we proved 
 [`QLF_SphereCount`](QLF_SphereCount.lean) proves the spatial `ℓ¹` sphere of radius `R ≥ 1` has exactly
 `4R² + 2` sites (`sphere3_card`). This module turns that count into the falloff laws.
 
-**Premise (stated, not proved).** A pole's oriented events spread evenly over each shell, and each
-unit crosses each shell once: a conserved flux `Q` is shared by the `4R² + 2` sites at distance `R`.
+**Model choices (stated, not proved).** (1) A pole's oriented events spread evenly over each shell, so
+a conserved flux `Q ≥ 0` is shared by the `4R² + 2` sites at distance `R`. (2) A magnet's two poles
+superpose as scalars. (3) The force is *defined* as a second finite difference. The results are about
+this lattice expression; there is no dynamical or energy-to-force map, and the physical dipole laws
+they resemble are far-field approximations.
 
 * **`shell_flux_conserved`** — the shell at every `R ≥ 1` carries the whole flux `Q`.
 * **`pole_inverse_square`** — the density per site lies between `Q/(6R²)` and `Q/(4R²)`: a single
-  pole's effect falls as `1/R²`, exactly as a count.
+  pole's density falls as `1/R²` in this model.
 * **`dipole_axis_eq`** — a magnet is a balanced pair, `+Q` and `−Q` one step apart (no monopole). On
   its axis, at distance `R` from the near pole, the densities nearly cancel and leave
   `4Q(2R+1) / ((4R²+2)(4(R+1)²+2))`.
-* **`dipole_inverse_cube`** — that residue lies between `Q/(18R³)` and `3Q/(4R³)`: a magnet's
-  effect falls as `1/R³`, one power faster than a pole's, because its two poles cancel at a distance.
-  This is the dipole law of magnetostatics, reached by counting sites.
-* **`dipole_gradient_falls`** — the residue strictly decreases with distance, so the space a magnet
-  makes or destroys is steepest close in: the gradient points along the axis toward the magnet.
+* **`dipole_inverse_cube`** — for `Q ≥ 0`, `R ≥ 1`, that residue lies between `Q/(18R³)` and
+  `3Q/(4R³)`: one power faster than a pole's, the power of the far-field dipole law.
+* **`dipole_gradient_falls`** — for `Q > 0` the residue strictly decreases with distance.
 
-* **`pairForce_eq`, `pairForce_sign`, `pairForce_inverse_fourth`** — **the force between two magnets.**
+* **`pairForce_eq`, `pairForce_sign`, `pairForce_inverse_fourth`** — **the model force between two magnets.**
   `mA` and `mB` are the strengths of the two poles that face each other across the gap. A second
   magnet on the first's axis at distance `R` makes `2 · mA · mB` times the first's residue of space in
   the gap (`pairSpace`); its far pole sits one step further out, which is why the force is the change
-  of that space by one step. The force is how that space changes when the gap
-  closes by one step (`pairForce`); with distance read as delay it is the clock/space gradient across
-  the gap. It has the sign of `mA · mB` (like poles: more space as they approach, so they are pushed
+  of that space by one step (`pairForce`, a definition). With distance read as delay it is the
+  clock/space gradient across the gap. It has the sign of `mA · mB` (like poles: more space as they approach, so they are pushed
   apart; unlike: less, so they are pulled together) and its size lies between `|mA mB|/(10R⁴)` and
-  `4|mA mB|/R⁴`: the coaxial dipole–dipole `1/R⁴` law. Two bar magnets end to end and pointing the
+  `4|mA mB|/R⁴`, the power of the far-field coaxial dipole–dipole law. The `R ≥ 1` bounds belong to
+  this lattice expression, not to the near field of real finite magnets. Two bar magnets end to end and pointing the
   same way face north to south (unlike), so they attract, as observed.
 
-**Not here.** That the spread is even (the premise), the off-axis angular pattern, the prefactor
+**Not here.** That the spread is even, the off-axis angular pattern, the prefactor
 (`3μ₀/2π` in SI, which needs units), and that the ledger's gradient is a force on the magnet (the
 reading `distance = delay`, and differential delay as force, `GR_From_Delay.md`). `QLF_GravityFromDelay.newton_exponent` is a definition (`d − 1`), so the count
 here, not that definition, is what carries the `1/R²`. No axioms.

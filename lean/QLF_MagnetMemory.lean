@@ -1,16 +1,17 @@
 import Mathlib
 
 /-!
-# QLF_MagnetMemory — why a magnet keeps its direction
+# QLF_MagnetMemory — the boundary cost of flipping a region
 
 Part of the [Quantum Logical Framework (QLF)](../README.md). **ZFA** (Zero Free Action) is equal and
 opposite quantum logical action with zero free energy, the principle of QLF. Companion doc:
-[`Magnetism.md`](../Magnetism.md) §9–§10.
+[`Magnetism.md`](../Magnetism.md) §2.8a.
 
 Jim, 2026-12-10, asking how a magnet becomes permanent. Two steps make a permanent magnet: order
-survives with the field off, and the order keeps the direction it was given. This module proves the
-second step's counting core: **reversing a region costs a wall, and in the plane that wall grows with
-the region; on a chain it does not.**
+survives with the field off, and the order keeps the direction it was given. This module proves a
+boundary count that bears on the second step: **flipping a finite region of an infinite lattice makes
+walls along its edge; in the plane their number grows with the region, on a chain it does not.** It
+does not prove remanence, a retention time or a dynamical reversal barrier.
 
 A body is a set of up/down units on a lattice. Reverse the units in a finite region `R` and every
 neighbour bond crossing the region's edge becomes a wall (opposite neighbours). In
@@ -18,10 +19,9 @@ neighbour bond crossing the region's edge becomes a wall (opposite neighbours). 
 of the weight (`chainWeight`), with `x < 1` when like neighbours are favoured.
 
 * **`chain_reversal_walls`** — on a chain, reversing any segment `[a, b]` makes exactly **two** walls,
-  however long the segment. Reversal costs the same for a domain of any size, so a chain has no memory
-  (the counting reason behind `chain_has_walls`).
+  however long the segment.
 * **`plane_reversal_barrier`** — in the plane, reversing any finite region of `n` units makes `w` walls
-  with `16 n ≤ w²`, that is `w ≥ 4√n`. The cost of reversal grows with the region.
+  with `16 n ≤ w²`, that is `w ≥ 4√n`.
 * **`walls_ge_rows_add_cols`** — the step behind it: every occupied row has a leftmost and a rightmost
   unit, every occupied column a top and a bottom one, so `w ≥ 2(rows + columns)`, while
   `n ≤ rows × columns`.
@@ -29,11 +29,12 @@ of the weight (`chainWeight`), with `x < 1` when like neighbours are favoured.
   `m ≤ w`; so a reversed region of `n` units weighs at most `x^m` with `m² ≤ 16n` forced only by
   `w` (`plane_reversal_weight`).
 
-So a big magnet is stuck in whichever direction it was left: turning it over means passing through a
-wall whose cost grows with its size. This is the isoperimetric inequality on `ℤ²` in its simplest form
-(the `rows + columns` projection bound), not a new mathematical result.
+This is the isoperimetric inequality on `ℤ²` in its simplest form (the `rows + columns` projection
+bound), not a new mathematical result. It weighs one prescribed configuration (a finite set flipped
+inside an infinite lattice), not the total over reversal paths; a finite sample can flip as a whole with
+no internal wall.
 
-**Not here.** The first step (order survives with no field: the Peierls contour map, beyond the wall
+**Not here.** Remanence, retention and reversal dynamics, finite-sample boundary conditions, the first step (order survives with no field: the Peierls contour map, beyond the wall
 bound `plane_walls_lose`), coercive field values, pinning and anisotropy, and the sign of the neighbour
 pairing (whether like neighbours are favoured, `x < 1`), which is an input. No axioms.
 -/
@@ -49,7 +50,7 @@ namespace QLF.MagnetMemory
 def chainWalls (S : Finset ℤ) : ℕ :=
   (S.filter (fun x => x + 1 ∉ S)).card + (S.filter (fun x => x - 1 ∉ S)).card
 
-/-- **A chain has no memory.** Reversing any segment makes exactly two walls. -/
+/-- **Flipping a chain segment makes two walls**, whatever its length. -/
 theorem chain_reversal_walls (a b : ℤ) (hab : a ≤ b) : chainWalls (Finset.Icc a b) = 2 := by
   have h1 : (Finset.Icc a b).filter (fun x => x + 1 ∉ Finset.Icc a b) = {b} := by
     ext x

@@ -12,9 +12,10 @@ exclusion forbids an occupied slot). Two rules count those events for the like-a
   R1  a move counts only if both atoms are still maximally aligned afterwards: neither atom's own
       like-alignment is broken (exclusion plus the atom's internal like-preference).
 
-The sign is read as: more moves for the opposite pair -> opposite (antiferromagnetic);
-more for the like pair -> like (ferromagnetic); equal -> undetermined. Exact integers, every
-ground state of each atom enumerated.
+Equal filling only, starting from maximally aligned states (not the full state space). The pairing
+with more moves is READ as the preferred one; that count-to-energy step is an assumption (no
+Hamiltonian, hopping amplitudes or intermediate-state costs), and a pair preference is not the onset
+of bulk order. Exact integers, every ground state of each atom enumerated.
 """
 from itertools import combinations
 import json, sys
