@@ -28,12 +28,15 @@ unit crosses each shell once: a conserved flux `Q` is shared by the `4R² + 2` s
   makes or destroys is steepest close in: the gradient points along the axis toward the magnet.
 
 * **`pairForce_eq`, `pairForce_sign`, `pairForce_inverse_fourth`** — **the force between two magnets.**
-  A second magnet (moment `mB`) on the first's axis at distance `R` makes `2 · mA · mB` times the
-  first's residue of space in the gap (`pairSpace`). The force is how that space changes when the gap
+  `mA` and `mB` are the strengths of the two poles that face each other across the gap. A second
+  magnet on the first's axis at distance `R` makes `2 · mA · mB` times the first's residue of space in
+  the gap (`pairSpace`); its far pole sits one step further out, which is why the force is the change
+  of that space by one step. The force is how that space changes when the gap
   closes by one step (`pairForce`); with distance read as delay it is the clock/space gradient across
   the gap. It has the sign of `mA · mB` (like poles: more space as they approach, so they are pushed
   apart; unlike: less, so they are pulled together) and its size lies between `|mA mB|/(10R⁴)` and
-  `4|mA mB|/R⁴`: the coaxial dipole–dipole `1/R⁴` law.
+  `4|mA mB|/R⁴`: the coaxial dipole–dipole `1/R⁴` law. Two bar magnets end to end and pointing the
+  same way face north to south (unlike), so they attract, as observed.
 
 **Not here.** That the spread is even (the premise), the off-axis angular pattern, the prefactor
 (`3μ₀/2π` in SI, which needs units), and that the ledger's gradient is a force on the magnet (the

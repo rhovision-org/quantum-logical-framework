@@ -232,6 +232,8 @@ partner exist to carry this open half-spin to closure?* — no is exclusion, yes
 
 ## 10. Magnetism and electromagnetism
 
+> The full account of magnetism, from oriented space to the force between two magnets, is [Magnetism.md](Magnetism.md).
+
 - The **flat** spin component **is** the magnetic moment (`magneticMoment`); a persistent
   vacuum spin-orientation bias is the **B**-field gradient (Stern–Gerlach,
   `Magnetism_Spatial_Dynamics.md`).

@@ -46,7 +46,7 @@ Space made is delay added (distance equals delay), so the space two magnets make
 
 - **One pole.** A pole's events spread over shells around it. On the lattice the shell at distance `R` has exactly `4R² + 2` sites, so the share per site falls as `1/R²`.
 - **One magnet.** A magnet is a balanced pair of poles (no monopole). Seen from a distance the two nearly cancel, and what is left falls as `1/R³`.
-- **Two magnets.** A second magnet in that field makes `2 · m_A · m_B` times the first magnet's residue of space. As the gap closes, that space changes by an amount that falls as `1/R⁴`, with the sign of `m_A · m_B`. Like poles gain space as they approach, so they are pushed apart. Unlike poles lose it, so they are pulled together.
+- **Two magnets.** Here `m_A` and `m_B` are the strengths of the two poles that face each other across the gap. A second magnet in the first one's field makes `2 · m_A · m_B` times the first magnet's residue of space. As the gap closes, that space changes by an amount that falls as `1/R⁴`, with the sign of `m_A · m_B`. Like poles gain space as they approach, so they are pushed apart. Unlike poles lose it, so they are pulled together. Two bar magnets end to end, pointing the same way, face north to south: unlike facing poles, so they attract, as they do. Turn one round and they face north to north, and repel.
 
 Those three powers, `1/R²`, `1/R³` and `1/R⁴`, are the pole, dipole and coaxial dipole–dipole laws of magnetostatics, reached here by counting lattice sites ([`QLF_MagnetGradient`](lean/QLF_MagnetGradient.lean), §2.2a). The premise is that a pole's events spread evenly over each shell. The step from a gradient of space to a push on the magnet is the reading that differential delay is force, the same reading [`GR_From_Delay.md`](GR_From_Delay.md) uses for gravity.
 
@@ -76,7 +76,7 @@ A body is a list of up and down units, so magnetic classes are counts: a **ferro
 
 ### 10. What QLF does not yet explain
 
-- **Bar magnets end to end.** The proofs cover two moments facing each other across a gap, and flux quanta side by side. Two bar magnets stacked head to tail along their axis is a different geometry, not yet covered.
+- **Off the axis.** The force law is proved for two magnets on a common axis (end to end, either way round). The off-axis angular pattern, and two magnets side by side, are not covered.
 - **Force from space, per event.** Between two magnets the space contracting and expanding is observed: unlike poles close the gap and like poles open it, the sign `2 · m_A · m_B` gives. That agreement is what promotes the principle (Part 3). What is not proved is the step-by-step version: when the gap is derived from the same twist steps, the per-event ledger predicts the **opposite** on average (exception E1), so the observed behaviour comes from which events happen, not from every step alike.
 - **The action is imported.** Attraction and repulsion of flux quanta follow once magnetic action is quadratic in flux, as Maxwell's is. QLF has not derived that quadratic form.
 - **The neighbour sign (first census done, §2.8b).** Exclusion alone always favours opposite neighbours, so it cannot make iron. Adding each atom's own preference for like alignment (Hund's rule) gives opposite exactly at a half-filled shell and like otherwise, which matches chromium and manganese (opposite) and iron, cobalt and nickel (like). That agreement is retrospective, and the within-atom like-preference is an input, not derived.
@@ -260,7 +260,7 @@ Free-atom `3d` counts: Cr 5, Mn 5, Fe 6, Co 7, Ni 8. R1 gives opposite, opposite
 **Known exceptions and limits.**
 
 - **E1. Per-event displacement.** With both ledgers derived from the same steps, opposite steps push bodies apart fastest on average (mean growth of `|r|²` is `4`) and like steps never change the separation (`unit_symmetric_mean`, `opposite_pushes_apart`, `orthogonal_brings_closer` in [`QLF_SpatialResponseDerived`](lean/QLF_SpatialResponseDerived.lean); [`Spatial_Response_Derived.md`](Spatial_Response_Derived.md)). So the orientation ledger alone carries no contraction law. Attraction needs a selection (first closure, joint closure) that is not yet shown.
-- **E2. Head-to-tail geometry.** Two bar magnets stacked along their common axis are not covered.
+- **E2. Off-axis geometry.** The force law covers magnets on a common axis only (`QLF_MagnetGradient`); side-by-side and other angles are not covered.
 - **E3. Static stacks.** A held gap is balanced (`fixed_distance_iff`), so a static arrangement makes no net space ([PR #400](https://github.com/rhovision-org/quantum-logical-framework/pull/400)).
 - **E4. One dimension.** A chain does not order at finite temperature (`chain_has_walls`).
 
