@@ -259,6 +259,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Antigravity.annihilation_doubles_even": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.antimatter_falls_like_matter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.closure_iff_odd_sources_vanish": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.no_repulsive_antimatter": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.odd_source_vanishes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Antigravity.universality_iff_proportional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.AssemblyIndex.assemblyIndexClosed_le_length_sub_one": [
     "Classical.choice",
     "Quot.sound",
@@ -670,6 +700,29 @@
     "propext"
   ],
   "QLF.BornFromWays.born_from_ways": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.closed_classes_carry_no_current": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.current_is_open_part": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.current_needs_open_class": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityCurrent.hop_and_return_closed": [
+    "propext"
+  ],
+  "QLF.CavityCurrent.reweighting_changes_nothing": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -4184,6 +4237,36 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.PoleDrive.inverted_stack_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.one_frequency_hovers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_eq_drive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.poleDrive_signs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PoleDrive.two_frequency_balance_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.PoleFactorization.eig_unit": [
     "Classical.choice",
     "Quot.sound",
@@ -5144,6 +5227,136 @@
     "propext"
   ],
   "QLF.SocialPrinciples.unsafe_forgetting_admits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.cotravelling_sorts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.cross_smul": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.flip_coupled_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_crossed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_parallel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.laser_angle_signature": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.lone_coupled_no_sort": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.lone_scalar_no_sort": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.mirror_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.pump_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.pump_neg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.quadrature_each_pumps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.quadrature_no_sort": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.reverse_travel_reverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sortCurrent_amplitudes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sortCurrent_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sortCurrent_travelling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sort_ledger": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sorted_vacuum_drives": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.sorted_vacuum_signs": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.standing_pumps_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_cross_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_pump_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.travelling_pumps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SortingGrating.unsorted_vacuum_no_drive": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -6109,6 +6322,36 @@
     "propext"
   ],
   "QLF.VacuumCorrelation.two_axis_classification": [
+    "propext"
+  ],
+  "QLF.VacuumDrive.balanced_no_far_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.drive_flow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.hover_fraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.hover_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.point_sink_not_newton": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumDrive.river_newton": [
+    "Classical.choice",
+    "Quot.sound",
     "propext"
   ],
   "QLF.VacuumResolvent.chain_tendsto": [
