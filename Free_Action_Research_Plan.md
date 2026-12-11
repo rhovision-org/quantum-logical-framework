@@ -178,10 +178,11 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   indeterminate ones (`tick_synthesizes_bit`, `relation_certain_sides_open`). The record does not
   select the side (`xor_record_does_not_select_side`); a side record does
   (`side_record_resolves_binary`). Ticks are the unsigned count, not action: on a closed (vacuum)
-  environment the clock ticks `2k` times at zero signed action (`vacuum_ratchet_ticks`). The side
-  stays with the environment, so the clock has none of it to forget. A clock that kept the sides
-  itself would need `2ⁿ` records and with finite memory must merge histories
-  (`bounded_memory_forgets`). All four registered predictions held.
+  environment the clock ticks `2k` times at zero signed action (`vacuum_ratchet_ticks`). If the side
+  stays with the environment (a premise, as are the renewal dynamics), the clock has none of it to
+  forget. A clock that kept the sides of arbitrary binary inputs itself would need `2ⁿ` records, and
+  a finite memory must merge histories (`bounded_memory_forgets`). That is non-injectivity of a
+  record, not by itself an erasure or an energy cost. All four registered predictions held.
 - **FE3 as a transistor, in the signed ledger** (Jim: *"Quantum action takes no energy, like a
   transistor"*; registered as X1–X5 in the same file). A supply strand, the clock's closed tick
   history as the gate, and a load, in any order. The gate adds zero net signed displacement

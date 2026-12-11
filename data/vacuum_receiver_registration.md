@@ -125,13 +125,17 @@ law in the pair statistics, at GHz and 50 mK, with measured DCE as the baseline.
 pair state `|1,1⟩` gives *simultaneous* detections in both modes, so reading `A` and `B` as mode
 detections would contradict `A ⊕ B = 1`. The encoding used here is the following. A **tick** is one
 coincidence detection of a pair. `A` and `B` label the two outcomes of a separate binary measurement
-on that pair: the sign of the two-mode quadrature correlation for a chosen phase reference (the
-`⟨I₊I₋⟩ = −⟨Q₊Q₋⟩` structure Wilson reports). This map is a premise. Two-mode correlation or
+on that pair. Operationally: within the coincidence window, record the in-phase quadratures `I₊` and
+`I₋` of the two modes at a fixed reference phase. `A` is `I₊I₋ > 0`, `B` is `I₊I₋ < 0`, and a product
+within the amplifier-noise band is discarded as no event. The ensemble correlation `⟨I₊I₋⟩` (the
+`⟨I₊I₋⟩ = −⟨Q₊Q₋⟩` structure Wilson reports) is the average of this per-pair record, not the record
+itself. This map is a premise. Two-mode correlation or
 squeezing does not establish it. W1–W4 are theorems about the Boolean model; that the device
 realizes the model through this map is the bridge.
 
 - **V3, restated as an observable.** Single-mode fields unsqueezed, two-mode fields correlated, and
-  coincidences only with the drive on. That is what was measured. The clock reading through the map
+  no excess coincidences above the measured background (thermal, amplifier and parasitic) with the
+  drive off. That is what was measured. The clock reading through the map
   above is a premise, not a consequence of W1.
 - **V4 and V5 need a device model.** The selection rules stated in §3 hold for an ideal infinite
   uniform line. For the proposed finite SQUID line, the allowed pair channels depend on the line's
