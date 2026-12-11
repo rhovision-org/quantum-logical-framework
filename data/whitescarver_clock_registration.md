@@ -61,3 +61,17 @@ strand `s` (open, carrying signed action), a **gate** `g` (the clock's closed ti
   quantum's action, independent of the tick count. Prediction: provable.
 
 What would count against the reading: X2 or X5 failing, which would mean the gate supplies action.
+
+## Scope after review (2026-12-11, Aria on PR #402)
+
+The registered predictions held as theorems. Their scope is narrower than some earlier wording:
+
+- **FE3 is a closure ledger.** `gate_free` is zero net signed displacement, not zero switching energy.
+  `load_fed_by_supply` holds if the whole circuit history closes; it does not prove delivery or causal
+  transfer. `clock_switch` compares two histories. Switch semantics are now explicit: `circuit on` is
+  a Boolean-selected connection (`circuit_closes_iff`), and `tick_controlled_circuit` lets the clock's
+  tick select it. Signed action is not physical work; FE5 is open.
+- **W2.** The record does not recover the side. That the side is retained by the environment is a
+  premise, and so are the renewal dynamics.
+- **W4.** `2ⁿ` counts arbitrary binary input histories, not the subset a fixed vacuum history allows.
+  Non-injectivity of a finite record does not by itself imply physical erasure or an energy cost.

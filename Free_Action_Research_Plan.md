@@ -182,21 +182,25 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   stays with the environment, so the clock has none of it to forget. A clock that kept the sides
   itself would need `2ⁿ` records and with finite memory must merge histories
   (`bounded_memory_forgets`). All four registered predictions held.
-- **FE3 as a transistor** (Jim: *"Quantum action takes no energy, like a transistor"*; registered X1–X5
-  in the same file). A supply strand, the clock's closed tick history as the gate, and a load, in any
-  order. The gate is free (`gate_free`). If the circuit closes, the load receives exactly the supply's
-  action (`load_fed_by_supply`), `k` supply quanta deliver `k` quanta whatever the tick count
-  (`load_scales_with_supply`), and a vacuum supply feeds nothing (`vacuum_supply_feeds_nothing`). The
-  switch: with supply `[^]` and load `[v]`, neither of which closes alone, a zero-action gate decides
-  whether the circuit closes (`clock_switch`). So, as with a transistor, the gate costs nothing and
-  directs the flow, while the supply pays for it. All five predictions held. Open: what the supply is
-  physically, and whether the environment's side records must ever be renewed (FE5–FE6).
+- **FE3 as a transistor, in the signed ledger** (Jim: *"Quantum action takes no energy, like a
+  transistor"*; registered as X1–X5 in the same file). A supply strand, the clock's closed tick
+  history as the gate, and a load, in any order. The gate adds zero net signed displacement
+  (`gate_free`); that is not zero switching energy. *If* the whole circuit history closes, the load's
+  signed displacement is the negative of the supply's (`load_fed_by_supply`), and `k` supply quanta
+  give `k` quanta whatever the tick count (`load_scales_with_supply`). A closed supply gives the load
+  nothing (`vacuum_supply_feeds_nothing`). These are closure-ledger statements, not proofs of delivery
+  or of causal transfer. Switch semantics: `circuit on` is a Boolean-selected connection, and with
+  supply `[^]` and load `[v]` (neither closes alone) the circuit closes iff it is on
+  (`circuit_closes_iff`). Letting the clock's tick on an environment event select the connection
+  closes it iff the event is an up or a down (`tick_controlled_circuit`). Signed action is not work.
+  Open: what the supply is physically, side retention and renewal dynamics (premises), and FE5–FE6.
 - **The receiving grating** (Jim: *"how do we design the grating to receive vacuum fluctuations?"*).
   Design spec and predictions V1–V6 are in [`data/vacuum_receiver_registration.md`](data/vacuum_receiver_registration.md).
   The design is a time-modulated line of mirror-phase `A`/`B` sublattices: the dynamical Casimir effect
-  with the clock's two listeners. The measured single-phase devices (Wilson 2011; Lähteenmäki 2013)
-  already agree with V1–V3. V4–V5 are the new measurements. Every prediction except the FE3 gating
-  reading is shared with standard theory, so none of them is evidence for QLF on its own.
+  with a stated (premise) encoding of the clock onto pair detection. The measured single-phase devices
+  (Wilson 2011; Lähteenmäki 2013) agree with V1–V3 as observable statements. V4, V5 and V7 need a
+  device model (dispersion, modulation wavevector, finite length) before they are predictions of a
+  real line. None is evidence for QLF on its own.
 - **FE5** (energy rendering of the `log 2` quantum) gates every statement in joules.
 - **FE8** (exceptions to emergent energy conservation) must start from PC3: any candidate has to name
   an open resource and show where it is replenished, or exhibit a closed organisation that escapes

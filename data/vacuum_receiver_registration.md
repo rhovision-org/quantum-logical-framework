@@ -118,3 +118,37 @@ lattice. The direction of travel (the sign of the phase gradient) plays the role
 **One apparatus, two bands.** The `θ` and travel-sign controls are shared. PR #400's mm-wave lattice
 at 160 GHz with a torsion balance looks for a force. This circuit version looks for the same `sin 2θ`
 law in the pair statistics, at GHz and 50 mK, with measured DCE as the baseline.
+
+## 6. Scope after review (2026-12-11, Aria on PR #402), before any comparison
+
+**Encoding map (premise).** The clock's listeners are not the two photon modes of a pair. An ideal
+pair state `|1,1⟩` gives *simultaneous* detections in both modes, so reading `A` and `B` as mode
+detections would contradict `A ⊕ B = 1`. The encoding used here is the following. A **tick** is one
+coincidence detection of a pair. `A` and `B` label the two outcomes of a separate binary measurement
+on that pair: the sign of the two-mode quadrature correlation for a chosen phase reference (the
+`⟨I₊I₋⟩ = −⟨Q₊Q₋⟩` structure Wilson reports). This map is a premise. Two-mode correlation or
+squeezing does not establish it. W1–W4 are theorems about the Boolean model; that the device
+realizes the model through this map is the bridge.
+
+- **V3, restated as an observable.** Single-mode fields unsqueezed, two-mode fields correlated, and
+  coincidences only with the drive on. That is what was measured. The clock reading through the map
+  above is a premise, not a consequence of W1.
+- **V4 and V5 need a device model.** The selection rules stated in §3 hold for an ideal infinite
+  uniform line. For the proposed finite SQUID line, the allowed pair channels depend on the line's
+  dispersion, the modulation wavevector, reciprocal-lattice equivalence at sublattice period `2a`,
+  and the phase-matching bandwidth set by the finite length. Until those are specified, V4 and V5
+  are design targets, not predictions of the device.
+- **V7, the observable.** The signed pair observable is
+  `D = N_fwd − N_bwd`, the forward minus backward coincidence count per unit drive time. A travelling
+  drive with only one component (`g` or `h`) can still give a nonzero `D` from ordinary driven
+  emission, so the prediction concerns only the **mixed part**,
+  `D_× = [D(θ) − D(−θ)]/2` at fixed travel direction. Through PR #400's sorting identity this part is
+  predicted to go as `sin 2θ · cos ψ`. Mapping the sorting current to `D_×` is a premise, and so is
+  the coupling rule. The physical response and a standard circuit-QED computation of `D_×` are open.
+- **Kill conditions, restated.** V1 and V6 reject the **device model**, not the Lean identities. They
+  apply only after accounting for backgrounds (thermal, amplifier, parasitic correlations), changes in
+  stored energy, all supplies, and uncertainties.
+- **V6, the accounting interval.** Over an interval `[t₀, t₁]`:
+  `E_pairs + E_load + ΔE_stored ≤ E_drive + E_other inputs`, within uncertainty. A residual does not
+  identify vacuum feeding. The signed load ledger of `load_fed_by_supply` is not a joule measurement;
+  joules need FE5.

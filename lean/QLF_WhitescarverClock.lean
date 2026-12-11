@@ -1,7 +1,7 @@
 import QLF_PerpetualClock
 
 /-!
-# QLF_WhitescarverClock — the vacuum ratchet as a clock (#376 FE1–FE2)
+# QLF_WhitescarverClock — the vacuum ratchet as a clock (#376 FE1–FE3, ledger form)
 
 Part of the [Quantum Logical Framework (QLF)](../README.md). **ZFA** (Zero Free Action) is equal and
 opposite quantum logical action with zero free energy, the principle of QLF. Registration:
@@ -13,23 +13,33 @@ Whitescarver Clock of #376 §3: two complementary listeners, `A` for an up and `
 cooperative closure `A ⊕ B = 1` makes the relationship certain without resolving which side came; a
 tick; and a renewal that restores the listening boundary.
 
-* **W1** `listeners_complementary`, `tick_is_or`: on every up-or-down event exactly one listener
-  fires, so the tick is their OR and their XOR is 1.
+* **W1** `listeners_complementary`, `tick_is_or`: on every single event that is an up or a down,
+  exactly one listener fires, so the tick is their OR and their XOR is 1.
 * **W2** `xor_record_does_not_select_side`, `side_record_resolves_binary`: the tick record is the same
-  for up and down, so nothing read from it recovers the side; a side record does.
+  for up and down, so nothing read from it recovers the side; a side record does. That the side is
+  *retained by the environment* is a premise, not proved here.
 * **W3** `ticks_eq`, `signed_eq`, `ticks_do_not_fix_action`, `action_does_not_fix_ticks`,
   `vacuum_ratchet_ticks`: the tick count is the unsigned count, the signed action the signed one,
   neither determines the other, and on a closed environment the clock ticks without bound at zero
-  signed action. The ratchet is a clock, not a source.
+  signed action. In the signed ledger the ratchet is a clock, not a source.
 * **Synthesis** `tick_synthesizes_bit`, `relation_certain_sides_open` (Jim: *"Bits are synthesized
   by logical operations."*): the XOR of two indeterminate listeners is a certain bit, and the tick
-  record separates events from non-events. The tick makes a bit; it does not take the side.
+  record separates events from non-events.
 * **W4** `renewal_two_to_one`, `side_records_count`, `bounded_memory_forgets`: the tick does not
-  depend on the side, so the side stays with the environment and the clock has none of it to forget.
-  A clock that tried to keep the sides itself would need `2ⁿ` records after `n` ticks, so any finite
-  memory would eventually give two different histories one record.
+  depend on the side. A memory keeping the sides of `n` arbitrary binary inputs needs `2ⁿ` records,
+  so a finite memory eventually maps two input histories to one record. The count is over arbitrary
+  binary inputs, not the subset a fixed vacuum history allows, and non-injectivity is a statement
+  about records: it does not by itself imply a physical erasure or an energy cost. Renewal dynamics
+  are a premise.
+* **FE3, ledger form** `gate_free`, `load_fed_by_supply`, `vacuum_supply_feeds_nothing`,
+  `load_scales_with_supply`, `clock_switch`, `circuit`, `circuit_closes_iff`,
+  `tick_controlled_circuit`: signed-displacement accounting for a supply, a closed gate history and a
+  load. `gate_free` is zero net signed displacement, not zero switching energy. `load_fed_by_supply`
+  holds *if* the whole circuit history closes; it is not a proof of delivery or of causal transfer.
+  `circuit on` is an externally selected connection; `tick_controlled_circuit` lets the clock's tick
+  select it.
 
-Ledger and information only: no energy scale, no work claim (FE3, FE5–FE7 open). No axioms.
+Signed action is not physical work: no energy scale, no work claim (FE5–FE7 open). No axioms.
 -/
 
 namespace QLF.WhitescarverClock
@@ -154,12 +164,15 @@ theorem bounded_memory_forgets {n M : ℕ} (hM : M < 2 ^ n) (rec : (Fin n → Bo
   apply Fintype.exists_ne_map_eq_of_card_lt
   simpa using hM
 
-/-! ## FE3: the clock as a transistor gate
+/-! ## FE3 in the signed ledger: the clock as a transistor-like gate
 
 Jim: *"Quantum action takes no energy, like a transistor."* A **supply** strand `s`, a **gate** `g`
 (the clock's closed tick history) and a **load** `r`; the circuit is any ordering of the three.
-The gate is free (X1), the load is fed only by the supply (X2, X3, X5), and a free gate decides whether
-a resource that neither part reaches alone is reached (X4). -/
+These are statements about signed displacement only. The gate adds zero net signed displacement (X1);
+*if* the circuit closes, the load's signed displacement is the negative of the supply's (X2, X3, X5);
+and a Boolean connection, which the clock's tick can select, decides whether a circuit that neither
+part closes alone closes (X4). Zero signed displacement is not zero switching energy, and a closing
+history is not a proof of delivery or causal transfer. -/
 
 open QLF.ClosureChannels
 
@@ -202,5 +215,28 @@ theorem load_scales_with_supply {u g r h : List Twist} (k : ℕ) (hg : countBala
     (hp : h.Perm (QLF.PerpetualClock.ticks u k ++ g ++ r)) (hc : countBalanced h) :
     disp r = - (k • disp u) := by
   rw [load_fed_by_supply hg hp hc, QLF.PerpetualClock.open_ticks_disp]
+
+/-- A Boolean-controlled connection: the load is in the circuit exactly when `on`. -/
+def circuit (on : Bool) (s g r : List Twist) : List Twist := s ++ g ++ (if on then r else [])
+
+/-- **X4, with switch semantics.** Supply `[^]`, gate `vacuum k`, load `[v]`: the circuit closes
+    exactly when the connection is on. -/
+theorem circuit_closes_iff (k : ℕ) (on : Bool) :
+    countBalanced (circuit on [Twist.up] (vacuum k) [Twist.down]) ↔ on = true := by
+  obtain ⟨_, h1, h2, _, _⟩ := clock_switch k
+  cases on
+  · simp only [circuit, if_neg (by decide : ¬ (false = true)), List.append_nil]
+    exact ⟨fun h => absurd h h2, fun h => absurd h (by decide)⟩
+  · simp only [circuit, if_true]
+    exact ⟨fun _ => trivial, fun _ => h1⟩
+
+theorem tick_iff_event (t : Twist) : tick t = true ↔ Event t := by
+  cases t <;> simp [tick, listenA, listenB, Event]
+
+/-- **X4, gate-controlled.** Let the clock's tick on an environment event `e` select the connection:
+    the circuit closes exactly when `e` is an up or a down. -/
+theorem tick_controlled_circuit (k : ℕ) (e : Twist) :
+    countBalanced (circuit (tick e) [Twist.up] (vacuum k) [Twist.down]) ↔ Event e := by
+  rw [circuit_closes_iff, tick_iff_event]
 
 end QLF.WhitescarverClock
