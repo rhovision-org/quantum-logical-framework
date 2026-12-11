@@ -1,0 +1,2566 @@
+{
+ "scored": 312,
+ "excluded": {
+  "unparseable": 16469,
+  "aliases disagree": 1981,
+  "both Curie and Neel records": 467,
+  "not exactly one 3d element": 1999,
+  "no oxidation guess": 1044,
+  "other magnetic ion": 3040,
+  "element": 92,
+  "d count gives no prediction": 32,
+  "non-integer oxidation state": 51
+ },
+ "table_d5_vs_rest": [
+  [
+   64,
+   19
+  ],
+  [
+   142,
+   87
+  ]
+ ],
+ "P1_fisher_p": 0.008333592483564101,
+ "P1_pass": true,
+ "accuracy_R1": 0.483974358974359,
+ "accuracy_majority": 0.6602564102564102,
+ "accuracy_R0": 0.6602564102564102,
+ "P2_pass": false,
+ "per_d": {
+  "1": {
+   "like": 8,
+   "opposite": 7
+  },
+  "2": {
+   "like": 13,
+   "opposite": 7
+  },
+  "3": {
+   "like": 12,
+   "opposite": 24
+  },
+  "4": {
+   "like": 9,
+   "opposite": 10
+  },
+  "5": {
+   "like": 19,
+   "opposite": 64
+  },
+  "6": {
+   "like": 13,
+   "opposite": 21
+  },
+  "7": {
+   "like": 7,
+   "opposite": 31
+  },
+  "8": {
+   "like": 16,
+   "opposite": 19
+  },
+  "9": {
+   "like": 9,
+   "opposite": 23
+  }
+ },
+ "rows": [
+  {
+   "formula": "Al2CoO4",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Al2Fe2(SiO4)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "AlFeO3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Ba(NiAs)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ba(NiP)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ba2ScCoO5",
+   "element": "Co",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ba2ScFe4BiPb2O13",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Ba3Fe2TeO9",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Ba3MnSb2O9",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Ba6MgMn4O15",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ba9(FeSe4)4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "BaAlFe11O19",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "BaFe11BiO19",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "BaFe12O19",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 11
+  },
+  {
+   "formula": "BaLa2CuO5",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 6
+  },
+  {
+   "formula": "BaLa2Fe2O7",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "BaMnF4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "BaMnO3",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "BaNi2(PO4)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "BaSrTiO3",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "BaTiBHO4",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ca(FeO2)2",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "Ca(MnSb)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "Ca2CoTeO6",
+   "element": "Co",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "Ca2Cr2O5",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ca2CrSbO6",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ca2Fe2O5",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Ca2Mn3O8",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ca2MnO4",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ca2Y2(CuO2)5",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ca3Fe2(SiO4)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Ca3Mn2(GeO4)3",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CaCo(GeO3)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 9
+  },
+  {
+   "formula": "CaCu2O3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 6
+  },
+  {
+   "formula": "CaCuP2O7",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CaFe(SiO3)2",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 9
+  },
+  {
+   "formula": "CaFeAsF",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CaMn(GeO3)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 9
+  },
+  {
+   "formula": "CaMn2O4",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CaMnO3",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "CaNi(GeO3)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 9
+  },
+  {
+   "formula": "Cd(FeO2)2",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Co(AsO2)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co(SbO3)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Co2Ag3SbO6",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co2H13C8N4O7",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co2H3ClO3",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Co2O3",
+   "element": "Co",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Co2SiO4",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Co2Te3O8",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co39Si6B5",
+   "element": "Co",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co3B",
+   "element": "Co",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co3B7IO13",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co5Te4(ClO6)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Co7(SbO6)2",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Co7P6(HO6)4",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CoB2P2C2S2(NCl)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CoBiO3",
+   "element": "Co",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 7
+  },
+  {
+   "formula": "CoBiPO5",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CoBr2",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CoCO3",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CoCl2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "CoF2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "CoGeO3",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 16
+  },
+  {
+   "formula": "CoH30C16(I5O7)2",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CoI3",
+   "element": "Co",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CoO2",
+   "element": "Co",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "CoP2O",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CoS",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CoS2",
+   "element": "Co",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 7
+  },
+  {
+   "formula": "CoSe2",
+   "element": "Co",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Cr(GaSb)2",
+   "element": "Cr",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cr(PO3)3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cr2CClF",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cr2CdS4",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 8
+  },
+  {
+   "formula": "Cr2HgS4",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cr2O5",
+   "element": "Cr",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cr2P4Pb3O16",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cr2Te3",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CrBiO3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CrBr3",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CrCdO2",
+   "element": "Cr",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CrCl3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CrO2",
+   "element": "Cr",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 43
+  },
+  {
+   "formula": "CrSiTe3",
+   "element": "Cr",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "CrTe",
+   "element": "Cr",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 9
+  },
+  {
+   "formula": "CsNiCl3",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cu(BO2)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cu(BiO2)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cu(SbO3)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cu2H3BrO3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cu2H3ClO3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Cu2SeO4",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Cu5Bi2(B2O7)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "CuC2N3Cl",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "CuH12C2(Br2N)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CuH8C2NCl3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "CuSe2O5",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "CuSeO3",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 6
+  },
+  {
+   "formula": "CuTeO3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Fe(NO3)2",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Fe(PO3)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Fe12PbO19",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Fe2(SO4)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Fe2B2O5",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Fe2H3ClO3",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Fe2H44C26S6I5NO6",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Fe2P4Pb3O16",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Fe2SiO4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Fe3P3PbO13",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "Fe4As2O11",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "FeBO3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "FeBPbO4",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 15
+  },
+  {
+   "formula": "FeBiBO4F",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "FeBiPbO4",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "FeCl3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "FeClO",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "FeF3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "FeH5CN(ClO)2",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "FeOF",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "FeP2PbO7",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "FePH6(NO2)2",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "FePO4",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "FePS3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Ga2CoO4",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ga2FeS4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Ga2NiS4",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "In2FeS4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "K2NiC60",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "K5V3F14",
+   "element": "V",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "KCoH3(CO2)3",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "KCr5S8",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "La(FeSi)13",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "La2NiO4",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "La3Co2SbO9",
+   "element": "Co",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LaCoO3",
+   "element": "Co",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "LaCrO3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 8
+  },
+  {
+   "formula": "LaCu3Se2BrO8",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "LaCu3Se2ClO8",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "LaMnSbPbO6",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "LaNiAsO",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "LaNiPO",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LaTiO3",
+   "element": "Ti",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LaVO3",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Li2CuO2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Li2FeSiO4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Li2MnO3",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Li3Fe2(PO4)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 8
+  },
+  {
+   "formula": "Li3Ni2SbO6",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Li4FeSbO6",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 5
+  },
+  {
+   "formula": "LiCoO2",
+   "element": "Co",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "LiCoPO4",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "LiCr(SiO3)2",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LiFe(GeO3)2",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "LiFe2P3O10",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "LiFeAs",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "LiFeO2",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 5
+  },
+  {
+   "formula": "LiFeP2O7",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "LiFePO4",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 36
+  },
+  {
+   "formula": "LiMnO2",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LiMnPO4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 19
+  },
+  {
+   "formula": "LiNiO2",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "LiNiPO4",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 5
+  },
+  {
+   "formula": "LiTi(SiO3)2",
+   "element": "Ti",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LiV(SiO3)2",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LiVO2",
+   "element": "V",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Lu2V2O7",
+   "element": "V",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LuCrO3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "LuCu3Se2ClO8",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "LuFeO3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "LuMnO3",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "LuNiO3",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Mg6MnO8",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "MgV2O4",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Mn(CN)3",
+   "element": "Mn",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Mn(GaO2)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Mn(GaSb)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Mn(SbSe2)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "Mn2GeO4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Mn2GeTe4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "Mn2SnO4",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Mn2Tl2O7",
+   "element": "Mn",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Mn2ZnO4",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Mn3Cd2O8",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Mn3H10C7O13",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Mn4P4H24C7(NO14)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Mn4Si7",
+   "element": "Mn",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Mn4SiTeCl2O7",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "MnAl2O4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "MnAs",
+   "element": "Mn",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 41
+  },
+  {
+   "formula": "MnBPbO4",
+   "element": "Mn",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "MnC12",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "MnF2",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 12
+  },
+  {
+   "formula": "MnGeAs2",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "MnGeO3",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "MnGeP2",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "MnH4NF3",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "MnI3",
+   "element": "Mn",
+   "d": 4,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "MnInPbS5",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "MnN",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 5
+  },
+  {
+   "formula": "MnP2H36(C19Br2)2",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "MnPS3",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "MnS",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "MnSb",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 22
+  },
+  {
+   "formula": "MnSe",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "MnSi",
+   "element": "Mn",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 20
+  },
+  {
+   "formula": "MnTe",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 11
+  },
+  {
+   "formula": "MnTe6O13",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "MnTlO3",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "MnZnGeP2",
+   "element": "Mn",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "MnZnO3",
+   "element": "Mn",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Na2CoPO4F",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Na2FeSn(PO4)3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Na2NiP2H2(IO3)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Na2V3O7",
+   "element": "V",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Na3Co2SbO6",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Na4CaFe4(PO4)6",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Na4CoTeO6",
+   "element": "Co",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Na4NiTeO6",
+   "element": "Ni",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NaCr(SiO3)2",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "NaCuO2",
+   "element": "Cu",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NaFe2H12C3Se2N3",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NaFeO2",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "NaFeP2O7",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "NaLiFePO4F",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NaNiF3",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NaTi(SiO3)2",
+   "element": "Ti",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "NaV(GeO3)2",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "NaV(SiO3)2",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Ni(HO)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 5
+  },
+  {
+   "formula": "Ni(NO2)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ni(SbO3)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 6
+  },
+  {
+   "formula": "Ni2H3ClO3",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ni2O3",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Ni3(BO3)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiBiO3",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "NiCl2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiCl3",
+   "element": "Ni",
+   "d": 7,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiH",
+   "element": "Ni",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "NiH12C14(SN2)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiH6(C4S)3",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiI2",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "NiP2(PbO4)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "NiPH",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiPS3",
+   "element": "Ni",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "NiSeO3",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiTeO",
+   "element": "Ni",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "NiTeO3",
+   "element": "Ni",
+   "d": 8,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Rb2MnCl4",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "ScCrO3",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr(FeAs)2",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr(NiAs)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr(NiP)2",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr2Ca2Cu3(BiO5)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr2CaCu2(BiO4)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Sr2Co2O5",
+   "element": "Co",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr2CoO4",
+   "element": "Co",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "Sr2CoTeO6",
+   "element": "Co",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 6
+  },
+  {
+   "formula": "Sr2CrSbO6",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Sr2Cu(BiO3)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr2Cu(ClO)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr2Cu(PO4)2",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "Sr2CuCO5",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr2CuO3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "Sr2Fe2O5",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 4
+  },
+  {
+   "formula": "Sr2FeSbO6",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "Sr2FeTeO6",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr2Mn2O5",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "Sr2MnGe2O7",
+   "element": "Mn",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "Sr2ScFePO3",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr3CuSb2O9",
+   "element": "Cu",
+   "d": 9,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Sr7Mn4O15",
+   "element": "Mn",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "SrAl2Fe10O19",
+   "element": "Fe",
+   "d": 5,
+   "label": "like",
+   "prediction": "opposite",
+   "records": 2
+  },
+  {
+   "formula": "SrCo2(PO4)2",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "SrCr8Ga4O19",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "SrFeAsF",
+   "element": "Fe",
+   "d": 6,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "SrFeO2",
+   "element": "Fe",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "SrLaCoO4",
+   "element": "Co",
+   "d": 6,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "SrLaFeO4",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 3
+  },
+  {
+   "formula": "SrLaMnO4",
+   "element": "Mn",
+   "d": 4,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "SrLaTiO3",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "SrYCrO4",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "TiN",
+   "element": "Ti",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "TiO",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "TiSe",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "TiTe",
+   "element": "Ti",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "TlCoF3",
+   "element": "Co",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "TlCrO3",
+   "element": "Cr",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 5
+  },
+  {
+   "formula": "TlCrS2",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "TlCrSe2",
+   "element": "Cr",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "TlCrTe2",
+   "element": "Cr",
+   "d": 3,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "TlCuCl3",
+   "element": "Cu",
+   "d": 9,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "TlFeO3",
+   "element": "Fe",
+   "d": 5,
+   "label": "opposite",
+   "prediction": "opposite",
+   "records": 1
+  },
+  {
+   "formula": "TlNiF3",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "TlNiO3",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 9
+  },
+  {
+   "formula": "V2ZnO4",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "V4GeS8",
+   "element": "V",
+   "d": 2,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "VHBr",
+   "element": "V",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "VO2",
+   "element": "V",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "VP",
+   "element": "V",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 3
+  },
+  {
+   "formula": "VP2Pb2O9",
+   "element": "V",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "VPHF",
+   "element": "V",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 13
+  },
+  {
+   "formula": "VPbO3",
+   "element": "V",
+   "d": 1,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "VS2",
+   "element": "V",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "VSb",
+   "element": "V",
+   "d": 2,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Y2Mn2O7",
+   "element": "Mn",
+   "d": 3,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "Y2V2O7",
+   "element": "V",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 4
+  },
+  {
+   "formula": "YCrO4",
+   "element": "Cr",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "YNiO3",
+   "element": "Ni",
+   "d": 7,
+   "label": "opposite",
+   "prediction": "like",
+   "records": 2
+  },
+  {
+   "formula": "YTiO3",
+   "element": "Ti",
+   "d": 1,
+   "label": "like",
+   "prediction": "like",
+   "records": 7
+  },
+  {
+   "formula": "ZnNiC",
+   "element": "Ni",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  },
+  {
+   "formula": "ZrCoSb",
+   "element": "Co",
+   "d": 8,
+   "label": "like",
+   "prediction": "like",
+   "records": 1
+  }
+ ]
+}

@@ -75,17 +75,24 @@ def fisher_one_sided(a, b, c, d):
 
 
 def main(path):
-    curie, neel, name_of = defaultdict(int), defaultdict(int), {}
+    curie, neel = defaultdict(int), defaultdict(int)
     excluded = defaultdict(int)
     from pymatgen.core import Composition
     for row in csv.DictReader(open(path, encoding="utf-8")):
-        name = row["Names"].strip()
-        try:
-            key = Composition(name).reduced_formula
-        except Exception:
-            excluded["unparseable"] += 1
+        # DEVIATION (after the freezing point, before any label was read): the Names column is a
+        # list literal of aliases, not one name. A record is kept only if its parseable aliases
+        # give exactly one reduced formula.
+        import ast
+        keys = set()
+        for name in ast.literal_eval(row["Names"]):
+            try:
+                keys.add(Composition(name.strip()).reduced_formula)
+            except Exception:
+                pass
+        if len(keys) != 1:
+            excluded["unparseable" if not keys else "aliases disagree"] += 1
             continue
-        name_of.setdefault(key, name)
+        key = keys.pop()
         if row["Type"] == "Curie":
             curie[key] += 1
         elif row["Type"].startswith("N"):

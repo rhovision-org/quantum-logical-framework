@@ -36,4 +36,31 @@ The commit that adds this file and [`neighbour_sign_blind_test.py`](neighbour_si
 
 ## 3. Results
 
-Pending: to be filled in by the commit after the freezing point.
+The freezing point is commit `0086171`. Run: `python3 neighbour_sign_blind_test.py phase_transitions.csv --json data/neighbour_sign_blind_test.json` (output in [`data/neighbour_sign_blind_test.json`](data/neighbour_sign_blind_test.json), every scored compound listed).
+
+**One deviation from the frozen code.** The first run scored nothing, because the `Names` column holds a list of aliases, not one name. The fix keeps a record only when its parseable aliases give exactly one reduced formula. It is marked `DEVIATION` in the script. It was made after looking at that column's format and at three names, and before any label was read. Nothing else changed.
+
+**312 compounds scored.** Excluded: 16,469 records with no parseable formula, 1,981 whose aliases disagree, 3,040 with another magnetic ion, 1,999 without exactly one 3d element, 1,044 with no oxidation guess, 467 compounds with both Curie and Néel records, and smaller groups (see the JSON).
+
+| d count | like (Curie only) | opposite (Néel only) | opposite fraction |
+|---|---|---|---|
+| 1 | 8 | 7 | 0.47 |
+| 2 | 13 | 7 | 0.35 |
+| 3 | 12 | 24 | 0.67 |
+| 4 | 9 | 10 | 0.53 |
+| **5** | **19** | **64** | **0.77** |
+| 6 | 13 | 21 | 0.62 |
+| 7 | 7 | 31 | 0.82 |
+| 8 | 16 | 19 | 0.54 |
+| 9 | 9 | 23 | 0.72 |
+
+- **P1 passes, narrowly.** Opposite at d⁵: 64 of 83 (0.77). Opposite elsewhere: 142 of 229 (0.62). One-sided Fisher p = 0.0083, against the 0.01 threshold.
+- **P2 fails.** R1 is right on 48% of compounds; always answering "opposite" (the majority class, which is also R0) is right on 66%.
+- **The per-d table shows why.** Opposite is the majority at d³, d⁵, d⁶, d⁷, d⁸ and d⁹, and d⁷ (0.82) is higher than d⁵. R1's "like everywhere except half filling" is wrong for most d counts in this domain. What survives is the weaker statement that d⁵ leans opposite more than the average.
+
+**Verdict.** The sign half of R1 fails blind: in ligand-bridged compounds, opposite pairing is the default at most fillings, not only at half filling. The direction half (d⁵ is more opposite than the rest) agrees, at p = 0.0083 with a text-mined label set. This is an **exception** to R1, restricting its domain: the like sign off half filling is not supported outside direct metal pairs, where its only evidence remains the retrospective Fe, Co, Ni match. Two readings of the failure are open and were not tested here:
+
+- the census has no ligand, and superexchange through a closed-shell ligand is known to favour antiparallel moments for most fillings (Anderson 1959);
+- R0 (pure exclusion, always opposite) does as well as the majority baseline here, so for bridged pairs the simpler rule fits better.
+
+Neither reading is promoted by this result, because both were formed after seeing it. A further blind test would freeze a census with a ligand between the two atoms before looking at new data.
