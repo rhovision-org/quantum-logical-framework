@@ -230,6 +230,11 @@ import QLF_ProperVelocityAlpha
 import QLF_ConsciousFacets
 import QLF_AccessQuotient
 import QLF_TargetRecovery
+import QLF_Antigravity
+import QLF_VacuumDrive
+import QLF_PoleDrive
+import QLF_SortingGrating
+import QLF_CavityCurrent
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1872,3 +1877,54 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.TargetRecovery.residual_permanent_for_pruning
 #print axioms QLF.TargetRecovery.horizon_family_iff
 #print axioms QLF.TargetRecovery.shallow_verdict_not_permanent
+-- Antigravity first, then gravity from it (antimatter falls like matter).
+#print axioms QLF.Antigravity.antimatter_falls_like_matter
+#print axioms QLF.Antigravity.closure_iff_odd_sources_vanish
+#print axioms QLF.Antigravity.odd_source_vanishes
+#print axioms QLF.Antigravity.annihilation_doubles_even
+#print axioms QLF.Antigravity.no_repulsive_antimatter
+#print axioms QLF.Antigravity.universality_iff_proportional
+-- Gravity propulsion: destroy vacuum above, regenerate below.
+#print axioms QLF.VacuumDrive.drive_flow
+#print axioms QLF.VacuumDrive.balanced_no_far_flow
+#print axioms QLF.VacuumDrive.hover_iff
+#print axioms QLF.VacuumDrive.river_newton
+#print axioms QLF.VacuumDrive.point_sink_not_newton
+#print axioms QLF.VacuumDrive.hover_fraction
+#print axioms QLF.PoleDrive.poleDrive_eq_drive
+#print axioms QLF.PoleDrive.poleDrive_signs
+#print axioms QLF.PoleDrive.poleDrive_flow
+#print axioms QLF.PoleDrive.one_frequency_hovers
+#print axioms QLF.PoleDrive.inverted_stack_reverses
+#print axioms QLF.PoleDrive.two_frequency_balance_iff
+#print axioms QLF.SortingGrating.standing_pumps_nothing
+#print axioms QLF.SortingGrating.mirror_reverses
+#print axioms QLF.SortingGrating.travelling_pump_eq
+#print axioms QLF.SortingGrating.travelling_pumps
+#print axioms QLF.SortingGrating.reverse_travel_reverses
+#print axioms QLF.SortingGrating.sort_ledger
+#print axioms QLF.SortingGrating.sorted_vacuum_drives
+#print axioms QLF.SortingGrating.sorted_vacuum_signs
+#print axioms QLF.SortingGrating.unsorted_vacuum_no_drive
+#print axioms QLF.SortingGrating.pump_neg
+#print axioms QLF.SortingGrating.pump_add
+#print axioms QLF.SortingGrating.sortCurrent_eq
+#print axioms QLF.SortingGrating.lone_scalar_no_sort
+#print axioms QLF.SortingGrating.lone_coupled_no_sort
+#print axioms QLF.SortingGrating.flip_coupled_reverses
+#print axioms QLF.SortingGrating.cotravelling_sorts
+#print axioms QLF.SortingGrating.cross_smul
+#print axioms QLF.SortingGrating.sortCurrent_amplitudes
+#print axioms QLF.SortingGrating.laser_angle_signature
+#print axioms QLF.SortingGrating.laser_angle_parallel
+#print axioms QLF.SortingGrating.laser_angle_crossed
+#print axioms QLF.SortingGrating.laser_angle_reverses
+#print axioms QLF.SortingGrating.travelling_cross_eq
+#print axioms QLF.SortingGrating.sortCurrent_travelling
+#print axioms QLF.SortingGrating.quadrature_no_sort
+#print axioms QLF.SortingGrating.quadrature_each_pumps
+#print axioms QLF.CavityCurrent.closed_classes_carry_no_current
+#print axioms QLF.CavityCurrent.reweighting_changes_nothing
+#print axioms QLF.CavityCurrent.current_needs_open_class
+#print axioms QLF.CavityCurrent.current_is_open_part
+#print axioms QLF.CavityCurrent.hop_and_return_closed
