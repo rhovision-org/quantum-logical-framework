@@ -6422,6 +6422,50 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.WhitescarverClock.bounded_memory_forgets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.circuit_closes_iff": [
+    "propext"
+  ],
+  "QLF.WhitescarverClock.clock_switch": [
+    "propext"
+  ],
+  "QLF.WhitescarverClock.gate_free": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.listeners_complementary": [],
+  "QLF.WhitescarverClock.load_fed_by_supply": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.load_scales_with_supply": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.relation_certain_sides_open": [],
+  "QLF.WhitescarverClock.side_record_resolves_binary": [],
+  "QLF.WhitescarverClock.tick_controlled_circuit": [
+    "propext"
+  ],
+  "QLF.WhitescarverClock.tick_is_or": [],
+  "QLF.WhitescarverClock.tick_synthesizes_bit": [],
+  "QLF.WhitescarverClock.ticks_eq": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.vacuum_ratchet_ticks": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.vacuum_supply_feeds_nothing": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.WhitescarverClock.xor_record_does_not_select_side": [],
   "QLF.a_e_QLF_eq_schwinger": [
     "Classical.choice",
     "Quot.sound",

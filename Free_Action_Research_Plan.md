@@ -169,6 +169,39 @@ This track is #376's FE0–FE10; this page only fixes how they connect to T1 and
   completion reachable that no part reaches alone (#376 `cooperative_accessibility_exists`; the
   witness `[^]`, `[v]` already exists in `cross_closure_exists`). That is focusing in the honest
   sense: organisation changes *which* resource can be reached, not how much exists.
+- **FE1–FE2, the Whitescarver Clock as the vacuum ratchet** (Jim, 2026-12-10: *"The vacuum ratchet
+  is an or gate that ticks when it gets an up or down"*; *"Bits are synthesized by logical
+  operations"*). Registered in [`data/whitescarver_clock_registration.md`](data/whitescarver_clock_registration.md);
+  proved in [`QLF_WhitescarverClock`](lean/QLF_WhitescarverClock.lean), no axioms. Listener `A` hears
+  an up and `B` a down. On every event exactly one fires, so `A ⊕ B = 1` (`listeners_complementary`) and
+  the tick is their OR (`tick_is_or`). The logical operation synthesizes a certain bit from two
+  indeterminate ones (`tick_synthesizes_bit`, `relation_certain_sides_open`). The record does not
+  select the side (`xor_record_does_not_select_side`); a side record does
+  (`side_record_resolves_binary`). Ticks are the unsigned count, not action: on a closed (vacuum)
+  environment the clock ticks `2k` times at zero signed action (`vacuum_ratchet_ticks`). If the side
+  stays with the environment (a premise, as are the renewal dynamics), the clock has none of it to
+  forget. A clock that kept the sides of arbitrary binary inputs itself would need `2ⁿ` records, and
+  a finite memory must merge histories (`bounded_memory_forgets`). That is non-injectivity of a
+  record, not by itself an erasure or an energy cost. All four registered predictions held.
+- **FE3 as a transistor, in the signed ledger** (Jim: *"Quantum action takes no energy, like a
+  transistor"*; registered as X1–X5 in the same file). A supply strand, the clock's closed tick
+  history as the gate, and a load, in any order. The gate adds zero net signed displacement
+  (`gate_free`); that is not zero switching energy. *If* the whole circuit history closes, the load's
+  signed displacement is the negative of the supply's (`load_fed_by_supply`), and `k` supply quanta
+  give `k` quanta whatever the tick count (`load_scales_with_supply`). A closed supply gives the load
+  nothing (`vacuum_supply_feeds_nothing`). These are closure-ledger statements, not proofs of delivery
+  or of causal transfer. Switch semantics: `circuit on` is a Boolean-selected connection, and with
+  supply `[^]` and load `[v]` (neither closes alone) the circuit closes iff it is on
+  (`circuit_closes_iff`). Letting the clock's tick on an environment event select the connection
+  closes it iff the event is an up or a down (`tick_controlled_circuit`). Signed action is not work.
+  Open: what the supply is physically, side retention and renewal dynamics (premises), and FE5–FE6.
+- **The receiving grating** (Jim: *"how do we design the grating to receive vacuum fluctuations?"*).
+  Design spec and predictions V1–V6 are in [`data/vacuum_receiver_registration.md`](data/vacuum_receiver_registration.md).
+  The design is a time-modulated line of mirror-phase `A`/`B` sublattices: the dynamical Casimir effect
+  with a stated (premise) encoding of the clock onto pair detection. The measured single-phase devices
+  (Wilson 2011; Lähteenmäki 2013) agree with V1–V3 as observable statements. V4, V5 and V7 need a
+  device model (dispersion, modulation wavevector, finite length) before they are predictions of a
+  real line. None is evidence for QLF on its own.
 - **FE5** (energy rendering of the `log 2` quantum) gates every statement in joules.
 - **FE8** (exceptions to emergent energy conservation) must start from PC3: any candidate has to name
   an open resource and show where it is replenished, or exhibit a closed organisation that escapes

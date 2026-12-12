@@ -235,6 +235,7 @@ import QLF_VacuumDrive
 import QLF_PoleDrive
 import QLF_SortingGrating
 import QLF_CavityCurrent
+import QLF_WhitescarverClock
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1928,3 +1929,21 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.CavityCurrent.current_needs_open_class
 #print axioms QLF.CavityCurrent.current_is_open_part
 #print axioms QLF.CavityCurrent.hop_and_return_closed
+
+-- The Whitescarver Clock (#376 FE1–FE3, signed ledger).
+#print axioms QLF.WhitescarverClock.listeners_complementary
+#print axioms QLF.WhitescarverClock.tick_is_or
+#print axioms QLF.WhitescarverClock.tick_synthesizes_bit
+#print axioms QLF.WhitescarverClock.relation_certain_sides_open
+#print axioms QLF.WhitescarverClock.xor_record_does_not_select_side
+#print axioms QLF.WhitescarverClock.side_record_resolves_binary
+#print axioms QLF.WhitescarverClock.ticks_eq
+#print axioms QLF.WhitescarverClock.vacuum_ratchet_ticks
+#print axioms QLF.WhitescarverClock.bounded_memory_forgets
+#print axioms QLF.WhitescarverClock.gate_free
+#print axioms QLF.WhitescarverClock.load_fed_by_supply
+#print axioms QLF.WhitescarverClock.vacuum_supply_feeds_nothing
+#print axioms QLF.WhitescarverClock.load_scales_with_supply
+#print axioms QLF.WhitescarverClock.clock_switch
+#print axioms QLF.WhitescarverClock.circuit_closes_iff
+#print axioms QLF.WhitescarverClock.tick_controlled_circuit
