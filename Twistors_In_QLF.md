@@ -1,0 +1,139 @@
+# Twistors in QLF
+
+> Part of the [Quantum Logical Framework (QLF)](README.md). **ZFA** (Zero Free Action) is equal and opposite quantum logical action with zero free energy, the principle of QLF.
+
+Tracking issue: [#406](https://github.com/rhovision-org/quantum-logical-framework/issues/406).
+Lean: [`QLF_DiscreteTwistor`](lean/QLF_DiscreteTwistor.lean) (package T1, no axioms).
+
+Penrose's twistors replace spacetime points with light rays. QLF replaces them with closures. Issue
+#406 proposes that the two are the same move at two resolutions: that QLF's twist histories supply
+discrete twistors, and that the continuum incidence relation is a rendering of ZFA. This document
+records what package T1 proved when that proposal was tested, and what the later packages need.
+
+## 1. The dictionary that holds
+
+A twistor is a pair of 2-spinors `Z = (ω, π)`. It is incident with a spacetime point `x` when
+`ω = i x π`, where `x` is the 2×2 Hermitian matrix of the point. Its norm
+`Z·Z̄ = ⟨ω,π⟩ + ⟨π,ω⟩` has signature `(2,2)` and equals twice its helicity `s`.
+
+QLF already has the points. A twist history's net displacement in `ℤ^{1,3}` is a `Form`, and
+`Form.toMatrix` puts time on the identity and space on the Pauli matrices, which is exactly the
+matrix `x^{AA'}` of twistor theory ([`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean),
+[`QLF_Minkowski`](lean/QLF_Minkowski.lean)). So a history `w` and a spinor `π` give a twistor
+`(i x_w π, π)`, incident with the point the history reaches. `histForm_det` checks that the integer
+interval of the displacement is the determinant of that matrix.
+
+| Twistor object | QLF object | Status |
+|---|---|---|
+| Spacetime point `x^{AA'}` | Net displacement `Form` of a history | Proved (`histForm`, `histForm_det`) |
+| Incidence `ω = i x π` | The twistor `(i x_w π, π)` of a history | Definition |
+| Twistor through the origin | A count-balanced history (a ZFA closure) | Proved, equivalent (`closed_iff_omega_zero`) |
+| Real light ray (null twistor) | Every history's twistor | Proved (`history_twistor_null`) |
+| Helicity `s = ½ Z·Z̄` | Imaginary part of a complex point | Proved (`helicity_of_complex_point`); its QLF carrier is open |
+| Nonzero null direction | A gauge twist paired with a spatial twist | Proved: 24 of the 64 two-twist words (`null_pairs_card`) |
+| Helicity reversal | Twist conjugation `Twist.conj` | Proved (`conj_history_omega`, `helicity_neg`) |
+
+## 2. Two proposed readings, tested
+
+Issue #406 proposed that **a null twistor is an exact ZFA closure** and that **helicity is the
+residual twist deficit** of an unclosed history. T1 tested both. Neither holds as stated, and each
+has a replacement that does.
+
+**Null twistors.** A twistor incident with a real point is null (`incident_null`; this is the
+elementary half of the Klein correspondence). Every history's displacement is real, so every history
+twistor is null, closed or not (`history_twistor_null`). Nullness therefore cannot pick out
+closures, and the reading is *impossible* as stated.
+
+What closure does pick out is the point. A history is count-balanced (`#^=#v`, `#<=#>`, `#/=#\`,
+`#+=#−`) exactly when its net displacement is zero (`countBalanced_iff_disp_zero`), and so exactly
+when its twistor has `ω = 0` for every spinor `π` (`closed_iff_omega_zero`). In twistor language: a
+closure is a history all of whose twistors pass through the event it started from. Pauli closure then
+follows from count balance by `count_balanced_pauli_closed`
+([`QLF_TwistAlphabet`](lean/QLF_TwistAlphabet.lean)), so this is the full ZFA condition. The verdict
+for "closure ↔ twistor through the starting event" is *equivalent*.
+
+**Helicity.** For a complex point `x + i y` (both parts real), the twistor `ω = i(x + iy)π` has
+helicity `−π† y π` (`helicity_of_complex_point`). The real part contributes nothing. An unclosed
+residual is a real displacement, so it carries helicity zero, and "helicity = residual deficit" is
+*impossible* as stated. Helicity lives in the imaginary part of the point. Which QLF object carries
+that imaginary part is open. One candidate is the generator reading `τ = iσ` of
+[`BraKetRhoQuCalc`](lean/BraKetRhoQuCalc.lean), which already multiplies the spatial axes by `i`; it
+is a candidate only, with no theorem behind it.
+
+**Integer helicity.** A twistor whose components are Gaussian integers (in `ℤ[i]`) has integer
+helicity (`gaussian_helicity_int`), so it never carries `s = ±½`
+(`gaussian_no_half_helicity`). Half-integer helicity needs components outside `ℤ[i]`. The null
+directions themselves do not force that: by direct computation (not in Lean), every one of the 24
+shortest null displacements factors as `±ππ†` with a Gaussian spinor, for example `(1, 1)` for
+`(1, 1, 0, 0)`, `(1, i)` for `(1, 0, 1, 0)` and `(1 + i, 0)` for `(1, 0, 0, 1)`. So the obstruction
+to `s = ±½` sits in `ω`, not in the light rays. The issue's hope that helicity becomes "a discrete
+integer" is half right: on Gaussian data it is an integer, and that excludes the spin-½ case.
+
+## 3. Null directions on the lattice
+
+No single twist is null: gauge twists are timelike and spatial twists spacelike
+(`no_single_twist_null`). A two-twist word has zero interval exactly when it is a conjugate pair (zero
+displacement, the apex of the cone, and a closure) or pairs one gauge twist with one spatial twist
+(`null_pair_iff`). The second kind are the shortest nonzero null directions, 24 of the 64 words
+(`null_pairs_card`). They are the real light rays a discrete twistor can describe at the shortest
+scale. This is the position-space partner of the momentum-space light cone
+`symbol_light_cone` in [`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean), where reading the zeros
+as propagation remains a labelled assumption (the kinetic reading).
+
+## 4. Chirality and the googly problem
+
+Every twist has a conjugate, and conjugating a whole history reverses its displacement, so its
+twistor goes from `(ω, π)` to `(−ω, π)` (`conj_history_omega`). Reversing `ω` reverses helicity
+(`helicity_neg`, `conj_defect_helicity`). So the alphabet carries both helicity signs under one
+involution.
+
+Penrose's googly problem asks for both helicities of the graviton in one *holomorphic* twistor
+description ([Atiyah, Dunajski and Mason 2017](https://arxiv.org/abs/1704.07464) review it). The
+twist alphabet has no complex structure on twistor space, so the result above does not touch the
+holomorphic half of the problem. The issue's suggestion that chiral symmetry of the alphabet resolves
+the googly problem remains a conjecture, and it needs T5's rendering of `ℂℙ³` before it can be stated
+precisely.
+
+## 5. What T1 changes for the later packages
+
+* **T2 (discrete amplituhedron positivity).** The positive-geometry seed is the `C(2n,n)` census of
+  [#151](https://github.com/rhovision-org/quantum-logical-framework/issues/151). The `G2` root cone of
+  [Octonion_G2_Unification.md](Octonion_G2_Unification.md) §4 is a positive geometry but, as that
+  document records, not directly the ZFA-hedron.
+* **T3 (hidden zeros).** Build on [#207](https://github.com/rhovision-org/quantum-logical-framework/issues/207)'s
+  existing work: [`QLF_HiddenZeros`](lean/QLF_HiddenZeros.lean),
+  [Hidden_Zeros_Closure.md](Hidden_Zeros_Closure.md) and [Curve_Covers_QLF.md](Curve_Covers_QLF.md).
+  Recorded there: weighting closure decompositions by their multiplicity destroys the six- and
+  seven-point zeros, so multiplicity is not a weight inside amplitudes.
+* **T4 (discrete BCFW).** BCFW shifts spinors along a null direction. T1 supplies the lattice null
+  directions (§3), but the shift is complex, so T4 also needs the imaginary carrier of §2.
+* **T5 (momentum-twistor rendering).** The continuum map stays B-OPEN. T1 shows what it must
+  preserve: closure as incidence with the origin, and helicity as the imaginary part.
+* **T6 (perspective as twistor-line change).** Open; depends on #376.
+
+## 6. Kill conditions
+
+From issue #406, unchanged: (i) discrete ZFA cells produce a sign flip or gap in the positive sector;
+(ii) a hidden zero appears that is not a structural closure obstruction; (iii) residual chiral
+asymmetry survives balanced pairs at the gravity level. T1 adds no kill condition and triggers none.
+The two readings of §2 were proposals, and their replacements are the result.
+
+## References
+
+* R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
+* M. Atiyah, M. Dunajski, L. Mason, "Twistor theory at fifty: from contour integrals to twistor
+  strings", [arXiv:1704.07464](https://arxiv.org/abs/1704.07464).
+* N. Arkani-Hamed, J. Trnka, "The Amplituhedron", JHEP 10 (2014) 030,
+  [arXiv:1312.2007](https://arxiv.org/abs/1312.2007).
+* N. Arkani-Hamed, Q. Cao, J. Dong, C. Figueiredo, S. He, "Hidden zeros for particle/string
+  amplitudes and the unity of colored scalars, pions and gluons", JHEP 10 (2024) 231,
+  [arXiv:2312.16282](https://arxiv.org/abs/2312.16282).
+* R. Britto, F. Cachazo, B. Feng, E. Witten, "Direct proof of tree-level recursion relation in
+  Yang–Mills theory", Phys. Rev. Lett. 94 (2005) 181602,
+  [hep-th/0501052](https://arxiv.org/abs/hep-th/0501052).
+* K. A. Meissner, R. Penrose, "The Physics of Conformal Cyclic Cosmology",
+  [arXiv:2503.24263](https://arxiv.org/abs/2503.24263).
+
+See also: [Theory_Of_Everything.md](Theory_Of_Everything.md) §6,
+[TheContinuum.md](TheContinuum.md), [Colour_Closure.md](Colour_Closure.md),
+[Forces_From_Three_Axes.md](Forces_From_Three_Axes.md).

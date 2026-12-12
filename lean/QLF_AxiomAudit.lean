@@ -236,6 +236,7 @@ import QLF_PoleDrive
 import QLF_SortingGrating
 import QLF_CavityCurrent
 import QLF_WhitescarverClock
+import QLF_DiscreteTwistor
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1947,3 +1948,17 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.WhitescarverClock.clock_switch
 #print axioms QLF.WhitescarverClock.circuit_closes_iff
 #print axioms QLF.WhitescarverClock.tick_controlled_circuit
+
+-- Discrete twistors (#406 T1).
+#print axioms QLF.DiscreteTwistor.incident_null
+#print axioms QLF.DiscreteTwistor.history_twistor_null
+#print axioms QLF.DiscreteTwistor.closed_iff_omega_zero
+#print axioms QLF.DiscreteTwistor.countBalanced_iff_disp_zero
+#print axioms QLF.DiscreteTwistor.helicity_of_complex_point
+#print axioms QLF.DiscreteTwistor.gaussian_helicity_int
+#print axioms QLF.DiscreteTwistor.gaussian_no_half_helicity
+#print axioms QLF.DiscreteTwistor.no_single_twist_null
+#print axioms QLF.DiscreteTwistor.null_pair_iff
+#print axioms QLF.DiscreteTwistor.null_pairs_card
+#print axioms QLF.DiscreteTwistor.conj_history_omega
+#print axioms QLF.DiscreteTwistor.histForm_det

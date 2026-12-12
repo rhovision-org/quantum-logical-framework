@@ -2372,6 +2372,60 @@
   "QLF.Discoveries2026.charge3W_antiparticle": [
     "propext"
   ],
+  "QLF.DiscreteTwistor.closed_iff_omega_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.conj_history_omega": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.countBalanced_iff_disp_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.gaussian_helicity_int": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.gaussian_no_half_helicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.helicity_of_complex_point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.histForm_det": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.history_twistor_null": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.incident_null": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.no_single_twist_null": [
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.null_pair_iff": [
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.null_pairs_card": [
+    "propext"
+  ],
   "QLF.DiversityNovelOutcome.complementary_composition_creates_novel_closure": [
     "Classical.choice",
     "Quot.sound",
