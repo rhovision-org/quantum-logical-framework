@@ -73,10 +73,10 @@ helicity by `|λ|²`, so helicity is not a number on projective twistor space un
 fixed, and the result is not a physical exclusion of spin-½. Half-integer values need representatives
 outside `ℤ[i]`. The null
 directions themselves do not force that: by direct computation (not in Lean), every one of the 24
-shortest null displacements factors as `±ππ†` with a Gaussian spinor, for example `(1, 1)` for
+shortest null words has a displacement that factors as `±ππ†` with a Gaussian spinor, for example `(1, 1)` for
 `(1, 1, 0, 0)`, `(1, i)` for `(1, 0, 1, 0)` and `(1 + i, 0)` for `(1, 0, 0, 1)`. So the obstruction
 to `s = ±½` sits in `ω`, not in the light rays. The issue's hope that helicity becomes "a discrete
-integer" is half right: on Gaussian data it is an integer, and that excludes the spin-½ case.
+integer" is half right: on Gaussian-coordinate representatives it is an integer, and that excludes `±½` for those representatives.
 
 ## 3. Null directions on the lattice
 
