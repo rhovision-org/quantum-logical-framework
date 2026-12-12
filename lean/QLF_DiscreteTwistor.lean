@@ -26,30 +26,41 @@ issue #406 proposes for package T1.
   history, so it cannot single out closures.
 * **`closed_iff_omega_zero`** — what closure does single out: a history is count-balanced (ZFA, with
   Pauli closure following by `count_balanced_pauli_closed`) **iff its twistor has `ω = 0` for every
-  spinor `π`**, i.e. iff every twistor of the history passes through the event it started from.
-  Via `countBalanced_iff_disp_zero`: count balance is a zero net displacement.
+  spinor `π`**, i.e. iff its whole incidence family passes through the event it started from.
+  Via `countBalanced_iff_disp_zero`: count balance is a zero net displacement. The quantifier is
+  essential: **`one_spinor_not_enough`** exhibits an unbalanced history (`+/`, displacement
+  `(1,0,0,1)`) and a nonzero spinor whose twistor has `ω = 0`. For a geometric (light-ray) reading
+  take `π ≠ 0`; `π = 0` gives the zero twistor, and projectivization is left to T5.
 * **`helicity_of_complex_point`** — helicity comes from the *imaginary* part of a complex point:
   for `ω = i (x + i y) π`, `s = −π† y π`. A real displacement, balanced or not, contributes nothing.
   **The reading "helicity = residual twist deficit" is rejected as stated:** an unclosed residual is a
   real displacement and carries helicity `0` (`history_twistor_null`).
-* **`gaussian_helicity_int`** — a twistor whose spinor components are Gaussian integers has integer
-  helicity. Since `Z·Z̄ = 2s`, it can never carry `s = ±½`: half-integer helicity needs components
-  outside `ℤ[i]`.
-* **`no_single_twist_null`, `null_pair_iff`, `null_pairs_card`** — no single twist is a null
-  displacement; a two-twist word has zero interval iff it is a conjugate pair (zero displacement: a
-  closure, the apex of the cone) or pairs one gauge twist (`±`) with one spatial twist. The second
-  kind are the nonzero null directions, `24` of the `64` words. These are the shortest null directions of the lattice, the point set of the
+* **`gaussian_helicity_int`, `gaussian_no_half_helicity`, `gaussian_no_neg_half_helicity`** — a
+  twistor whose components are Gaussian integers has integer helicity, so it never carries `s = ±½`.
+  This is a statement about **coordinate representatives**: scaling both spinors by `λ` scales the
+  helicity by `|λ|²`, so it is not an invariant of projective twistor space without a normalization,
+  and it is not a physical exclusion of spin-½.
+* **`no_single_twist_null`, `null_pair_iff`, `null_pairs_card`, `null_pair_vectors_card`** — no
+  single twist is a null displacement; a two-twist word has zero interval iff it is a conjugate pair
+  (zero displacement: a closure, the apex of the cone) or pairs one gauge twist (`±`) with one spatial
+  twist. The second kind are `24` of the `64` ordered words; the two orders of a pair give the same
+  displacement, so they reach `12` distinct nonzero null vectors (2 time signs × 6 spatial signs),
+  or `6` lines if opposite vectors are identified. These are the shortest null directions of the lattice, the point set of the
   real light rays a discrete twistor can describe. `histForm_det` ties the integer interval to
   `det (Form.toMatrix)`.
-* **`conj_history_omega`, `helicity_neg`** — conjugating every twist (`Twist.conj`) reverses the
-  displacement, so it sends `ω ↦ −ω`, and reversing `ω` reverses helicity. The alphabet carries both
-  helicity signs under one involution. That is a fact about the alphabet; it says nothing about
-  holomorphicity, which is the content of Penrose's googly problem, so the googly problem is **not**
-  addressed here.
+* **`conj_history_omega`, `helicity_neg`, `conj_defect_helicity`** — conjugating every twist
+  (`Twist.conj`) reverses the displacement, so it sends `ω ↦ −ω` on history twistors (which all have
+  helicity `0`). For general twistor data, reversing `ω` reverses helicity. This does **not** show
+  that the alphabet carries both nonzero helicity sectors: the defect `δ` in `conj_defect_helicity`
+  is supplied from outside, and a history-derived imaginary carrier and its conjugation law are open.
+  Nothing here touches holomorphicity, the content of Penrose's googly problem.
 
 ## Scope
 
-Everything is finite algebra over `ℂ`. Nothing here renders twistor space `ℂℙ³`, its complex
+The construction factors through a history's **net displacement** and takes an arbitrary complex
+spinor. It does not build a spinor from a pair of half-closures (the composite #406 proposed), and
+it does not distinguish histories with the same displacement; both stay open. Everything is finite
+algebra over `ℂ`. Nothing here renders twistor space `ℂℙ³`, its complex
 structure, or sheaf cohomology; those belong to package T5 and stay B-OPEN.
 -/
 
@@ -230,6 +241,20 @@ theorem closed_iff_omega_zero (w : List Twist) :
     · exact_mod_cast i1
     · exact_mod_cast z0
 
+/-- **One spinor is not enough.** The unbalanced history `+/` (displacement `(1,0,0,1)`, matrix
+    `diag(2,0)`) has a nonzero spinor whose twistor has `ω = 0`. Closure needs the whole incidence
+    family of `closed_iff_omega_zero`. -/
+theorem one_spinor_not_enough :
+    ¬ countBalanced [Twist.plus, Twist.slash] ∧
+      (histTwistor [Twist.plus, Twist.slash] ![0, 1]).ω = 0 ∧ (![0, 1] : Spinor) ≠ 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · unfold countBalanced; decide
+  · funext A
+    fin_cases A <;> simp [histTwistor, incidentTwistor, act, histForm, step]
+  · intro h
+    have := congrFun h 1
+    simp at this
+
 -- ==========================================
 -- §4  The shortest null directions
 -- ==========================================
@@ -260,6 +285,16 @@ theorem null_pair_iff (a b : Twist) :
 theorem null_pairs_card :
     ((allTwists.flatMap (fun a => allTwists.map (fun b => [a, b]))).filter
       (fun w => iv w = 0 ∧ ¬ (∀ i, disp w i = 0))).length = 24 := by
+  decide
+
+/-- The displacement of a word as a tuple. -/
+def dispTuple (w : List Twist) : ℤ × ℤ × ℤ × ℤ := (disp w 0, disp w 1, disp w 2, disp w 3)
+
+/-- **The `24` ordered null words reach `12` distinct null vectors**: the two orders of a
+    gauge–spatial pair have the same displacement. -/
+theorem null_pair_vectors_card :
+    (((allTwists.flatMap (fun a => allTwists.map (fun b => [a, b]))).filter
+      (fun w => iv w = 0 ∧ ¬ (∀ i, disp w i = 0))).map dispTuple).dedup.length = 12 := by
   decide
 
 -- ==========================================
@@ -321,6 +356,18 @@ theorem gaussian_no_half_helicity (Z : Twistor)
   intro hk2
   have : (2 * k : ℝ) = 1 := by linarith
   have : (2 * k : ℤ) = 1 := by exact_mod_cast this
+  omega
+
+/-- Corollary: no Gaussian twistor has helicity `−1/2`. -/
+theorem gaussian_no_neg_half_helicity (Z : Twistor)
+    (h0 : IsGaussian (Z.ω 0)) (h1 : IsGaussian (Z.ω 1))
+    (h2 : IsGaussian (Z.π 0)) (h3 : IsGaussian (Z.π 1)) :
+    helicity Z ≠ -1 / 2 := by
+  obtain ⟨k, hk⟩ := gaussian_helicity_int Z h0 h1 h2 h3
+  rw [hk]
+  intro hk2
+  have : (2 * k : ℝ) = -1 := by linarith
+  have : (2 * k : ℤ) = -1 := by exact_mod_cast this
   omega
 
 end QLF.DiscreteTwistor

@@ -2372,7 +2372,17 @@
   "QLF.Discoveries2026.charge3W_antiparticle": [
     "propext"
   ],
+  "QLF.DiscreteTwistor.act_eq_mulVec": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.DiscreteTwistor.closed_iff_omega_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.conj_defect_helicity": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -2393,6 +2403,16 @@
     "propext"
   ],
   "QLF.DiscreteTwistor.gaussian_no_half_helicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.gaussian_no_neg_half_helicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.helicity_neg": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -2423,7 +2443,20 @@
   "QLF.DiscreteTwistor.null_pair_iff": [
     "propext"
   ],
+  "QLF.DiscreteTwistor.null_pair_vectors_card": [
+    "propext"
+  ],
   "QLF.DiscreteTwistor.null_pairs_card": [
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.one_spinor_not_enough": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.DiscreteTwistor.tnorm_eq_two_helicity": [
+    "Classical.choice",
+    "Quot.sound",
     "propext"
   ],
   "QLF.DiversityNovelOutcome.complementary_composition_creates_novel_closure": [

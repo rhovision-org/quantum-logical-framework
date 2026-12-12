@@ -1962,3 +1962,10 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.DiscreteTwistor.null_pairs_card
 #print axioms QLF.DiscreteTwistor.conj_history_omega
 #print axioms QLF.DiscreteTwistor.histForm_det
+#print axioms QLF.DiscreteTwistor.one_spinor_not_enough
+#print axioms QLF.DiscreteTwistor.null_pair_vectors_card
+#print axioms QLF.DiscreteTwistor.gaussian_no_neg_half_helicity
+#print axioms QLF.DiscreteTwistor.act_eq_mulVec
+#print axioms QLF.DiscreteTwistor.tnorm_eq_two_helicity
+#print axioms QLF.DiscreteTwistor.helicity_neg
+#print axioms QLF.DiscreteTwistor.conj_defect_helicity
