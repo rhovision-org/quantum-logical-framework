@@ -285,7 +285,7 @@ the selection is a cooperation, and that it is what insight does, is the reading
 how strongly it selects: the closing fraction falls from `1/8` at `n = 1` to about `3.0 × 10⁻³` at
 `n = 8`.
 
-Incomplete, not negative: `n = 8` is 24 bits a branch, far below physical closures.
+P2 and P3 failed as registered. What the census does not cover is extrapolation beyond the tested lengths: `n = 8` is 24 bits a branch, far below physical closures, so behaviour there is incomplete, not settled.
 
 ## References
 
