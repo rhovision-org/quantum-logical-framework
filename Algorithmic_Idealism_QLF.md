@@ -100,6 +100,45 @@ eight-letter alphabet and is computable to any depth.
   pruning boundary ([CLAUDE.md](CLAUDE.md)). §3 gives that reading a concrete number on the QLF
   side, the non-closing mass `1 − p₄`. Relating the two numbers is open.
 
+## 6. Memory and consciousness as compression by two branches
+
+Jim, 2026-12-14: *"It leads me [to] memory and consciousness as data compression by the synergy of
+two branches."* This is his reading. The pieces QLF has already proved are these.
+
+1. **A record is a compression, and compression is forgetting.** A record `R` forgets two histories
+   when it maps them to the same value (`forgets_iff_not_injective`,
+   [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)). Every closure forgets its route
+   (`closure_not_injective`, [`QLF_Abstraction`](lean/QLF_Abstraction.lean)). Algorithmic
+   idealism's self state is also a compressed record: its weight is set by the length of its
+   shortest description.
+2. **A second branch helps only if it is different.** Two records together tell apart exactly what
+   both do (`joint_record_separates_iff`). A record that is a function of the first, a copy however
+   often repeated, recovers nothing (`redundant_record_adds_nothing`,
+   `identical_collaborator_useless`). A second record recovers some forgotten distinction **iff** it
+   is not a function of the first (`recovers_iff_independent`).
+3. **Synergy: a fact neither branch holds and the pair does.** In the Whitescarver clock the
+   relation `A ⊕ B = 1` is certain on every event, while each listener alone takes both values
+   (`relation_certain_sides_open`, [`QLF_WhitescarverClock`](lean/QLF_WhitescarverClock.lean)).
+   XOR is the standard example of pure synergy in partial information decomposition (Williams and
+   Beer, [arXiv:1004.2515](https://arxiv.org/abs/1004.2515)): one bit, none of it held by either
+   source. Likewise, neither body's record decides two-body ZFA (`zfa_not_from_one_body`) and the
+   joint record does (`territorial_record_reconstructs`,
+   [`QLF_SharedReality`](lean/QLF_SharedReality.lean)); for three bodies, no pair decides it and all
+   three do (`global_zfa_not_from_pair`, `global_zfa_from_all`).
+4. **The compression is real.** The tick keeps one bit for the pair and drops the side
+   (`xor_record_does_not_select_side`): the joint fact is stored without either branch's content.
+
+So "memory as compression by the synergy of two branches" has a proved skeleton: memory is a record
+that forgets; two branches recover more than one only when they differ; and some facts exist only
+in the pair, at the cost of each branch's detail. The step to *consciousness* is a reading, resting
+on [Consciousness.md](Consciousness.md) (binding raises frequency; qualia as self-awareness coupled
+to a shared ground, §6) and on [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean).
+
+Open: a synergy measure on closures (how many bits of a joint closure no single branch holds),
+computed over the census rather than on one clock; and whether the two branches of a memory are
+the two passes of §2C of [Strange_Loops.md](Strange_Loops.md) (action and reaction) or two
+perspectives. Both are undetermined.
+
 ## References
 
 * M. P. Müller, *Law without law: from observer states to physics via algorithmic information
@@ -109,5 +148,7 @@ eight-letter alphabet and is computable to any depth.
 * K. Sienicki, *Algorithmic Idealism I*, [arXiv:2412.20485](https://arxiv.org/abs/2412.20485) (a
   survey of the framework).
 * H. Busstra, interview with M. Müller, Essentia Foundation, 2021 (the "zero-worlds" quote above).
+* P. L. Williams and R. D. Beer, *Nonnegative decomposition of multivariate information*,
+  [arXiv:1004.2515](https://arxiv.org/abs/1004.2515) (2010).
 * R. Solomonoff (1964); G. Chaitin (1975); M. Li and P. Vitányi, *An Introduction to Kolmogorov
   Complexity and Its Applications* (semimeasures).
