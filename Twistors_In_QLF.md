@@ -116,7 +116,8 @@ does not distinguish two histories with the same displacement. Both are open.
 
 ## 6. What T1 changes for the later packages
 
-* **T2 (discrete amplituhedron positivity).** The positive-geometry seed is the `C(2n,n)` census of
+* **T2 (discrete amplituhedron positivity).** Done in §8: midpoint cells tile the signed census and
+  each cell is positive. The positive-geometry seed was the `C(2n,n)` census of
   [#151](https://github.com/rhovision-org/quantum-logical-framework/issues/151). The `G2` root cone of
   [Octonion_G2_Unification.md](Octonion_G2_Unification.md) §4 is a positive geometry but, as that
   document records, not directly the ZFA-hedron.
@@ -137,6 +138,56 @@ From issue #406, unchanged: (i) discrete ZFA cells produce a sign flip or gap in
 (ii) a hidden zero appears that is not a structural closure obstruction; (iii) residual chiral
 asymmetry survives balanced pairs at the gravity level. T1 adds no kill condition and triggers none.
 The two readings of §2 were proposals, and their replacements are the result.
+
+## 8. T2: discrete positivity
+
+Lean: [`QLF_ZFAHedron`](lean/QLF_ZFAHedron.lean) (no axioms). Numerics:
+[`zfa_hedron_census.py`](zfa_hedron_census.py). The statement and kill condition below were
+committed before the proof (9d7f41f).
+
+**Registered target.** The signed closure census `A_{2n}` sums the Pauli fold of every closed
+history of length `2n`; each fold is `±I` (`count_balanced_pauli_closed`). The amplituhedron's
+positivity says the canonical form is positive inside the geometry and that triangulations tile it
+without overlap. The discrete statement: split each closed history at its midpoint `x` (its
+displacement after `n` steps). These cells tile the closed histories with no gap and no overlap, and
+each cell contributes `S_x S_x†`, where `S_x` is the summed fold of the length-`n` histories that
+reach `x`. Kill condition: the identity fails for some `n`, or some `(−1)^n A_{2n}` is not positive.
+
+**Result: the target holds.**
+
+| Statement | Lean | Status |
+|---|---|---|
+| The matrix census is the integer `A_{2n}` times `I` | `census_eq_int` | Proved |
+| The second half of a closed history is the reversed conjugate of a history reaching the midpoint, and it folds to `(−1)^n` times the adjoint | `fold_rc`, `sum_words_add` | Proved |
+| Midpoint tiling: `(−1)^n A_{2n} I = Σ_x S_x S_x†` | `census_reflection` | Proved |
+| Every cell, hence `(−1)^n` times the census, is positive semidefinite (reflection positivity) | `census_psd` | Proved |
+| `1 ≤ (−1)^n A_{2n}` for every `n`; the cell of the straight history `+ⁿ` is exactly `I` | `signedCensus_pos`, `cell_axis` | Proved |
+| Individual histories flip sign (`^>v<` folds to `−I` at `n = 2`) | `history_sign_flips` | Proved |
+
+`A_{2n} = −8, 120, −2144, 41896, −868608` for `n = 1..5` (computed). The sign alternates as
+`(−1)^n`, and the size is never zero.
+
+**What this says.** Positivity in the closure census is a property of cells, not of histories. A
+stronger, per-history reading of kill condition (i) of #406 is refuted: 24 of the 168 closures of
+length 4, and 1488 of the 5120 of length 6, fold opposite to `(−1)^n` (computed). The registered
+cell-level condition is not triggered: grouped by midpoint, every cell is positive. The reason is reflection: a closed history is a path out to `x` followed by the reversed
+conjugate of a path out to `x`, and the reversed conjugate is the Hermitian adjoint up to `(−1)^n`.
+This is a finite analogue of reflection positivity: positivity of the midpoint Gram sum of this one
+census. Osterwalder–Schrader reflection positivity is a statement about a reflection kernel over all
+positive-time observables, and neither that kernel nor the reconstruction assumptions are established
+here. What is proved is the finite census statement, with no assumption. It is not yet a statement about scattering
+amplitudes; that needs the rendering map of T5.
+
+**Observed, not proved.** Some cells are exactly zero (present midpoints whose summed fold cancels,
+as distinct from midpoints no history reaches): 12 of 33 midpoints at `n = 2`, 32 of 96 at
+`n = 3`, 100 of 225 at `n = 4`. The first ones are the midpoints `(0, ±1, ±1, 0)` and the like,
+where the two orders of two different spatial twists cancel because the Pauli matrices
+anticommute. These are zeros of census cells, not amplitude zeros; whether they relate to the hidden zeros of T3
+is open.
+
+**Scope.** This is the census of closed histories graded by length, not the amplituhedron's
+canonical form on a Grassmannian. The midpoint tiling is one triangulation. Whether other cuts give
+positive cells is not addressed.
 
 ## References
 

@@ -6553,6 +6553,61 @@
     "propext"
   ],
   "QLF.WhitescarverClock.xor_record_does_not_select_side": [],
+  "QLF.ZFAHedron.cell_axis": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.census_eq_gram": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.census_eq_int": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.census_psd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.census_reflection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.census_trace_ge_two": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.fold_rc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.gram_eq_cells": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.history_sign_flips": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.signedCensus_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ZFAHedron.sum_words_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.a_e_QLF_eq_schwinger": [
     "Classical.choice",
     "Quot.sound",
