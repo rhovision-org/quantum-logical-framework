@@ -1,0 +1,113 @@
+# Algorithmic idealism and zero worlds, read in QLF
+
+Part of the [Quantum Logical Framework (QLF)](README.md). Placed on the
+[Theory of Everything](Theory_Of_Everything.md) index under the possibilist ontology.
+
+Jim, 2026-12-14: *"I want to relate algorithmic idealism, zero worlds."*
+
+## 1. The proposal being compared
+
+Markus P. Müller's **algorithmic idealism** (Müller, *Law without law*, Quantum 4, 301 (2020), [arXiv:1712.01826](https://arxiv.org/abs/1712.01826);
+*Algorithmic idealism: what should you believe to experience next?*,
+[arXiv:2412.02826](https://arxiv.org/abs/2412.02826), 2024–2025) starts from the first person and
+assumes no external world. It has two postulates:
+
+1. **Self states.** Everything about an observer at a moment is fixed by an abstract pattern, its
+   self state. Observers are not primitive; momentary states are.
+2. **State change.** The next self state is random, with an objective probability given by
+   algorithmic probability conditioned on the current state (Solomonoff induction in the bit model).
+
+Simple histories dominate that measure. Müller proves that an observer will therefore, with high
+probability, *see* an external world with simple probabilistic laws, without one being assumed.
+With several observers, objective reality is an approximate, emergent regularity, and it can fail.
+
+In a 2021 interview Müller called it a **"zero-worlds" theory**: *"I agree that there is not 'one
+world', but I'm proposing the other possibility: a 'zero-worlds' theory"* (Busstra, Essentia
+Foundation, [This 'zero-worlds' theory might just be crazy enough to be true](https://www.essentiafoundation.org/this-zero-worlds-theory-might-just-be-crazy-enough-to-be-true/reading/)).
+One world is the classical picture, many worlds is Everett's, and zero worlds is his.
+
+## 2. Where QLF already says "zero worlds"
+
+QLF does not posit a world either. What it posits is possibility, a priori, and one selection rule.
+
+| Zero-worlds statement | QLF form | Status |
+|---|---|---|
+| There is no fundamental external world | Possibility space is a priori and unconstructed; reality is what closes under ZFA ([Philosophy.md](Philosophy.md) §3) | Possibilist premise |
+| "Not many worlds, many observers" | QLF's standing reading of Everett ([CLAUDE.md](CLAUDE.md), measurement without collapse) | Reading |
+| From the absolute, nothing happens | Over all closures of a length, net displacement, net area and net helicity are each zero (`vacuum_net_action`, `vacuum_net_area`, `vacuum_net_helicity`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)) | Proved, no QLF-specific axioms. Holds for any mirror-closed set, so it is a symmetry statement |
+| Action exists only for a perspective | Free action appears only where a perspective cuts a closure ([Free_Action_Research_Plan.md](Free_Action_Research_Plan.md)); a 3D perspective's `E` and `B` differ between perspectives (`perspectives_differ`) | Proved on the models stated |
+
+So in QLF the "zero" has a precise content: the a priori census carries no net action, and a world
+(a record with action in it) is a perspective's cut. Jim's 13:39 sentence says the same: *"inaction
+is perceived as action only by perspective interaction."* Calling QLF a zero-worlds theory in
+Müller's sense is a reading. The theorems under it are the cancellations in the table.
+
+## 3. The shared mathematics: a prefix-free measure that does not add up to one
+
+Algorithmic probability is a Kraft sum over prefix-free programs, `M(x) = Σ 2^{−|p|}`. It is a
+**semimeasure**: its total is below 1, because some programs never halt. Chaitin's `Ω` is that
+halting mass.
+
+QLF's first-closure census has the same shape, proved rather than chosen:
+
+* The first closures of one experiment are a prefix-free set, so their cylinder mass
+  `Σ 8^{−|h|}` is at most 1 (`twist_kraft`, [`QLF_KraftMeasure`](lean/QLF_KraftMeasure.lean)).
+* The total is strictly below 1. At least a quarter of possibility never returns
+  (`at_least_quarter_never_closes`, [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean)); the measured
+  value is Pólya's `p₄ = 0.19320`, so 80.7 % never closes ([Closure_Walk.md](Closure_Walk.md)).
+
+Non-halting programs and non-closing histories play the same role: each is the defect that keeps
+the measure a semimeasure. That parallel is exact at the level of structure (prefix-free Kraft
+measure with a defect). It is not an identity: Solomonoff's measure runs over programs of a
+universal machine and is only lower semicomputable, while QLF's runs over histories of a fixed
+eight-letter alphabet and is computable to any depth.
+
+## 4. Where the two differ
+
+1. **What is assumed.** Müller assumes the self state and the algorithmic-probability law. QLF
+   assumes ZFA. Neither assumes a world.
+2. **What "next" means.** In algorithmic idealism the next state is drawn by probability, so the
+   most probable continuation is what to expect. In QLF what happens first is what *closes* first
+   (`closedAtHorizon_mono`), and multiplicity does not decide priority (`depth_one_not_modal`;
+   [MostWays_First.md](MostWays_First.md)). Frequency is multiplicity; priority is first closure.
+   Müller's postulate 2 corresponds to QLF's frequency, not to its priority.
+3. **Simplicity.** Müller's simplicity is program length (Kolmogorov complexity). QLF's weight is
+   history length under one alphabet. Whether QLF's closure depth plays the role of Kolmogorov
+   complexity is undetermined.
+4. **Agreement between observers.** Algorithmic idealism's weak point is intersubjectivity:
+   objective reality is approximate and can fail. QLF has proved invariants that every observer
+   shares:
+   * occurrence is the same from every perspective (`observers_agree`,
+     [`QLF_MultiObserver`](lean/QLF_MultiObserver.lean));
+   * every 3D perspective on a closure finds the same `E·B` up to sign, the Pfaffian
+     (`perspective_agree`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean));
+   * two perspectives share exactly what their overlap carries (`shared_iff_overlap`,
+     [`QLF_SharedReality`](lean/QLF_SharedReality.lean)).
+
+   These are the QLF candidates for what Müller's framework lacks: a fact shared because it is a
+   joint closure, not because a world contains it.
+
+## 5. What would make this more than a comparison
+
+* **Encode postulate 2 as closures.** Take Müller's bit model, encode the next-state rule over
+  twist histories, and ask whether the conditional first-closure measure from a seed (the
+  `qucalc_search.py` query) agrees with conditional algorithmic probability on simple seeds. Verdict
+  open (undetermined).
+* **Boltzmann brains.** Müller's answer is that simple histories outweigh freak fluctuations. The
+  QLF counterpart would be a count: compare the first-closure mass of a long self-consistent record
+  against a short one that ends in the same state. Not computed.
+* **Ω and the pruning boundary.** QLF already reads Chaitin's `Ω` as the information content of the
+  pruning boundary ([CLAUDE.md](CLAUDE.md)). §3 gives that reading a concrete number on the QLF
+  side, the non-closing mass `1 − p₄`. Relating the two numbers is open.
+
+## References
+
+* M. P. Müller, *Law without law: from observer states to physics via algorithmic information
+  theory*, Quantum 4, 301 (2020).
+* M. P. Müller, *Algorithmic idealism: what should you believe to experience next?*,
+  [arXiv:2412.02826](https://arxiv.org/abs/2412.02826).
+* K. Sienicki, *Algorithmic Idealism I*, [arXiv:2412.20485](https://arxiv.org/abs/2412.20485) (a
+  survey of the framework).
+* H. Busstra, interview with M. Müller, Essentia Foundation, 2021 (the "zero-worlds" quote above).
+* R. Solomonoff (1964); G. Chaitin (1975); M. Li and P. Vitányi, *An Introduction to Kolmogorov
+  Complexity and Its Applications* (semimeasures).

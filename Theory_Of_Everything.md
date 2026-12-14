@@ -42,6 +42,7 @@ interaction; the logical complexity inside them is far larger.
 | Where QLF came from (events, inverse size, clocks) and the reader's seven-step path to local time, the Planck scale and gravity; the same story as Federated Wiki pages | [Origin_Story.md](Origin_Story.md), [fedwiki/](fedwiki/README.md) |
 | The principles rebuilt bottom-up, from equal and opposite action on the eight twists to intelligence, with every proved exception and where each principle applies; abstraction (lost information leaves an abstraction) is proved and placed | [Principle_Ladder.md](Principle_Ladder.md), `QLF_Abstraction` |
 | Possibilist ontology; ZFA first, then every way | [Philosophy.md](Philosophy.md) §3a, [possibilist-ontology.md](possibilist-ontology.md) |
+| Zero worlds: Müller's algorithmic idealism read in QLF (no world assumed; the a priori census carries no net action; prefix-free measure with a non-closing defect) | [Algorithmic_Idealism_QLF.md](Algorithmic_Idealism_QLF.md) |
 | The four ideas together: a priori database, native active inference, strange loops, history selection | [The_Quantum.md](The_Quantum.md) |
 | Only logic is assumed; QLF's construction is one model | [Philosophy.md](Philosophy.md) §3d, [UniversalRelativity.md](UniversalRelativity.md) §4b |
 | The method: status labels, kill conditions, counting ways | [ScientificApproach.md](ScientificApproach.md), [MostWays_First.md](MostWays_First.md) |
