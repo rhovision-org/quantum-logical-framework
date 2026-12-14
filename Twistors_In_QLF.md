@@ -167,19 +167,23 @@ reach `x`. Kill condition: the identity fails for some `n`, or some `(−1)^n A_
 `A_{2n} = −8, 120, −2144, 41896, −868608` for `n = 1..5` (computed). The sign alternates as
 `(−1)^n`, and the size is never zero.
 
-**What this says.** Positivity in the closure census is a property of cells, not of histories. Read
-per history, kill condition (i) of #406 is triggered: 24 of the 168 closures of length 4, and 1488
-of the 5120 of length 6, fold opposite to `(−1)^n` (computed). Grouped by midpoint, every cell is
-positive. The reason is reflection: a closed history is a path out to `x` followed by the reversed
+**What this says.** Positivity in the closure census is a property of cells, not of histories. A
+stronger, per-history reading of kill condition (i) of #406 is refuted: 24 of the 168 closures of
+length 4, and 1488 of the 5120 of length 6, fold opposite to `(−1)^n` (computed). The registered
+cell-level condition is not triggered: grouped by midpoint, every cell is positive. The reason is reflection: a closed history is a path out to `x` followed by the reversed
 conjugate of a path out to `x`, and the reversed conjugate is the Hermitian adjoint up to `(−1)^n`.
-This is reflection positivity, the lattice property behind Osterwalder–Schrader reconstruction. In
-QLF it is a theorem about the census, with no assumption. It is not yet a statement about scattering
+This is a finite analogue of reflection positivity: positivity of the midpoint Gram sum of this one
+census. Osterwalder–Schrader reflection positivity is a statement about a reflection kernel over all
+positive-time observables, and neither that kernel nor the reconstruction assumptions are established
+here. What is proved is the finite census statement, with no assumption. It is not yet a statement about scattering
 amplitudes; that needs the rendering map of T5.
 
-**Observed, not proved.** Some cells are exactly zero: 12 of 33 midpoints at `n = 2`, 32 of 96 at
+**Observed, not proved.** Some cells are exactly zero (present midpoints whose summed fold cancels,
+as distinct from midpoints no history reaches): 12 of 33 midpoints at `n = 2`, 32 of 96 at
 `n = 3`, 100 of 225 at `n = 4`. The first ones are the midpoints `(0, ±1, ±1, 0)` and the like,
 where the two orders of two different spatial twists cancel because the Pauli matrices
-anticommute. Whether these zero cells relate to the hidden zeros of T3 is open.
+anticommute. These are zeros of census cells, not amplitude zeros; whether they relate to the hidden zeros of T3
+is open.
 
 **Scope.** This is the census of closed histories graded by length, not the amplituhedron's
 canonical form on a Grassmannian. The midpoint tiling is one triangulation. Whether other cuts give

@@ -5,9 +5,11 @@ Numerical companion to lean/QLF_ZFAHedron.lean and Twistors_In_QLF.md section 8.
 Part of the Quantum Logical Framework (QLF), see README.md.
 
 For n = 1..5 it builds S_x, the summed Pauli fold of the length-n twist histories
-that reach displacement x, and checks (-1)^n A_2n I = sum_x S_x S_x^dagger, where
-A_2n is the signed census of closed histories of length 2n. For n <= 3 it also
-enumerates the closed histories directly and counts how many fold opposite to (-1)^n.
+that reach displacement x. Independently, it runs the same recurrence to full length
+2n and reads A_2n I from the return to the origin. It asserts the midpoint identity
+(-1)^n A_2n I = sum_x S_x S_x^dagger against that independent value, and asserts the
+registered values of A_2n. For n <= 3 it also enumerates the closed histories directly,
+asserts that their fold sum equals A_2n, and counts how many fold opposite to (-1)^n.
 """
 import itertools
 
@@ -39,16 +41,25 @@ def cells(n):
     return d
 
 
+EXPECTED = {1: -8, 2: 120, 3: -2144, 4: 41896, 5: -868608}
+ZERO_CELLS = {2: 12, 3: 32, 4: 100}
+
+
 def main():
-    print("n  A_2n        (-1)^n A_2n  cells  cell identity  min cell trace")
+    print("n  A_2n        (-1)^n A_2n  cells  zero cells  min cell trace")
     for n in range(1, 6):
         d = cells(n)
+        full = cells(2 * n)[(0, 0, 0, 0)]  # independent: return to the origin at length 2n
+        assert np.allclose(full, full[0, 0] * I2), "closed fold sum is not scalar"
+        a = full[0, 0].real
+        assert abs(a - EXPECTED[n]) < 1e-6, (n, a)
         gram = sum(m @ m.conj().T for m in d.values())
-        signed = gram[0, 0].real  # (-1)^n A_2n
-        a = (-1) ** n * signed
-        ok = np.allclose(gram, signed * I2)
+        assert np.allclose(gram, (-1) ** n * a * I2), "midpoint identity fails"
+        zeros = sum(np.allclose(m, 0) for m in d.values())
+        if n in ZERO_CELLS:
+            assert zeros == ZERO_CELLS[n], (n, zeros)
         mins = min(np.trace(m @ m.conj().T).real for m in d.values())
-        print(f"{n}  {a:>10.0f}  {signed:>11.0f}  {len(d):>5}  {str(ok):>13}  {mins:.1f}")
+        print(f"{n}  {a:>10.0f}  {(-1) ** n * a:>11.0f}  {len(d):>5}  {zeros:>10}  {mins:.1f}")
     print("\nn  closures  A_2n   histories folding opposite to (-1)^n")
     for n in range(1, 4):
         total, closures, flips = 0, 0, 0
@@ -62,6 +73,7 @@ def main():
             total += c
             closures += 1
             flips += ((-1) ** n * c) < 0
+        assert abs(total - EXPECTED[n]) < 1e-6, (n, total)
         print(f"{n}  {closures:>8}  {total:>5.0f}  {flips}")
 
 

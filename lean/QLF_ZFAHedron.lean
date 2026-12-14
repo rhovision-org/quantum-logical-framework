@@ -25,8 +25,9 @@ version for the **signed closure census**
   `(−1)^n · census_{2n} = Σ_x S_x S_x†`, where `S_x` (`cell n x`) is the summed fold of the
   length-`n` histories reaching `x`. The second half of a closed history is the reversed conjugate
   (`rc`) of a history reaching `x`, and `fold_rc` turns it into `(−1)^n S_x†`.
-* **`census_psd`** — so `(−1)^n · census_{2n}` is a sum of positive semidefinite cells: reflection
-  positivity in Osterwalder–Schrader's sense.
+* **`census_psd`** — so `(−1)^n · census_{2n}` is a sum of positive semidefinite cells: a finite
+  midpoint Gram-positivity analogue of reflection positivity. The Osterwalder–Schrader reflection
+  kernel over general positive-time observables, and reconstruction, are not established here.
 * **`signedCensus_pos`** — **`1 ≤ (−1)^n A_{2n}` for every `n`.** The cell of the straight time-like
   history `+ⁿ` is exactly `I` (`cell_axis`), and every other cell adds a nonnegative trace.
 * **`history_sign_flips`** — positivity is a property of cells, not of histories: the closure
