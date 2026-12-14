@@ -189,6 +189,33 @@ is open.
 canonical form on a Grassmannian. The midpoint tiling is one triangulation. Whether other cuts give
 positive cells is not addressed.
 
+## 9. T4 step 1: on-shell recursion of the closure amplitude (registered 2026-12-14, before the run)
+
+Script: [`bcfw_closure.py`](bcfw_closure.py).
+
+**Setup.** The closure amplitude of [Hidden_Zeros_Closure.md](Hidden_Zeros_Closure.md) §1 (weight W0)
+sums, over complete closure decompositions of an `n`-step closed history, the product of `1/X` over
+its sub-closures. It is the planar `Tr(φ³)` amplitude. The kinematics are the Gaussian-integer
+spinor momenta of [Hidden_Zeros_Closure.md](Hidden_Zeros_Closure.md) §9: `p_k = λ_k λ̃_kᵀ` with
+entries in `ℤ[i]`, the same lattice spinors as T1. The direct value is computed by the Berends–Giele
+recursion, which is the sum over decompositions. BCFW shifts two non-adjacent legs `i, j` by
+`λ̃_i → λ̃_i + z λ̃_j`, `λ_j → λ_j − z λ_i`. This keeps every momentum null and the total zero, and
+for `z ∈ ℚ(i)` it keeps the data Gaussian-rational. Each planar channel separating `i` from `j` has a
+pole at `z_I = −P_I²/(∂_z P_I²)`, and the recursion is `A_n = Σ_I A_L(z_I) · A_R(z_I) / P_I²`.
+
+| | Prediction | Kill condition |
+|---|---|---|
+| **B1** | On generic `ℤ[i]` points, BCFW reproduces the direct closure amplitude exactly for `n = 4..8`, for every non-adjacent shift pair tested, with BCFW also used for the sub-amplitudes. | Any mismatch at a point where no `X` or `P_I²` vanishes. |
+| **B2** | Every pole `z_I` and intermediate value is a finite Gaussian rational. Singular points (some `z_I` undefined or a sub-amplitude propagator zero) are under 1 % of generic points. | More than 1 %. |
+| **B3** | No term saving for this scalar amplitude: the fully expanded BCFW term count is at least the number of decompositions (Catalan). | BCFW needs fewer terms. That would be a saving, and it would be reported as one. |
+
+What a pass means, stated now: B1 is known for `Tr(φ³)` (every decomposition contains a chord
+separating two non-adjacent legs, so `A(z) → 0` as `z → ∞`; Feng, Zhang and Zhou,
+[arXiv:2504.14215](https://arxiv.org/abs/2504.14215)). A pass shows that on-shell recursion runs
+exactly inside QLF's lattice kinematics with finite intermediate values, which is #207 G2's
+requirement 5 for this amplitude. It does not derive gluon kinematics, and B3 says where any
+simplification would have to come from (step 2).
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
