@@ -6451,6 +6451,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.VacuumHelicity.Pf_mirror_any": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumHelicity.area_antisymm": [
     "propext"
   ],
@@ -6475,6 +6480,11 @@
     "propext"
   ],
   "QLF.VacuumHelicity.helicity_one_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.mirror_invariant_blind": [
     "Classical.choice",
     "Quot.sound",
     "propext"

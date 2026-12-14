@@ -410,7 +410,10 @@ fold-based count over any number of closures, so **no signed census can see heli
 Proved in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean), with no axioms:
 `fold_blind_to_helicity` (on a closure, the gauge mirror keeps the Pauli fold and negates the helicity)
 and `census_helicity_split` (the matrix census of closures of any length splits equally between
-positive and negative helicity).
+positive and negative helicity). More generally, `mirror_invariant_blind`: any quantity that a
+single mirror leaves unchanged totals the same over both helicities. A count that sees helicity
+must change under every mirror, so it must carry a handedness of its own: helicity is measured only
+relative to a handed reference, as a polarizer is.
 
 What this says about the carrier: the fold treats the gauge axis as a phase, a scalar. Helicity
 needs the gauge axis read as a direction, a time axis that a perspective chooses. That is Jim's

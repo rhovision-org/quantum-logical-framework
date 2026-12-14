@@ -28,6 +28,8 @@ Proved here, with no axioms:
   Pauli fold unchanged. So `census_helicity_split`: the matrix census of closures splits equally
   between helicity `+` and helicity `−`. No signed census sees helicity; only a perspective that
   takes the gauge axis as a direction does.
+* `mirror_invariant_blind`: more generally, any quantity that one mirror leaves unchanged totals the
+  same over both helicities. Helicity is visible only relative to something handed.
 
 So the vacuum, all closures of a length taken together, has no net action, no net area and no net
 helicity. A single closure has a definite helicity that every perspective agrees on; how it splits
@@ -255,5 +257,27 @@ theorem census_helicity_split (n : ℕ) :
   · intro w hw
     rw [Finset.mem_filter, closures, Finset.mem_filter] at hw
     exact (fold_blind_to_helicity w hw.1.2).1.symm
+
+/-- Every mirror negates the helicity. -/
+theorem Pf_mirror_any (c : Fin 4) (w : List Twist) : Pf (w.map (mirror c)) = -Pf w := by
+  fin_cases c <;> simp [Pf, A_mirror, flip] <;> ring
+
+/-- **Helicity is only relative.** Any quantity that some single mirror leaves unchanged takes the
+    same total over the positive-helicity closures as over the negative-helicity ones. A count that
+    tells the helicities apart must change under every mirror: it must carry a handedness of its own. -/
+theorem mirror_invariant_blind {β : Type} [AddCommMonoid β] (c : Fin 4) (n : ℕ)
+    (f : List Twist → β) (hf : ∀ w, f (w.map (mirror c)) = f w) :
+    ∑ w ∈ (closures n).filter (fun w => 0 < Pf w), f w =
+      ∑ w ∈ (closures n).filter (fun w => Pf w < 0), f w := by
+  apply Finset.sum_nbij' (fun w => w.map (mirror c)) (fun w => w.map (mirror c))
+  · intro w hw
+    rw [Finset.mem_filter] at hw ⊢
+    exact ⟨mirror_mem c n w hw.1, by rw [Pf_mirror_any]; linarith [hw.2]⟩
+  · intro w hw
+    rw [Finset.mem_filter] at hw ⊢
+    exact ⟨mirror_mem c n w hw.1, by rw [Pf_mirror_any]; linarith [hw.2]⟩
+  · intro w _; exact map_mirror_mirror c w
+  · intro w _; exact map_mirror_mirror c w
+  · intro w _; exact (hf w).symm
 
 end QLF.VacuumHelicity

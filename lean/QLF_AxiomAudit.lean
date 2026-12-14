@@ -1997,3 +1997,5 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.VacuumHelicity.fold_mirror0
 #print axioms QLF.VacuumHelicity.fold_blind_to_helicity
 #print axioms QLF.VacuumHelicity.census_helicity_split
+#print axioms QLF.VacuumHelicity.Pf_mirror_any
+#print axioms QLF.VacuumHelicity.mirror_invariant_blind
