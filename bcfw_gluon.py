@@ -14,6 +14,9 @@ P^2 = det(sum p) (so s_ij = <ij>[ij]). Three-point:
   two plus  legs a, b:  SIGN [ab]^4 / ([12][23][31])
 Internal leg: +P on the right with spinors (lam, lamt), -P on the left with (lam, -lamt).
 SIGN is calibrated once at n = 4 against Parke-Taylor, then frozen.
+Shift: lamt_i -> lamt_i + z lamt_j, lam_j -> lam_j - z lam_i. The shift with (h_i, h_j) = (+, -)
+does not vanish at large z and is excluded. The registered run excluded (-, +) instead and failed
+(Twistors_In_QLF.md section 9c); this rule is the post hoc correction.
 
 Usage:
     python3 bcfw_gluon.py --points 10
@@ -59,7 +62,7 @@ def choose_shift(hel):
     n = len(hel)
     for k in range(n):
         for (i, j) in ((k, (k + 1) % n), ((k + 1) % n, k)):
-            if not (hel[i] < 0 and hel[j] > 0):
+            if not (hel[i] > 0 and hel[j] < 0):
                 return i, j
     raise ValueError
 
@@ -173,7 +176,7 @@ def main():
             for hel in configs:
                 hel = list(hel)
                 shifts = [(i, j) for i in range(n) for j in range(n) if i != j
-                          and not (hel[i] < 0 and hel[j] > 0)
+                          and not (hel[i] > 0 and hel[j] < 0)
                           and ((j - i) % n in (1, n - 1))]
                 try:
                     vals = [amp(lam, lamt, hel, sh) for sh in shifts]

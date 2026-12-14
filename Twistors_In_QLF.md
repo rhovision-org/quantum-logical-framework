@@ -265,6 +265,32 @@ three-point sign) is calibrated at four points on one point and then frozen.
 A pass shows that QLF's lattice spinors carry the full tree-level gluon recursion exactly. It is
 standard Yang–Mills, put in through the three-point amplitudes, not derived from closures.
 
+### 9d. Gluon recursion results
+
+**Registered run: G1 FAIL, G2 FAIL.** With the rule as registered (adjacent shifts avoiding
+`(h_i, h_j) = (−,+)`), 10 points per `n`:
+
+| n | G1 MHV matches | G2 shift-independent |
+|---|---|---|
+| 4 | 20/60 | |
+| 5 | 20/100 | 60/160 |
+| 6 | 20/150 | 70/320 |
+| 7 | 10/210 | 80/640 |
+
+No singular points. The configurations that matched were exactly those whose chosen shift was
+valid. In this script's convention, `λ̃_i → λ̃_i + zλ̃_j`, `λ_j → λ_j − zλ_i`, the shift that does
+not vanish at large `z` is `(+,−)`, not `(−,+)`: the registration named the wrong one.
+
+**Post hoc rerun (rule corrected to avoid `(+,−)`, nothing else changed): G1 PASS, G2 PASS.**
+Same seed and points: MHV `60/60, 100/100, 150/150, 210/210` at `n = 4..7`, and shift
+independence `160/160, 320/320, 640/640` at `n = 5..7`, no singular points. This is a corrected
+implementation, not a registered pass.
+
+What it shows: QLF's `ℤ[i]` lattice spinors carry tree-level gluon recursion exactly, NMHV
+included, with no singular kinematics in 1,340 configurations. What it does not show: anything
+new about QLF. The three-point amplitudes and their helicities were put in. The step that would
+make this QLF's own is the helicity carrier (§10).
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
