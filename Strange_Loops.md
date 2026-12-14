@@ -497,6 +497,14 @@ only up to a sign, and that sign is visible only through the phase of a joint cl
 second return is exact. Identifying the twice-return of the bits-to-qubits-to-bits loop with this
 double cover is a reading.
 
+Jim, then: *"action, reaction, zfa."* His reading of the two passes. The first pass is the action:
+its fold is the closure sign, which may be `−I`. The second pass is the reaction: it carries the same
+sign again, so the product cancels it. Together they are ZFA at the level of the sign: the fold of
+two passes is `I` for every closure (`ticks_fold_even`). Within one pass each twist is balanced by
+its conjugate (count balance, `count_balanced_pauli_closed`); across two passes the leftover sign
+is balanced by itself. Reading the second pass as a reaction is Jim's reading; the fold identities
+it rests on are proved.
+
 See [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d and
 [Quantum_Logic_Foundations.md](Quantum_Logic_Foundations.md) §5.
 
