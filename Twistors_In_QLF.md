@@ -420,6 +420,11 @@ also the limit: they hold for any set closed under a mirror, so they do not by t
 QLF's vacuum. The physical identification (that `E`, `B` are electromagnetic fields and the
 helicity-one closures are photons) stays a reading.
 
+The four perspectives are four cuts of one a priori possibility ball (the `ℓ¹` ball of reachable
+events) into a causal diamond, the diamond of [MultiParticle.md](MultiParticle.md) §1. Interleaving
+two closures is that document's shared closure of intersecting diamonds, and §10d shows that count
+is blind to relative helicity.
+
 ### 10c. Relative helicity: a joint count (registered before the run)
 
 Jim: *"the count is only relative!"* By §10b, no count unchanged by a single mirror can see a

@@ -10,6 +10,12 @@ Reality is synthesized **one bit at a time** in the information ecology. Each re
 
 Entanglement is the case where the same bit-halving event resolves at two locations simultaneously, because both locations inherited the same possibility tree from a shared past. Photon polarization is the canonical example: a photon from a distant star has many possible orientations before detection; the first bit applies a specific twist (e.g. `^` or `v`), halving the possibility space and committing to one pole. If the photon is part of an entangled pair, its partner's first bit is constrained to the conjugate twist by the shared past — no signal needed; the constraint was already in place.
 
+**What a shared closure cannot see** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). The polarization twist above is a spin
+reading of one twist. A closed history also has a helicity of its own, the `E·B` of its enclosed
+area. Entanglement through a shared closure is blind to it: in any interleaving of two closures,
+flipping one partner's helicity by a gauge mirror leaves every Pauli fold unchanged
+(`joint_fold_blind`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). Relative helicity shows only to a handed perspective.
+
 **Per-event quantum**: each bit halves the possibility space, contributing $\log 2$ nats of information ([MRE.md §2.1](MRE.md)). An $n$-bit entangled state collapses with $n \log 2$ nats of correlation revealed.
 
 ## 2. The primordial Hermitian pair (origin of entanglement)

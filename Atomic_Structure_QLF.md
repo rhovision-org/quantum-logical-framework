@@ -332,6 +332,12 @@ The ⁵⁶Fe binding-energy maximum is the iron-peak terminator of stellar nucle
 - ⚠ **Reframed, not derived:** the precise per-nucleon binding-energy curve; the ⁵⁶Fe peak position quantitatively.
 - ✗ **Open:** the binding-energy curve from vacuum-resonance enumeration; nuclear-matter equation of state.
 
+**Photon helicity in transitions** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). An atom's quantization axis is a handed
+perspective. That is the kind of reference `mirror_invariant_blind` ([`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)) says is needed to tell
+the two helicities of a closure apart: any count that one mirror leaves unchanged sees them equally.
+The `Δm = ±1` selection of emitted photons is consistent with this but is not derived here. The
+helicity-one closures (length 8, `±1` only) are a reading of the photon, not an identification.
+
 ## §8 Summary: derived vs. sketched vs. open
 
 | Item | Status |
