@@ -376,6 +376,27 @@ also the limit: they hold for any set closed under a mirror, so they do not by t
 QLF's vacuum. The physical identification (that `E`, `B` are electromagnetic fields and the
 helicity-one closures are photons) stays a reading.
 
+### 10c. Relative helicity: a joint count (registered before the run)
+
+Jim: *"the count is only relative!"* By §10b, no count unchanged by a single mirror can see a
+closure's helicity: mirrors along the time axis and along a space axis together balance every split.
+The product of two closures' helicities survives every mirror, so it is the first place helicity can
+change a count.
+
+Joint count: for two helicity-carrying closures `w₁`, `w₂` of length 8, `S(w₁, w₂)` is the signed
+census of their `C(16, 8) = 12,870` interleavings (each folds to `±I`). That is, it counts the ways
+the two closures share one history, with phase. Script: [`helicity_coupling.py`](helicity_coupling.py),
+3,000 random same-helicity pairs and 3,000 opposite-helicity pairs (seed 4064), each pair sharing its
+first closure.
+
+| | Question | Decision rule |
+|---|---|---|
+| **J1** | Does the mean of `S` differ between same-helicity and opposite-helicity pairs? | Couples if `\|z\| > 5`; no coupling seen if `\|z\| < 2`; otherwise undetermined. |
+
+No direction is predicted. A coupling would make helicity a relative count, with physical content
+by the rule that a claim must change a count. No coupling would mean this joint count is blind to it
+too.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
