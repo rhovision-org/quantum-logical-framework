@@ -138,6 +138,27 @@ From issue #406, unchanged: (i) discrete ZFA cells produce a sign flip or gap in
 asymmetry survives balanced pairs at the gravity level. T1 adds no kill condition and triggers none.
 The two readings of §2 were proposals, and their replacements are the result.
 
+## 8. T2: discrete positivity (registered 2026-12-14, before the Lean proof)
+
+**Target.** The signed closure census `A_{2n}` sums the Pauli fold of every closed history of length
+`2n` (each fold is `±I` by `count_balanced_pauli_closed`). The amplituhedron's positivity says the
+canonical form is positive inside the geometry and that triangulations tile it without overlap. The
+discrete statement to prove: split each closed history at its midpoint `x` (the displacement after
+`n` steps). These cells tile the closed histories with no gap and no overlap. Each cell contributes
+`S_x S_x†`, where `S_x` is the summed fold of the length-`n` histories that reach `x`. That is
+because the second half of a closed history is the reversed conjugate of a history reaching `x`.
+So `(−1)^n A_{2n} I = Σ_x S_x S_x†` is a sum of positive semidefinite cells (reflection positivity,
+in Osterwalder–Schrader's sense), and `(−1)^n A_{2n} ≥ 1` for every `n`.
+
+**Kill condition.** The statement fails if the identity fails for any `n`, or if any `(−1)^n A_{2n}`
+is not positive.
+
+**Computed before registering** (so this is a theorem attempt, not a blind prediction):
+`A_{2n} = −8, 120, −2144, 41896, −868608` for `n = 1..5`, with the cell identity holding to machine
+precision. Individual histories do flip sign: 24 of the 168 closures of length 4, and 1488 of the
+5120 of length 6, have fold opposite to `(−1)^n`. So kill condition (i) of #406, read per history,
+is triggered. The question T2 answers is whether positivity holds per cell.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
