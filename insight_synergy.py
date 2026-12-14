@@ -11,9 +11,12 @@ Counts are exact integers (dynamic programming over (displacement, fold));
 only the final logarithms are floating point.
 
 Usage: python3 insight_synergy.py [--max-n 8]
-Exit 0 if the controls pass, 1 otherwise. The predictions are reported, not asserted.
+Exit 0 if the controls and mass checks pass, 1 otherwise. The registered predictions
+(P1-P3) are reported, not asserted: exit 0 does not mean they passed (P2, P3 failed).
+T2 is conditioned on T1 = 1, so its branches are dependent (dB = -dA).
 """
 import argparse
+import itertools
 import math
 import sys
 from collections import Counter, defaultdict
@@ -113,7 +116,6 @@ def controls():
     ok &= abs(r['syn']) < 1e-12 and abs(r['uniq_x'] - r['H']) < 1e-12
     print(f"control T0 (n=2): Syn = {r['syn']:.2e}, Unique_A = {r['uniq_x']:.6f}, H = {r['H']:.6f}")
     # fold machinery check against twist_core on all length-3 words
-    import itertools
     for w in itertools.product(TWISTS, repeat=3):
         f = IDENT
         for t in w:
@@ -121,6 +123,29 @@ def controls():
         if f != key(pauli_fold(''.join(w))):
             print("fold mismatch", w); ok = False; break
     print("control fold product vs twist_core.pauli_fold (512 words):", "ok" if ok else "FAIL")
+    # full-word oracle: PID with whole words as sources, n = 1, 2, against the compact form
+    for n in (1, 2):
+        words = [''.join(w) for w in itertools.product(TWISTS, repeat=n)]
+        act = {w: calculate_action(w) for w in words}
+        fold = {w: key(pauli_fold(w)) for w in words}
+        jt1, jt2 = defaultdict(int), defaultdict(int)
+        for a in words:
+            for b in words:
+                close = all(x + y == 0 for x, y in zip(act[a], act[b]))
+                jt1[(int(close), a, b)] += 1
+                if close:
+                    g = mul(fold[a], fold[b])
+                    jt2[(1 if g == IDENT else -1, a, b)] += 1
+        r = run(n)
+        o1 = pid(jt1)
+        good = abs(o1['syn'] - r['T1']['syn']) < 1e-9 and abs(o1['H'] - r['T1']['H']) < 1e-9
+        # symmetric deterministic target: Syn = H(T | A)
+        good &= abs(r['T1']['syn'] - (r['T1']['H'] - r['T1']['I_x'])) < 1e-9
+        if r['T2']:
+            o2 = pid(jt2)
+            good &= abs(o2['syn'] - r['T2']['syn']) < 1e-9
+        print(f"control full-word oracle n={n}:", "ok" if good else "FAIL")
+        ok &= good
     return ok
 
 
@@ -169,6 +194,9 @@ def run(n):
         if tot - cc:
             j2[(0, fa, fb)] += tot - cc
     r2 = pid(j2)
+    assert sum(dist.values()) == 8 ** n, "census mass"
+    assert sum(j2.values()) == 8 ** (2 * n), "fold-source mass"
+    assert sum(w for k, w in j2.items() if k[0] == 1) == tot_close, "fold-source closing mass"
 
     # T2: sign of joint fold given closure; sources (dA, fA), (dB, fB)
     j3 = defaultdict(int)
@@ -194,6 +222,7 @@ def run(n):
     r3 = pid(j3) if len({k[0] for k in j3}) > 1 else None
     plus = sum(w for k, w in j3.items() if k[0] == 1)
     minus = sum(w for k, w in j3.items() if k[0] == -1)
+    assert plus + minus + bad == tot_close, "sign mass"
     return dict(n=n, closing=tot_close, total=N * N, T1=r1, fold=r2, T2=r3,
                 plus=plus, minus=minus, bad=bad)
 
@@ -202,20 +231,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-n', type=int, default=8)
     args = ap.parse_args()
+    if args.max_n < 1:
+        ap.error('--max-n must be at least 1')
     if not controls():
         print("CONTROLS FAILED"); return 1
     print()
-    print(" n   closing pairs        H(T1)     Syn/H(T1)  I(T1;folds)/H   H(T2)    Syn/H(T2)  +I : -I")
+    print(" n   closing pairs        H(T1)  Syn(T1) bits  Syn/H(T1)  I(T1;folds)/H   H(T2)  Syn(T2) bits  Syn/H(T2)  +I : -I")
     for n in range(1, args.max_n + 1):
         r = run(n)
         t1, fo, t2 = r['T1'], r['fold'], r['T2']
         s1 = t1['syn'] / t1['H']
         sf = fo['I_xy'] / t1['H']
         if t2:
-            h2, s3 = t2['H'], f"{t2['syn'] / t2['H']:.4f}"
+            h2, s3, b3 = t2['H'], f"{t2['syn'] / t2['H']:.4f}", f"{t2['syn']:.6f}"
         else:
-            h2, s3 = 0.0, "  n/a"
-        print(f"{n:2d}  {r['closing']:>16d}  {t1['H']:.6f}   {s1:.4f}     {sf:.4f}       {h2:.5f}   {s3}   "
+            h2, s3, b3 = 0.0, "  n/a", "    n/a"
+        print(f"{n:2d}  {r['closing']:>16d}  {t1['H']:.6f}  {t1['syn']:.6f}    {s1:.4f}     {sf:.4f}       {h2:.5f}  {b3}    {s3}   "
               f"{r['plus']}:{r['minus']}" + (f"  NON-SIGN {r['bad']}" if r['bad'] else ""))
         sys.stdout.flush()
         if r['bad']:

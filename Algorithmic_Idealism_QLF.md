@@ -45,23 +45,31 @@ Müller's sense is a reading. The theorems under it are the cancellations in the
 
 ## 3. The shared mathematics: a prefix-free measure that does not add up to one
 
-Algorithmic probability is a Kraft sum over prefix-free programs, `M(x) = Σ 2^{−|p|}`. It is a
-**semimeasure**: its total is below 1, because some programs never halt. Chaitin's `Ω` is that
-halting mass.
+Two different Kraft constructions are involved on the algorithmic side, and they should not be
+merged. **Solomonoff's** `M(x)` sums `2^{−|p|}` over the minimal programs `p` of a universal monotone
+machine whose output begins with `x`. It is a **semimeasure** in the sense `M(x) ≥ M(x0) + M(x1)`:
+some programs produce `x` and never extend it (a program need not halt to produce a prefix or an
+infinite output). **Chaitin's** `Ω` is a different sum: the halting mass of a prefix-free universal
+machine, `Σ 2^{−|p|}` over the programs that halt.
 
-QLF's first-closure census has the same shape, proved rather than chosen:
+QLF's first-closure census, for the uniform unseeded walk on the eight twists, has a defect of the
+second kind:
 
-* The first closures of one experiment are a prefix-free set, so their cylinder mass
-  `Σ 8^{−|h|}` is at most 1 (`twist_kraft`, [`QLF_KraftMeasure`](lean/QLF_KraftMeasure.lean)).
-* The total is strictly below 1. At least a quarter of possibility never returns
+* For any finite prefix-free family of histories, such as the first closures of one experiment up
+  to a depth, the cylinder mass `Σ 8^{−|h|}` is at most 1 (`twist_kraft`,
+  [`QLF_KraftMeasure`](lean/QLF_KraftMeasure.lean)).
+* For the uniform walk, the mass of histories that ever return is at most `3/4`
   (`at_least_quarter_never_closes`, [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean)); the measured
   value is Pólya's `p₄ = 0.19320`, so 80.7 % never closes ([Closure_Walk.md](Closure_Walk.md)).
+  This is a statement about that walk, not about every seeded or contextual closure experiment.
 
-Non-halting programs and non-closing histories play the same role: each is the defect that keeps
-the measure a semimeasure. That parallel is exact at the level of structure (prefix-free Kraft
-measure with a defect). It is not an identity: Solomonoff's measure runs over programs of a
-universal machine and is only lower semicomputable, while QLF's runs over histories of a fixed
-eight-letter alphabet and is computable to any depth.
+So `p₄`, the mass of accepted first-return cylinders, is the analogue of `Ω`'s halting mass, and
+`1 − p₄` is the analogue of the non-halting defect. This is a structural analogy (a prefix-free
+mass below 1, with a defect from what never terminates), not an identification of measures:
+neither is Solomonoff's `M`, Chaitin's sum runs over programs of a universal machine and is only
+lower semicomputable, and QLF's runs over histories of a fixed eight-letter alphabet and is
+computable to any depth. Relating QLF to Solomonoff's `M` itself needs a machine, an output
+convention and a conditional kernel, which §5 lists as open.
 
 ## 4. Where the two differ
 
@@ -85,12 +93,17 @@ eight-letter alphabet and is computable to any depth.
    * two perspectives share exactly what their overlap carries (`shared_iff_overlap`,
      [`QLF_SharedReality`](lean/QLF_SharedReality.lean)).
 
-   These are the QLF candidates for what Müller's framework lacks: a fact shared because it is a
-   joint closure, not because a world contains it.
+   Each of these assumes a common history: `observers_agree` compares relabelings of one given
+   history, `perspective_agree` is a coordinate identity on one closure, and `shared_iff_overlap`
+   is about overlapping views of one joint record. None shows agreement emerging between
+   independently evolving self states in Müller's sense. They are a **candidate bridge**: if two
+   observers share a joint closure, these facts are shared. Whether that is how agreement arises,
+   and whether it addresses the weak point of algorithmic idealism, is open.
 
 ## 5. What would make this more than a comparison
 
-* **Encode postulate 2 as closures.** Take Müller's bit model, encode the next-state rule over
+* **Encode postulate 2 as closures.** First fix a machine, an output convention and the conditional
+  kernel. Then take Müller's bit model, encode the next-state rule over
   twist histories, and ask whether the conditional first-closure measure from a seed (the
   `qucalc_search.py` query) agrees with conditional algorithmic probability on simple seeds. Verdict
   open (undetermined).
@@ -98,14 +111,14 @@ eight-letter alphabet and is computable to any depth.
   QLF counterpart would be a count: compare the first-closure mass of a long self-consistent record
   against a short one that ends in the same state. Not computed.
 * **Ω and the pruning boundary.** QLF already reads Chaitin's `Ω` as the information content of the
-  pruning boundary ([CLAUDE.md](CLAUDE.md)). §3 gives that reading a concrete number on the QLF
-  side, the non-closing mass `1 − p₄`. Relating the two numbers is open.
+  pruning boundary ([CLAUDE.md](CLAUDE.md)). On the uniform walk, §3's analogue of the halting mass
+  is `p₄`, and `1 − p₄` is the analogue of the defect. Relating either number to `Ω` is open.
 
 ## 6. Insight and consciousness as compression by two branches
 
 Jim, 2026-12-14: *"It leads me [to] memory and consciousness as data compression by the synergy of
-two branches,"* then *"insight not memory."* This is his reading. Insight is the synergistic fact
-that only the pair holds (item 3); a memory is one branch's record (item 1). The pieces QLF has
+two branches,"* then *"insight not memory."* This is his reading. Insight is a fact
+that only the pair decides (item 3); a memory is one branch's record (item 1). The pieces QLF has
 already proved are these.
 
 1. **Compression is abstraction, already done (Principles P26).** A record `R` forgets two
@@ -115,29 +128,39 @@ already proved are these.
    (`abstraction_entropy_le`); every closure forgets its route (`closure_not_injective`, all in
    [`QLF_Abstraction`](lean/QLF_Abstraction.lean); [Principles.md](Principles.md) P26). Jim,
    2026-12-14: *"abstraction has been done."* What §6 adds is items 2 to 4: how two abstractions
-   combine. Algorithmic
-   idealism's self state is also a compressed record: its weight is set by the length of its
+   combine. Algorithmic idealism's self state is also a compressed record: its weight is set by the length of its
    shortest description.
-2. **A second branch helps only if it is different.** Two records together tell apart exactly what
-   both do (`joint_record_separates_iff`). A record that is a function of the first, a copy however
+2. **A second branch helps only if it is different.** The joint record identifies two histories
+   iff both records do (`joint_record_separates_iff`), so it tells them apart iff at least one
+   record does. A record that is a function of the first, a copy however
    often repeated, recovers nothing (`redundant_record_adds_nothing`,
    `identical_collaborator_useless`). A second record recovers some forgotten distinction **iff** it
-   is not a function of the first (`recovers_iff_independent`).
-3. **Synergy: a fact neither branch holds and the pair does.** In the Whitescarver clock the
-   relation `A ⊕ B = 1` is certain on every event, while each listener alone takes both values
-   (`relation_certain_sides_open`, [`QLF_WhitescarverClock`](lean/QLF_WhitescarverClock.lean)).
-   XOR is the standard example of pure synergy in partial information decomposition (Williams and
-   Beer, [arXiv:1004.2515](https://arxiv.org/abs/1004.2515)): one bit, none of it held by either
-   source. Likewise, neither body's record decides two-body ZFA (`zfa_not_from_one_body`) and the
-   joint record does (`territorial_record_reconstructs`,
+   is not a function of the first (`recovers_iff_independent`). "Not a function of" is not
+   statistical independence, and recovering some distinction is not recovering a given target or
+   compressing: the joint record can carry more entropy than either record alone. Which target
+   is kept, and at what size, needs a stated readout (§7).
+3. **A fact neither branch decides and the pair does (logical partner-dependence).** In the
+   Whitescarver clock the relation `A ⊕ B = 1` holds on every event, while each listener alone
+   takes both values (`relation_certain_sides_open`,
+   [`QLF_WhitescarverClock`](lean/QLF_WhitescarverClock.lean)). This is a logical invariant, not
+   a bit of Shannon information: on any distribution over the clock's events the target `A ⊕ B` is
+   constant, so its entropy and every partial-information atom are zero. (Each listener's own
+   record also determines the event, `side_record_resolves_binary`.) Statistical synergy needs an
+   ensemble in which the target varies: the textbook case is two independent fair bits and their
+   XOR, one bit of pure synergy in the Williams–Beer decomposition (Williams and Beer,
+   [arXiv:1004.2515](https://arxiv.org/abs/1004.2515)). §7 measures it on such an ensemble.
+   Likewise, logically: neither body's record decides two-body ZFA (`zfa_not_from_one_body`) and
+   the joint record does (`territorial_record_reconstructs`,
    [`QLF_SharedReality`](lean/QLF_SharedReality.lean)); for three bodies, no pair decides it and all
    three do (`global_zfa_not_from_pair`, `global_zfa_from_all`).
-4. **The compression is real.** The tick keeps one bit for the pair and drops the side
-   (`xor_record_does_not_select_side`): the joint fact is stored without either branch's content.
+4. **What the tick keeps.** The tick record is one symbol for the pair and drops the side
+   (`xor_record_does_not_select_side`). That is storage width, one binary symbol, not one bit of
+   entropy: on the clock's events the tick is constant.
 
-So "insight as compression by the synergy of two branches" has a proved skeleton: a memory is a
-record that forgets; two branches recover more than one only when they differ; and an insight is a
-fact that exists only in the pair, kept at the cost of each branch's detail. Calling that fact an
+So "insight as compression by the synergy of two branches" has a proved logical skeleton: a memory
+is a record that forgets; two branches recover more than one only when one is not a function of the
+other; and some facts are decided only by the pair. Whether such facts carry statistical synergy
+depends on an ensemble, which §7 specifies. Calling that fact an
 insight, and the step to *consciousness*, are readings, resting
 on [Consciousness.md](Consciousness.md) (binding raises frequency; qualia as self-awareness coupled
 to a shared ground, §6) and on [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean).
@@ -191,43 +214,69 @@ physical closures are far deeper than `n = 8`.
 ## 7a. Synergy census: results
 
 Run with [`insight_synergy.py`](insight_synergy.py) after the §7 registration (7a2779f). The counts
-are exact integers, and only the logarithms are floating point. All controls passed: XOR gives
-`Syn = 1`, `T0` gives `Syn = 0` with `Unique_A = H(T0)`, and the fold product agrees with
-`twist_core.pauli_fold` on all 512 words of length 3. The `+I : −I` column reproduces the signed
-census `A_{2n}` (`−8, 120, −2144, 41896, −868608`, …).
+are exact integers, and only the logarithms are floating point. All controls passed:
 
-| `n` | closing pairs | `H(T1)` | `Syn/H(T1)` | `I(T1; folds)/H(T1)` | `H(T2)` | `Syn/H(T2)` | `+I : −I` |
-|---|---|---|---|---|---|---|---|
-| 1 | 8 | 0.5436 | 1.0000 | 1.0000 | 0 | not scored | 0 : 8 |
-| 2 | 168 | 0.2469 | 0.9433 | 0.7167 | 0.5917 | 0.4829 | 144 : 24 |
-| 3 | 5,120 | 0.1388 | 0.9397 | 0.4661 | 0.8695 | 0.7208 | 1,488 : 3,632 |
-| 4 | 190,120 | 0.0895 | 0.9411 | 0.3974 | 0.9647 | 0.8540 | 116,008 : 74,112 |
-| 5 | 7,939,008 | 0.0630 | 0.9431 | 0.3591 | 0.9914 | 0.9248 | 3,535,200 : 4,403,808 |
-| 6 | 357,713,664 | 0.0470 | 0.9450 | 0.3361 | 0.9980 | 0.9630 | 188,265,024 : 169,448,640 |
-| 7 | 16,993,726,464 | 0.0365 | 0.9466 | 0.3196 | 0.9996 | 0.9823 | 8,285,878,272 : 8,707,848,192 |
-| 8 | 839,358,285,480 | 0.0293 | 0.9479 | 0.3068 | 0.9999 | 0.9917 | 424,546,577,064 : 414,811,708,416 |
+* XOR of two independent fair bits gives `Syn = 1`;
+* `T0` gives `Syn = 0` with `Unique_A = H(T0)`;
+* the fold product agrees with `twist_core.pauli_fold` on all 512 words of length 3;
+* a full-word oracle (whole words as sources, `n = 1, 2`) agrees with the compact computation;
+* mass checks hold: `Σ = 8^n`, the fold-source table sums to `8^{2n}`, and `+I` plus `−I` equals
+  the closing pairs.
+
+The `+I : −I` column reproduces the signed census `A_{2n}` (`−8, 120, −2144, 41896, −868608`, …).
+Aria reproduced every count and ratio independently with a separate Pauli-group dynamic program
+(review on PR #410).
+
+| `n` | closing pairs | `H(T1)` | `Syn(T1)` bits | `Syn/H(T1)` | `I(T1; folds)/H(T1)` | `H(T2 \| T1=1)` | `Syn(T2)` bits | `Syn/H(T2)` | `+I : −I` |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 8 | 0.5436 | 0.5436 | 1.0000 | 1.0000 | 0 | not scored | not scored | 0 : 8 |
+| 2 | 168 | 0.2469 | 0.2329 | 0.9433 | 0.7167 | 0.5917 | 0.2857 | 0.4829 | 144 : 24 |
+| 3 | 5,120 | 0.1388 | 0.1304 | 0.9397 | 0.4661 | 0.8695 | 0.6268 | 0.7208 | 1,488 : 3,632 |
+| 4 | 190,120 | 0.0895 | 0.0842 | 0.9411 | 0.3974 | 0.9647 | 0.8239 | 0.8540 | 116,008 : 74,112 |
+| 5 | 7,939,008 | 0.0630 | 0.0594 | 0.9431 | 0.3591 | 0.9914 | 0.9168 | 0.9248 | 3,535,200 : 4,403,808 |
+| 6 | 357,713,664 | 0.0470 | 0.0444 | 0.9450 | 0.3361 | 0.9980 | 0.9610 | 0.9630 | 188,265,024 : 169,448,640 |
+| 7 | 16,993,726,464 | 0.0365 | 0.0346 | 0.9466 | 0.3196 | 0.9996 | 0.9819 | 0.9823 | 8,285,878,272 : 8,707,848,192 |
+| 8 | 839,358,285,480 | 0.0293 | 0.0278 | 0.9479 | 0.3068 | 0.9999 | 0.9916 | 0.9917 | 424,546,577,064 : 414,811,708,416 |
 
 **Verdicts against the registration.**
 
-* **P1 passes** at every `n = 1..8`. About 94 to 95 % of the joint closure verdict is synergistic,
-  and the share rises slowly from `n = 3`. At `n = 1` it is all synergy: one twist closes only with
-  its conjugate.
-* **P2 fails as registered, at `n = 1` only.** A one-twist branch's fold names the twist, so the
-  fold keeps the whole verdict. From `n = 2` to `8` the fold abstraction keeps strictly less, and its
-  share falls from 72 % to 31 %. The registered "every `n`" overlooked the one length where the fold
-  is the whole word.
-* **P3 fails as registered, at `n = 2` (0.483 < 1/2).** From `n = 3` to `8` it passes, rising from
-  72 % to 99 %. At `n = 2` the sign is lopsided (144 : 24), and each branch alone predicts a good part
-  of it.
+* **P1 passes** at every `n = 1..8`.
+* **P2 fails as registered**, because equality holds at `n = 1`: a one-twist branch's fold names
+  the twist, so the fold keeps the whole verdict. At `n = 2..8` the fold keeps strictly less, with
+  a share falling from 72 % to 31 %. That does not reverse the failure of the universal claim over
+  `n = 1..8`. A claim for `n ≥ 2` would have to be registered separately.
+* **P3 fails as registered**, at `n = 2` (0.483 < 1/2). At `n = 3..8` the fraction is above 1/2,
+  rising to 0.992. That does not reverse the failure either. At `n = 2` the sign is lopsided
+  (144 : 24), and each branch alone predicts much of it.
 
-**What it shows.** The joint closure verdict is mostly held by the pair alone. Lean proves the
-pointwise version for every length: no record of one branch decides it, because every nonempty
-branch has a partner of its length that closes with it and one that does not
-(`verdict_needs_partner`, `verdict_needs_first`, [`QLF_InsightSynergy`](lean/QLF_InsightSynergy.lean)).
-The sign of a joint closure becomes almost pure synergy with depth, as in the XOR clock: as the
-signed census balances, each branch alone tells less about the sign. Abstracting each branch to its
-displacement keeps the verdict whole (structural), and abstracting it to its fold keeps a falling
-share. The right abstraction keeps the insight; the wrong one loses it.
+**How to read the numbers.**
+
+* **Structural baseline.** Both targets are symmetric under exchanging the branches. On closure,
+  `AB = ±I` implies `BA = ±I`, so this holds for `T2` too. So each source's specific information
+  is the same. With Williams–Beer `I_min`, the redundancy then equals `I(T;A) = I(T;B)` and both
+  unique atoms are zero. Since each target is a function of the pair, `Syn = H(T | A)`. The
+  fractions are therefore `H(T | A)/H(T)`, one minus the share a single branch predicts. `I_min` is
+  the decomposition the registration chose; it is not a measure-free definition of insight.
+* **Absolute size.** `T1` is rare, so its synergy is small in bits: about 95 % of `H(T1)` at
+  `n = 8`, but only 0.028 bits per unconditioned pair.
+* **`T2` is conditional.** It is scored only on closing pairs, where the branches are no longer
+  independent (`d_B = −d_A`). Its near-pure synergy, 0.992 of 1.000 bits at `n = 8`, is a fact
+  about that selected ensemble, not about arbitrary pairs. A balanced sign does not by itself force
+  low single-branch information: a fair target copied from one source is a counterexample. The
+  rise with `n` is measured, not an asymptotic theorem.
+* **Pointwise versus statistical.** Lean proves the logical version for every length. No record of
+  one branch decides `T1`, because every nonempty branch has a partner of its length that closes
+  with it and one that does not (`verdict_needs_partner`, `verdict_needs_first`,
+  [`QLF_InsightSynergy`](lean/QLF_InsightSynergy.lean)). That is partner-dependence. It does not
+  prove the numerical ≥ 1/2 bound, which is an ensemble fact the census measures.
+* **Abstraction.** Abstracting each branch to its displacement keeps the verdict whole
+  (structural). Abstracting it to its fold keeps a share that falls from `n = 2` on. Which
+  abstraction keeps a target is a property of the target, and the census shows one that does and
+  one that does not.
+
+The clock of §6 item 3 is not this kind of synergy: there the relation is constant, so it carries
+no entropy. A follow-up that would connect them is a pre-selection ensemble of candidate pairs,
+with the complementary-pair verdict scored before conditioning on success.
 
 **Jim's reading, 2026-12-14:** *"every integration is a cooperation, a synthesis reducing future
 possibility,"* then *"selection from what might have been."* What is proved under it: of the partners of a nonempty branch `A` with its length,
@@ -241,7 +290,7 @@ Incomplete, not negative: `n = 8` is 24 bits a branch, far below physical closur
 ## References
 
 * M. P. Müller, *Law without law: from observer states to physics via algorithmic information
-  theory*, Quantum 4, 301 (2020).
+  theory*, Quantum 4, 301 (2020), [doi:10.22331/q-2020-07-20-301](https://doi.org/10.22331/q-2020-07-20-301).
 * M. P. Müller, *Algorithmic idealism: what should you believe to experience next?*,
   [arXiv:2412.02826](https://arxiv.org/abs/2412.02826).
 * K. Sienicki, *Algorithmic Idealism I*, [arXiv:2412.20485](https://arxiv.org/abs/2412.20485) (a

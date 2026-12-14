@@ -336,7 +336,7 @@ In QLF what is **actual** is what has closed: an event is a closure, and once cl
 
 The proved parts are the anchors in the table. That the private phase *is* experience belongs to the qualia hypothesis of §6, not to a theorem.
 
-**Insight as compression by two branches** (Jim, 2026-12-14: "insight not memory", a reading). A record forgets, a second record recovers only if it is not a copy, and an insight is a fact (the clock's `A ⊕ B`, two-body ZFA) that exists only in the pair. The proved pieces are collected in [Algorithmic_Idealism_QLF.md](Algorithmic_Idealism_QLF.md) §6.
+**Insight as compression by two branches** (Jim, 2026-12-14: "insight not memory", a reading). A record forgets, a second record recovers only if it is not a copy, and some facts (two-body ZFA; the clock's `A ⊕ B` as a logical invariant) are decided only by the pair. Statistical synergy needs an ensemble in which the fact varies; the census in §7a measures it. The proved pieces are collected in [Algorithmic_Idealism_QLF.md](Algorithmic_Idealism_QLF.md) §6–§7a.
 
 ## 7. Honest scope
 
