@@ -325,6 +325,30 @@ whether the histories that change sign are the helicity-carrying ones.
 Not tested here: that `B` is T1's `y`, that is, that a closure's twistor built from `x + iB` has
 helicity `Pf`. The spinor map from a bivector to `y` is the next step if H2 passes.
 
+### 10a. Helicity carrier results
+
+**H0, H1, H2, H3 all PASS** (run to length 10; the predictions were registered for length 8).
+
+| length | closures | Pf = ±1 (each) | Pf = ±2 (each) | signed census, Pf ≠ 0 | full signed census `A_n` |
+|---|---|---|---|---|---|
+| 2, 4, 6 | 8, 168, 5120 | 0 | 0 | 0 | −8, 120, −2144 |
+| 8 | 190,120 | 4,032 | 0 | −1,920 | 41,896 |
+| 10 | 7,939,008 | 449,280 | 69,120 | +176,640 | −868,608 |
+
+What it shows:
+
+* Every 3D perspective sees a different `E` and `B`, and all of them agree on `E·B` (H0).
+* The shortest helicity-carrying closures (length 8) all have helicity exactly ±1, equally often:
+  the photon's values, with no 0 and no ±2 among them.
+* Helicity ±2 first appears at length 10, about one sixth as often as ±1 there.
+* In both lengths measured, the helicity-carrying sector at ±1 has the opposite sign to the full
+  signed census (−1,920 against +41,896; +184,320 against −868,608). This was measured, not predicted.
+  At length 10 the ±2 sector has the census's own sign.
+
+What it does not show: that `B` is T1's imaginary part `y`, so that a closure's twistor built from
+`x + iB` has helicity `Pf`. Nor does it show that the ±1 closures are photons. The values match;
+the identification is a reading until the spinor map is built.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
