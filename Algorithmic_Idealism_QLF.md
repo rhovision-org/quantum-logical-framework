@@ -100,10 +100,12 @@ eight-letter alphabet and is computable to any depth.
   pruning boundary ([CLAUDE.md](CLAUDE.md)). §3 gives that reading a concrete number on the QLF
   side, the non-closing mass `1 − p₄`. Relating the two numbers is open.
 
-## 6. Memory and consciousness as compression by two branches
+## 6. Insight and consciousness as compression by two branches
 
 Jim, 2026-12-14: *"It leads me [to] memory and consciousness as data compression by the synergy of
-two branches."* This is his reading. The pieces QLF has already proved are these.
+two branches,"* then *"insight not memory."* This is his reading. Insight is the synergistic fact
+that only the pair holds (item 3); a memory is one branch's record (item 1). The pieces QLF has
+already proved are these.
 
 1. **A record is a compression, and compression is forgetting.** A record `R` forgets two histories
    when it maps them to the same value (`forgets_iff_not_injective`,
@@ -128,14 +130,15 @@ two branches."* This is his reading. The pieces QLF has already proved are these
 4. **The compression is real.** The tick keeps one bit for the pair and drops the side
    (`xor_record_does_not_select_side`): the joint fact is stored without either branch's content.
 
-So "memory as compression by the synergy of two branches" has a proved skeleton: memory is a record
-that forgets; two branches recover more than one only when they differ; and some facts exist only
-in the pair, at the cost of each branch's detail. The step to *consciousness* is a reading, resting
+So "insight as compression by the synergy of two branches" has a proved skeleton: a memory is a
+record that forgets; two branches recover more than one only when they differ; and an insight is a
+fact that exists only in the pair, kept at the cost of each branch's detail. Calling that fact an
+insight, and the step to *consciousness*, are readings, resting
 on [Consciousness.md](Consciousness.md) (binding raises frequency; qualia as self-awareness coupled
 to a shared ground, §6) and on [`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean).
 
 Open: a synergy measure on closures (how many bits of a joint closure no single branch holds),
-computed over the census rather than on one clock; and whether the two branches of a memory are
+computed over the census rather than on one clock; and whether the two branches of an insight are
 the two passes of §2C of [Strange_Loops.md](Strange_Loops.md) (action and reaction) or two
 perspectives. Both are undetermined.
 
