@@ -183,8 +183,8 @@ strictly falls.
 
 ## 4a. Helicity cannot come from a signed census (2026-12-14)
 
-Gluon kinematics from closures (#207 G2b) would need helicity sectors. Any signed count over
-closures or their interleavings is blind to a closure's own helicity (`fold_blind_to_helicity`,
+Gluon kinematics from closures (#207 G2b) would need helicity sectors. Any Pauli-fold count over
+closures or their interleavings, with weights a mirror preserves, is blind to a closure's own helicity (`fold_blind_to_helicity`,
 `joint_fold_blind`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean); [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). A helicity-dependent gluon amplitude therefore has to read a
 perspective's geometry (which axis is time, and its orientation), not phases alone. Tree-level
 gluon recursion itself runs exactly on QLF's Gaussian-rational spinor data, with the helicities put

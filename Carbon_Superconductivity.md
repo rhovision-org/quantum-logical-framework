@@ -3255,11 +3255,12 @@ them:
 
 **Later, 2026-12-14: a second route to photon helicity** ([Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d,
 [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). This route reads a closure's helicity from the area it
-encloses, not from twist spins. It is the Pfaffian of the closure's area bivector, which equals `E·B` in every 3D perspective
+encloses, not from twist spins. It is the Pfaffian of the closure's area bivector, which equals `E·B` up to orientation sign in every 3D perspective, a candidate geometric helicity
 (`perspective_agree`). The shortest closures that carry it (length 8) have helicity exactly `±1`, equally often,
 and never 0. That is the two-state shape C1 asked for. Two cautions apply:
 * It is a property of one closed history, not of a carrier exchanged between electrons.
-* No Pauli fold sees it (`fold_blind_to_helicity`, `census_helicity_split`), so it enters no signed census.
+* No Pauli-fold observable sees it (`fold_blind_to_helicity`, `census_helicity_split`), so it enters no
+  signed census with mirror-preserving weights.
 
 `photon_polarizations := 2` stays an import.
 

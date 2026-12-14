@@ -123,7 +123,9 @@ quotient `S/~_B`, the `W_micro`/`W_B` split, and the QKB/self-model reading.
 On a closure the gauge mirror flips it and keeps the fold, and the census splits equally between
 the helicities (`fold_blind_to_helicity`, `census_helicity_split`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). So the Hilbert-space
 quotient, which keeps exactly what joint closures with phase distinguish, drops it. It lives in
-possibility space and is read only by a handed perspective (`mirror_invariant_blind`).
+possibility space. Telling the two signs apart needs a handed reference (`mirror_invariant_blind`), which
+is necessary, not sufficient, for a physical helicity measurement; `Pf` is a candidate helicity, not yet a
+physical one.
 
 ## 4. QKB as listener-relative compression
 

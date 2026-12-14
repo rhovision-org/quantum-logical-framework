@@ -92,10 +92,12 @@ a forward phase on one half and a backward phase on the conjugate half. [`QLF_Me
 So "half lateral, half transverse" holds **exactly at closure and nowhere else**: a mode with `ω² > k²` (massive, off the light cone) carries more electric than magnetic action, and one with `ω² < k²` more magnetic. The classical fact (a plane wave in vacuum has `|E| = c|B|`) is textbook electrodynamics; what QLF adds is that the closure condition is what puts the mode on the light cone. On the lattice, the momentum entering `F` is the retarded-minus-advanced coefficient `sin k` of `realStep_sub_neg`, so the same statement holds with `K = sin k` once the census light cone `sin²ω = Σ sin²kₐ` is in Lean.
 
 **The invariant across perspectives.** A closure's enclosed area is a bivector whose `E` and `B` depend on which
-axis a perspective takes as time. `E·B` does not: it is the same in every perspective, and it is the closure's
-helicity (`perspective_agree` in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean);
-[Twistors_In_QLF.md](Twistors_In_QLF.md) §10). Summed over all closures of a length it is zero
-(`vacuum_net_helicity`), and no Pauli fold sees it (`fold_blind_to_helicity`).
+axis a perspective takes as time. Their product does not, up to the perspective's orientation sign:
+`E·B = (−1)^t Pf` (`perspective_agree` in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean);
+[Twistors_In_QLF.md](Twistors_In_QLF.md) §10). The area Pfaffian `Pf` is a candidate geometric helicity; the
+spinor map to physical helicity is open. Summed over all closures of a length it is zero (`vacuum_net_helicity`),
+and no Pauli-fold observable, nor any count that a mirror preserves, sees it (`fold_blind_to_helicity`,
+`mirror_invariant_blind`).
 
 **Transversality from the halves.** `closure_equal_split` takes transversality, `K·ε = 0`, as an input. It does not have to be one. Build the polarization from the two halves along the momentum: `ψ` the forward half (`k·σ ψ = λψ`) and `χ` the backward half (`k·σ χ = −λχ`), with `ε_a = χ† σ_a ψ`. Then **`pair_polarization_transverse`** proves `χ†ψ = 0` (no time component) and `k·ε = 0` (no longitudinal component), because the two halves are eigenvectors of the Hermitian `k·σ` with opposite eigenvalues. **`pair_closure_equal_split`** puts the pieces together: on a massless closure, the real part of an offer-paired-with-confirmation polarization carries equal electric and magnetic action, with nothing assumed about its direction. This is the substrate form of the spinor-helicity construction of photon polarizations, where `ε` is a bilinear in two spinors of opposite helicity. The result is still an identity about a mode, not a count of ways (method rule 4).
 

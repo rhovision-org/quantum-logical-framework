@@ -220,18 +220,19 @@ simplification would have to come from (step 2).
 sampler ([`hidden_zero_spinors.py`](hidden_zero_spinors.py) `generic_point`) draws every `λ` and all
 but two `λ̃` in `ℤ[i]`, then solves momentum conservation for the last two `λ̃`, which divides by an
 angle bracket. Those two are in `ℚ(i)` in general. So every result in §9 and §9d is exact arithmetic
-on Gaussian-rational external data, not on integer lattice data. Clearing denominators by
-little-group rescaling of the last two legs would give integer momenta; that has not been done, and
-the amplitudes would then carry the rescaling's helicity weight.
+on Gaussian-rational external data, not on integer lattice data. Little-group rescaling
+`(λ, λ̃) → (tλ, t⁻¹λ̃)` leaves each momentum unchanged, so it cannot clear a momentum's denominators.
+A common scaling of all momenta can, with the amplitude's mass-dimension factor; that has not been
+done.
 
 ### 9a. Results (after the registration commit)
 
 Run with `python3 bcfw_closure.py --max-n 8 --points 20` (exact Gaussian-rational arithmetic, about
 five minutes). The script is fail-closed since the review: it reports requested, drawn, rejected,
 evaluated and singular counts, gives B1, B2 and B3 programmatic verdicts, prints INCONCLUSIVE and
-exits 2 if planned coverage is not reached, and exits 1 on any FAIL. The term column below is from
-the first registered run, which kept only the first shift pair of the last point; the rerun's
-range over all shift pairs and points is in the note after the table.
+exits 2 if planned coverage is not reached, and exits 1 on any FAIL. **The term column below is
+wrong** (second review, Aria): it divided the number of three-point leaf calls by `n − 2`, which is
+not the number of expanded summands. The corrected count is in the note after the table.
 
 | `n` | Points | Singular | BCFW = direct | Shift pairs per point | BCFW terms (expanded) | Decompositions |
 |---|---|---|---|---|---|---|
@@ -241,9 +242,15 @@ range over all shift pairs and points is in the note after the table.
 | 7 | 20 | 0 | 20/20 | 14 | 100 | 42 |
 | 8 | 20 | 0 | 20/20 | 20 | 416 | 132 |
 
-Rerun after the review (same seed): every count identical, 0 rejected draws, and the expanded term
-count over all shift pairs ranges 2–2, 6–6, 25–27, 100–109, 416–464 at `n = 4..8`, always at least the
-decomposition count.
+**Corrected term count.** The fully expanded BCFW sum, before any cancellation, has one summand
+per product of three-point leaves: `T(3) = 1` and `T(n; i, j) = Σ_I T(L_I)·T(R_I)` over the channels,
+with the sub-amplitudes shifted on `(0, 2)` as in the script (`expanded_terms`, with regression
+fixtures `T(4) = 2`, `T(5) = 8`). Over all shift pairs tested it ranges `2, 8, 40–44, 224–256,
+1344–1632` at `n = 4..8`, against `2, 5, 14, 42, 132` decompositions; at the first shift pair at
+`n = 8` it is 1,344, not 416. Aria computed the same numbers independently. B3's conclusion, no term
+saving, stands and is stronger: the expanded recursion has about ten times as many summands as the
+decomposition sum at eight points. The rerun reproduced every other count (0 rejected draws, 0
+singular, `20/20` at each `n`).
 
 **B1 passes.** BCFW, applied recursively down to three points, reproduces the closure amplitude
 exactly at all 100 points and for every non-adjacent shift pair.
@@ -253,7 +260,7 @@ rational, so on-shell recursion runs inside QLF's lattice kinematics with no div
 quantity. That is #207 G2's requirement 5, for this amplitude.
 
 **B3 passes, which means no simplification.** Expanded BCFW needs more terms than the closure
-decompositions it reproduces (416 against 132 at eight points). For the scalar closure amplitude,
+decompositions it reproduces (1,344 to 1,632 against 132 at eight points, corrected count; the first run's 416 was a wrong metric). For the scalar closure amplitude,
 summing decompositions directly is the cheaper route. BCFW's known savings are for gluon helicity
 amplitudes, and QLF has not derived gluon kinematics (#207 G2b). So twistor recursion does not yet
 simplify a QLF prediction. What it would take is in §9b.
@@ -314,8 +321,8 @@ evaluated and singular counts; INCONCLUSIVE with exit 2 on incomplete coverage; 
 * A three-point amplitude whose denominator vanished used to return zero. It now returns zero only
   when every bracket of that branch vanishes (the branch is not supported by that kinematics) and
   raises a singular point otherwise.
-* The evaluations were 520 (G1) and 1,640 (G2, with the convention sectors), not "1,340
-  configurations"; with the convention sectors removed they are 520 and 910.
+* The evaluations were 520 (G1) and 1,120 (G2, with the convention sectors), 1,640 in all, not
+  "1,340 configurations"; with the convention sectors removed they are 520 and 910.
 
 Rerun on the original seed: G1 `520/520`, G2 `910/910`, 0 singular. **Held-out seed 9406** (sign
 convention frozen): G1 `60/60, 100/100, 150/150, 206/206` with 4 singular points at `n = 7`, G2
@@ -324,6 +331,27 @@ guess of a `(−1)ⁿ` sign was wrong at `n = 5`) passes `6/6, 20/20, 50/50, 112
 Parity is nearly built in here, because the two three-point amplitudes are each other's mirror with
 sign `+1`, so G3 checks the recursion's bookkeeping more than the physics. Shift independence is
 not an independent NMHV oracle, and no independent NMHV benchmark has been run.
+
+**Second review (Aria).** Remaining fail-closed gaps are closed:
+* The anti-MHV sign is now a recorded constant, `+1`. It is checked on its own calibration stream,
+  not recalibrated on each test seed, so "frozen" is enforced by the program.
+* Every planned point is evaluated on every configuration. A point that is singular for any
+  configuration is discarded and redrawn, counted, within a budget of one discard per planned point;
+  beyond that the run is INCONCLUSIVE.
+* Parke–Taylor zero denominators, and three-point kinematics where both bracket sets vanish, are
+  singular rather than zero. Invalid ranges are rejected, and sampler rejections are bounded and
+  reported.
+
+Rerun under these rules (all exact):
+
+| Run | G1 (n = 4..7) | G2 (n = 5..7) | G3 parity | Singular points redrawn |
+|---|---|---|---|---|
+| Corrected rule, seed 4062 | `60/60, 100/100, 150/150, 210/210` | `100/100, 250/250, 560/560` | all pass | 2 (both at `n = 5`) |
+| Corrected rule, held-out seed 9406 | `60/60, 100/100, 150/150, 210/210` | `100/100, 250/250, 560/560` | all pass | 1 (`n = 5`) |
+| Registered rule, seed 4062 | `20/60, 20/100, 20/150, 10/210` | `0/100, 0/250, 0/560` | not run | 2 |
+
+The singular points at `n = 5` are new under the stricter rules. Before, a degenerate three-point
+factor was silently zero.
 
 What it shows: tree-level gluon recursion runs exactly on QLF's Gaussian-rational spinor data,
 NMHV included. What it does not show: anything new about QLF. The three-point amplitudes and their helicities were put in. The step that would
@@ -411,7 +439,8 @@ closures of a given length together:
 | `helicity_one_witness` | `+>-<^/v\` closes with helicity one. |
 
 So the vacuum taken whole is inaction three times over (no action, no area, no helicity). A single
-closure has a definite helicity that every perspective shares. Its field, the split into `E` and
+closure has a definite area Pfaffian, the candidate helicity, that every perspective shares up to
+its orientation sign. Its field, the split into `E` and
 `B`, exists only from a perspective. The census of §10a adds what the theorems do not: the shortest
 helicity-carrying closures have length 8 and helicity ±1 only.
 
@@ -458,7 +487,9 @@ applied to one partner only flips that partner's helicity. It changes no fold si
 fold as `±I`, and a closure has as many `+` as `−`. So `S(w₁, w₂) = S(w₁, mirror₀ w₂)` for every
 pair. The script now runs this as a regression: `S(a, b) = S(a, mirror₀ b)` in 3,000 of 3,000
 sampled pairs, with `Pf(mirror₀ b) = −Pf(b)` in all. It exits nonzero on any mismatch. The same holds for any
-fold-based count over any number of closures, so **no signed census can see helicity**.
+fold-based count over any number of closures with mirror-preserving weights, so **no Pauli-fold
+observable sees the candidate helicity**. An observer-dependent weight that breaks the mirror could;
+a handed reference is necessary for that, not sufficient for a physical helicity measurement.
 Proved in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean), with no QLF-specific axioms:
 `fold_blind_to_helicity` (on a closure, the gauge mirror keeps the Pauli fold and negates the helicity)
 and `census_helicity_split` (the matrix census of closures of any length splits equally between

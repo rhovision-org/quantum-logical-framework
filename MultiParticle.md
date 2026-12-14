@@ -16,7 +16,8 @@ Each particle is a history string seeded at a spatial origin. Its **causal diamo
 axis is chosen, the reachable events at horizon `R` form the `ℓ¹` ball on all four axes, a priori.
 Taking one axis as time cuts that ball into this causal diamond, so the four axis choices (eight with
 orientation) are four cuts of the same ball. A closure's enclosed area reads as `E` and `B` only
-within a cut, while `E·B`, its helicity, is the same in every cut (`perspective_agree`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
+within a cut, while `E·B` is the same in every cut up to the cut's orientation sign, `E·B = (−1)^t Pf`, where the
+area Pfaffian `Pf` is a candidate geometric helicity, not yet a physical one (`perspective_agree`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
 
 ## 2. Entanglement = a shared ZFA closure (full ZFA)
 

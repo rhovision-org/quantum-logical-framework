@@ -47,6 +47,10 @@ RULE = {'bad': (1, -1)}
 def amp3(lam, lamt, hel):
     minus = [k for k in range(3) if hel[k] < 0]
     plus = [k for k in range(3) if hel[k] > 0]
+    angs = [ang(lam[0], lam[1]), ang(lam[1], lam[2]), ang(lam[2], lam[0])]
+    sqs = [ang(lamt[0], lamt[1]), ang(lamt[1], lamt[2]), ang(lamt[2], lamt[0])]
+    if all(x.iszero() for x in angs) and all(x.iszero() for x in sqs):
+        raise Singular  # fully degenerate three-point kinematics: neither branch is supported
     if len(minus) == 2:
         brs = [ang(lam[0], lam[1]), ang(lam[1], lam[2]), ang(lam[2], lam[0])]
         den = brs[0] * brs[1] * brs[2]
@@ -128,27 +132,38 @@ def parke_taylor(lam, hel):
     den = G(1)
     for k in range(n):
         den = den * ang(lam[k], lam[(k + 1) % n])
+    if den.iszero():
+        raise Singular
     num = ang(lam[a], lam[b])
     return num * num * num * num / den
 
 
-def point(n, rng):
-    while True:
+DRAWS = {'rejected': 0}
+
+
+def point(n, rng, cap=1000):
+    for _ in range(cap):
         pt = generic_point(n, rng)
         if pt is not None:
             lam_d, lamt_d = pt
             return [lam_d[k] for k in range(1, n + 1)], [lamt_d[k] for k in range(1, n + 1)]
+        DRAWS['rejected'] += 1
+    raise SystemExit(f'INCONCLUSIVE: sampler rejected {cap} draws in a row at n = {n}')
 
 
-def calibrate(rng):
-    """Fix SIGN at n = 4 on one point: the only freedom left by the conventions."""
+# The anti-MHV three-point sign, recorded once (calibrated at n = 4 on seed 4062 when the run was
+# registered) and frozen here. check_sign() verifies it on a calibration stream kept separate from
+# every test stream.
+FROZEN_SIGN = G(1)
+
+
+def check_sign():
+    SIGN['anti'] = FROZEN_SIGN
+    rng = random.Random('calibration')
     hel = [-1, -1, 1, 1]
     lam, lamt = point(4, rng)
-    for s in (G(1), G(-1)):
-        SIGN['anti'] = s
-        if (amp(lam, lamt, hel) - parke_taylor(lam, hel)).iszero():
-            return s
-    raise SystemExit('no sign convention reproduces the four-point MHV amplitude')
+    if not (amp(lam, lamt, hel) - parke_taylor(lam, hel)).iszero():
+        raise SystemExit('the frozen anti-MHV sign does not reproduce the four-point MHV amplitude')
 
 
 def parity(lam, lamt, hel, shift=None):
@@ -156,9 +171,24 @@ def parity(lam, lamt, hel, shift=None):
     return amp(lamt, lam, [-h for h in hel], shift)
 
 
+def full_point(n, rng, configs, evaluate, max_discard):
+    """Draw points until one is non-singular for every configuration; return its results and the
+    number of points discarded as singular."""
+    discarded = 0
+    while True:
+        lam, lamt = point(n, rng)
+        try:
+            return [evaluate(lam, lamt, list(h)) for h in configs], discarded
+        except Singular:
+            discarded += 1
+            if discarded > max_discard:
+                raise SystemExit(f'INCONCLUSIVE: more than {max_discard} singular points at n = {n}')
+
+
 def main():
-    """Fail-closed run. Exit 0 only if every verdict passes with complete coverage; 1 on a FAIL;
-    2 if coverage is incomplete (INCONCLUSIVE)."""
+    """Fail-closed run. Every planned point is evaluated on every configuration: a point singular
+    for any configuration is discarded and redrawn (counted), up to a budget of one discard per
+    planned point. Exit 0 only if every verdict passes; 1 on a FAIL; 2 if INCONCLUSIVE."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--points', type=int, default=10)
     ap.add_argument('--max-n', type=int, default=7)
@@ -167,81 +197,55 @@ def main():
                     help="excluded shift: corrected (+,-) or the registered run's (-,+)")
     ap.add_argument('--no-parity', action='store_true')
     args = ap.parse_args()
+    if args.max_n < 5 or args.points < 1:
+        raise SystemExit('need --max-n >= 5 and --points >= 1')
     RULE['bad'] = (1, -1) if args.rule == 'corrected' else (-1, 1)
+    check_sign()
     rng = random.Random(args.seed)
-    s = calibrate(rng)
-    print(f'rule: {args.rule} (excluded shift {RULE["bad"]}); calibrated anti-MHV sign: {s}')
-    complete = True
-    print('\nG1: MHV amplitudes against Parke-Taylor')
-    g1 = True
-    for n in range(4, args.max_n + 1):
-        configs = [h for h in itertools.product((-1, 1), repeat=n) if h.count(-1) == 2]
-        ok = tot = sing = 0
-        for _ in range(args.points):
-            lam, lamt = point(n, rng)
-            for hel in configs:
-                try:
-                    v = amp(lam, lamt, list(hel))
-                except Singular:
-                    sing += 1
-                    continue
-                tot += 1
-                ok += (v - parke_taylor(lam, list(hel))).iszero()
-        planned = args.points * len(configs)
-        complete &= tot > 0 and tot + sing == planned
-        g1 &= ok == tot
-        print(f'  n={n}: planned {planned}, evaluated {tot}, singular {sing}, match {ok}/{tot}')
-    print('\nG2: shift independence (all configurations; sectors with fewer than two minus or two plus')
-    print('    helicities are set to zero by convention before recursion, so they test nothing)')
-    g2 = True
-    for n in range(5, args.max_n + 1):
-        configs = [h for h in itertools.product((-1, 1), repeat=n)
-                   if 2 <= h.count(-1) <= n - 2]
-        ok = tot = sing = 0
-        npts = max(1, args.points // 2)
-        for _ in range(npts):
-            lam, lamt = point(n, rng)
-            for hel in configs:
-                hel = list(hel)
-                shifts = [(i, j) for i in range(n) for j in range(n) if i != j
-                          and (hel[i], hel[j]) != RULE['bad']
-                          and ((j - i) % n in (1, n - 1))]
-                try:
-                    vals = [amp(lam, lamt, hel, sh) for sh in shifts]
-                except Singular:
-                    sing += 1
-                    continue
-                tot += 1
-                ok += all((v - vals[0]).iszero() for v in vals)
-        planned = npts * len(configs)
-        complete &= tot > 0 and tot + sing == planned
-        g2 &= ok == tot
-        print(f'  n={n}: planned {planned}, evaluated {tot}, singular {sing}, shift-independent {ok}/{tot}')
-    verdicts = [('G1', g1), ('G2', g2)]
+    print(f'rule: {args.rule} (excluded shift {RULE["bad"]}); frozen anti-MHV sign: {FROZEN_SIGN}; '
+          f'seed {args.seed}')
+
+    def g1_eval(lam, lamt, hel):
+        return (amp(lam, lamt, hel) - parke_taylor(lam, hel)).iszero()
+
+    def g2_eval(lam, lamt, hel):
+        n = len(hel)
+        shifts = [(i, j) for i in range(n) for j in range(n) if i != j
+                  and (hel[i], hel[j]) != RULE['bad'] and ((j - i) % n in (1, n - 1))]
+        vals = [amp(lam, lamt, hel, sh) for sh in shifts]
+        return all((v - vals[0]).iszero() for v in vals)
+
+    def g3_eval(lam, lamt, hel):
+        return (parity(lam, lamt, hel) - amp(lam, lamt, hel)).iszero()
+
+    def run(name, title, ns, configs_of, npts, evaluate):
+        print(f'\n{name}: {title}')
+        ok_all = True
+        for n in ns:
+            configs = configs_of(n)
+            ok = tot = disc = 0
+            for _ in range(npts):
+                res, d = full_point(n, rng, configs, evaluate, npts)
+                disc += d
+                tot += len(res)
+                ok += sum(res)
+            ok_all &= ok == tot
+            print(f'  n={n}: {npts} points x {len(configs)} configurations = {tot} evaluated, '
+                  f'{disc} singular points discarded and redrawn, pass {ok}/{tot}')
+        return ok_all
+
+    mhv = lambda n: [h for h in itertools.product((-1, 1), repeat=n) if h.count(-1) == 2]
+    nontrivial = lambda n: [h for h in itertools.product((-1, 1), repeat=n)
+                            if 2 <= h.count(-1) <= n - 2]
+    verdicts = [('G1', run('G1', 'MHV amplitudes against Parke-Taylor', range(4, args.max_n + 1),
+                           mhv, args.points, g1_eval)),
+                ('G2', run('G2', 'shift independence (sectors with fewer than two minus or two plus '
+                                 'helicities are zero by convention and excluded)',
+                           range(5, args.max_n + 1), nontrivial, max(1, args.points // 2), g2_eval))]
     if not args.no_parity:
-        print('\nG3 (post hoc): parity, A(lamt, lam, -h) = A(lam, lamt, h)')
-        g3 = True
-        for n in range(4, args.max_n + 1):
-            configs = [h for h in itertools.product((-1, 1), repeat=n)
-                       if 2 <= h.count(-1) <= n - 2]
-            ok = tot = sing = 0
-            lam, lamt = point(n, rng)
-            for hel in configs:
-                try:
-                    a = amp(lam, lamt, list(hel))
-                    b = parity(lam, lamt, list(hel))
-                except Singular:
-                    sing += 1
-                    continue
-                tot += 1
-                ok += (b - a).iszero()
-            complete &= tot > 0 and tot + sing == len(configs)
-            g3 &= ok == tot
-            print(f'  n={n}: planned {len(configs)}, evaluated {tot}, singular {sing}, parity {ok}/{tot}')
-        verdicts.append(('G3', g3))
-    if not complete:
-        print('INCONCLUSIVE: planned coverage not reached')
-        raise SystemExit(2)
+        verdicts.append(('G3', run('G3', '(post hoc) parity, A(lamt, lam, -h) = A(lam, lamt, h)',
+                                   range(4, args.max_n + 1), nontrivial, 1, g3_eval)))
+    print(f'\nsampler draws rejected by generic_point: {DRAWS["rejected"]}')
     for name, v in verdicts:
         print(name, 'PASS' if v else 'FAIL')
     if not all(v for _, v in verdicts):

@@ -143,6 +143,23 @@ def sub(lam, lamt, rng, recurse):
     return direct([outer(lam[k], lamt[k]) for k in range(len(lam))])
 
 
+@lru_cache(maxsize=None)
+def expanded_terms(n, i=0, j=2):
+    """Fully distributed BCFW summands (before any cancellation) for n legs shifted on (i, j):
+    one per three-point leaf product. Multiplies across each channel's two sub-amplitudes and adds
+    across channels, mirroring bcfw()'s channel enumeration and its (0, 2) sub-shifts."""
+    if n == 3:
+        return 1
+    tot = 0
+    for start in range(n):
+        for size in range(2, n - 1):
+            block = [(start + t) % n for t in range(size)]
+            if i not in block or j in block:
+                continue
+            tot += expanded_terms(size + 1) * expanded_terms(n - size + 1)
+    return tot
+
+
 def catalan(k):
     from math import comb
     return comb(2 * k, k) // (k + 1)
@@ -156,6 +173,10 @@ def main():
     ap.add_argument('--points', type=int, default=20)
     ap.add_argument('--seed', type=int, default=406)
     args = ap.parse_args()
+    if args.max_n < 4 or args.points < 1:
+        raise SystemExit('need --max-n >= 4 and --points >= 1')
+    # regression fixtures for the expanded-summand count (hand-checked at n = 4, 5)
+    assert expanded_terms(4, 0, 2) == 2 and expanded_terms(5, 0, 2) == 8
     rng = random.Random(args.seed)
     print('n  requested  drawn  rejected  evaluated  singular  B1 match  shift pairs  '
           'BCFW terms (min-max)  decompositions')
@@ -180,11 +201,8 @@ def main():
             moms = [outer(lam[k], lamt[k]) for k in range(n)]
             try:
                 a = direct(moms)
-                vals, ts = [], []
-                for (i, j) in pairs:
-                    COUNT['terms'] = 0
-                    vals.append(bcfw(lam, lamt, i, j, rng, recurse=True))
-                    ts.append(COUNT['terms'] // (n - 2))
+                vals = [bcfw(lam, lamt, i, j, rng, recurse=True) for (i, j) in pairs]
+                ts = [expanded_terms(n, i, j) for (i, j) in pairs]
             except Singular:
                 sing += 1
                 continue

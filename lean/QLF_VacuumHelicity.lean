@@ -31,8 +31,8 @@ Proved here, with no QLF-specific axioms (the footprints are Lean's `propext`, `
 * `helicity_one_witness`: `+>-<^/v\` closes with helicity one (`Pf = 4` in doubled areas).
 * `fold_blind_to_helicity`: the gauge mirror `+ ↔ −` flips a closure's helicity and leaves its
   Pauli fold unchanged. So `census_helicity_split`: the matrix census of closures splits equally
-  between helicity `+` and helicity `−`. No signed census sees helicity; only a perspective that
-  takes the gauge axis as a direction does.
+  between helicity `+` and helicity `−`. No Pauli-fold observable sees helicity; breaking
+  the mirror needs a reference that treats the gauge axis as a direction.
 * `joint_fold_blind`: the same holds jointly. In any interleaving of two histories, mirroring only the
   partner's letters keeps the fold when the partner closes, and flips the partner's helicity. So no
   signed count over interleavings sees relative helicity (§10c's `J1` null is forced).
