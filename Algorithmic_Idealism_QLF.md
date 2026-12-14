@@ -188,6 +188,56 @@ statistics. They are equal to the full-word values.
 census, not only in one clock. Failing at the lengths computed is incomplete, not negative:
 physical closures are far deeper than `n = 8`.
 
+## 7a. Synergy census: results
+
+Run with [`insight_synergy.py`](insight_synergy.py) after the §7 registration (7a2779f). The counts
+are exact integers, and only the logarithms are floating point. All controls passed: XOR gives
+`Syn = 1`, `T0` gives `Syn = 0` with `Unique_A = H(T0)`, and the fold product agrees with
+`twist_core.pauli_fold` on all 512 words of length 3. The `+I : −I` column reproduces the signed
+census `A_{2n}` (`−8, 120, −2144, 41896, −868608`, …).
+
+| `n` | closing pairs | `H(T1)` | `Syn/H(T1)` | `I(T1; folds)/H(T1)` | `H(T2)` | `Syn/H(T2)` | `+I : −I` |
+|---|---|---|---|---|---|---|---|
+| 1 | 8 | 0.5436 | 1.0000 | 1.0000 | 0 | not scored | 0 : 8 |
+| 2 | 168 | 0.2469 | 0.9433 | 0.7167 | 0.5917 | 0.4829 | 144 : 24 |
+| 3 | 5,120 | 0.1388 | 0.9397 | 0.4661 | 0.8695 | 0.7208 | 1,488 : 3,632 |
+| 4 | 190,120 | 0.0895 | 0.9411 | 0.3974 | 0.9647 | 0.8540 | 116,008 : 74,112 |
+| 5 | 7,939,008 | 0.0630 | 0.9431 | 0.3591 | 0.9914 | 0.9248 | 3,535,200 : 4,403,808 |
+| 6 | 357,713,664 | 0.0470 | 0.9450 | 0.3361 | 0.9980 | 0.9630 | 188,265,024 : 169,448,640 |
+| 7 | 16,993,726,464 | 0.0365 | 0.9466 | 0.3196 | 0.9996 | 0.9823 | 8,285,878,272 : 8,707,848,192 |
+| 8 | 839,358,285,480 | 0.0293 | 0.9479 | 0.3068 | 0.9999 | 0.9917 | 424,546,577,064 : 414,811,708,416 |
+
+**Verdicts against the registration.**
+
+* **P1 passes** at every `n = 1..8`. About 94 to 95 % of the joint closure verdict is synergistic,
+  and the share rises slowly from `n = 3`. At `n = 1` it is all synergy: one twist closes only with
+  its conjugate.
+* **P2 fails as registered, at `n = 1` only.** A one-twist branch's fold names the twist, so the
+  fold keeps the whole verdict. From `n = 2` to `8` the fold abstraction keeps strictly less, and its
+  share falls from 72 % to 31 %. The registered "every `n`" overlooked the one length where the fold
+  is the whole word.
+* **P3 fails as registered, at `n = 2` (0.483 < 1/2).** From `n = 3` to `8` it passes, rising from
+  72 % to 99 %. At `n = 2` the sign is lopsided (144 : 24), and each branch alone predicts a good part
+  of it.
+
+**What it shows.** The joint closure verdict is mostly held by the pair alone. Lean proves the
+pointwise version for every length: no record of one branch decides it, because every nonempty
+branch has a partner of its length that closes with it and one that does not
+(`verdict_needs_partner`, `verdict_needs_first`, [`QLF_InsightSynergy`](lean/QLF_InsightSynergy.lean)).
+The sign of a joint closure becomes almost pure synergy with depth, as in the XOR clock: as the
+signed census balances, each branch alone tells less about the sign. Abstracting each branch to its
+displacement keeps the verdict whole (structural), and abstracting it to its fold keeps a falling
+share. The right abstraction keeps the insight; the wrong one loses it.
+
+**Jim's reading, 2026-12-14:** *"every integration is a cooperation, a synthesis reducing future
+possibility,"* then *"selection from what might have been."* What is proved under it: of the partners of a nonempty branch `A` with its length,
+those that close with it are a nonempty, proper subset (`integration_narrows`). Joining selects. That
+the selection is a cooperation, and that it is what insight does, is the reading. The census measures
+how strongly it selects: the closing fraction falls from `1/8` at `n = 1` to about `3.0 × 10⁻³` at
+`n = 8`.
+
+Incomplete, not negative: `n = 8` is 24 bits a branch, far below physical closures.
+
 ## References
 
 * M. P. Müller, *Law without law: from observer states to physics via algorithmic information

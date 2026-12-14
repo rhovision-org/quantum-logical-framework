@@ -3069,6 +3069,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InsightSynergy.closes_with_rc": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InsightSynergy.gauge_partner_fails": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InsightSynergy.integration_narrows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InsightSynergy.verdict_needs_first": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InsightSynergy.verdict_needs_partner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InteractingKinematics.char_unique": [
     "Classical.choice",
     "Quot.sound",

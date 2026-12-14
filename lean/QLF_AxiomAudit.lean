@@ -239,6 +239,7 @@ import QLF_WhitescarverClock
 import QLF_DiscreteTwistor
 import QLF_ZFAHedron
 import QLF_VacuumHelicity
+import QLF_InsightSynergy
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -2003,3 +2004,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.VacuumHelicity.norm_agree
 #print axioms QLF.VacuumHelicity.fold_mirrorPartner
 #print axioms QLF.VacuumHelicity.joint_fold_blind
+#print axioms QLF.InsightSynergy.closes_with_rc
+#print axioms QLF.InsightSynergy.gauge_partner_fails
+#print axioms QLF.InsightSynergy.verdict_needs_partner
+#print axioms QLF.InsightSynergy.verdict_needs_first
+#print axioms QLF.InsightSynergy.integration_narrows
