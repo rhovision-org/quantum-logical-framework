@@ -291,6 +291,40 @@ included, with no singular kinematics in 1,340 configurations. What it does not 
 new about QLF. The three-point amplitudes and their helicities were put in. The step that would
 make this QLF's own is the helicity carrier (§10).
 
+## 10. Helicity carrier: what every 3D perspective agrees on (registered before the run)
+
+T1 left one gap: helicity `−π†yπ` needs the imaginary part `y` of a complex point, and no closure
+object was known to supply it. Jim's lead: consider every 3D perspective on the 4D rejoining.
+
+A closure is a closed walk on `ℤ⁴` (axes: gauge, x, y, z). It rejoins, so its displacement is zero,
+but it still encloses an oriented area in each of the six coordinate planes, `A_ab` (the Lévy area,
+an integer for a closed axis-step walk). That is a bivector. A 3D perspective picks one axis as
+time. It then reads the bivector as two 3-vectors: `E` (areas in the planes containing the time
+axis) and `B` (areas in the three planes that do not). Each perspective sees a different `E` and
+`B`, and so a different imaginary part of `F = E + iB` (Riemann–Silberstein). One number survives
+every choice: `E·B = ±Pf(A)`, with `Pf(A) = A₀₁A₂₃ − A₀₂A₁₃ + A₀₃A₁₂`. It is odd under a mirror,
+even under time reversal (reversing the walk negates `A`), integer-valued, and nonzero only for a
+closure that uses all four axes. These are the transformation properties of helicity, and of T1's
+Gaussian twistors, whose helicity is an integer.
+
+**Candidate:** the helicity of a closure is `Pf(A)`, the one part of its enclosed area that every
+3D perspective agrees on. `B` in a chosen perspective is the candidate for `y`.
+
+Script: [`helicity_carrier.py`](helicity_carrier.py), all closures of length ≤ 8.
+
+| | Prediction | Kill condition |
+|---|---|---|
+| **H0** | `E·B = ±Pf(A)` in each of the four perspectives, the sign fixed by the perspective. | Any mismatch. This is an algebraic identity, so it checks the code, not QLF. |
+| **H1** | No closure shorter than 8 has `Pf ≠ 0`; at length 8 some do. | A shorter one, or none at 8. The first half is structural (four axes need eight steps). |
+| **H2** | At length 8 the most common nonzero `\|Pf\|` (the mode) is 1: the shortest helicity-carrying closures are mostly helicity ±1, like a photon. | The mode is not 1. |
+| **H3** | `Pf` and `−Pf` occur equally often at every length. | Any asymmetry. Forced by mirror symmetry, so this also checks the code. |
+
+Measured without a prediction: the signed census (fold sign) restricted to `Pf ≠ 0`, which bears on
+whether the histories that change sign are the helicity-carrying ones.
+
+Not tested here: that `B` is T1's `y`, that is, that a closure's twistor built from `x + iB` has
+helicity `Pf`. The spinor map from a bivector to `y` is the next step if H2 passes.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
