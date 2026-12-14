@@ -459,6 +459,31 @@ The concrete target remains `RhoCorrespondence` in §2B.10, plus the self-query 
 [`verification/strange-loop/rho_correspondence_target.md`](verification/strange-loop/rho_correspondence_target.md).
 Both are `NOT_STARTED` and outside the 375-anchor baseline.
 
+## 2C. Bits to qubits to bits: a loop that returns relative to its reader (2026-12-14)
+
+Jim's sequence: *"qubits from bits"*, *"bits from qubits"*, *"strange loops."*
+
+* **Bits to qubit (proved).** A history of twists folds to a qubit state, and two histories are the
+  same state exactly when no joint closure with phase tells them apart
+  ([`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean), the greatest
+  bisimulation). The map forgets geometry: a closure's area Pfaffian, a candidate helicity, never
+  reaches the fold (`fold_blind_to_helicity`, `joint_fold_blind` in
+  [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
+* **Qubit to bits (proved in parts).** Each closure yields one bit, `log 2`
+  ([`QLF_SpinorInformation`](lean/QLF_SpinorInformation.lean)). Which distinctions come back depends
+  on the reader: a quantity that a mirror preserves cannot recover the Pfaffian's sign
+  (`mirror_invariant_blind`), so recovering it needs a handed reference.
+* **The loop (reading, `B-OPEN`).** The reader is itself a history of bits in the same possibility
+  space (there is one closure network), so the round trip bits → qubit → bits runs through the
+  reader's own bits. It closes up to observational equivalence relative to that reader, not as an
+  identity. In §1's terms it is typed (levels: twist histories and fold classes; maps: the fold and
+  closure readout) and conservative (the fold only forgets, so the return carries nothing the bits
+  did not have). The proved parts are the two maps;
+  calling their composite a strange loop is a reading.
+
+See [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d and
+[Quantum_Logic_Foundations.md](Quantum_Logic_Foundations.md) §5.
+
 ## 3. Observer loops are not time loops
 
 The observer/consciousness layer has the same proposed shape. The proposed QLF observer is a finite
