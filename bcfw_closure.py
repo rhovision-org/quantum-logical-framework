@@ -149,17 +149,22 @@ def catalan(k):
 
 
 def main():
+    """Fail-closed run: every verdict needs complete planned coverage, and the exit status is
+    nonzero unless B1, B2 and B3 all pass."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--max-n', type=int, default=8)
     ap.add_argument('--points', type=int, default=20)
     ap.add_argument('--seed', type=int, default=406)
     args = ap.parse_args()
     rng = random.Random(args.seed)
-    print('n  points  singular  B1 match  shift pairs  BCFW terms  decompositions')
-    ok_all = True
+    print('n  requested  drawn  rejected  evaluated  singular  B1 match  shift pairs  '
+          'BCFW terms (min-max)  decompositions')
+    b1 = b3 = True
+    complete = True
+    total_eval = total_sing = 0
     for n in range(4, args.max_n + 1):
-        good = sing = match = 0
-        terms = None
+        good = sing = match = rejected = 0
+        terms = []
         pairs = [(i, j) for i in range(n) for j in range(n)
                  if i < j and (j - i) % n not in (1, n - 1)]
         tried = 0
@@ -167,6 +172,7 @@ def main():
             tried += 1
             pt = generic_point(n, rng)
             if pt is None:
+                rejected += 1
                 continue
             lam_d, lamt_d = pt
             lam = [lam_d[k] for k in range(1, n + 1)]
@@ -174,24 +180,37 @@ def main():
             moms = [outer(lam[k], lamt[k]) for k in range(n)]
             try:
                 a = direct(moms)
-                vals = []
+                vals, ts = [], []
                 for (i, j) in pairs:
                     COUNT['terms'] = 0
                     vals.append(bcfw(lam, lamt, i, j, rng, recurse=True))
-                    if (i, j) == pairs[0]:
-                        t = COUNT['terms'] // (n - 2)
+                    ts.append(COUNT['terms'] // (n - 2))
             except Singular:
                 sing += 1
                 continue
             good += 1
+            terms.extend(ts)
             if all((v - a).iszero() for v in vals):
                 match += 1
             else:
-                ok_all = False
-            terms = t
-        print(f'{n}  {good:>6}  {sing:>8}  {match:>4}/{good:<4}  {len(pairs):>11}  '
-              f'{terms:>10}  {catalan(n - 2):>14}')
-    print('B1', 'PASS' if ok_all else 'FAIL')
+                b1 = False
+        if good + sing < args.points or good == 0:
+            complete = False
+        total_eval += good + sing
+        total_sing += sing
+        if terms and min(terms) < catalan(n - 2):
+            b3 = False
+        span = f'{min(terms)}-{max(terms)}' if terms else 'none'
+        print(f'{n}  {args.points:>9}  {tried:>5}  {rejected:>8}  {good:>9}  {sing:>8}  '
+              f'{match:>4}/{good:<4}  {len(pairs):>11}  {span:>20}  {catalan(n - 2):>14}')
+    b2 = total_eval > 0 and total_sing * 100 < total_eval
+    if not complete:
+        print('INCONCLUSIVE: planned coverage not reached for some n')
+        raise SystemExit(2)
+    for name, ok in (('B1', b1), ('B2', b2), ('B3', b3)):
+        print(name, 'PASS' if ok else 'FAIL')
+    if not (b1 and b2 and b3):
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

@@ -72,7 +72,12 @@ def check_fold(rng, ws):
         assert abs(m[0] - want) < 1e-9 and abs(m[3] - want) < 1e-9 and abs(m[1]) < 1e-9
 
 
+MIRROR0 = str.maketrans('+-', '-+')
+
+
 def main():
+    """Registered J1 run, plus the regression that shows why its null is forced
+    (QLF_VacuumHelicity.joint_fold_blind). Exit 1 if the mirror pairing ever fails."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--pairs', type=int, default=3000)
     ap.add_argument('--seed', type=int, default=4064)
@@ -84,19 +89,29 @@ def main():
     plus = [w for w, h in hel if h > 0]
     minus = [w for w, h in hel if h < 0]
     print(f'{len(plus)} helicity +1 and {len(minus)} helicity -1 closures of length 8; fold check passed')
-    same, opp = [], []
+    same, opp, mism = [], [], 0
     for _ in range(args.pairs):
         a = rng.choice(plus)
-        same.append(joint(a, rng.choice(plus)))
+        b = rng.choice(plus)
+        sab = joint(a, b)
+        same.append(sab)
         opp.append(joint(a, rng.choice(minus)))
+        mb = b.translate(MIRROR0)
+        assert pf(areas(mb)) == -pf(areas(b))
+        mism += joint(a, mb) != sab
     ms, mo = statistics.mean(same), statistics.mean(opp)
-    se = (statistics.variance(same) / len(same) + statistics.variance(opp) / len(opp)) ** 0.5
-    z = (ms - mo) / se
+    diffs = [x - y for x, y in zip(same, opp)]
+    sd = statistics.stdev(diffs)
+    z = (ms - mo) / (sd / len(diffs) ** 0.5) if sd > 0 else (0.0 if ms == mo else float('inf'))
     print(f'same helicity:     mean S = {ms:.2f}  (sd {statistics.stdev(same):.1f})')
     print(f'opposite helicity: mean S = {mo:.2f}  (sd {statistics.stdev(opp):.1f})')
-    print(f'difference = {ms - mo:.2f}, z = {z:.2f}')
+    print(f'difference = {ms - mo:.2f}, paired z = {z:.2f}')
     verdict = 'COUPLES' if abs(z) > 5 else ('NO COUPLING SEEN' if abs(z) < 2 else 'UNDETERMINED')
-    print('J1', verdict)
+    print('J1', verdict, '(registered rule; the null is forced, see below)')
+    print(f'mirror-paired regression: S(a, b) = S(a, mirror0 b) in {args.pairs - mism}/{args.pairs} pairs, '
+          f'while Pf(mirror0 b) = -Pf(b) in all')
+    if mism:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

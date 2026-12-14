@@ -14,11 +14,16 @@ twice that area (the shoelace sum `Σ x_a Δx_b − x_b Δx_a`, an integer) for 
 A 3D perspective picks one axis `t` as time. It reads the area bivector as two 3-vectors: `E`, the
 areas of the three planes containing `t`, and `B`, the areas of the three planes that do not.
 
-Proved here, with no axioms:
+Proved here, with no QLF-specific axioms (the footprints are Lean's `propext`, `Classical.choice`,
+`Quot.sound`):
 
 * `perspective_agree`: in every one of the four perspectives `E·B = ±Pf`, where
-  `Pf = A₀₁A₂₃ − A₀₂A₁₃ + A₀₃A₁₂`. The helicity `Pf` is the one quantity all perspectives share.
-* `perspectives_differ`: different perspectives see different `E` on the same closure.
+  `Pf = A₀₁A₂₃ − A₀₂A₁₃ + A₀₃A₁₂`, with the sign set by the perspective's orientation. (`A` here is
+  twice the area, so this `Pf` is four times the Pfaffian that `helicity_carrier.py` prints.)
+* `perspectives_differ`, `perspectives_differ_B`: different perspectives see different `E` and `B`
+  on the same closure (witnessed on one plaquette, not proved for every closure).
+* `norm_agree`: `|E|² + |B|²` is also shared by every perspective; it is mirror-even, so `Pf` is the
+  shared quantity that tells the handedness, not the only shared quantity.
 * `vacuum_net_action`: every closure has zero net displacement (the definition, restated).
 * `vacuum_net_area`: summed over all closures of any length, every plane's area is zero.
 * `vacuum_net_helicity`: summed over all closures of any length, the helicity is zero.
@@ -28,6 +33,9 @@ Proved here, with no axioms:
   Pauli fold unchanged. So `census_helicity_split`: the matrix census of closures splits equally
   between helicity `+` and helicity `−`. No signed census sees helicity; only a perspective that
   takes the gauge axis as a direction does.
+* `joint_fold_blind`: the same holds jointly. In any interleaving of two histories, mirroring only the
+  partner's letters keeps the fold when the partner closes, and flips the partner's helicity. So no
+  signed count over interleavings sees relative helicity (§10c's `J1` null is forced).
 * `mirror_invariant_blind`: more generally, any quantity that one mirror leaves unchanged totals the
   same over both helicities. Helicity is visible only relative to something handed.
 
@@ -139,6 +147,24 @@ theorem perspective_agree (w : List Twist) (t : Fin 4) :
 theorem perspectives_differ :
     E [.plus, .right, .minus, .left] 0 0 = 2 ∧ E [.plus, .right, .minus, .left] 1 0 = -2 := by
   decide
+
+/-- `B` differs too: on the plaquette `+>-<` the time-axis-0 perspective sees no `B` at all, while
+    the time-axis-2 perspective sees `B = (0, 0, 2)`. -/
+theorem perspectives_differ_B :
+    (∀ k, B [.plus, .right, .minus, .left] 0 k = 0) ∧ B [.plus, .right, .minus, .left] 2 2 = 2 := by
+  refine ⟨fun k => ?_, by decide⟩
+  fin_cases k <;> decide
+
+/-- The other shared quantity: `|E|² + |B|²` is the total squared area in every perspective. It is
+    unchanged by every mirror, so it cannot tell the helicities apart; `Pf` is the shared quantity
+    that a mirror negates. -/
+theorem norm_agree (w : List Twist) (t : Fin 4) :
+    ∑ k : Fin 3, (E w t k ^ 2 + B w t k ^ 2) =
+      A w 0 1 ^ 2 + A w 0 2 ^ 2 + A w 0 3 ^ 2 + A w 1 2 ^ 2 + A w 1 3 ^ 2 + A w 2 3 ^ 2 := by
+  have h10 := A_antisymm w 0 1; have h20 := A_antisymm w 0 2; have h30 := A_antisymm w 0 3
+  have h21 := A_antisymm w 1 2; have h31 := A_antisymm w 1 3; have h32 := A_antisymm w 2 3
+  fin_cases t <;>
+    simp [E, B, spatial, Fin.sum_univ_three, h10, h20, h30, h21, h31, h32] <;> ring
 
 /-- The closures of length `n`: the vacuum's histories of that length. -/
 def closures (n : ℕ) : Finset (List Twist) :=
@@ -279,5 +305,41 @@ theorem mirror_invariant_blind {β : Type} [AddCommMonoid β] (c : Fin 4) (n : �
   · intro w _; exact map_mirror_mirror c w
   · intro w _; exact map_mirror_mirror c w
   · intro w _; exact (hf w).symm
+
+/-- A word whose letters are tagged by which closure they come from: `true` marks the partner. -/
+abbrev Tagged := List (Bool × Twist)
+
+/-- The interleaved history itself. -/
+def plain (l : Tagged) : List Twist := l.map Prod.snd
+
+/-- The same interleaving with only the partner's letters gauge-mirrored. -/
+def mirrorPartner (l : Tagged) : List Twist := l.map (fun p => if p.1 then mirror 0 p.2 else p.2)
+
+/-- The partner's letters, in order. -/
+def partner (l : Tagged) : List Twist := (l.filter (fun p => p.1)).map Prod.snd
+
+theorem fold_mirrorPartner (l : Tagged) :
+    twistMatrixFold (mirrorPartner l) = ((-1 : ℂ) ^ (disp (partner l) 0)) • twistMatrixFold (plain l) := by
+  induction l with
+  | nil => simp [mirrorPartner, plain, partner, twistMatrixFold]
+  | cons p l ih =>
+    obtain ⟨b, t⟩ := p
+    cases b
+    · simp only [mirrorPartner, plain, partner, List.map_cons, List.filter_cons] at ih ⊢
+      simp only [Bool.false_eq_true, ↓reduceIte, QLF.ZFAHedron.fold_cons]
+      rw [ih, mul_smul_comm]
+    · simp only [mirrorPartner, plain, partner, List.map_cons, List.filter_cons] at ih ⊢
+      simp only [↓reduceIte, QLF.ZFAHedron.fold_cons, List.map_cons, disp_cons]
+      rw [ih, toMatrix_mirror0, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), smul_mul_smul_comm, gsign]
+
+/-- **No joint count sees relative helicity.** In any interleaving of two histories, gauge-mirroring
+    only the partner's letters leaves the Pauli fold unchanged whenever the partner is a closure, while
+    it negates the partner's helicity (`Pf_mirror`). So any signed count over interleavings, such as
+    §10c's `S(w₁, w₂)`, takes the same value for a partner and for its opposite-helicity mirror. -/
+theorem joint_fold_blind (l : Tagged) (h : ∀ i, disp (partner l) i = 0) :
+    twistMatrixFold (mirrorPartner l) = twistMatrixFold (plain l) ∧
+      Pf ((partner l).map (mirror 0)) = -Pf (partner l) := by
+  refine ⟨?_, Pf_mirror _⟩
+  rw [fold_mirrorPartner, h 0, zpow_zero, one_smul]
 
 end QLF.VacuumHelicity

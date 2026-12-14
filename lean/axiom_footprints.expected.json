@@ -6474,6 +6474,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.VacuumHelicity.fold_mirrorPartner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumHelicity.helicity_needs_four_axes": [
     "Classical.choice",
     "Quot.sound",
@@ -6484,7 +6489,17 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.VacuumHelicity.joint_fold_blind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumHelicity.mirror_invariant_blind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.norm_agree": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -6495,6 +6510,11 @@
     "propext"
   ],
   "QLF.VacuumHelicity.perspectives_differ": [
+    "propext"
+  ],
+  "QLF.VacuumHelicity.perspectives_differ_B": [
+    "Classical.choice",
+    "Quot.sound",
     "propext"
   ],
   "QLF.VacuumHelicity.vacuum_net_action": [
