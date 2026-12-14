@@ -349,6 +349,33 @@ What it does not show: that `B` is T1's imaginary part `y`, so that a closure's 
 `x + iB` has helicity `Pf`. Nor does it show that the ±1 closures are photons. The values match;
 the identification is a reading until the spinor map is built.
 
+### 10b. Proved: the vacuum has no net action, area or helicity; perspectives agree only on helicity
+
+Jim's reading (2026-12-14): *"absolute vacuum, no action. From this cube inaction is perceived as
+action only by perspective interaction."* [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean),
+no axioms, proves the parts of it that are statements about closures. Here "the vacuum" means all
+closures of a given length together:
+
+| Theorem | Statement |
+|---|---|
+| `vacuum_net_action` | Every closure rejoins: zero net displacement on every axis. |
+| `vacuum_net_area` | Summed over the vacuum, the area in every plane is zero. |
+| `vacuum_net_helicity` | Summed over the vacuum, the helicity is zero. |
+| `perspective_agree` | In each of the four 3D perspectives, `E·B = (−1)^t Pf`: all agree on a closure's helicity. |
+| `perspectives_differ` | The `E` (and `B`) a perspective sees differ between perspectives on the same closure. |
+| `helicity_needs_four_axes` | A closure that never moves along some axis has helicity zero. |
+| `helicity_one_witness` | `+>-<^/v\` closes with helicity one. |
+
+So the vacuum taken whole is inaction three times over (no action, no area, no helicity). A single
+closure has a definite helicity that every perspective shares. Its field, the split into `E` and
+`B`, exists only from a perspective. The census of §10a adds what the theorems do not: the shortest
+helicity-carrying closures have length 8 and helicity ±1 only.
+
+The vanishing sums come from a mirror symmetry of the closure set. That is the proof, and it is
+also the limit: they hold for any set closed under a mirror, so they do not by themselves single out
+QLF's vacuum. The physical identification (that `E`, `B` are electromagnetic fields and the
+helicity-one closures are photons) stays a reading.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.

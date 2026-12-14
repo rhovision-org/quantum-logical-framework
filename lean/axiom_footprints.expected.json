@@ -6441,6 +6441,52 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.VacuumHelicity.A_mirror": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.Pf_mirror": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.area_antisymm": [
+    "propext"
+  ],
+  "QLF.VacuumHelicity.helicity_needs_four_axes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.helicity_one_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.perspective_agree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.perspectives_differ": [
+    "propext"
+  ],
+  "QLF.VacuumHelicity.vacuum_net_action": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.vacuum_net_area": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.vacuum_net_helicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumResolvent.chain_tendsto": [
     "Classical.choice",
     "Quot.sound",
