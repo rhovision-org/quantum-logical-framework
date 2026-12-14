@@ -407,6 +407,10 @@ applied to one partner only flips that partner's helicity. It changes no fold si
 fold as `±I`, and a closure has as many `+` as `−`. So `S(w₁, w₂) = S(w₁, mirror₀ w₂)` for every
 pair, which was checked on 500 sampled pairs with 0 mismatches. The same holds for any
 fold-based count over any number of closures, so **no signed census can see helicity**.
+Proved in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean), with no axioms:
+`fold_blind_to_helicity` (on a closure, the gauge mirror keeps the Pauli fold and negates the helicity)
+and `census_helicity_split` (the matrix census of closures of any length splits equally between
+positive and negative helicity).
 
 What this says about the carrier: the fold treats the gauge axis as a phase, a scalar. Helicity
 needs the gauge axis read as a direction, a time axis that a perspective chooses. That is Jim's

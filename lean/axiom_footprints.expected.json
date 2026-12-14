@@ -6454,6 +6454,21 @@
   "QLF.VacuumHelicity.area_antisymm": [
     "propext"
   ],
+  "QLF.VacuumHelicity.census_helicity_split": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.fold_blind_to_helicity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.VacuumHelicity.fold_mirror0": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.VacuumHelicity.helicity_needs_four_axes": [
     "Classical.choice",
     "Quot.sound",

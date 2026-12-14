@@ -1994,3 +1994,6 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.VacuumHelicity.helicity_one_witness
 #print axioms QLF.VacuumHelicity.A_mirror
 #print axioms QLF.VacuumHelicity.area_antisymm
+#print axioms QLF.VacuumHelicity.fold_mirror0
+#print axioms QLF.VacuumHelicity.fold_blind_to_helicity
+#print axioms QLF.VacuumHelicity.census_helicity_split

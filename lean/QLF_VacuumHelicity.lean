@@ -1,4 +1,4 @@
-import QLF_DiscreteTwistor
+import QLF_ZFAHedron
 
 /-!
 # Vacuum helicity: inaction in 4D, action by perspective
@@ -24,6 +24,10 @@ Proved here, with no axioms:
 * `vacuum_net_helicity`: summed over all closures of any length, the helicity is zero.
 * `helicity_needs_four_axes`: a closure missing an axis has helicity zero.
 * `helicity_one_witness`: `+>-<^/v\` closes with helicity one (`Pf = 4` in doubled areas).
+* `fold_blind_to_helicity`: the gauge mirror `+ ↔ −` flips a closure's helicity and leaves its
+  Pauli fold unchanged. So `census_helicity_split`: the matrix census of closures splits equally
+  between helicity `+` and helicity `−`. No signed census sees helicity; only a perspective that
+  takes the gauge axis as a direction does.
 
 So the vacuum, all closures of a length taken together, has no net action, no net area and no net
 helicity. A single closure has a definite helicity that every perspective agrees on; how it splits
@@ -208,5 +212,48 @@ theorem helicity_one_witness :
   refine ⟨?_, by decide⟩
   rw [closures, Finset.mem_filter, mem_words]
   exact ⟨rfl, by decide⟩
+
+-- ==========================================
+-- The fold cannot see helicity
+-- ==========================================
+
+/-- The sign the gauge mirror puts on a twist's matrix. -/
+noncomputable def gsign (t : Twist) : ℂ := (-1 : ℂ) ^ (step t 0)
+
+theorem toMatrix_mirror0 (t : Twist) : (mirror 0 t).toMatrix = gsign t • t.toMatrix := by
+  cases t <;> simp [mirror, gsign, step, Twist.toMatrix]
+
+theorem fold_mirror0 (w : List Twist) :
+    twistMatrixFold (w.map (mirror 0)) = ((-1 : ℂ) ^ (disp w 0)) • twistMatrixFold w := by
+  induction w with
+  | nil => simp [twistMatrixFold]
+  | cons t w ih =>
+    rw [List.map_cons, QLF.ZFAHedron.fold_cons, QLF.ZFAHedron.fold_cons, ih, toMatrix_mirror0,
+      disp_cons, zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), smul_mul_smul_comm, gsign]
+
+/-- **The fold cannot see helicity.** On a closure, the gauge mirror flips the helicity and leaves
+    the Pauli fold unchanged. -/
+theorem fold_blind_to_helicity (w : List Twist) (hw : ∀ i, disp w i = 0) :
+    twistMatrixFold (w.map (mirror 0)) = twistMatrixFold w ∧ Pf (w.map (mirror 0)) = -Pf w := by
+  refine ⟨?_, Pf_mirror w⟩
+  rw [fold_mirror0, hw 0, zpow_zero, one_smul]
+
+/-- **The census splits equally between the helicities.** The summed Pauli fold of the closures of
+    length `n` with positive helicity equals that of the closures with negative helicity. -/
+theorem census_helicity_split (n : ℕ) :
+    ∑ w ∈ (closures n).filter (fun w => 0 < Pf w), twistMatrixFold w =
+      ∑ w ∈ (closures n).filter (fun w => Pf w < 0), twistMatrixFold w := by
+  apply Finset.sum_nbij' (fun w => w.map (mirror 0)) (fun w => w.map (mirror 0))
+  · intro w hw
+    rw [Finset.mem_filter] at hw ⊢
+    exact ⟨mirror_mem 0 n w hw.1, by rw [Pf_mirror]; linarith [hw.2]⟩
+  · intro w hw
+    rw [Finset.mem_filter] at hw ⊢
+    exact ⟨mirror_mem 0 n w hw.1, by rw [Pf_mirror]; linarith [hw.2]⟩
+  · intro w _; exact map_mirror_mirror 0 w
+  · intro w _; exact map_mirror_mirror 0 w
+  · intro w hw
+    rw [Finset.mem_filter, closures, Finset.mem_filter] at hw
+    exact (fold_blind_to_helicity w hw.1.2).1.symm
 
 end QLF.VacuumHelicity
