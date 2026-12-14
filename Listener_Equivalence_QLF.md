@@ -118,8 +118,9 @@ quotient `S/~_B`, the `W_micro`/`W_B` split, and the QKB/self-model reading.
 
 ---
 
-**A distinction the quotient forgets: helicity** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). A closure's helicity (the
-`E·B` of its enclosed area, the same from every 3D perspective) is invisible to every Pauli fold.
+**A distinction the quotient forgets: helicity** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). A closure's area Pfaffian `Pf`, a
+candidate helicity (each 3D perspective sees `E·B = (−1)^t Pf`, so the orientation-corrected `Pf` is
+what they share), is invisible to every Pauli fold.
 On a closure the gauge mirror flips it and keeps the fold, and the census splits equally between
 the helicities (`fold_blind_to_helicity`, `census_helicity_split`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). So the Hilbert-space
 quotient, which keeps exactly what joint closures with phase distinguish, drops it. It lives in

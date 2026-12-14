@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""On-shell (BCFW) recursion of the closure amplitude on Gaussian-integer spinor momenta.
+"""On-shell (BCFW) recursion of the closure amplitude on Gaussian-rational spinor momenta.
 
 Issue #406, package T4 step 1. Part of the Quantum Logical Framework (QLF), see README.md.
 Write-up and registered predictions: Twistors_In_QLF.md section 9.
 
 The closure amplitude (Hidden_Zeros_Closure.md section 1, weight W0) is the sum over complete
 closure decompositions of prod 1/X, the planar Tr(phi^3) amplitude. Momenta are p_k = lam_k lamt_k^T
-with entries in Z[i] (Hidden_Zeros_Closure.md section 9); X = det of a sum of momenta.
+from hidden_zero_spinors.generic_point: every lam and all but two lamt in Z[i], the last two lamt
+solved by momentum conservation and Gaussian-rational, Q(i), in general (Twistors_In_QLF.md section
+9); X = det of a sum of momenta.
 
 Direct value: Berends-Giele recursion (the sum over decompositions).
 BCFW: shift lamt_i -> lamt_i + z lamt_j, lam_j -> lam_j - z lam_i for non-adjacent legs i, j, and
@@ -82,17 +84,11 @@ def split(P, rng):
     return lam, lamt
 
 
-COUNT = {'terms': 0}
-
-
 def bcfw(lam, lamt, i=0, j=None, rng=None, recurse=True):
     """BCFW value of the amplitude of legs given by spinor lists, shifting legs i and j."""
     n = len(lam)
     if n == 3:
-        COUNT['terms'] += 1
         return G(1)
-    if n == 4 or not recurse:
-        pass
     if j is None:
         j = (i + 2) % n
     moms = [outer(lam[k], lamt[k]) for k in range(n)]
@@ -136,7 +132,6 @@ def bcfw(lam, lamt, i=0, j=None, rng=None, recurse=True):
 
 def sub(lam, lamt, rng, recurse):
     if len(lam) == 3:
-        COUNT['terms'] += 1
         return G(1)
     if recurse:
         return bcfw(lam, lamt, 0, 2, rng, recurse)
@@ -174,7 +169,8 @@ def main():
     ap.add_argument('--seed', type=int, default=406)
     args = ap.parse_args()
     if args.max_n < 4 or args.points < 1:
-        raise SystemExit('need --max-n >= 4 and --points >= 1')
+        print('INCONCLUSIVE: need --max-n >= 4 and --points >= 1')
+        raise SystemExit(2)
     # regression fixtures for the expanded-summand count (hand-checked at n = 4, 5)
     assert expanded_terms(4, 0, 2) == 2 and expanded_terms(5, 0, 2) == 8
     rng = random.Random(args.seed)

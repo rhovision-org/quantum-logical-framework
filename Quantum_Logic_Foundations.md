@@ -225,8 +225,9 @@ qubit state exactly when no joint closure with phase tells them apart
 forgets geometry. Example, proved: a closure's area Pfaffian, the `E·B` every axis-as-time perspective
 agrees on up to sign and a candidate helicity, is invisible to the fold. The gauge mirror flips it and
 keeps the fold (`fold_blind_to_helicity`, `joint_fold_blind` in
-[`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). So the bits carry distinctions the qubit does not,
-and reading them back needs a handed reference, not a phase.
+[`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). So the bits carry distinctions the qubit does not.
+No function of the fold alone recovers them; a reader needs the history's geometry, and then a
+handed reference to tell the Pfaffian's signs apart.
 
 ## 5. The demonstration
 

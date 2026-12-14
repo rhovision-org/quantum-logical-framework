@@ -148,7 +148,7 @@ def point(n, rng, cap=1000):
             lam_d, lamt_d = pt
             return [lam_d[k] for k in range(1, n + 1)], [lamt_d[k] for k in range(1, n + 1)]
         DRAWS['rejected'] += 1
-    raise SystemExit(f'INCONCLUSIVE: sampler rejected {cap} draws in a row at n = {n}')
+    inconclusive(f'sampler rejected {cap} draws in a row at n = {n}')
 
 
 # The anti-MHV three-point sign, recorded once (calibrated at n = 4 on seed 4062 when the run was
@@ -171,24 +171,58 @@ def parity(lam, lamt, hel, shift=None):
     return amp(lamt, lam, [-h for h in hel], shift)
 
 
-def full_point(n, rng, configs, evaluate, max_discard):
+def inconclusive(msg):
+    print('INCONCLUSIVE:', msg)
+    raise SystemExit(2)
+
+
+def full_point(n, rng, configs, evaluate, budget, draw=None):
     """Draw points until one is non-singular for every configuration; return its results and the
-    number of points discarded as singular."""
+    number of points discarded as singular. `budget` is what remains of the batch's discard budget."""
+    draw = draw or point
     discarded = 0
     while True:
-        lam, lamt = point(n, rng)
+        lam, lamt = draw(n, rng)
         try:
             return [evaluate(lam, lamt, list(h)) for h in configs], discarded
         except Singular:
             discarded += 1
-            if discarded > max_discard:
-                raise SystemExit(f'INCONCLUSIVE: more than {max_discard} singular points at n = {n}')
+            if discarded > budget:
+                inconclusive(f'singular points exceeded the batch budget at n = {n}')
+
+
+def self_test():
+    """Deterministic check of the discard budget: a batch of npts points may discard at most npts
+    in total, and exceeding it exits 2."""
+    def always_singular(lam, lamt, hel):
+        raise Singular
+    calls = {'n': 0}
+
+    def fake_draw(n, rng):
+        calls['n'] += 1
+        return None, None
+    try:
+        full_point(4, None, [(1,)], always_singular, 3, draw=fake_draw)
+    except SystemExit as e:
+        assert e.code == 2 and calls['n'] == 4, (e.code, calls)
+    else:
+        raise AssertionError('budget not enforced')
+    seq = iter([True, False, False, True])   # singular, ok, ok, singular...
+
+    def sometimes(lam, lamt, hel):
+        if next(seq):
+            raise Singular
+        return True
+    res, d = full_point(4, None, [(1,)], sometimes, 1, draw=fake_draw)
+    assert res == [True] and d == 1
+    print('self-test: discard budget enforced (exit 2 when exceeded)')
 
 
 def main():
     """Fail-closed run. Every planned point is evaluated on every configuration: a point singular
-    for any configuration is discarded and redrawn (counted), up to a budget of one discard per
-    planned point. Exit 0 only if every verdict passes; 1 on a FAIL; 2 if INCONCLUSIVE."""
+    for any configuration is discarded and redrawn (counted). Each batch of npts points (one n, one
+    test) may discard at most npts points in total. Exit 0 only if every verdict passes; 1 on a
+    FAIL; 2 if INCONCLUSIVE."""
     ap = argparse.ArgumentParser()
     ap.add_argument('--points', type=int, default=10)
     ap.add_argument('--max-n', type=int, default=7)
@@ -196,9 +230,13 @@ def main():
     ap.add_argument('--rule', choices=('corrected', 'registered'), default='corrected',
                     help="excluded shift: corrected (+,-) or the registered run's (-,+)")
     ap.add_argument('--no-parity', action='store_true')
+    ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()
+    if args.self_test:
+        self_test()
+        return
     if args.max_n < 5 or args.points < 1:
-        raise SystemExit('need --max-n >= 5 and --points >= 1')
+        inconclusive('need --max-n >= 5 and --points >= 1')
     RULE['bad'] = (1, -1) if args.rule == 'corrected' else (-1, 1)
     check_sign()
     rng = random.Random(args.seed)
@@ -225,7 +263,7 @@ def main():
             configs = configs_of(n)
             ok = tot = disc = 0
             for _ in range(npts):
-                res, d = full_point(n, rng, configs, evaluate, npts)
+                res, d = full_point(n, rng, configs, evaluate, npts - disc)
                 disc += d
                 tot += len(res)
                 ok += sum(res)

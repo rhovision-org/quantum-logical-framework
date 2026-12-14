@@ -438,9 +438,10 @@ statement that coordinates are relative while `ds²` is invariant. The analogy i
 A closure's enclosed area splits into `E` and `B` only once a perspective takes one axis as time,
 and the four choices see different splits (`perspectives_differ`, `perspectives_differ_B`). Two
 quantities are shared by every choice: `E·B = (−1)^t Pf` (`perspective_agree`) and `|E|² + |B|²`
-(`norm_agree`), both in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean) with no QLF-specific axioms. Summed over all closures of a length, every
-signed quantity cancels (`vacuum_net_action`, `vacuum_net_area`, `vacuum_net_helicity`), while the
-count of ways does not. That count is itself relative: what a horizon receives is a listening, set
+(`norm_agree`), both in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean) with no QLF-specific axioms. Summed over all closures of a length, three
+quantities cancel: the displacement, the area in every plane and `Pf` (`vacuum_net_action`,
+`vacuum_net_area`, `vacuum_net_helicity`). Not every signed quantity does: the signed Pauli census is
+`A₂ = −8`, `A₄ = 120`. The count of ways does not cancel either. That count is itself relative: what a horizon receives is a listening, set
 by its capacity (`closedAtHorizon_iff_maxExcursion_le`). Scope: these perspectives are the four
 relabelings of which coordinate axis is time, a discrete frame choice, not Lorentz boosts. Reading
 `Pf` as physical helicity is open ([Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d).

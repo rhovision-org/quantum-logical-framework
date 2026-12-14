@@ -471,8 +471,10 @@ Jim's sequence: *"qubits from bits"*, *"bits from qubits"*, *"strange loops."*
   [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
 * **Qubit to bits (proved in parts).** Each closure yields one bit, `log 2`
   ([`QLF_SpinorInformation`](lean/QLF_SpinorInformation.lean)). Which distinctions come back depends
-  on the reader: a quantity that a mirror preserves cannot recover the Pfaffian's sign
-  (`mirror_invariant_blind`), so recovering it needs a handed reference.
+  on the reader. A readout that receives only the fold cannot recover the Pfaffian's sign, even with
+  a fixed handed reference, because closures of both signs have the same fold
+  (`fold_blind_to_helicity`). A reader that also has access to the history's geometry can, and then
+  a handed reference is needed to tell the signs apart (`mirror_invariant_blind`).
 * **The loop (reading, `B-OPEN`).** The reader is itself a history of bits in the same possibility
   space (there is one closure network), so the round trip bits → qubit → bits runs through the
   reader's own bits. It closes up to observational equivalence relative to that reader, not as an
@@ -480,6 +482,20 @@ Jim's sequence: *"qubits from bits"*, *"bits from qubits"*, *"strange loops."*
   closure readout) and conservative (the fold only forgets, so the return carries nothing the bits
   did not have). The proved parts are the two maps;
   calling their composite a strange loop is a reading.
+
+Jim's reading (2026-12-14): *"they are stranger"*. The loop returns through a reader who is part of
+what it reads, and returns something different for each reader: stranger than Hofstadter's, whose
+return is to the same level for everyone.
+
+Jim, next: *"but we come back twice."* That is proved at the level of the fold. Run any closure
+around its loop again: after one pass the fold is its closure sign, which can be `−I`, and after
+two passes it is always `I` (`ticks_fold`, `ticks_fold_even` in
+[`QLF_PerpetualClock`](lean/QLF_PerpetualClock.lean); the electron cycle `^<v>` is `−I` after one
+turn and `I` after two, `electron_clock_two_turns`). This is the spinor's `4π`. The first return is
+only up to a sign, and that sign is visible only through the phase of a joint closure
+(`phase_is_needed`, [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)). The
+second return is exact. Identifying the twice-return of the bits-to-qubits-to-bits loop with this
+double cover is a reading.
 
 See [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d and
 [Quantum_Logic_Foundations.md](Quantum_Logic_Foundations.md) §5.
