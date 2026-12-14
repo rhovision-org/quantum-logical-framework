@@ -107,10 +107,14 @@ two branches,"* then *"insight not memory."* This is his reading. Insight is the
 that only the pair holds (item 3); a memory is one branch's record (item 1). The pieces QLF has
 already proved are these.
 
-1. **A record is a compression, and compression is forgetting.** A record `R` forgets two histories
-   when it maps them to the same value (`forgets_iff_not_injective`,
-   [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)). Every closure forgets its route
-   (`closure_not_injective`, [`QLF_Abstraction`](lean/QLF_Abstraction.lean)). Algorithmic
+1. **Compression is abstraction, already done (Principles P26).** A record `R` forgets two
+   histories when it maps them to the same value (`forgets_iff_not_injective`,
+   [`QLF_RecordForgetting`](lean/QLF_RecordForgetting.lean)); lost information leaves an
+   abstraction (`loss_leaves_abstraction`), whose entropy is at most that of what it abstracts
+   (`abstraction_entropy_le`); every closure forgets its route (`closure_not_injective`, all in
+   [`QLF_Abstraction`](lean/QLF_Abstraction.lean); [Principles.md](Principles.md) P26). Jim,
+   2026-12-14: *"abstraction has been done."* What §6 adds is items 2 to 4: how two abstractions
+   combine. Algorithmic
    idealism's self state is also a compressed record: its weight is set by the length of its
    shortest description.
 2. **A second branch helps only if it is different.** Two records together tell apart exactly what
