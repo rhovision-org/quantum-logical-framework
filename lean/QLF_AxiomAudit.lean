@@ -237,6 +237,7 @@ import QLF_SortingGrating
 import QLF_CavityCurrent
 import QLF_WhitescarverClock
 import QLF_DiscreteTwistor
+import QLF_ZFAHedron
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -1969,3 +1970,16 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.DiscreteTwistor.tnorm_eq_two_helicity
 #print axioms QLF.DiscreteTwistor.helicity_neg
 #print axioms QLF.DiscreteTwistor.conj_defect_helicity
+
+-- Discrete amplituhedron positivity: midpoint cells (#406 T2).
+#print axioms QLF.ZFAHedron.fold_rc
+#print axioms QLF.ZFAHedron.sum_words_add
+#print axioms QLF.ZFAHedron.census_eq_int
+#print axioms QLF.ZFAHedron.census_eq_gram
+#print axioms QLF.ZFAHedron.gram_eq_cells
+#print axioms QLF.ZFAHedron.census_reflection
+#print axioms QLF.ZFAHedron.census_psd
+#print axioms QLF.ZFAHedron.cell_axis
+#print axioms QLF.ZFAHedron.census_trace_ge_two
+#print axioms QLF.ZFAHedron.signedCensus_pos
+#print axioms QLF.ZFAHedron.history_sign_flips
