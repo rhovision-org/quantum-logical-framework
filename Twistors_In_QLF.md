@@ -216,6 +216,41 @@ exactly inside QLF's lattice kinematics with finite intermediate values, which i
 requirement 5 for this amplitude. It does not derive gluon kinematics, and B3 says where any
 simplification would have to come from (step 2).
 
+### 9a. Results (after the registration commit)
+
+Run with `python3 bcfw_closure.py --max-n 8 --points 20` (exact Gaussian-rational arithmetic, about
+five minutes).
+
+| `n` | Points | Singular | BCFW = direct | Shift pairs per point | BCFW terms (expanded) | Decompositions |
+|---|---|---|---|---|---|---|
+| 4 | 20 | 0 | 20/20 | 2 | 2 | 2 |
+| 5 | 20 | 0 | 20/20 | 5 | 6 | 5 |
+| 6 | 20 | 0 | 20/20 | 9 | 25 | 14 |
+| 7 | 20 | 0 | 20/20 | 14 | 100 | 42 |
+| 8 | 20 | 0 | 20/20 | 20 | 416 | 132 |
+
+**B1 passes.** BCFW, applied recursively down to three points, reproduces the closure amplitude
+exactly at all 100 points and for every non-adjacent shift pair.
+
+**B2 passes.** No point was singular. Every pole and every intermediate value was a finite Gaussian
+rational, so on-shell recursion runs inside QLF's lattice kinematics with no divergent intermediate
+quantity. That is #207 G2's requirement 5, for this amplitude.
+
+**B3 passes, which means no simplification.** Expanded BCFW needs more terms than the closure
+decompositions it reproduces (416 against 132 at eight points). For the scalar closure amplitude,
+summing decompositions directly is the cheaper route. BCFW's known savings are for gluon helicity
+amplitudes, and QLF has not derived gluon kinematics (#207 G2b). So twistor recursion does not yet
+simplify a QLF prediction. What it would take is in §9b.
+
+### 9b. What step 2 would need
+
+The textbook route is that BCFW gluing of the three-point gluon amplitudes `⟨12⟩³/(⟨23⟩⟨31⟩)` and
+its conjugate generates every Parke–Taylor MHV amplitude. Running that on `ℤ[i]` spinors would pass,
+but it would add nothing from QLF: the three-point amplitude is fixed by Lorentz symmetry and
+little-group scaling once the helicities are given. QLF content would need the helicities to come
+from closures, and T1 left that open (helicity lives in the imaginary part of a point, and QLF's
+carrier for it is not identified). Step 2 is therefore not started; it waits on that carrier.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
