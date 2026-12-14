@@ -1,7 +1,8 @@
 # Algorithmic idealism and zero worlds, read in QLF
 
-Part of the [Quantum Logical Framework (QLF)](README.md). Placed on the
-[Theory of Everything](Theory_Of_Everything.md) index under the possibilist ontology.
+> Part of the [Quantum Logical Framework (QLF)](README.md). **ZFA** (Zero Free Action) is equal and
+> opposite quantum logical action with zero free energy, the principle of QLF. Placed on the
+> [Theory of Everything](Theory_Of_Everything.md) index under the possibilist ontology.
 
 Jim, 2026-12-14: *"I want to relate algorithmic idealism, zero worlds."*
 
@@ -145,6 +146,47 @@ Open: a synergy measure on closures (how many bits of a joint closure no single 
 computed over the census rather than on one clock; and whether the two branches of an insight are
 the two passes of §2C of [Strange_Loops.md](Strange_Loops.md) (action and reaction) or two
 perspectives. Both are undetermined.
+
+## 7. Synergy census for insight: registration
+
+Jim chose this step on 2026-12-14. This section is frozen in the commit that adds it, before any
+number below was computed. Results go in §7a, and this text is not edited afterwards.
+
+**Question.** §6 shows one clock in which a fact is held only by the pair. Over all pairs of
+branches, how much of a joint closure fact is synergistic, held by neither branch alone?
+
+**Setup.** Two branches `A` and `B` are independent uniform words of length `n` over the eight
+twists (`8^n` each). The joint history is `A ++ B`. Exact rational counts, no sampling, `n = 1..8`.
+
+**Targets.**
+
+* **T1, the joint closure verdict:** `T1 = [A ++ B is count-balanced]`, so by
+  `count_balanced_pauli_closed` it is ZFA.
+* **T2, the joint closure sign:** on the event `T1 = 1`, `T2` = the joint fold, which is `+I` or `−I`
+  by the keystone. It is scored only at `n` where `H(T2) > 0`.
+
+**Sources.** Each branch's full word. `T1` depends on a word only through its displacement and `T2`
+only through (displacement, fold), so the information quantities are computed on those sufficient
+statistics. They are equal to the full-word values.
+
+**Measure.** Williams and Beer (2010) partial information decomposition with `I_min`:
+`Syn = I(T; A,B) − I(T;A) − I(T;B) + I_min(T; A,B)`. The synergy fraction is `Syn / I(T; A,B)`, and
+`I(T; A,B) = H(T)` for both targets, since each is a function of the pair. All logs base 2.
+
+**Predictions (kill conditions).**
+
+* **P1.** `Syn(T1)/H(T1) ≥ 1/2` at every `n = 1..8`. Fails if any `n` is below.
+* **P2 (abstraction).** Each branch abstracted to its fold alone loses part of the insight:
+  `I(T1; fold A, fold B) < H(T1)` at every `n = 1..8`. Fails if equality holds at any `n`.
+  (Abstracting each branch to its displacement keeps all of it. That is structural, not a test.)
+* **P3.** `Syn(T2)/H(T2) ≥ 1/2` at every `n` with `H(T2) > 0`. Fails if any is below.
+
+**Controls (code checks, not tests).** `T0 = [A is count-balanced]` must give `Syn = 0` and
+`Unique_A = H(T0)`. The XOR of two uniform bits must give `Syn = 1` bit.
+
+**What a result would mean.** Passing supports reading insight as mostly synergistic across the
+census, not only in one clock. Failing at the lengths computed is incomplete, not negative:
+physical closures are far deeper than `n = 8`.
 
 ## References
 
