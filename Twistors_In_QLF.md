@@ -245,11 +245,25 @@ simplify a QLF prediction. What it would take is in §9b.
 ### 9b. What step 2 would need
 
 The textbook route is that BCFW gluing of the three-point gluon amplitudes `⟨12⟩³/(⟨23⟩⟨31⟩)` and
-its conjugate generates every Parke–Taylor MHV amplitude. Running that on `ℤ[i]` spinors would pass,
-but it would add nothing from QLF: the three-point amplitude is fixed by Lorentz symmetry and
-little-group scaling once the helicities are given. QLF content would need the helicities to come
-from closures, and T1 left that open (helicity lives in the imaginary part of a point, and QLF's
-carrier for it is not identified). Step 2 is therefore not started; it waits on that carrier.
+its conjugate generates every Parke–Taylor MHV amplitude. Running that on `ℤ[i]` spinors adds nothing
+from QLF by itself: the three-point amplitude is fixed by Lorentz symmetry and little-group scaling
+once the helicities are given. QLF content would need the helicities to come from closures, and T1
+left that open (helicity lives in the imaginary part of a point, and QLF's carrier for it is not
+identified). Jim asked for both: the lattice run (§9c) and the carrier (§10).
+
+### 9c. Gluon recursion on lattice spinors (registered before the run)
+
+Script: [`bcfw_gluon.py`](bcfw_gluon.py). Three-point amplitudes as above, internal legs summed over
+both helicities, adjacent shifts avoiding the `(−,+)` case. One sign convention (the anti-MHV
+three-point sign) is calibrated at four points on one point and then frozen.
+
+| | Prediction | Kill condition |
+|---|---|---|
+| **G1** | Every MHV configuration (two negative helicities) at `n = 4..7` equals Parke–Taylor `⟨ab⟩⁴/(⟨12⟩⋯⟨n1⟩)` exactly on generic `ℤ[i]` points. | Any mismatch at a non-singular point. |
+| **G2** | For every helicity configuration at `n = 5..7` (NMHV included, and the configurations that must vanish), all allowed adjacent shifts give the same value. | Any shift dependence. |
+
+A pass shows that QLF's lattice spinors carry the full tree-level gluon recursion exactly. It is
+standard Yang–Mills, put in through the three-point amplitudes, not derived from closures.
 
 ## References
 
