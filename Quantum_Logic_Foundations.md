@@ -218,6 +218,17 @@ keeps its axioms *true*, so its proofs stay *sound*, and the explosion never sta
 argument is in [Continuum_Choice_Fallacy.md §2](Continuum_Choice_Fallacy.md); the
 philosophical statement in [Philosophy.md §25](Philosophy.md).
 
+**Qubits from bits: what the qubit forgets** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d).
+A history of bits (twists) is a walk; its qubit image is its Pauli fold, and two histories are the same
+qubit state exactly when no joint closure with phase tells them apart
+([`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)). The map from bits to qubits
+forgets geometry. Example, proved: a closure's area Pfaffian, the `E·B` every axis-as-time perspective
+agrees on up to sign and a candidate helicity, is invisible to the fold. The gauge mirror flips it and
+keeps the fold (`fold_blind_to_helicity`, `joint_fold_blind` in
+[`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)). So the bits carry distinctions the qubit does not.
+No function of the fold alone recovers them; a reader needs the history's geometry, and then a
+handed reference to tell the Pfaffian's signs apart.
+
 ## 5. The demonstration
 
 We do not merely assert that quantum logic is the correct foundation — we **demonstrate** it

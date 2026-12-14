@@ -12,6 +12,13 @@ The script reuses the framework's own primitives (`twist_core`, `SpaceTime`, `tu
 
 Each particle is a history string seeded at a spatial origin. Its **causal diamond** at logical time `t` is the L1 (Manhattan) light-cone of reachable events — the discrete rendering of the future cone (`QLF_ReachableEvent`, `futureCone`). The engine increments `t`, expands both diamonds, and detects their intersection: the **interaction manifold** is the set of events causally shared by both particles. Before intersection there is no way for the two histories to influence one another; the manifold is where a joint closure first becomes possible.
 
+**The diamond is a perspective's cut of the possibility ball** (2026-12-14, [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d). Before a time
+axis is chosen, the reachable events at horizon `R` form the `ℓ¹` ball on all four axes, a priori.
+Taking one axis as time cuts that ball into this causal diamond, so the four axis choices (eight with
+orientation) are four cuts of the same ball. A closure's enclosed area reads as `E` and `B` only
+within a cut, while `E·B` is the same in every cut up to the cut's orientation sign, `E·B = (−1)^t Pf`, where the
+area Pfaffian `Pf` is a candidate geometric helicity, not yet a physical one (`perspective_agree`, [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
+
 ## 2. Entanglement = a shared ZFA closure (full ZFA)
 
 When the diamonds intersect, the two particles must "decide" how to fold now that they share a manifold. The engine generates the successor branches of each and searches for pairs `(A, B)` whose **joint history `A ++ B` achieves ZFA**.

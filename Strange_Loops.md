@@ -459,6 +459,55 @@ The concrete target remains `RhoCorrespondence` in §2B.10, plus the self-query 
 [`verification/strange-loop/rho_correspondence_target.md`](verification/strange-loop/rho_correspondence_target.md).
 Both are `NOT_STARTED` and outside the 375-anchor baseline.
 
+## 2C. Bits to qubits to bits: a loop that returns relative to its reader (2026-12-14)
+
+Jim's sequence: *"qubits from bits"*, *"bits from qubits"*, *"strange loops."*
+
+* **Bits to qubit (proved).** A history of twists folds to a qubit state, and two histories are the
+  same state exactly when no joint closure with phase tells them apart
+  ([`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean), the greatest
+  bisimulation). The map forgets geometry: a closure's area Pfaffian, a candidate helicity, never
+  reaches the fold (`fold_blind_to_helicity`, `joint_fold_blind` in
+  [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean)).
+* **Qubit to bits (proved in parts).** Each closure yields one bit, `log 2`
+  ([`QLF_SpinorInformation`](lean/QLF_SpinorInformation.lean)). Which distinctions come back depends
+  on the reader. A readout that receives only the fold cannot recover the Pfaffian's sign, even with
+  a fixed handed reference, because closures of both signs have the same fold
+  (`fold_blind_to_helicity`). A reader that also has access to the history's geometry can, and then
+  a handed reference is needed to tell the signs apart (`mirror_invariant_blind`).
+* **The loop (reading, `B-OPEN`).** The reader is itself a history of bits in the same possibility
+  space (there is one closure network), so the round trip bits → qubit → bits runs through the
+  reader's own bits. It closes up to observational equivalence relative to that reader, not as an
+  identity. In §1's terms it is typed (levels: twist histories and fold classes; maps: the fold and
+  closure readout) and conservative (the fold only forgets, so the return carries nothing the bits
+  did not have). The proved parts are the two maps;
+  calling their composite a strange loop is a reading.
+
+Jim's reading (2026-12-14): *"they are stranger"*. The loop returns through a reader who is part of
+what it reads, and returns something different for each reader: stranger than Hofstadter's, whose
+return is to the same level for everyone.
+
+Jim, next: *"but we come back twice."* That is proved at the level of the fold. Run any closure
+around its loop again: after one pass the fold is its closure sign, which can be `−I`, and after
+two passes it is always `I` (`ticks_fold`, `ticks_fold_even` in
+[`QLF_PerpetualClock`](lean/QLF_PerpetualClock.lean); the electron cycle `^<v>` is `−I` after one
+turn and `I` after two, `electron_clock_two_turns`). This is the spinor's `4π`. The first return is
+only up to a sign, and that sign is visible only through the phase of a joint closure
+(`phase_is_needed`, [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)). The
+second return is exact. Identifying the twice-return of the bits-to-qubits-to-bits loop with this
+double cover is a reading.
+
+Jim, then: *"action, reaction, zfa."* His reading of the two passes. The first pass is the action:
+its fold is the closure sign, which may be `−I`. The second pass is the reaction: it carries the same
+sign again, so the product cancels it. Together they are ZFA at the level of the sign: the fold of
+two passes is `I` for every closure (`ticks_fold_even`). Within one pass each twist is balanced by
+its conjugate (count balance, `count_balanced_pauli_closed`); across two passes the leftover sign
+is balanced by itself. Reading the second pass as a reaction is Jim's reading; the fold identities
+it rests on are proved.
+
+See [Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d and
+[Quantum_Logic_Foundations.md](Quantum_Logic_Foundations.md) §5.
+
 ## 3. Observer loops are not time loops
 
 The observer/consciousness layer has the same proposed shape. The proposed QLF observer is a finite

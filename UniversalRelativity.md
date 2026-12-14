@@ -433,6 +433,19 @@ is the trigger; the closure is the invariant. This is the event-level counterpar
 statement that coordinates are relative while `ds²` is invariant. The analogy is developed in
 [`Strange_Loops.md`](Strange_Loops.md) §2A and remains `B-OPEN`, not a derivation of primitive causation.
 
+### 3a⁗. The field split is relative; the area Pfaffian is invariant (proved, discrete)
+
+A closure's enclosed area splits into `E` and `B` only once a perspective takes one axis as time,
+and the four choices see different splits (`perspectives_differ`, `perspectives_differ_B`). Two
+quantities are shared by every choice: `E·B = (−1)^t Pf` (`perspective_agree`) and `|E|² + |B|²`
+(`norm_agree`), both in [`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean) with no QLF-specific axioms. Summed over all closures of a length, three
+quantities cancel: the displacement, the area in every plane and `Pf` (`vacuum_net_action`,
+`vacuum_net_area`, `vacuum_net_helicity`). Not every signed quantity does: the signed Pauli census is
+`A₂ = −8`, `A₄ = 120`. The count of ways does not cancel either. That count is itself relative: what a horizon receives is a listening, set
+by its capacity (`closedAtHorizon_iff_maxExcursion_le`). Scope: these perspectives are the four
+relabelings of which coordinate axis is time, a discrete frame choice, not Lorentz boosts. Reading
+`Pf` as physical helicity is open ([Twistors_In_QLF.md](Twistors_In_QLF.md) §10–§10d).
+
 ### 3b. It from bit — the unit of information is the ½-spin closure
 
 The 2-spinors of the double cover (§3a) carry more than Lorentz structure — they carry

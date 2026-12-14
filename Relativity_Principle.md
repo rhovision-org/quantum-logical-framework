@@ -1045,6 +1045,15 @@ these prescriptions, not a no-go theorem for QLF. The variable-strand census is 
 three routes above (distinguishable strands, another walk, or a split that drops one of the
 conditions) are where it would resume. Interacting boost covariance stays `B-OPEN`.
 
+## 6c. Axis-as-time perspectives: what is relative and what is shared (2026-12-14)
+
+A different, discrete question from the boost program above: if each of the four twist axes is
+taken in turn as time, what does every choice agree on? For a closure's enclosed area bivector, the
+`E`/`B` split differs between choices, and `E·B = (−1)^t Pf` and `|E|² + |B|²` are shared
+([`QLF_VacuumHelicity`](lean/QLF_VacuumHelicity.lean): `perspective_agree`, `norm_agree`, `perspectives_differ`). These are axis relabelings, not
+boosts, so they say nothing about boost covariance, which stays open as stated in §7a. See
+[Twistors_In_QLF.md](Twistors_In_QLF.md) §10 and [UniversalRelativity.md](UniversalRelativity.md) §3a⁗.
+
 ## 7a. Claim-record status and open obligations
 
 This result is **formal `F` for free propagation** and **`B-OPEN` for the physical/interacting bridge**. The detailed record is [`claim_records/relativity_boost.json`](claim_records/relativity_boost.json).
