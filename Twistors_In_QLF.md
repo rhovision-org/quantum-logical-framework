@@ -397,6 +397,24 @@ No direction is predicted. A coupling would make helicity a relative count, with
 by the rule that a claim must change a count. No coupling would mean this joint count is blind to it
 too.
 
+### 10d. Relative helicity result: no coupling, and why it is forced
+
+**J1: no coupling seen.** Mean `S` is 33.55 for same-helicity pairs and 30.97 for opposite-helicity
+pairs (standard deviations about 204), a difference of 2.59 with `z = 0.49`.
+
+The null is forced, which the registration did not foresee. A mirror along the gauge axis (`+ ↔ −`)
+applied to one partner only flips that partner's helicity. It changes no fold sign: gauge twists
+fold as `±I`, and a closure has as many `+` as `−`. So `S(w₁, w₂) = S(w₁, mirror₀ w₂)` for every
+pair, which was checked on 500 sampled pairs with 0 mismatches. The same holds for any
+fold-based count over any number of closures, so **no signed census can see helicity**.
+
+What this says about the carrier: the fold treats the gauge axis as a phase, a scalar. Helicity
+needs the gauge axis read as a direction, a time axis that a perspective chooses. That is Jim's
+"action only by perspective interaction" in exact form. In the Hilbert-space image (the fold) the
+helicity is absent, and it appears only when a perspective takes the gauge axis as geometry. A count
+that sees helicity has to come from that perspective's geometry (areas, crossings, first passages
+along the gauge axis), not from phases.
+
 ## References
 
 * R. Penrose, "Twistor algebra", J. Math. Phys. 8 (1967) 345.
