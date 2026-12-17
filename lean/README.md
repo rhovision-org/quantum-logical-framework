@@ -1,6 +1,6 @@
 # Lean 4 Formalization — Quantum Logical Framework
 
-**Build:** `lake build` on Lean 4.30.0-rc2 + Mathlib  
+**Build:** `lake build` on `leanprover/lean4:v4.34.0-rc1` + Mathlib  
 **Status:** CI passing, zero `sorry` blocks across all 431 active modules (registered in [`../lakefile.lean`](../lakefile.lean) roots). This table is the **canonical full per-module index** — [`../CLAUDE.md`](../CLAUDE.md) keeps only a short core-anchor list and points here. The table may trail the roots by a few of the most recent modules.
 
 ## What This Formalization Proves
@@ -488,6 +488,52 @@ Modules registered in `lakefile.lean` after the thematic groups above, in build 
 | [QLF_VacuumHelicity.lean](QLF_VacuumHelicity.lean) | **Vacuum helicity: inaction in 4D, action by perspective** (issue #406, the T1 helicity carrier; [Twistors_In_QLF.md](../Twistors_In_QLF.md) §10b). A closure's enclosed area bivector, read from a 3D perspective (one axis as time), splits into `E` and `B`. `perspective_agree`: every perspective gives `E·B = ±Pf`, the helicity (doubled areas, so 4× the Python Pfaffian). `perspectives_differ`: the `E` and `B` themselves differ. `vacuum_net_area`, `vacuum_net_helicity`: summed over all closures of a length, every area and the helicity are zero. `helicity_needs_four_axes`: a closure missing an axis has helicity zero. `helicity_one_witness`: `+>-<^/v\` has helicity one. `fold_blind_to_helicity`, `census_helicity_split`: the gauge mirror flips helicity and keeps every Pauli fold, so no Pauli-fold observable sees the candidate helicity. `joint_fold_blind`: mirroring only a closed partner's letters in any interleaving keeps the fold and flips the partner's helicity, so no joint signed count sees relative helicity. `mirror_invariant_blind`: any quantity one mirror leaves unchanged totals the same over both helicities. `norm_agree`: `|E|²+|B|²` is the other shared, mirror-even quantity. No QLF-specific axioms | `perspective_agree`, `perspectives_differ`, `vacuum_net_action`, `vacuum_net_area`, `vacuum_net_helicity`, `Pf_mirror`, `helicity_needs_four_axes`, `helicity_one_witness`, `A_mirror`, `area_antisymm`, `fold_mirror0`, `fold_blind_to_helicity`, `census_helicity_split`, `Pf_mirror_any`, `mirror_invariant_blind`, `perspectives_differ_B`, `norm_agree`, `fold_mirrorPartner`, `joint_fold_blind` |
 | [QLF_InsightSynergy.lean](QLF_InsightSynergy.lean) | **Insight synergy: the joint closure verdict is held by neither branch** ([Algorithmic_Idealism_QLF.md](../Algorithmic_Idealism_QLF.md) §6–§7a). `verdict_needs_partner`, `verdict_needs_first`: for every nonempty branch there is a partner of the same length that closes with it (its reversed conjugate) and one that does not, so no record of one branch decides the joint verdict. `integration_narrows`: the closing partners are a nonempty proper subset. This is logical partner-dependence; the census `insight_synergy.py` measures statistical synergy in a stated ensemble (§7a). No QLF-specific axioms | `closes_with_rc`, `gauge_partner_fails`, `verdict_needs_partner`, `verdict_needs_first`, `integration_narrows` |
 
+### Other registered modules
+
+| Module | Description | Key theorems |
+|---|---|---|
+| [QLF_ClockBridge.lean](QLF_ClockBridge.lean) | Structural clock ticks add under composition; elapsed duration needs a separate assignment. | `sequence_tick_add`, `same_ticks_different_elapsed` |
+| [QLF_ClockComparison.lean](QLF_ClockComparison.lean) | Tick ratios compose; interpreting them as frequency ratios requires a shared duration. | `tick_ratio_comp`, `common_duration_rate_ratio`, `duration_not_identified_by_counts` |
+| [QLF_FrequencyBridge.lean](QLF_FrequencyBridge.lean) | An external reference frequency is independent of internal depth. | `internal_frequency_pos`, `depth_does_not_determine_delay` |
+| [QLF_GeneratorClockBridge.lean](QLF_GeneratorClockBridge.lean) | Discrete generator steps require a separate calibration for physical duration. | `elapsed_add`, `generator_does_not_select_duration` |
+| [QLF_Reversibility.lean](QLF_Reversibility.lean) | Involutive time reversal contrasted with degenerate closure counts. | `two_le_central_binom`, `time_reverse_involutive_but_closure_degenerate` |
+| [QLF_Motives.lean](QLF_Motives.lean) | Modeled count-balanced motives, tensor realization and involutive dual. | `countBalanced_append`, `Motive.tensor_realized`, `Motive.dual_involutive` |
+| [QLF_MotivicGalois.lean](QLF_MotivicGalois.lean) | Composition and inverse laws for modeled motive automorphisms and weight conjugation. | `MotiveAut.comp_assoc`, `MotiveAut.symm_comp`, `weightConjAut_involutive` |
+| [QLF_Anabelian.lean](QLF_Anabelian.lean) | Future-cone representation of events and reachability in the closure model. | `closurePi1_injective`, `reachable_iff_pi1_subset`, `anabelian_fully_faithful` |
+| [QLF_AperyPeriod.lean](QLF_AperyPeriod.lean) | Apéry-series summands expressed using the closure census; not a proof of convergence or the full period identity. | `apery_summand_census`, `aperyTerm_one` |
+| [QLF_AnabelianGalois.lean](QLF_AnabelianGalois.lean) | Equivariance and weight conjugation in the modeled motive action. | `motive_closure_galois_invariant`, `anabelian_galois_equivariant`, `galois_fixed_iff_hodge` |
+| [QLF_EtalePi1.lean](QLF_EtalePi1.lean) | Finite nonabelian axis permutation group and its mirror quotient; not a full profinite reconstruction. | `axisDeck_card`, `etale_pi1_nonabelian`, `etale_pi1_mirror_quotient` |
+| [QLF_HodgeExpSequence.lean](QLF_HodgeExpSequence.lean) | Phase-wrap kernel and closure in codimension one and higher; no classical Hodge proof. | `substrate_exp_kernel`, `codim_one_closes`, `codim_p_also_closes` |
+| [QLF_HodgeIrreducible.lean](QLF_HodgeIrreducible.lean) | Identifies the modeled irreducibility invariant with the Dyson condition. | `irreducibility_invariant_is_dyson` |
+| [QLF_CycleEncoding.lean](QLF_CycleEncoding.lean) | Cycle tensor codimension and failure of irreducibility under products in the model. | `CycleClass.codim_tensor`, `divisor_irreducible`, `irreducible_not_preserved_under_product` |
+| [QLF_SpanningMap.lean](QLF_SpanningMap.lean) | Prime-factor decomposition of modeled cycle classes; higher-codimension spanning remains open. | `primeOf_irreducible`, `primeOf_codim`, `decomposes_into_primes` |
+| [QLF_GradedCohomology.lean](QLF_GradedCohomology.lean) | Modeled cycle-class grading and abstract spanning criterion. | `cohDegree_eq`, `cohDegree_cup`, `HodgeDatum.spanned_iff_eq` |
+| [QLF_CohomologyRing.lean](QLF_CohomologyRing.lean) | Modeled cup product and graded cycle-class map. | `cup_comm`, `cup_assoc`, `cl_tensor`, `cl_graded` |
+| [QLF_CohomologyLinear.lean](QLF_CohomologyLinear.lean) | Algebraic classes as a rational submodule in the modeled cohomology. | `clQ_mem_algebraic`, `smul_algebraic`, `add_algebraic` |
+| [QLF_CohomologyAlgebra.lean](QLF_CohomologyAlgebra.lean) | Cycle-class multiplication and algebraic subalgebra in the modeled rational cohomology. | `clA_mul`, `clA_one`, `mul_mem_algebraicA` |
+| [QLF_HodgeStructure.lean](QLF_HodgeStructure.lean) | Abstract Hodge-number symmetry, Tate shifts and odd-weight obstruction in the specified model. | `hodge_number_symmetric`, `tate_weight`, `oddWeight_no_hodge_classes` |
+| [QLF_PhaseInformation.lean](QLF_PhaseInformation.lean) | Explicit histories show twist counts do not determine the folded phase. | `fold_udlr`, `fold_uldr`, `count_does_not_determine_phase` |
+| [QLF_Realizability.lean](QLF_Realizability.lean) | Finite-region assumptions obstruct injective realization of an infinite state space. | `no_continuum_in_finite_region`, `realized_state_space_is_finite`, `real_continuum_not_realizable` |
+| [QLF_Uncertainty.lean](QLF_Uncertainty.lean) | Nearest-integer binning has a tight half-unit error bound; not a general operator uncertainty proof. | `binning_halfwidth_le`, `binning_halfwidth_tight` |
+| [QLF_StateSpace.lean](QLF_StateSpace.lean) | Fourth-root phase identities and Born-weight scaling in the Gaussian integer model. | `pauliScalar_pow_four_eq_one`, `toComplex_pow_four`, `bornProb_global_scale` |
+| [QLF_Minkowski.lean](QLF_Minkowski.lean) | Hermitian Form determinant equals the interval and determinant-one congruence preserves it. | `det_toMatrix_eq_interval`, `lorentz_preserves_interval` |
+| [QLF_EnergyMomentum.lean](QLF_EnergyMomentum.lean) | Energy–momentum relation and invariant mass for the Hermitian Form model. | `energy_momentum_relation`, `massSq_eq_det`, `mass_lorentz_invariant` |
+| [QLF_LorentzCover.lean](QLF_LorentzCover.lean) | Spinor action, boost and rotation identities, and kernel; surjectivity uses the explicit generation axiom. | `spinor_hom`, `boostZ_action`, `rotZ_action`, `spinor_kernel`, `spinor_surjective` |
+| [QLF_MondScale.lean](QLF_MondScale.lean) | Expresses the modeled acceleration scale in terms of the closure-loop period. | `a0_is_hubble_per_closure_loop`, `a0_eq_c_times_cyclic_rate`, `loop_period_is_two_pi_QLF` |
+| [QLF_MondNu.lean](QLF_MondNu.lean) | Uniqueness of the positive solution and interpolation formula under the stated radial balance equation. | `radialAccel_unique`, `radialAccel_eq_nu` |
+| [QLF_RarBalance.lean](QLF_RarBalance.lean) | Logarithmic free-energy balance equivalence for positive inputs under the modeled RAR. | `log_geometric_mean_balance`, `closure_balance_iff_free_energy_balance`, `rar_is_free_energy_balance` |
+| [QLF_AlgebraEmergence.lean](QLF_AlgebraEmergence.lean) | Pauli scalar multiplication maps injectively to addition in ZMod 4. | `toZMod_hom`, `toZMod_injective` |
+| [QLF_ZFAFirstPassageClock.lean](QLF_ZFAFirstPassageClock.lean) | First passage under ZFA pruning can differ for histories with equal event counts. | `first_passage_exact`, `event_count_cannot_determine_first_passage` |
+| [QLF_SubstratePeriodicClock.lean](QLF_SubstratePeriodicClock.lean) | Finite phase cycles have exact first returns and relative periods. | `exact_first_positive_return`, `exact_relative_period` |
+| [QLF_LatticeCalculus.lean](QLF_LatticeCalculus.lean) | A concrete lattice instance of the divergence interface. | `D_add`, `latticeDiv_metricMultiple` |
+| [QLF_AxiomAudit.lean](QLF_AxiomAudit.lean) | Runs `#print axioms` on anchor results to expose their dependency footprints. | Audit commands; no new theorems |
+| [QLF_ClockRedshift.lean](QLF_ClockRedshift.lean) | Rate ratios compose; a redshift factor needs a fixed reference for uniqueness. | `ratio_composition`, `residual_factor_unique`, `positive_factorization_not_unique` |
+| [QLF_ClockDomains.lean](QLF_ClockDomains.lean) | Finite accessible records cannot identify every admissible counterpart history. | `alternative_completions`, `counterparts_distinct` |
+| [QLF_ClockPairing.lean](QLF_ClockPairing.lean) | The paired-history map `J` swaps and conjugate-reverses local clocks. | `J_involutive`, `J_admissible`, `J_fixed_iff` |
+| [QLF_ClockIntervention.lean](QLF_ClockIntervention.lean) | Permutations preserve the record; other admissible interventions change it, so the channel is unbounded. | `perm_record`, `record_signals`, `channel_unbounded` |
+| [QLF_TimeReversalPerspective.lean](QLF_TimeReversalPerspective.lean) | Time reversal and boosts preserve the interval within the stated perspective model. | `timeReverse_involutive`, `timeReverse_interval`, `boost_interval` |
+| [QLF_GuptaPrefixClock.lean](QLF_GuptaPrefixClock.lean) | A monotone prefix clock cannot realize a greater-than-one past-branch lapse under the stated identification. | `prefix_lapse_le_one`, `gupta_past_prefix_obstruction` |
+
 ---
 
 ## Axiom Inventory
@@ -594,7 +640,7 @@ lake exe cache get   # fetch prebuilt Mathlib (saves ~1 hour)
 lake build
 ```
 
-Requires [elan](https://github.com/leanprover/elan); Lean 4.30.0-rc2 is pinned via `lean-toolchain`.
+Requires [elan](https://github.com/leanprover/elan); `leanprover/lean4:v4.34.0-rc1` is pinned via `lean-toolchain`.
 
 ---
 
