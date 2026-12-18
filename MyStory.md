@@ -2,13 +2,13 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.7 (18 June 2026) 
+**Document version:** 0.8 (18 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
 ![1954](Jim1954.jpg)
 
-I never set out to build a new way of seeing the universe. I was just a kid who liked asking “why?” — and my dad was the guy who seemingly knew everything and never got tired of answering. He read everything, but his real passion was science. I was already in my twenties when he finally answered one of my questions with the honest reply, “I don’t know.”. I was shocked.
+I never set out to build a new way of seeing the universe. I was just a kid who liked asking “why?” — and my dad was the guy who seemingly knew everything and never got tired of answering. He read everything, but his real passion was science. I was already in my twenties when he finally answered one of my questions with the honest reply, “I don’t know.” I was shocked.
 
 ### The Knee Lessons
 
@@ -22,7 +22,7 @@ Dad taught me that the only thing happening in this world are quantum mechanical
 
 ### School Days and the Family Business
 
-I didn’t excel in mathematics until 8th grade. I was always bad at numbers but loved algebra and geometry. My real education still happened at home. My father and I solved syllogisms and discussed Freud and Jung in addition to physics, economics and engineering. He challenged my brother and I to build a crystal radio when I was 7 and he was 8, it worked!.
+I didn’t excel in mathematics until 8th grade. I was always bad at numbers but loved algebra and geometry. My real education still happened at home. My father and I solved syllogisms and discussed Freud and Jung in addition to physics, economics and engineering. He challenged my brother and me to build a crystal radio when I was 7 and he was 8. It worked!
 
 While the teacher talked about “real numbers,” I protested that numbers produced by no algorithm were not real. In my senior year, while learning calculus, I protested that limits going to infinity were impossible and worked out my own proof of the fundamental theorem of calculus using difference tables. The head of the department verified my proof, and I received a merit award in mathematics — one my mother cherished until the day she died.
 
@@ -60,20 +60,20 @@ My AI interest never faded. I became an expert in string languages and regular e
 
 When I became director of EIES2 things became political. I am no good at politics and grant awards received for proposals I significantly contributed to got spent largely by other faculty members. I had insufficient funding to meet my objective and my work ended up satisfying the deliverables for other faculty whose projects failed. Eventually I had no funding and left NJIT. Independently I had continued the quest for collective intelligence developing the community WikiWorld which later became FreeTrust, Dividao, CoLab, and joined Rchain and became a director of the Digital live collective. All have faded into oblivion. It turns out I have not been an effective collaborator. But I have not given up.
 
-The fully decentralized smalltalk communication language we built is lost to history. it was intellectual property of our sponsors.
+The fully decentralized Smalltalk communication language we built is lost to history. It was the intellectual property of our sponsors.
 
 ### Ultimate Reality conference
-I attended the Science and Ultimate Reality conference held in March 2002 at Princeton University to honor John Archibald Wheeler's 90th birthday. Wheeler was my hero. He asked all the tough questions, named black holes and wrote the book on gravity. The gathering celebrated Wheeler's visionary work in Information Physics. Over 300 world-class scientists, including Freeman Dyson, Anton Zeilinger, and David Deutsch (who presented his paper "It from Qubit").
-I met discussions with many of them. Few were responsive to my ideas. At breakfast with the leaders in the field, I mentioned that the number of dimensions is the number of variables. surprisingly, nobody seemed to know what I was talking about until Wheeler chimed in. 
+I attended the Science and Ultimate Reality conference held in March 2002 at Princeton University to honor John Archibald Wheeler's 90th birthday. Wheeler was my hero. He asked all the tough questions, named black holes and wrote the book on gravity. The gathering celebrated Wheeler's visionary work in Information Physics. Over 300 world-class scientists attended, including Freeman Dyson, Anton Zeilinger, and David Deutsch (who presented his paper "It from Qubit").
+I had discussions with many of them. Few were responsive to my ideas. At breakfast with the leaders in the field, I mentioned that the number of dimensions is the number of variables. Surprisingly, nobody seemed to know what I was talking about until Wheeler chimed in. 
 
-After the conference, I visited him and had Sherri with He and his wife. we walked along the river sharing ideas. he's loved my idea that ([time](Time.md)) was local and everything is a clock. 
-He commanded me to "carry the torch".  
+After the conference I visited him and had sherry with him and his wife. We walked along the river sharing ideas. He loved my idea that [time](Time.md) was local and everything is a clock.
+He commanded me to “carry the torch.”  
 
 ![2006](JimXmas2006.jpg)
 
 ### Consulting, Shannon Labs, and the Patent
 
-After NJIT I went into consulting with NJIT cohorts. Big companies, small startups, government projects — wherever someone needed systems that actually worked. Everyone was jumping on the world wide web but could only make pretty pages and not make it do anything worthwhile. We developed the first complex travel fulfillment, the first online banking system system that fulfilled accounts and loans totally online and converted documents for the likes of AT&T and the Catholic Church to the web with automatic links and glossaries. Our web expertise made us very valuable until the dot com crash. I turned to process automation and financial services, online trading and  arbitrage products. We won a DOD cyber security research grant on determining risk based on maximum relative entropy ([Relative_Entropy.md](Relative_Entropy.md)). Finally back to my roots in transportation problems until I finally landed my dream job.
+After NJIT I went into consulting with NJIT cohorts. Big companies, small startups, government projects — wherever someone needed systems that actually worked. Everyone was jumping on the world wide web but could only make pretty pages and not make it do anything worthwhile. We developed the first complex travel fulfillment, the first online banking system that fulfilled accounts and loans totally online and converted documents for the likes of AT&T and the Catholic Church to the web with automatic links and glossaries. Our web expertise made us very valuable until the dot com crash. I turned to process automation and financial services, online trading and  arbitrage products. We won a DOD cyber security research grant on determining risk based on maximum relative entropy ([Relative_Entropy.md](Relative_Entropy.md)). Then back to my roots in transportation problems, until I finally landed my dream job.
 
 ### AT&T Shannon Research Labs
 
@@ -88,12 +88,12 @@ That was the plan, anyway — until artificial intelligence came along and made 
 
 ### Rho calculus and RChain
 
-I was always seeking a better communication language both for human communication and modeling of quantum communication. Interact in EIES1 modeled machine human communication, EIES2 modeled object communication. My thinking was based on Hoare and Communicating Sequential Processes and then I ran across Greg Meredith who formally ran Microsoft process automation system, biztalk. he introduced me to Milner and pi calculus eventually the rho calculus he developed. the problem with all the process orchestration systems out there they were just mathematically wrong. This seemed like the ideal mathematical basis for my dream of EIES3 and modeling quantum interaction ([QuCalc.md](QuCalc.md)). It was to me, the operating system of a quantum computer. 
-On RChain With Dan Connoly we developed  ([Rgov](https://github.com/rhovision-org/rgov)) a totally secure user programable group communication prototype with rank order voting, chat, multisig wallets and trust networking. Unfortunately, like the rest of the communities I participated in, rchain died.
+I was always seeking a better communication language both for human communication and modeling of quantum communication. Interact in EIES1 modeled machine human communication, EIES2 modeled object communication. My thinking was based on Hoare and Communicating Sequential Processes and then I ran across Greg Meredith, who formerly led Microsoft’s process automation system, BizTalk. He introduced me to Milner and the pi calculus, and eventually to the rho calculus he developed. The problem with all the process orchestration systems out there was that they were just mathematically wrong. This seemed like the ideal mathematical basis for my dream of EIES3 and modeling quantum interaction ([QuCalc.md](QuCalc.md)). To me it was the operating system of a quantum computer.
+On RChain, with Dan Connolly, we developed [RGov](https://github.com/rhovision-org/rgov), a totally secure user programable group communication prototype with rank order voting, chat, multisig wallets and trust networking. Unfortunately, like the rest of the communities I participated in, rchain died.
 
 ### Today
 
-With no more day-job distractions, I sat down and started writing profusely, and then the code, the proofs, and the documents that became the Quantum Logical Framework. QuCalc, RhoQuCalc ([QuCalc.py](QuCalc.py)), the 8-twist algebra ([eight-twists-sufficiency.md](eight-twists-sufficiency.md)), the ZFA closure — everything that had been simmering since I was six years old finally poured out. Thanks to AI I use QLF to constructively prove the Riemann Hypothesis ([Riemann-Conjecture-Proof.md](Riemann-Conjecture-Proof.md)) and Universal Relativity ([UniversalRelativity.md](UniversalRelativity.md)). Every commit still ends with a quiet “thanks, Dad” and "Thanks God" for answering all my questions.
+With no more day-job distractions, I sat down and started writing profusely, and then the code, the proofs, and the documents that became the Quantum Logical Framework. QuCalc, RhoQuCalc ([QuCalc.py](QuCalc.py)), the 8-twist algebra ([eight-twists-sufficiency.md](eight-twists-sufficiency.md)), the ZFA closure — everything that had been simmering since I was six years old finally poured out. Thanks to AI I use QLF to reformulate the Riemann Hypothesis constructively, as a machine-verified core plus one named bridge axiom ([Riemann-Conjecture-Proof.md](Riemann-Conjecture-Proof.md)), and to derive Universal Relativity ([UniversalRelativity.md](UniversalRelativity.md)). Every commit still ends with a quiet “thanks, Dad” and "Thanks God" for answering all my questions.
 
 The Quantum Logical Framework has grown to **hundreds of machine-verified Lean 4 modules with zero `sorry` blocks**, its combinatorial core living strictly within **RCA₀** — below the Axiom of Choice, below the Busy Beaver horizon. From the single ZFA postulate, with no fitting parameters, it delivers (see full technical overview, executable code, and Lean4 proofs in the repository):
 
