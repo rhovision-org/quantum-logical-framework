@@ -62,7 +62,7 @@ When I became director of EIES2 things became political. I am no good at politic
 
 The fully decentralized Smalltalk communication language we built is lost to history. It was the intellectual property of our sponsors.
 
-### The Science and Ultimate Reality Conference
+### Ultimate Reality conference
 I attended the Science and Ultimate Reality conference held in March 2002 at Princeton University to honor John Archibald Wheeler's 90th birthday. Wheeler was my hero. He asked all the tough questions, named black holes and wrote the book on gravity. The gathering celebrated Wheeler's visionary work in Information Physics. Over 300 world-class scientists attended, including Freeman Dyson, Anton Zeilinger, and David Deutsch (who presented his paper "It from Qubit").
 I had discussions with many of them. Few were responsive to my ideas. At breakfast with the leaders in the field, I mentioned that the number of dimensions is the number of variables. Surprisingly, nobody seemed to know what I was talking about until Wheeler chimed in. 
 
