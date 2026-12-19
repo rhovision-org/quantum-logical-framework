@@ -106,7 +106,7 @@ which drops only what no closure tests, is the exception C40 already records
 
 - **Aging forgets in common.** That age-related memory loss is a coarsening shared across people, so
   that §2 applies, is a conjecture. §4 shows it is a real hypothesis: without it, forgetting can
-  separate.
+  separate. §6a narrows this: chains still merge, and projection onto a shared gist is common.
 - **Dreams draw on completions.** That dreams and fantasies are completions of retained abstractions
   is a reading. Confabulation is supporting data.
 - **Merging is common ground, not communication.** Two perspectives in one class agree on what
@@ -117,6 +117,59 @@ which drops only what no closure tests, is the exception C40 already records
 - **The self is a retained abstraction.** The Continuity-of-self row of the consciousness rung
   (`invariant_survives_renewals`) makes the self an invariant that survives renewal. Whether memory
   loss leaves the self as a coarser shared abstraction is open.
+
+## 6a. The conjecture tests, run
+
+Jim asked to run the conjecture proofs (2026-12-19). The provable parts are in
+[`QLF_CommonForgetting`](lean/QLF_CommonForgetting.lean), with no axioms. The empirical parts were
+checked against published results. The comparison is **retrospective**, made from the papers'
+reported findings, not a new analysis of their data.
+
+### Proved
+
+- **Idiosyncratic forgetting still merges, through chains.** For any family of forgettings, one per
+  person, the memories joined by a chain of single forgettings (`Linked`) form the finest
+  abstraction that every person's forgetting refines (`common_coarsening_iff`,
+  `common_abstraction_factors`, `commonAbstract_eq_iff`). Two memories can be linked although no
+  single person identifies them (`chain_merges_without_common_step`). So §4's exception is
+  narrower than it looked: people who forget differently still meet, at exactly the level a chain
+  reaches. That is the forgetting counterpart of a relay in C13.
+- **Detail loss keeps the gist.** With memories split into gist and detail, every completion under
+  detail loss keeps the gist (`detail_loss_keeps_gist`), a completion that changes the gist is
+  excluded (`gist_violation_excluded`), and the detail is free to vary (`detail_loss_varies_detail`).
+  When the gist is lost too, completions can vary the gist (`gist_loss_varies_gist`).
+- **A shared gist makes forgetting common.** People who forget by projecting onto one shared gist are
+  merged exactly when their gists agree (`shared_gist_merges`), so P31 applies to them.
+
+### Test 1: do false memories keep the gist and vary the lost details?
+
+| Domain | Finding | Verdict |
+|---|---|---|
+| Healthy aging | Older adults falsely recognize new pictures from studied categories more than young adults do, relying on gist (Koutstaal & Schacter, *J. Mem. Lang.* 37 (1997) 555–583, [pdf](https://sites.harvard.edu/schacter-memory/files/2022/09/Gist-Based-False-Recognition-of-Pictures-in-Older-and-Younger-Adults.pdf)). Episodic recall declines more with age than semantic recall (Piolino et al., *Memory* 10 (2002) 239–257, [PubMed 12097209](https://pubmed.ncbi.nlm.nih.gov/12097209/)) | **Holds**: the errors keep the gist and the detail goes first |
+| Spontaneous confabulation | Confabulators recognize targets as well as other amnesic patients but take items from earlier runs as current (Schnider & Ptak, *Nat. Neurosci.* 2 (1999) 677–681, [nn0799_677](https://www.nature.com/articles/nn0799_677)) | **Holds** in temporal form: real content, lost *when* |
+| Alzheimer's disease | After one exposure, patients show *less* gist-based false recognition than healthy older adults; the gist itself is poorly formed (Budson et al., *Neuropsychology* 14 (2000) 277–287, [pdf](https://sites.harvard.edu/schacter-memory/files/2022/09/budson2000.pdf); 15 (2001) 230–243, [pdf](https://sites.harvard.edu/schacter-memory/files/2022/09/budson2001.pdf)) | **Exception**: the forgetting is not detail-only, so the gist is not protected (`gist_loss_varies_gist`) |
+| Fantastic confabulation | Kopelman's spontaneous type includes bizarre content that does not fit the patient's past (Kopelman 1987) | **Exception**: these are not completions of detail-only loss (`gist_violation_excluded`) |
+
+**Verdict: restricted.** False memories keep the gist and vary the lost detail where the gist is
+intact: in healthy aging and in temporal-context confabulation. The claim fails as stated in
+Alzheimer's disease, where the gist degrades too, and in fantastic confabulation. Each exception
+restricts the domain; neither refutes the structure, which predicts both once gist loss is admitted.
+
+### Test 2: does aging forget in common?
+
+Aging loses episodic detail before semantic content (Piolino et al. 2002), which is projection onto
+gist. By `shared_gist_merges`, projection onto a *shared* gist is common forgetting. Whether
+different people's gist vocabularies are shared is **not tested**. Where they differ,
+`chain_merges_without_common_step` still gives merging through chains. **Verdict: structure proved;
+the sharing of gist across people is open.**
+
+### Test 3: are dreams completions?
+
+Dreams rarely replay whole episodes. They carry fragments of recent episodes mixed with remote and
+semantic material (Fosse, Fosse, Hobson & Stickgold, *J. Cogn. Neurosci.* 15 (2003) 1–9,
+[doi:10.1162/089892903321107774](https://doi.org/10.1162/089892903321107774)). That agrees with a
+completion of a retained abstraction rather than a replay of a record. **Verdict: retrospective
+agreement; the reading is not derived.**
 
 ## 7. Scope
 

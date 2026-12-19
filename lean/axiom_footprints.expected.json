@@ -1612,6 +1612,21 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CommonForgetting.chain_merges_without_common_step": [
+    "propext"
+  ],
+  "QLF.CommonForgetting.commonAbstract_eq_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CommonForgetting.common_abstraction_factors": [],
+  "QLF.CommonForgetting.common_coarsening_iff": [],
+  "QLF.CommonForgetting.detail_loss_keeps_gist": [],
+  "QLF.CommonForgetting.detail_loss_varies_detail": [],
+  "QLF.CommonForgetting.each_forgetting_refines_linked": [],
+  "QLF.CommonForgetting.gist_loss_varies_gist": [],
+  "QLF.CommonForgetting.gist_violation_excluded": [],
+  "QLF.CommonForgetting.shared_gist_merges": [],
   "QLF.CommonManifestation.clock_energy_one_class": [
     "Classical.choice",
     "Quot.sound",
