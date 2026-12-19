@@ -2635,6 +2635,93 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ForgettingMerge.binary_completion_varies_colour": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.closure_completion_keeps_ledger": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.closure_reduces_kinds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.common_coarsening_remerges": [],
+  "QLF.ForgettingMerge.completion_indistinguishable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.completion_keeps_invariants": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.completions_grow": [],
+  "QLF.ForgettingMerge.fantasy_varies_iff_not_descends": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.forgetting_never_separates": [],
+  "QLF.ForgettingMerge.forgetting_reduces_kinds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.idiosyncratic_forgetting_separates": [],
+  "QLF.ForgettingMerge.kin_card_grows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.kin_grows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.kinds_eq_iff_no_merge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.kinds_lt_iff_merge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.memory_is_completion": [],
+  "QLF.ForgettingMerge.merge_adds_completion": [],
+  "QLF.ForgettingMerge.merge_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.merge_entropy_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.merge_leaves_shared_abstraction": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.merged_agree": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.merges_iff_forgets": [],
+  "QLF.ForgettingMerge.routes_merge_at_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ForgettingMerge.total_forgetting_one_kind": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Fredkin.fredkin_bijective": [],
   "QLF.Fredkin.fredkin_preserves_zfa": [
     "Classical.choice",

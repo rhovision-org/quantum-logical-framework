@@ -211,6 +211,7 @@ import QLF_CooperativeBridge
 import QLF_CooperativeLimits
 import QLF_RecordForgetting
 import QLF_Abstraction
+import QLF_ForgettingMerge
 import QLF_Agency
 import QLF_ClosureInference
 import QLF_RequisiteVariety
@@ -1593,6 +1594,30 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Abstraction.closureSetoid_is_abstraction
 #print axioms QLF.Abstraction.binary_abstraction_forgets_colour
 #print axioms QLF.Abstraction.octoid_balance_iff_zfa
+#print axioms QLF.ForgettingMerge.merges_iff_forgets
+#print axioms QLF.ForgettingMerge.forgetting_never_separates
+#print axioms QLF.ForgettingMerge.merge_leaves_shared_abstraction
+#print axioms QLF.ForgettingMerge.merged_agree
+#print axioms QLF.ForgettingMerge.forgetting_reduces_kinds
+#print axioms QLF.ForgettingMerge.kinds_eq_iff_no_merge
+#print axioms QLF.ForgettingMerge.kinds_lt_iff_merge
+#print axioms QLF.ForgettingMerge.kin_grows
+#print axioms QLF.ForgettingMerge.kin_card_grows
+#print axioms QLF.ForgettingMerge.total_forgetting_one_kind
+#print axioms QLF.ForgettingMerge.memory_is_completion
+#print axioms QLF.ForgettingMerge.completions_grow
+#print axioms QLF.ForgettingMerge.merge_adds_completion
+#print axioms QLF.ForgettingMerge.completion_indistinguishable
+#print axioms QLF.ForgettingMerge.completion_keeps_invariants
+#print axioms QLF.ForgettingMerge.fantasy_varies_iff_not_descends
+#print axioms QLF.ForgettingMerge.idiosyncratic_forgetting_separates
+#print axioms QLF.ForgettingMerge.common_coarsening_remerges
+#print axioms QLF.ForgettingMerge.merge_cost
+#print axioms QLF.ForgettingMerge.merge_entropy_le
+#print axioms QLF.ForgettingMerge.routes_merge_at_closure
+#print axioms QLF.ForgettingMerge.closure_reduces_kinds
+#print axioms QLF.ForgettingMerge.closure_completion_keeps_ledger
+#print axioms QLF.ForgettingMerge.binary_completion_varies_colour
 #print axioms QLF.Agency.organization_changes_closure_multiplicity
 #print axioms QLF.Agency.unrestricted_no_advantage
 #print axioms QLF.Agency.context_reverses_advantage

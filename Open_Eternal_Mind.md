@@ -114,6 +114,13 @@ In `Consciousness.md` terms, sleep gates off the external sensory closures, so t
 internal: the self-model replaying and recombining stored records. A dream is then a closure whose content
 comes from **records** (copies held in the brain) rather than from current joint closures with the world.
 
+What the records supply after forgetting is proved in
+[`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md) §3: an abstraction admits
+many completions, forgetting only adds them, each keeps what survived, and none can be told from the
+memory by the abstraction alone (`completion_indistinguishable`,
+[`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean)). A dream as such a completion is a reading
+(C45).
+
 This puts real pressure on `Consciousness.md` §6. That section says a self-model *without* coupling to
 external joint closures is a "functional zombie" with no felt quality. Dreams are felt, and their content is
 largely internal. Either (a) stored records count as coupling, in which case the zombie test loses its

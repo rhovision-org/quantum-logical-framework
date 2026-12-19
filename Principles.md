@@ -452,6 +452,31 @@ physical law by association.
   from derived instances. The gravity instance is static and linear order.
 - **Status.** Proved; extends P26.
 
+### P31 · Forgetting merges perspectives
+- **Statement.** When perspectives share a forgetting `g` of their memories `D`, two of them *merge*
+  exactly when `g` forgets the difference between their memories. Forgetting never separates, a
+  population's number of distinct abstractions can only fall and falls exactly when some two members
+  merge, and each member's kin can only grow. The completions of an abstraction (every history it
+  cannot tell from the memory) only grow with forgetting, each keeps every surviving property, and a
+  completion can vary a property exactly when that property did not survive.
+- **Anchors.** `merges_iff_forgets`, `forgetting_never_separates`, `merge_leaves_shared_abstraction`,
+  `forgetting_reduces_kinds`, `kinds_lt_iff_merge`, `kin_grows`, `completions_grow`,
+  `merge_adds_completion`, `completion_indistinguishable`, `completion_keeps_invariants`,
+  `fantasy_varies_iff_not_descends`, `merge_cost`
+  ([`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean);
+  [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md)).
+- **Derived instances.** The routes `[+,−]` and `[−,+]` merge at ZFA closure
+  (`routes_merge_at_closure`, `closure_reduces_kinds`); every completion of a closure keeps its ledger
+  (`closure_completion_keeps_ledger`); a completion of a binary abstraction can vary colour
+  (`binary_completion_varies_colour`).
+- **Exceptions.** Idiosyncratic forgetting can separate perspectives with the same memory
+  (`idiosyncratic_forgetting_separates`); they meet again only at a common coarsening
+  (`common_coarsening_remerges`). A merge costs exactly the conditional entropy of the memory given
+  the abstraction (`merge_cost`), so the shared ground is bought with lost information (C40).
+- **Limits.** Elementary mathematics, as P26. Sharing an abstraction is common ground, not a joint
+  closure (C13). Deterministic records only. The human readings are C45.
+- **Status.** Proved; extends P26.
+
 ---
 
 ## C. Candidate principles
@@ -504,6 +529,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C42** | **Thought is an experiment within the universal quantum computation** (Jim, 2026-11-30). *A thought is a realized closure; its content is a query that may remain unresolved. It can change accessible continuations and be both an answer to an earlier query and a new query.* | The structural facets are proved: a thought's record closes whatever its content (`thought_closure_not_content_closure`); a closed thought leaves which continuations close unchanged (`closed_thought_invisible`); it changes them exactly when open (`thought_changes_continuations_iff_open`) ([`QLF_ConsciousFacets`](lean/QLF_ConsciousFacets.lean)). C31/D11 fix the consequences and the absence of observer potency. D13 in [`Conscious_Dynamics_QLF.md`](Conscious_Dynamics_QLF.md) §1d and [`Thought_As_Experiment.md`](Thought_As_Experiment.md) state the query/update reading. | The 11 proposed targets in `Thought_As_Experiment.md` §5 are a proof program, not all Lean results. Open: a truth/realization bridge, endogenous self-query, three-model joint consistency, recursive active-inference identification. Qualia remains the §6 hypothesis. | **Core facets proved; recursive-experiment synthesis open.** |
 | **C43** | **Manifestation is closure within a perspective's capacity.** *A synthesis manifests within capacity `R` exactly when its shortest completion fits: `ManifestsWithin R h ↔ distance h ≤ R`; the least manifesting capacity is `distance h`.* | `manifestsWithin_iff_distance_le` and `manifestation_from_accessibility` ([`QLF_ManifestationAccess`](lean/QLF_ManifestationAccess.lean)); `manifestation_somewhere`, `manifestation_monotone`, `same_distance_same_manifestation_threshold`. The finite model is the accessible→manifest step of [`Entropy.md`](Entropy.md) §0a. | Perspective is a **capacity budget**, not a record map or Markov blanket; the physical realization of `R`, the record-indexed version and persistence/dominance are open. No new selector and no observer potency. | **Proved finite model; record-indexed bridge open.** |
 | **C44** | **Coherent organization.** *When `N` contributions are phase-matched by a periodic constraint, their summed amplitude is `N` times the one-period overlap, with no added action* (Jim, 2026-12-09, quantum grating proposal). | `quasi_phase_matching`, `unmatched_stays_zero`, `alternating_matched_grows` ([`QLF_QuantumGrating`](lean/QLF_QuantumGrating.lean); [`Quantum_Grating.md`](Quantum_Grating.md)): the amplitude law in the formal model. | A rate comparison (Dicke's `N²` against `N`) is not established: no amplitude-to-rate map. Within the model a grating acts on a channel only through its variation across it (`grating_lifts_some_zero_iff`), by at most `K·ℓ·Σ\|A_i\|` given a variation bound `K` (`lipschitz_window_lift`); with the physical assumption of a smooth grating, `K ≤ 2π/λ`, the factor is about `10⁻⁴` for a lattice and `10⁻⁷` for an optical wave. Whole-period pairs are never lifted (`translation_protected_zero_survives`); a grating that injects no action opens no open channel (`balanced_grating_completes_only_closed`). Nuclear organization is not excluded in general. No empirical comparator. | Amplitude law proved; organization a reading; rate and nuclear application not established. |
+| **C45** | **Memory loss leaves abstractions that feed fantasy and connect people** (Jim, 2026-12-19: "when we lose specific memories we retain an abstraction that feeds dreams/fantasies. Aging connects us at an abstract level when we have memory loss"). *Dreams and fantasies are completions of retained abstractions; age-related forgetting is a common coarsening, so it merges people onto shared abstractions.* | The structure is P31: forgetting only adds completions, a completion is indistinguishable from the memory by the abstraction, keeps what survived and varies only what was lost; a common forgetting merges and never separates ([`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean); [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md)). Known data: confabulation in dementia and Korsakoff's syndrome (Kopelman 1987; Schnider 2003) agrees with `completion_indistinguishable`. | That aging forgets *in common* is the hypothesis; idiosyncratic forgetting separates (`idiosyncratic_forgetting_separates`). Merging is common ground, not communication (C13). The loss destroys information (`merge_cost`, C40). Proposed test, not run: confabulations keep the retained gist and vary only lost details. | Structure proved (P31); human readings conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a
