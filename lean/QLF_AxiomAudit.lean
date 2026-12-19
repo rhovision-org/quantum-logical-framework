@@ -212,6 +212,7 @@ import QLF_CooperativeLimits
 import QLF_RecordForgetting
 import QLF_Abstraction
 import QLF_ForgettingMerge
+import QLF_CommonForgetting
 import QLF_Agency
 import QLF_ClosureInference
 import QLF_RequisiteVariety
@@ -1618,6 +1619,16 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ForgettingMerge.closure_reduces_kinds
 #print axioms QLF.ForgettingMerge.closure_completion_keeps_ledger
 #print axioms QLF.ForgettingMerge.binary_completion_varies_colour
+#print axioms QLF.CommonForgetting.each_forgetting_refines_linked
+#print axioms QLF.CommonForgetting.common_coarsening_iff
+#print axioms QLF.CommonForgetting.common_abstraction_factors
+#print axioms QLF.CommonForgetting.commonAbstract_eq_iff
+#print axioms QLF.CommonForgetting.chain_merges_without_common_step
+#print axioms QLF.CommonForgetting.detail_loss_keeps_gist
+#print axioms QLF.CommonForgetting.gist_violation_excluded
+#print axioms QLF.CommonForgetting.detail_loss_varies_detail
+#print axioms QLF.CommonForgetting.gist_loss_varies_gist
+#print axioms QLF.CommonForgetting.shared_gist_merges
 #print axioms QLF.Agency.organization_changes_closure_multiplicity
 #print axioms QLF.Agency.unrestricted_no_advantage
 #print axioms QLF.Agency.context_reverses_advantage
