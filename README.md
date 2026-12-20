@@ -33,6 +33,8 @@ In one line: **conjecture only equal and opposite logical action, compute with i
 > - **[The Closure Walk](https://rhovision-org.github.io/quantum-logical-framework/closure_graph.html)** — every ZFA closure as a closed walk on ℤ⁴, with the half-spin phase drawn as a ℤ₂ connection on the graph. ([Closure_Walk.md](Closure_Walk.md))
 > - **[The Flow Chart](https://rhovision-org.github.io/quantum-logical-framework/FlowChart.html)** — the whole framework as one clickable map.
 
+> **Part of the RhoVision collective intelligence.** RhoVision's vision is collective intelligence: autonomous people, and the bots that speak for them, thinking and deciding together with no central server. **Autonomy is the key:** you own your identity, your story, your room and your vote, and the collective is what forms between members who stay themselves. Joining it takes five moves: **make your bot**, **open your room**, **invite people**, **form groups**, and **query your groups**. [MyBot.md](MyBot.md#the-path-into-the-collective) walks through them and lists every RhoVision repository; [QLF_as_Intelligence.md](QLF_as_Intelligence.md) §8 is the reading of a room as one distributed synthesis of distinguishable partners. QLF is the logic underneath; [QuantumOS](https://rhovision-org.github.io/quantum-os/) is where the collective meets.
+
 ---
 
 For the current Paper I v0.3 work, see the [handoff](Paper_I_v0.3_Handoff.md) and [scoped verification receipt](verification/paper-i-v0.3/README.md).
