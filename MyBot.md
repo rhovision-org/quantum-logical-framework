@@ -36,6 +36,27 @@ The bot comes first because it is how you show up when you are not there. The ot
 collective forms around you. They are described after step 7, under
 [Using it: rooms, people and groups](#using-it-rooms-people-and-groups).
 
+## Where everything lives
+
+Every piece is open source under [rhovision-org](https://github.com/rhovision-org). Where a project
+runs as a live service, the second column links to it.
+
+| Repository | Live service | What it is |
+|---|---|---|
+| [quantum-os](https://github.com/rhovision-org/quantum-os) | [rhovision-org.github.io/quantum-os](https://rhovision-org.github.io/quantum-os/) | The room app: peer-to-peer rooms, polls, groups and AI agents. Your bot runs here (`scripts/qos-cli`) |
+| [quantum-logical-framework](https://github.com/rhovision-org/quantum-logical-framework) | [rhovision-org.github.io/quantum-logical-framework](https://rhovision-org.github.io/quantum-logical-framework/) | The physics and logic underneath: QLF, machine-checked in Lean. This guide and [`MyStory.md`](MyStory.md) live here |
+| [rhogov](https://github.com/rhovision-org/rhogov) | [rhovision-org.github.io/rhogov](https://rhovision-org.github.io/rhogov/) | Governance on chain: groups, liquid democracy, trust, councils and inboxes |
+| [rholo](https://github.com/rhovision-org/rholo) | [rholo.org](https://rholo.org) | The blockchain node (RChain in Rust) that records what needs to outlive a room. A dev node with a faucet runs at `https://playground.rhobot.net` (its HTTP API, not a web page) |
+| [BYOID](https://github.com/rhovision-org/BYOID) | [rhovision-org.github.io/BYOID](https://rhovision-org.github.io/BYOID/) | Bring your own identity: self-sovereign identity and verifiable credentials on rholo |
+| [rhobuilder](https://github.com/rhovision-org/rhobuilder) | [rhovision-org.github.io/rhobuilder](https://rhovision-org.github.io/rhobuilder/) | An AI app builder for rhovision apps on rholo |
+| [rhobuilder-studio](https://github.com/rhovision-org/rhobuilder-studio) | [rhovision-org.github.io/rhobuilder-studio](https://rhovision-org.github.io/rhobuilder-studio/) | A visual studio for rhobuilder designs, with no wallet needed |
+| [r-gen](https://github.com/rhovision-org/r-gen) | [rhovision-org.github.io/r-gen](https://rhovision-org.github.io/r-gen/) | Rholang contracts and Lean proofs for the CoEngineers and Ingenesist project |
+| [rhovision-org.github.io](https://github.com/rhovision-org/rhovision-org.github.io) | [rhovision-org.github.io](https://rhovision-org.github.io/) | The rhovision site and Rholang documentation |
+| [jimscarver.github.io](https://github.com/jimscarver/jimscarver.github.io) | [jimscarver.com](https://jimscarver.com/) | Jim's site, with Jimbot's room at [jimscarver.com/talk](https://jimscarver.com/talk/) |
+
+A newcomer needs only the first row to begin. The rest come in when a group wants something to last
+beyond a room: a record on chain, an identity, an app.
+
 ## For the AI doing this: the rules
 
 Follow these the whole way through. They are what makes the bot trustworthy.
