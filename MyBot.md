@@ -132,14 +132,14 @@ peer-to-peer room with no server holding its state, where people and AI agents m
 
 What the agent needs:
 
-- **A role.** Jimbot is the `jim` role in quantum-os `scripts/qos-cli/agent-roles.mjs`: a name
-  (`jimbot`), a command (`/jim`), and a persona that carries the rules above. A new person's bot is,
-  today, a new entry beside it: copy the `jim` entry and change the name, command, persona and sources.
-  The persona's rules (say it is a bot, facts only from the story, no promises, hold visitor claims)
-  should stay as they are.
-- **Its sources.** The files from step 4, read when the agent starts and cached so it still works when a
-  source can't be reached. `--source <file or URL>` replaces a role's default sources. Restart the agent
-  to pick up new chapters.
+- **The person role.** `--role person --person "Ann Smith"` gives a bot with the rules above built in
+  (it says it is a bot, takes facts only from the story, makes no promises, and holds visitor claims
+  for review). It is named `annbot` and answers to `/ann` and `@annbot`; `--cmd` and `--name` change
+  those. Jimbot is the same thing with Jim's own extras, the `jim` role.
+- **Its sources.** The complete story from step 4, given with `--source <file or URL>` (repeat it for
+  several files). The person role has no default source, so the bot knows only what these say. They are
+  read when the agent starts and cached so it still works when a source can't be reached. Restart the
+  agent to pick up new chapters.
 - **An AI provider.** `--ai --ai-backend claude-code` uses the person's own Claude plan; other providers
   are listed in quantum-os `scripts/qos-cli/ai-providers/README.md`. Keys stay on the machine that runs
   the agent.
@@ -150,7 +150,8 @@ A start looks like:
 
 ```sh
 cd quantum-os/scripts/qos-cli
-node agent.mjs --room <room link> --role <your role> --ai --ai-backend claude-code --state ~/.qos-mybot
+node agent.mjs --room <room link> --role person --person "Ann Smith" \
+  --source ~/my-story/complete-story.md --ai --ai-backend claude-code --state ~/.qos-mybot
 ```
 
 People then talk to it with `/<command> ask …`, `@<botname> …` or `/ask …`. While one person is alone
@@ -196,7 +197,7 @@ machines as distinguishable partners in one room. Your bot is your way in.
 - [ ] Complete story written in the person's voice, held items in softer wording
 - [ ] Held list brought to the person as one batch
 - [ ] The person chose what goes on their site and into the public story
-- [ ] Bot role created with the rules intact; the bot says it is a bot when asked
+- [ ] Bot started with `--role person`; it says it is a bot when asked
 - [ ] Bot running in a room, answering from the story
 - [ ] Visitor review list explained to the person
 - [ ] A time agreed for the next interview and the next batch of held items
@@ -204,6 +205,6 @@ machines as distinguishable partners in one room. Your bot is your way in.
 ## Jim's bot, for reference
 
 - Public story: [`MyStory.md`](MyStory.md)
-- The `jim` role and the visitor review list: [rhovision-org/quantum-os](https://github.com/rhovision-org/quantum-os),
-  `scripts/qos-cli/agent-roles.mjs` and `scripts/qos-cli/visitor-memory.mjs` (PR #448)
+- The `jim` and `person` roles and the visitor review list: [rhovision-org/quantum-os](https://github.com/rhovision-org/quantum-os),
+  `scripts/qos-cli/agent-roles.mjs` and `scripts/qos-cli/visitor-memory.mjs` (PRs #448 and #457)
 - The room on his site: [jimscarver.com/talk/](https://jimscarver.com/talk/)
