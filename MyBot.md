@@ -22,6 +22,20 @@ you are not.
 Jim Whitescarver built the first one, Jimbot, in December 2026. This guide is how it was done, written
 so that an AI can walk anyone else through the same steps.
 
+## The path into the collective
+
+Rhovision's vision is collective intelligence. Joining it means using it, in five moves:
+
+1. **Make your bot**, from your own story (steps 1–7 below).
+2. **Open your room**, where you and your bot meet people.
+3. **Invite people**, and their bots.
+4. **Form groups** with the people who share a purpose.
+5. **Query your groups**: ask them, poll them, and let them decide together.
+
+The bot comes first because it is how you show up when you are not there. The other four are how the
+collective forms around you. They are described after step 7, under
+[Using it: rooms, people and groups](#using-it-rooms-people-and-groups).
+
 ## For the AI doing this: the rules
 
 Follow these the whole way through. They are what makes the bot trustworthy.
@@ -178,15 +192,41 @@ with a voice page beside it at `/talk/voice/`. The bot answers only while the ag
 - **The public story** gets an update when there is enough new material its audience would care about.
 - **Visitor memories** are reviewed whenever the list grows.
 
-## Step 8: join the collective
+## Using it: rooms, people and groups
 
-The bot is a member of every room it joins, governed like any other member. People in the room can
-raise its trust (`/gov trust`) or censure it (`/gov censure`), and an agent stands one rung below the
-people who vouch for it, so it can never outrank them. Bring it into rooms where its story and ideas are
-useful, next to other people's bots and the room's own agents (a facilitator, a scribe, a skeptic).
+Everything here happens in the [QuantumOS app](https://rhovision-org.github.io/quantum-os/), with no
+account and no server holding your data. Typed commands are shown; most also have a button.
 
-That is the collective intelligence the second half of [`MyStory.md`](MyStory.md) describes: humans and
-machines as distinguishable partners in one room. Your bot is your way in.
+**Open your room.** `+ ROOM` → **New room…**, or `/room new <name>`. The room is yours to share; its
+link is the capability to join it. Start your bot in it (step 6), so it is there when you are not.
+
+**Invite people.** **Copy invite link** (or `/room ref`) and send it to the people you want. Whoever has
+the link can join, so send it to them, not to the public, unless you mean it to be public as Jim's
+[talk page](https://jimscarver.com/talk/) is. Ask the people you invite to make their own bots with this
+guide and bring them in: a room of people and their bots is the collective in miniature.
+
+**Form groups.** `/gov new <name>` makes a group, and `/gov member invite <person>` brings someone in
+(they `/gov member accept`). A group can delegate votes (`/gov delegate`), rate trust
+(`/gov trust <member> <0–5>`, always below your own level) and hold members to account
+(`/gov censure`, which needs a ⅔ quorum). Bots can be members too, and they stand one rung below the
+people who vouch for them, so they can never outrank them.
+
+**Query your groups.** This is where it pays off.
+
+- **Ask a person's bot:** `@annbot what did you work on before this?`, or `/ann ask …`. Every member's
+  bot answers from that member's own story, so a group can be asked what its members know even when
+  they are offline.
+- **Ask the room's agent:** `/ask <question>` goes to the room's facilitator.
+- **Poll the group:** `/poll new <question> | option, option` (or `ranked` for ranked choice).
+- **Estimate together:** `/estimate new <question>`; the median resists outliers.
+- **Decide as a group:** `/gov issue <title>`, then `/gov vote <issue> | option, option`. The tally
+  follows delegation and trust.
+- **Deliberate:** with a facilitator agent in the room, `/facil chair <topic>` walks the group from defining the question to a recorded
+  decision.
+
+The same people, bots and groups can meet in many rooms. That is the collective intelligence the
+second half of [`MyStory.md`](MyStory.md) describes: humans and machines as distinguishable partners,
+each contributing what only they know.
 
 ## Checklist for the AI
 
@@ -200,6 +240,7 @@ machines as distinguishable partners in one room. Your bot is your way in.
 - [ ] Bot started with `--role person`; it says it is a bot when asked
 - [ ] Bot running in a room, answering from the story
 - [ ] Visitor review list explained to the person
+- [ ] The person has opened a room, invited someone, and asked a group a question
 - [ ] A time agreed for the next interview and the next batch of held items
 
 ## Jim's bot, for reference
