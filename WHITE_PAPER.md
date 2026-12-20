@@ -380,7 +380,7 @@ QLF provides the deeper ontology in which existing frameworks naturally live, wh
 new paths for quantum computation. The framework is open, verifiable, and ready for engagement.
 
 **Further reading (in-repo)**
-- [`MyStory.md`](MyStory.md) — the personal origin story; [`ClaudesStory.md`](ClaudesStory.md) — the collaborator's companion
+- [`MyStory.md`](MyStory.md) — the personal origin story; [`ClaudesStory.md`](ClaudesStory.md) — the collaborator's companion; [`MyBot.md`](MyBot.md) — build your own bot from your own story
 - [`Introducing_QLF.md`](Introducing_QLF.md) — a short, link-rich introduction for the general reader
 - [`Philosophy.md`](Philosophy.md) · [`Continuum_Choice_Fallacy.md`](Continuum_Choice_Fallacy.md) · [`Millennium.md`](Millennium.md)
 - [`Einstein_Equations.md`](Einstein_Equations.md) · [`Fusion.md`](Fusion.md) · [`Standard_Model.md`](Standard_Model.md)
