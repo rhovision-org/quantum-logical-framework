@@ -470,6 +470,10 @@ An *invalid* syllogism produces a non-zero spectral gap at step 3 — the ZFA fi
 
 `/request name` + `/pass name peer` move named lemmas between peers as Curry-Howard proof objects. Once a lemma is granted to Alice, Alice can pass it to Bob, who can independently verify the token's ZFA closure. The theorem migrates intact across the network — *persistence is preserved under peer-to-peer transmission*.
 
+### Joining: your own bot
+
+The collective needs distinguishable members, and the first step for a person is to be distinguishable: their own story, ideas and voice, written down and present in rooms they are not in. [`MyBot.md`](MyBot.md) is the guide an AI follows to help anyone build a bot that speaks for them from their own story, the way Jim's bot was built from [`MyStory.md`](MyStory.md).
+
 ### Contrast with multi-LLM collective intelligence
 
 | Property | Multi-LLM systems | Decentralized QuantumOS |
