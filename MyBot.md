@@ -180,17 +180,22 @@ What the agent needs:
   the agent.
 - **A room.** Create one in the QuantumOS app. Its link is the capability to join it, so publish it only
   if you want anyone to be able to talk to the bot.
+- **Its memory on disk.** `--state <dir>` keeps its identity and the review list. Add `--persist`
+  (last in the command, or `--persist <dir>`) and the bot also carries the room's memory on disk — the
+  chat transcript and the room's record — so the room outlives the browsers in it and the review can
+  scan the log. It costs one peer against the signaling room-size ceiling.
 
 A start looks like:
 
 ```sh
 cd quantum-os/scripts/qos-cli
 node agent.mjs --room <room link> --role person --person "Ann Smith" \
-  --source ~/my-story/complete-story.md --ai --ai-backend claude-code --state ~/.qos-mybot
+  --source ~/my-story/complete-story.md --ai --ai-backend claude-code --state ~/.qos-mybot --persist
 ```
 
 People then talk to it with `/<command> ask …`, `@<botname> …` or `/ask …`. While one person is alone
-with it, it answers without being addressed.
+with it, it answers every message without being addressed; when a second person joins it says once to
+use `/<command>`, and from then on answers only when addressed.
 
 **What visitors tell it.** When someone tells the bot something about the person, it thanks them, says
 the person will review it, and puts it on a review list instead of believing it. The person reviews the
@@ -199,7 +204,13 @@ list on the machine that runs the bot:
 ```sh
 node visitor-memory.mjs --state ~/.qos-mybot list
 node visitor-memory.mjs --state ~/.qos-mybot approve <id>
+node bot-review.mjs --state ~/.qos-mybot     # the list, plus suggestions found in the room log
 ```
+
+`bot-review.mjs` is read-only: besides the list it scans the room transcript for lines that read as
+suggestions for improving a RhoVision project (a `should`, a `would be good`, a `could you`, …), with
+their sender and time, since the last review — even if the bot never queued them. The scan needs the
+transcript, so run the bot with `--persist`.
 
 There is deliberately no way to approve from inside a room, because a display name there proves nothing.
 
@@ -211,7 +222,8 @@ with a voice page beside it at `/talk/voice/`. The bot answers only while the ag
 - **New interview sessions** add to `interview.md`, then to the complete story. Restart the bot.
 - **Held items** go to the person in a batch every so often, with nothing else attached.
 - **The public story** gets an update when there is enough new material its audience would care about.
-- **Visitor memories** are reviewed whenever the list grows.
+- **Visitor memories** are reviewed whenever the list grows — `node bot-review.mjs --state ~/.qos-mybot`
+  shows the list and any suggestions in the room log since the last review.
 
 ## Using it: rooms, people and groups
 
@@ -267,6 +279,8 @@ each contributing what only they know.
 ## Jim's bot, for reference
 
 - Public story: [`MyStory.md`](MyStory.md)
-- The `jim` and `person` roles and the visitor review list: [rhovision-org/quantum-os](https://github.com/rhovision-org/quantum-os),
-  `scripts/qos-cli/agent-roles.mjs` and `scripts/qos-cli/visitor-memory.mjs` (PRs #448 and #457)
+- The `jim` and `person` roles, the visitor review list and the review scan:
+  [rhovision-org/quantum-os](https://github.com/rhovision-org/quantum-os),
+  `scripts/qos-cli/agent-roles.mjs`, `scripts/qos-cli/visitor-memory.mjs` and
+  `scripts/qos-cli/bot-review.mjs` (PRs #448, #457, #460, #464, #465)
 - The room on his site: [jimscarver.com/talk/](https://jimscarver.com/talk/)
