@@ -76,6 +76,10 @@ All in [`lean/QLF_PossibilityGrowth.lean`](lean/QLF_PossibilityGrowth.lean), no 
 | `DTree.bounded_search_misses` | with budget `k` it is wrong on at least `N − k` of the `N` single-witness instances |
 | `closure_search_lower_bound` | exact blind search over the length-`2n` closures needs `≥ 16^n/(2n+1)²` queries |
 | `closure_search_detects_few` | a budget of `k` queries detects at most `k` of the `walkCount(2n)` single-witness instances |
+| `DTree.detects_le` | one tree with `k` queries on the empty instance detects at most `k` witnesses if it is right there, at most `N` otherwise |
+| `DTree.randomized_detects_few` | a randomized search (a tree drawn by a uniform seed) succeeds on a random witness with probability `≤ k/N + Pr[error on the empty instance]` |
+| `DTree.randomized_worst_witness` | with one-sided error, some witness is found by at most a `k/N` fraction of the seeds (Yao's principle) |
+| `closure_randomized_search` | over the length-`2n` closures that fraction is `≤ k(2n+1)²/16^n` |
 
 `closures_exponential` keeps only the one term of `walkCount(2n)` in which every step lies on one
 plane, which contributes `C(2n,n)²`. Both the base `16` and the factor `(2n+1)²` come from that
@@ -100,8 +104,10 @@ budget succeeds on a vanishing fraction `k/N` of the single-witness instances.
   blindly. `qlf_cost_model` is untouched.
 - **Growth alone makes nothing hard.** Producing *a* closure is linear, and counting them is a
   closed form. The hardness lives entirely in an arbitrary `X`.
-- **Deterministic and classical.** Randomized classical search also needs `Ω(N)` queries (not
-  formalized here). Quantum search needs `Θ(√N)`: Grover's algorithm achieves it and Bennett,
+- **Classical, deterministic or randomized.** Randomized classical search also needs `Ω(N)`
+  queries: success probability is at most `k/N` above the error on the empty instance
+  (`randomized_detects_few`, `randomized_worst_witness`). A common paraphrase gives classical
+  randomized search `Ω(√N)`; that bound belongs to quantum search only. Quantum search needs `Θ(√N)`: Grover's algorithm achieves it and Bennett,
   Bernstein, Brassard and Vazirani (1997) proved it optimal. Over closures `√N` is still
   exponential (`≥ 4^n/(2n+1)`), so the conclusion "exact blind search is exponential" survives
   quantum mechanics, with the exponent halved.
@@ -158,8 +164,14 @@ distinguish possibilism from its rivals.
   natural QLF candidate is a constraint that destroys the census's product structure, such as
   self-avoidance. Whether counting self-avoiding closures is `#P`-hard is open in the literature as
   well.
-- **Randomized and quantum query bounds** in Lean: the randomized `Ω(N)` is a short averaging
-  argument over the adversary; BBBV needs a Hilbert-space model the repo does not yet carry.
+- **Quantum query bound** in Lean: BBBV's `Ω(√N)` (with Grover, `Θ(√N)`) needs a Hilbert-space
+  query model the repo does not yet carry. The randomized `Ω(N)` is now proved (§3).
+- **The sharp count.** `W_L ~ (8/π²)·8^L/L²` is computed exactly to `L = 1000`
+  ([Closure_Walk.md](Closure_Walk.md)) but Lean has only the upper bound `W_L(L+1)(L+2) ≤ 4·8^L`
+  (`walkCount_mul_le`, [`QLF_PolyaTransience`](lean/QLF_PolyaTransience.lean)) and the lower bound here. The asymptotic needs a local limit theorem for the
+  four-dimensional walk; nothing in the query bound depends on it.
+- **Large numbers.** What large counts do and do not license (Dirac's ratios, epoch vs law) is in
+  [Large_Numbers_QLF.md](Large_Numbers_QLF.md).
 - **VP ≠ VNP.** Await independent checking of either claimed proof before citing it as established.
 
 ## References
