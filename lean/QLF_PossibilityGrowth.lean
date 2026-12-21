@@ -27,6 +27,14 @@ as many as it queries (`bounded_search_detects_few`) and misses the rest
 with an arbitrary property needs at least `16^n/(2n+1)²` queries at length `2n`
 (`closure_search_lower_bound`).
 
+**3. Randomness does not help.** A randomized search (a tree drawn by a seed) succeeds on the
+single-witness instances with probability at most `k/N` plus its error on the empty instance
+(`randomized_detects_few`), and with one-sided error some witness defeats all but a `k/N`
+fraction of seeds (`randomized_worst_witness`, Yao's principle). Over closures that fraction is
+at most `k(2n+1)²/16^n` (`closure_randomized_search`). Classical randomized search is `Ω(N)`, not
+`Ω(√N)`; only quantum search reaches `√N`, which needs a Hilbert-space query model not built
+here.
+
 **What this is not.** It is a *black-box* (query, relativized) lower bound: the property `X` is
 seen only through queries. Baker–Gill–Solovay (1975) showed that results of this kind cannot
 settle P vs NP, because there are oracles relative to which P = NP. A polynomial algorithm for a
@@ -224,5 +232,119 @@ theorem closure_search_detects_few (n : ℕ) (T : DTree {ts // ts ∈ closureSet
     ((Finset.univ : Finset {ts // ts ∈ closureSet (2 * n)}).filter
       (fun a => T.eval (fun x => decide (x = a)) = true)).card ≤ k :=
   (DTree.bounded_search_detects_few T hnone).trans hk
+
+/-! ## 4. Randomized blind search
+
+A randomized query algorithm is a deterministic tree chosen by a random seed. Take the seeds to
+be a finite type `ι` drawn uniformly (any distribution with rational weights is of this form,
+by repeating seeds). The bounds below say that randomness buys nothing beyond a constant factor
+against an arbitrary property: success probability on the single-witness instances is at most
+`k/N` plus the error probability on the empty instance. So classical randomized search is
+`Ω(N)`, like deterministic search, and only quantum search (Grover, `Θ(√N)`) changes the
+exponent. -/
+
+namespace DTree
+
+variable {α : Type}
+
+/-- **One tree, two-sided.** A tree making at most `k` queries on the empty property detects at
+    most `k` single-witness instances if it is right on the empty instance, and at most `card α`
+    otherwise. -/
+theorem detects_le [Fintype α] [DecidableEq α] (T : DTree α) (k : ℕ)
+    (hk : (T.path (fun _ => false)).length ≤ k) :
+    (Finset.univ.filter (fun a => T.eval (fun x => decide (x = a)) = true)).card
+      ≤ k + (if T.eval (fun _ => false) = true then Fintype.card α else 0) := by
+  cases hT : T.eval (fun _ => false) with
+  | false =>
+    have := bounded_search_detects_few T hT
+    simp only [Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
+    exact this.trans hk
+  | true =>
+    simp only [↓reduceIte]
+    calc (Finset.univ.filter (fun a => T.eval (fun x => decide (x = a)) = true)).card
+        ≤ (Finset.univ : Finset α).card := Finset.card_filter_le _ _
+      _ = Fintype.card α := Finset.card_univ
+      _ ≤ k + Fintype.card α := Nat.le_add_left _ _
+
+/-- **Randomized blind search, averaged.** Over seeds `ι` and the `card α` single-witness
+    instances, the number of (seed, witness) pairs the algorithm gets right is at most
+    `card ι · k + card α · #(seeds wrong on the empty instance)`. Dividing by `card ι · card α`:
+    success probability `≤ k/N + Pr[error on the empty instance]`. -/
+theorem randomized_detects_few [Fintype α] [DecidableEq α] {ι : Type} [Fintype ι]
+    (T : ι → DTree α) (k : ℕ) (hk : ∀ i, ((T i).path (fun _ => false)).length ≤ k) :
+    ∑ i, (Finset.univ.filter (fun a => (T i).eval (fun x => decide (x = a)) = true)).card
+      ≤ Fintype.card ι * k +
+        Fintype.card α * (Finset.univ.filter (fun i => (T i).eval (fun _ => false) = true)).card := by
+  calc ∑ i, (Finset.univ.filter (fun a => (T i).eval (fun x => decide (x = a)) = true)).card
+      ≤ ∑ i, (k + (if (T i).eval (fun _ => false) = true then Fintype.card α else 0)) :=
+        Finset.sum_le_sum (fun i _ => detects_le (T i) k (hk i))
+    _ = Fintype.card ι * k +
+        Fintype.card α * (Finset.univ.filter (fun i => (T i).eval (fun _ => false) = true)).card := by
+        rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+          ← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_comm (Finset.card _)]
+
+/-- **Some witness defeats it (Yao).** If no seed errs on the empty instance, there is a single
+    witness `a` that at most a fraction `k / card α` of the seeds detect:
+    `card α · #(seeds detecting a) ≤ card ι · k`. -/
+theorem randomized_worst_witness [Fintype α] [DecidableEq α] [Nonempty α] {ι : Type}
+    [Fintype ι] (T : ι → DTree α) (k : ℕ)
+    (hnone : ∀ i, (T i).eval (fun _ => false) = false)
+    (hk : ∀ i, ((T i).path (fun _ => false)).length ≤ k) :
+    ∃ a : α, Fintype.card α *
+      (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card
+        ≤ Fintype.card ι * k := by
+  -- the total over witnesses equals the total over seeds (double counting)
+  have hswap : ∑ a, (Finset.univ.filter
+        (fun i => (T i).eval (fun x => decide (x = a)) = true)).card
+      = ∑ i, (Finset.univ.filter (fun a => (T i).eval (fun x => decide (x = a)) = true)).card := by
+    simp only [Finset.card_filter]
+    exact Finset.sum_comm
+  have htot : ∑ i, (Finset.univ.filter
+        (fun a => (T i).eval (fun x => decide (x = a)) = true)).card ≤ Fintype.card ι * k := by
+    calc _ ≤ ∑ _i : ι, k :=
+          Finset.sum_le_sum (fun i _ => (bounded_search_detects_few (T i) (hnone i)).trans (hk i))
+      _ = Fintype.card ι * k := by rw [Finset.sum_const, Finset.card_univ, smul_eq_mul]
+  by_contra hcon
+  simp only [not_exists, not_le] at hcon
+  have hlt : ∑ _a : α, Fintype.card ι * k < ∑ a : α, Fintype.card α *
+      (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card :=
+    Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun a _ => hcon a)
+  rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, ← Finset.mul_sum, hswap] at hlt
+  have := Nat.mul_le_mul_left (Fintype.card α) htot
+  omega
+
+end DTree
+
+/-- **Randomized blind search over the closures.** A randomized search over the length-`2n`
+    closures that never errs on the empty instance and makes at most `k` queries there has a
+    closure witness it finds with probability at most `k(2n+1)²/16^n`:
+    `16^n · #(seeds detecting a) ≤ (2n+1)² · card ι · k`. Exponentially small for any polynomial
+    `k`. -/
+theorem closure_randomized_search (n : ℕ) {ι : Type} [Fintype ι]
+    (T : ι → DTree {ts // ts ∈ closureSet (2 * n)}) (k : ℕ)
+    (hnone : ∀ i, (T i).eval (fun _ => false) = false)
+    (hk : ∀ i, ((T i).path (fun _ => false)).length ≤ k) :
+    ∃ a : {ts // ts ∈ closureSet (2 * n)}, 16 ^ n *
+      (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card
+        ≤ (2 * n + 1) ^ 2 * (Fintype.card ι * k) := by
+  have hc := closures_exponential n
+  have hpos : 0 < (closureSet (2 * n)).card := by
+    rcases Nat.eq_zero_or_pos (closureSet (2 * n)).card with h0 | h0
+    · rw [h0, Nat.mul_zero] at hc
+      exact absurd hc (Nat.not_le.mpr (pow_pos (by norm_num) n))
+    · exact h0
+  obtain ⟨t, ht⟩ := Finset.card_pos.mp hpos
+  have : Nonempty {ts // ts ∈ closureSet (2 * n)} := ⟨⟨t, ht⟩⟩
+  obtain ⟨a, ha⟩ := DTree.randomized_worst_witness T k hnone hk
+  refine ⟨a, ?_⟩
+  rw [Fintype.card_coe] at ha
+  calc 16 ^ n * (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card
+      ≤ (2 * n + 1) ^ 2 * (closureSet (2 * n)).card *
+          (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card :=
+        Nat.mul_le_mul_right _ hc
+    _ = (2 * n + 1) ^ 2 * ((closureSet (2 * n)).card *
+          (Finset.univ.filter (fun i => (T i).eval (fun x => decide (x = a)) = true)).card) := by
+        ring
+    _ ≤ (2 * n + 1) ^ 2 * (Fintype.card ι * k) := Nat.mul_le_mul_left _ ha
 
 end QLF.PossibilityGrowth

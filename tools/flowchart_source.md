@@ -83,7 +83,13 @@ way that closes; ZFA decides what closes first, and what happens in the most way
 
 **The method's limit, proven:** [`Law_Of_Exceptions.md`](Law_Of_Exceptions.md) — *a system with more
 states can always break a finite closure*, so every restrictive law has a real, constructed exception and
-no finite closure is final ([`QLF_LawOfExceptions`](lean/QLF_LawOfExceptions.lean)). Capacity turns out to
+no finite closure is final ([`QLF_LawOfExceptions`](lean/QLF_LawOfExceptions.lean)). The law is
+**capacity-relative**, not "anything is possible": the exception to a capacity-`R` closure is the fold
+`[+^{R+1} −^{R+1}]`, unadmitted at `R` and closing at `R + 1`, and unbounded ZFA has none. The capacity
+ladder is also where possibilities grow: closures at length `2n` number at least `16^n/(2n+1)²`, so blind
+search over them is exact only at exponential cost, deterministic or randomized
+([`Possibility_Growth.md`](Possibility_Growth.md), [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean);
+a relativized query bound, so P vs NP and `qlf_cost_model` are untouched). Capacity turns out to
 be an **excursion** budget ([`QLF_ClosureDepthLaw`](lean/QLF_ClosureDepthLaw.lean)), which is why the
 proton dissolves at `T_c` and baryon number at `T_EW` while electric charge — whose proof carries no
 capacity — has no exception at any scale. Corollary for everything below: **construction proves
@@ -318,6 +324,12 @@ flowchart TD
 **Connectors:** *axis count* &rarr; 3 fermion generations &middot; *Q = 2/3* &rarr; Koide -> m_tau &middot; *3 angles + CP* &rarr; CKM / PMNS mixing &middot; *self-conjugate* &rarr; neutrino is Majorana &middot; *DeltaL = 2* &rarr; beta-decay / 0nubetabeta &middot; *one scale x ratios* &rarr; mass spectrum &middot; *m = 1/R fold delay* &rarr; mass (Higgs mechanism) &middot; *log 2 = one bit* &rarr; spin-1/2 = one bit (it from bit) &middot; *spatial projection (STAR 2026)* &rarr; baryon number = junction winding &middot; *doubly charmed (LHCb 2026)* &rarr; charge ladder 3Q = 6 - 3k &middot; *Hermitian conjugate (BASE 2026)* &rarr; antiparticle = time mirror
 
 **Open:** [`Standard_Model.md`](Standard_Model.md) · [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) · [`Per_Qubit_Mass_Quantum.md`](Per_Qubit_Mass_Quantum.md) · [`Spin_QLF.md`](Spin_QLF.md) · [`Higgs.md`](Higgs.md) · [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) · [`Discoveries_2026.md`](Discoveries_2026.md)
+
+**Muonium control (Issue #377).** On the `neutrino → positronium → muonium → atom` fold-depth
+edge, muonium (`μ⁺e⁻`) is the **charged light-proton benchmark**: hydrogen-like atomic interface,
+`B = 0`, colour singlet, no three-axis Borromean quarks. It must remain simple at every `ρ`; the
+anti-neutrino is the separate **neutral topological dual**. See [`Particles.md`](Particles.md) and
+[#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377).
 
 **2026: baryon number moved to the junction.** QLF's own neutron word `>^+/+` reads `B = 0` on the
 windowed winding, because each down quark's gauge twist breaks the windows beside it. Read on the
@@ -577,6 +589,11 @@ flowchart TD
   MTH --> OGRAV
   MSM --> TOE["ToE claim map"]
   MNF --> TOE
+  MTH --> LOE["Law of Exceptions: capacity-relative; exception to capacity R closes at R+1; unbounded ZFA exceptionless (F)"]
+  LOE --> PG["Possibility growth: 16^n <= (2n+1)^2 #closures(2n); blind search exact only at exponential cost, randomized too (F)"]
+  PG --> PGQ["Relativized query bound (Baker-Gill-Solovay): P vs NP open, qlf_cost_model untouched"]
+  PG --> PGO["Open: W_L ~ (8/pi^2) 8^L/L^2 in Lean (N to L = 1000); quantum Theta(sqrt N); structured hardness"]
+  LOE --> LN["Large numbers: closure invariants vs capacity counts; Dirac N1 ~ N2 is an epoch, not a law"]
   MTH --> PAPER["Paper I v0.3 integrated draft"]
   PAPER --> GIST["Gist / verification/paper-i-v0.3/"]
 ```
@@ -590,6 +607,16 @@ flowchart TD
 **Recent additions:** primitive event as reciprocal closure (§2A); ρ-calculus/Rholang capabilities and QKB (§2B); immanent observer/self-model (§3A); active-inference update and self-knowledge-as-bisimulation (§3B). The formal targets [`rho_correspondence_target.md`](verification/strange-loop/rho_correspondence_target.md) and [`self_knowledge_target.md`](verification/strange-loop/self_knowledge_target.md) are `NOT_STARTED`.
 
 **The discipline in one line:** formal closure (`F`) is not physical interpretation (`B-OPEN`) and is not empirical support (`E`). The anchor baseline audits the named formal statements; it does not promote the three-polarizer `1/8`, the α count-to-coupling map, or the SPARC retrospective benchmark to closed physical theorems. A bridge with a first-order `F`/`N` result but no conservative return is `B-OPEN` / `INCOMPLETE`; reserve `INCONCLUSIVE` for a comparator that is ambiguous or fails to discriminate. The defeaters are explicit: a circular bridge, a calibrated mismatch, a failed scale map, or a failed independent replication.
+
+**Capacity and large numbers:** the [Law of Exceptions](Law_Of_Exceptions.md) is capacity-relative
+(`law_of_exceptions`, `F`), and possibility growth lives on the same ladder: closures grow exponentially,
+so exact blind search costs every candidate, and a randomized search finds some closure witness with
+probability at most `k(2n+1)²/16^n` (`closure_randomized_search`, `F`). The bound is a query bound, so
+it is relativized and settles nothing about P vs NP ([`Possibility_Growth.md`](Possibility_Growth.md)).
+Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
+[`Large_Numbers_QLF.md`](Large_Numbers_QLF.md) sorts Dirac's ratios into closure invariants (`α`, `m_p/m_e`,
+`m_P/m_p`) and capacity counts (the census depth `n`), so `N₁ ≈ N₂` is an epoch and `G` stays fixed, as
+lunar laser ranging measures.
 
 **Draft finite slice:** [`Coincidence_QLF.md`](Coincidence_QLF.md) — CO0 triviality plus the
 CO1/CO2 typed-provenance first-joint-closure schedule. CO3/CO4 remain out-of-scope follow-ups under

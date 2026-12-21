@@ -179,6 +179,11 @@
   "MATH": "Mathematics_From_QLF.md",
   "PHIL": "Philosophy.md",
   "BORN": "Born_Rule.md",
-  "BP": "Proof_to_Physics.md"
+  "BP": "Proof_to_Physics.md",
+  "LOE": "Law_Of_Exceptions.md",
+  "PG": "Possibility_Growth.md",
+  "PGQ": "P_vs_NP_QLF.md",
+  "PGO": "Closure_Walk.md",
+  "LN": "Large_Numbers_QLF.md"
  }
 ]
