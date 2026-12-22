@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.12 (22 December 2026) 
+**Document version:** 0.13 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -74,6 +74,8 @@ Years later, outside Aspen, I heard of a mean horse kept in a hay barn because n
 
 After a year I started home by bicycle, rode about 500 miles, hitched the rest of the way and stopped at Widener, where I met the woman who would become my wife. We eventually had five children. When I got home my mother demanded that I stay, so I went back to work as a programmer for the family business.
 
+The kids and I did a lot together: hiking, camping and sailing, and a weekly excursion, usually to Grandma's, singing all the way. Our favorite was "Side by Side." The Johnson O'Connor tests had said I had no musical aptitude, and I mused at how all my children turned out so musical. My daughter Amy explained it: "Dad, you may not have rhythm, and you sing off key, but Dad, you taught us to sing with heart."
+
 Eventually I grew tired of writing the same payroll, accounts payable, general ledger, etc. that thousands of other programmers were writing. Shouldn’t computers eliminate this redundancy? Maybe AI was the answer. I wrote an Eliza-like program that passed the Turing test trivially by including specific information about people in the office. I took courses at Fairleigh Dickinson, and in 1974 I went back to school in earnest to learn real AI.
 
 ### NJIT, EIES, Murray Turoff & Roxanne Hiltz
@@ -136,6 +138,8 @@ Many people have told me to go take a hike, so at the end of August 2006 I did, 
 ![On the Appalachian Trail, August 2006](JimHike2006.jpg)
 
 That October I sailed the *Lucky Duck* in Florida with my cousin Ted. My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything.
+
+I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 17 and worked my way up, and finally I got the boat of my dreams, a MacGregor 26 sailing cruiser. Then I found I had lost my sea legs after a couple of surgeries. So the boat is at my brother Bob's in New Jersey, and we go on a family sailing reunion every year, hopefully.
 
 ![Sailing in Florida, October 2006](JimSail2006.jpg)
 
