@@ -17,6 +17,10 @@ Together they provide both:
 
 ---
 
+**Where the alphabet came from.** Jim Whitescarver's *Querk Calculus* page on WikiWorld, begun 19 November 2006, already used eight marks in four equal-and-opposite pairs: `^`/`v`, `>`/`<`, `o`/`.` and `/`/`\`. It read each distinction as one bit and each fold as a square root of minus one into an independent dimension ([the page](https://wikiworld.com/view/querkcalculus/), [`MyStory.md`](MyStory.md)). That page is history, not evidence: it had no closure rule and no proofs. Why the alphabet has eight twists is argued in [`eight-twists-sufficiency.md`](eight-twists-sufficiency.md) and proved, under its stated conditions, in [`lean/QLF_AlphabetNecessity.lean`](lean/QLF_AlphabetNecessity.lean).
+
+---
+
 ## 1. The Core Claim
 
 There are no absolute directions, no pre-given coordinate grid, and no background time in QuCalc.  

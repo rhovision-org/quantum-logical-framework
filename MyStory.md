@@ -2,13 +2,13 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.8 (18 December 2026) 
+**Document version:** 0.9 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
 ![1954](Jim1954.jpg)
 
-I never set out to build a new way of seeing the universe. I was just a kid who liked asking “why?” — and my dad was the guy who seemingly knew everything and never got tired of answering. He read everything, but his real passion was science. I was already in my twenties when he finally answered one of my questions with the honest reply, “I don’t know.” I was shocked.
+I never set out to build a new way of seeing the universe. I was just a kid who liked asking “why?” — and my dad was the guy who seemingly knew everything and never got tired of answering. He read everything, but his real passion was science. I was already 24 when he finally answered one of my questions with the honest reply, “I don’t know.” I was shocked.
 
 ### The Knee Lessons
 
@@ -42,9 +42,9 @@ Years later, outside Aspen, I heard of a mean horse kept in a hay barn because n
 
 ### Marriage and the Next Chapter
 
-After a year I bicycled home through Wyoming and Nebraska, then hitched back and stopped at Widener, where I met the woman who would become my wife. We eventually had five children. When I got home my mother demanded that I stay, so I went back to work as a programmer for the family business.
+After a year I started home by bicycle, rode about 500 miles, hitched the rest of the way and stopped at Widener, where I met the woman who would become my wife. We eventually had five children. When I got home my mother demanded that I stay, so I went back to work as a programmer for the family business.
 
-Eventually I grew tired of writing the same payroll, accounts payable, general ledger, etc. that thousands of other programmers were writing. Shouldn’t computers eliminate this redundancy? Maybe AI was the answer. I wrote an Eliza-like program that passed the Turing test trivially by including specific information about people in the office. In 1970 I decided to go back to school to learn real AI.
+Eventually I grew tired of writing the same payroll, accounts payable, general ledger, etc. that thousands of other programmers were writing. Shouldn’t computers eliminate this redundancy? Maybe AI was the answer. I wrote an Eliza-like program that passed the Turing test trivially by including specific information about people in the office. I took courses at Fairleigh Dickinson, and in 1974 I went back to school in earnest to learn real AI.
 
 ### NJIT, EIES, Murray Turoff & Roxanne Hiltz
 
@@ -52,9 +52,17 @@ Then came **NJIT** — New Jersey Institute of Technology. This time I majored i
 
 I landed in the world of computer-mediated communication, working with the true pioneers: **Murray Turoff**, the visionary who developed the first chat system, and **Roxanne Hiltz**, a brilliant social scientist who taught me rigorous scientific analysis. Murray said to me, “You can spend your whole life building one computer as smart as a human, or you can build a system that enables the collective intelligence among humans.” That became my new mission.
 
+![The ribbon-cutting at the home of EIES, NJIT](EIES_Ribbon_Cutting.jpg)
+
 We built **EIES** — the Electronic Information Exchange System — one of the very first online conferencing systems in the world. We were literally inventing how humans talk to each other through machines before the internet was even a household word. At the time the chairman of the computer science department remarked, “Nobody will ever waste the power of a computer doing electronic mail.” We were far ahead of our time. We became a sort of true internet, connecting Mailnet, Bitnet, Arpanet, and the commercial packet-switched networks, introducing the internet to business. We developed SGML markup to tailor the user interface years before the World Wide Web and introduced forms (making the web interactive) and objects (XML) to the wider community. Our research results have largely been forgotten and only corroborated this century — often without crediting our work.
 
-I developed the idea of an interface language called Interact, allowing second-order user programming. Groups developed groupware for their particular communication needs on top of EIES using Interact. Thousands of commands were developed largely by the users themselves.
+I developed the idea of an interface language called Interact, allowing second-order user programming. Groups developed groupware for their particular communication needs on top of EIES using Interact. Thousands of commands were developed largely by the users themselves. Thousands of people used EIES over two decades, futurists like Alvin and Heidi Toffler and Stewart Brand among them, and it was the basis for later systems including Parti and The Well.
+
+Much of the work was controlled experiments. Murray and Roxanne gave collective intelligence a hard definition: a group has it only when its solution is better than the best solution any one member had alone. By that bar most groups are collectively stupid. Without structure, the larger the group, the worse the decision. On-line, though, everyone participated equally, where face to face one or two people dominated.
+
+I programmed the “computer leader.” It combined everyone’s rank orderings into a group ordering and entered scripted leadership comments. Groups that elected a leader reached consensus, and so did groups that had the computer leader. Groups that had both did not: half followed the person and half followed the machine.
+
+I also programmed a compromise tool that suggested the smallest changes that would most improve the group’s agreement. Roxanne refused to use it with real groups. In my informal tests it reached perfect consensus every time, without any collective intelligence: students contributed little of substance, agreed to nearly the ranking they started with, and did worse than their best member. It seems that collective intelligence needs common principles for making a decision, ideally objective ones.
 
 Initially my computer experience made me valuable as a research assistant. I moved Murray into his office and set up his teletype terminal. I participated in the EIES design, and when funding came in I was hired as a programmer while continuing school part-time. It was an exciting time as the new graduate school of computer science was forming. Everyone was involved in everyone else’s research.
 
@@ -64,7 +72,7 @@ In mathematics — differential equations, linear algebra, and graph theory — 
 
 My AI interest never faded. I became an expert in string languages and regular expressions. My senior project was a deductive prover meta-language employing second-order logic.
 
-When I became director of EIES2 things became political. I am no good at politics and grant awards received for proposals I significantly contributed to got spent largely by other faculty members. I had insufficient funding to meet my objective and my work ended up satisfying the deliverables for other faculty whose projects failed. Eventually I had no funding and left NJIT. Independently I had continued the quest for collective intelligence developing the community WikiWorld which later became FreeTrust, Dividao, CoLab, and joined Rchain and became a director of the Digital live collective. All have faded into oblivion. It turns out I have not been an effective collaborator. But I have not given up.
+When I became director of EIES2 things became political. I am no good at politics and grant awards received for proposals I significantly contributed to got spent largely by other faculty members. I had insufficient funding to meet my objective and my work ended up satisfying the deliverables for other faculty whose projects failed. Eventually I had no funding and left NJIT. Independently I had continued the quest for collective intelligence developing the community WikiWorld which later became FreeTrust, DivvyDAO, CoLab, and joined RChain and became a director of the Digital Life Collective. All have faded into oblivion. It turns out I have not been an effective collaborator. But I have not given up.
 
 The fully decentralized Smalltalk communication language we built is lost to history. It was the intellectual property of our sponsors.
 
@@ -72,18 +80,38 @@ The fully decentralized Smalltalk communication language we built is lost to his
 I attended the Science and Ultimate Reality conference held in March 2002 at Princeton University to honor John Archibald Wheeler's 90th birthday. Wheeler was my hero. He asked all the tough questions, named black holes and wrote the book on gravity. The gathering celebrated Wheeler's visionary work in Information Physics. Over 300 world-class scientists attended, including Freeman Dyson, Anton Zeilinger, and David Deutsch (who presented his paper "It from Qubit").
 I had discussions with many of them. Few were responsive to my ideas. At breakfast with the leaders in the field, I mentioned that the number of dimensions is the number of variables. Surprisingly, nobody seemed to know what I was talking about until Wheeler chimed in. 
 
-After the conference I visited him and had sherry with him and his wife. We walked along the river sharing ideas. He loved my idea that [time](Time.md) was local and everything is a clock.
+After the conference I visited him and had sherry with him and his wife. We walked along the river sharing ideas. He loved my idea that [time](Time.md) was local and everything is a clock. “That’s a wonderful way of looking at it,” he said. He was not satisfied with my answers to his own question, “Why the quantum?”, and told me there is still much more to be understood. When I spoke of wanting to teach information physics, he spoke of the responsibility to teach that learning brings with it.
 He commanded me to “carry the torch.”  
 
 ![2006](JimXmas2006.jpg)
+
+### WikiWorld and the querks
+
+From 2002 I kept a public wiki, WikiWorld, where anyone could think out loud with me. One page, NetOS, imagined the Internet as one huge computer that everyone’s machine is part of: “An operating system is simply a collection of services. Now the services can be distributed anywhere on the Internet.” [QuantumOS](https://github.com/rhovision-org/quantum-os) is close to that dream.
+
+On 19 November 2006 I started a page called Querk Calculus, my attempt at Wheeler’s challenge of getting *it* from *bit*. A querk is a distinction that always comes with its equal opposite. I wrote them as four pairs: `^` up and `v` down, `>` right and `<` left, `o` away and `.` toward, `/` elsewhere and `\` otherwise. Each fold was a square root of minus one into an independent dimension, each action was one bit, and the creation operator always made equal and opposite potentials. “It is not a process of finding out what is already true,” I wrote, “it is the process of synthesizing what is becoming.”
+
+![The querk diagram from WikiWorld, 2006](Querks2006.gif)
+
+There were no proofs then. The eight twists of today’s [QuCalc](QuCalc.md) are again four equal and opposite pairs, and now the proofs are checked by machine. The wiki is back on line at [wikiworld.com](https://wikiworld.com/view/querkcalculus/), half-baked ideas and all.
 
 ### Consulting, Shannon Labs, and the Patent
 
 After NJIT I went into consulting with NJIT cohorts. Big companies, small startups, government projects — wherever someone needed systems that actually worked. Everyone was jumping on the world wide web but could only make pretty pages and not make it do anything worthwhile. We developed the first complex travel fulfillment, the first online banking system that fulfilled accounts and loans totally online and converted documents for the likes of AT&T and the Catholic Church to the web with automatic links and glossaries. Our web expertise made us very valuable until the dot com crash. I turned to process automation and financial services, online trading and  arbitrage products. We won a DARPA cyber security research award on determining risk based on maximum relative entropy ([Relative_Entropy.md](Relative_Entropy.md)). Then back to my roots in transportation problems, until I finally landed my dream job.
 
+### The trail and the water
+
+Many people have told me to go take a hike, so at the end of August 2006 I did, on the Appalachian Trail through Pennsylvania to the Delaware Water Gap. My plan was to stop often to enjoy the view when climbing out of the gaps, because it becomes more spectacular at each stop. I had hiked from the Water Gap to High Point one February, when there were no leaves to block the view and just enough snow to make it more beautiful.
+
+![On the Appalachian Trail, August 2006](JimHike2006.jpg)
+
+That October I sailed the *Lucky Duck* in Florida with my cousin Ted. My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything.
+
+![Sailing in Florida, October 2006](JimSail2006.jpg)
+
 ### AT&T Shannon Research Labs
 
-One of the highlights was my time at **AT&T Shannon Research Labs**. (Yes, *that* Shannon — information theory.) I worked on problems that lived right at the boundary between classical bits and something deeper. Out of that work came a patent for multifactor risk analysis and the first voice and video and device authentication system. 
+One of the highlights was my time at **AT&T Shannon Research Labs**. (Yes, *that* Shannon — information theory.) I worked on problems that lived right at the boundary between classical bits and something deeper. Out of that work came a patent for multifactor authentication: risk analysis that combines voice, video and device. 
 
 ### Retirement — and the Real Work Begins
 
@@ -124,7 +152,7 @@ I have to add this in June 2026, because the *other* half of my life just came b
 Everything above is the physics — comprehensible physics, the thing I learned on my father's knee. But
 my other lifelong quest, the one Murray Turoff set me on — “build a system that enables the collective
 intelligence among humans” — had, by my own honest accounting, faded into oblivion. EIES, WikiWorld,
-FreeTrust, Dividao, CoLab, RChain, RGov: each one died. I wrote that I had not been an effective
+FreeTrust, DivvyDAO, CoLab, RChain, RGov: each one died. I wrote that I had not been an effective
 collaborator, but had not given up.
 
 I had not given up. With AI, the system finally exists. **[quantum-os](https://github.com/rhovision-org/quantum-os)**
