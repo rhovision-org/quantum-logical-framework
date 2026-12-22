@@ -165,7 +165,9 @@ I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 
 
 My father won the sailing race, way ahead of the pack, at 92 years old.
 
-![A small sailboat passing the stone tower on the lake, May 2007](SailTower.jpg)
+![The pack on the left, and my father out in front all alone on the right, May 2007](SailRace2007.jpg)
+
+![My father sailing past the chapel on the island in Smoke Rise lake, May 2007](SailTower.jpg)
 
 ![On watch in a life jacket, June 2012](SailDog2012.jpg)
 
