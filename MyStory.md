@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.9 (22 December 2026) 
+**Document version:** 0.10 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -19,6 +19,34 @@ He was a tinkerer, an engineer, a man who could fix anything with a screwdriver 
 I still remember him explaining simplified relativity to me, including his own “Whitescarver flying saucer” invention based on mass increase due to gravity. He wrote letters to scientists, including Einstein, but received no replies until I was a teenager. To me the flying saucer was proven, so I was saddened when my father sat me down to explain why it wouldn’t actually work. That was a true Aha! moment. It taught me that what they teach about relativity is often wrong. People still think the relativistic effects we *see* are “real,” but locally nothing changes. Mass change due to motion or gravity is a useful illusion; locally nothing changes, it's just a mathematical trick. Motion is only relative — even falling into a black hole ([BLACK-HOLES.md](BLACK-HOLES.md)). Later my father cautioned me: “Read Einstein, don’t read *about* Einstein.” It seemed every popular account of Einstein was misleading at best. They say he proved there is no aether. Whereas he said a universe without aether was unthinkable. I felt like I had a personal relationship with Einstein and even had dialogs with him in my dreams. They say he didn’t understand quantum physics. He insisted it could not be non-local or random. His record proves he understood quantum physics better than anyone. In the end, my quantum logical deterministic constructive model vindicates him. His only mistake was to consider anything besides quantum entanglement to be real. The quantum creation operator creates nothing else. This led him to not realize the simple fact that because light speed events are dilated to zero time and zero space, they are same time same place local events. It seemed to me he apologized for that. Light speed entanglements simply delay locality relatively such that the past determines the future. Only information arriving locally from the past can cause anything locally. The past causing the future is purely local. Einstein is vindicated ([UniversalRelativity.md](UniversalRelativity.md)).
 
 Dad taught me that the only thing happening in this world are quantum mechanical events — electron interactions that keep us from falling through our chair, heat, light, radio and everything bouncing off everything. He taught me that everything is equal and opposite action. I learned later that this requires Zero Free Action (ZFA) ([zfa-catalog-rho-notation.md](zfa-catalog-rho-notation.md)). The universe can’t get free action from anywhere. ZFA is the only rule.
+
+### Frankly Speaking
+
+My dad was Frank, and I quote him constantly. Here is some of what he taught me. Where QLF bears on a saying, I say how.
+
+**"Do one thing and you can't fail. Do two things and you can't succeed."** QLF does one thing. It rests on one conjecture, Zero Free Action, and everything else has to be derived, named with its source, or labelled as a reading ([Framing.md](Framing.md)).
+
+**"Don't talk about it. DO IT!"** He also said, "It is better to act and be wrong, than to not act." In QLF, to do is to close: an agent is a system that closes, and nothing has happened until something does ([Philosophy.md](Philosophy.md) §3c).
+
+**"Nothing is an accident."** I never fully understood this one until I grokked deterministic QLF. We call a decay random because we can't track everything that led up to it, not because it had no reason ([Decay.md](Decay.md) §1a). That is a choice of interpretation. The data allow it but don't force it ([UniversalRelativity.md](UniversalRelativity.md) §6a).
+
+**"All people are logical."** I protested, "What about Mom?!" Females, to me, answered perfectly logical questions with info that didn't answer the question. It was only after marrying one that I realized they are usually right. :) We all think with amazingly perfect logic. Our error is applying it in the wrong context. Damn, he was right again.
+
+**"The impossible just takes longer."** The guy only willing to try 99 times can't succeed. The [Law of Exceptions](Law_Of_Exceptions.md) has a version of this, proved in Lean: whatever limit you set, some history that doesn't close within it closes one step beyond. Not everything closes, but no limit is the last one.
+
+**"The smartest person is the one who makes the most mistakes first."** And if you didn't do anything right, at least you could serve as a bad example. Nature works that way in QLF: every possibility is there to be tried, and only what balances becomes real.
+
+**"Every problem is an opportunity."** Solving problems creates value, and it is the manifestation of intelligence. Dad made his money solving problems.
+
+**"Don't do what other people want you to do, do what you want to do."** And its partner, **"What do you care what other people think?"** He gave me great freedom, so that I might learn by the consequences. I say autonomy is the key to collective intelligence too: a group can only think together if its members think for themselves.
+
+**"Read Einstein, don't read *about* Einstein."** The scientist himself is often easier to understand than the textbook. In my teens I read Einstein's own little book on relativity and was amazed.
+
+**"If you need to turn, lean!"** I leaned twenty feet too soon and met a fire hydrant.
+
+He hated to admit it, but whatever position you took, he gave you the other side. He taught me that we do not know what we think we know. In 2007, when I was going on about the future of science, he reminded me that theory is not experimental science, and that it is enough to know there will be exceptions, because the human condition is success by luck. I agreed with the first point and argued with the second.
+
+It didn't only run one way. I tried for 35 years to convince him that the universe was discrete and digital, until I gave him Wolfram's *A New Kind of Science* for Father's Day and he was converted. The three rules he taught me about the physical world are in the [Origin Story](Origin_Story.md).
 
 ### School Days and the Family Business
 
