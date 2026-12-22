@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.17 (22 December 2026) 
+**Document version:** 0.18 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -145,7 +145,11 @@ There were no proofs then. The eight twists of today’s [QuCalc](QuCalc.md) are
 
 ### Consulting, Shannon Labs, and the Patent
 
-After NJIT I went into consulting with NJIT cohorts. Big companies, small startups, government projects — wherever someone needed systems that actually worked. Everyone was jumping on the world wide web but could only make pretty pages and not make it do anything worthwhile. We developed the first complex travel fulfillment, the first online banking system that fulfilled accounts and loans totally online and converted documents for the likes of AT&T and the Catholic Church to the web with automatic links and glossaries. Our web expertise made us very valuable until the dot com crash. I turned to process automation and financial services, online trading and  arbitrage products. We won a DARPA cyber security research award on determining risk based on maximum relative entropy ([Relative_Entropy.md](Relative_Entropy.md)). Then back to my roots in transportation problems, until I finally landed my dream job.
+After NJIT I went into consulting with NJIT cohorts. Big companies, small startups, government projects — wherever someone needed systems that actually worked. Everyone was jumping on the world wide web but could only make pretty pages and not make it do anything worthwhile. We developed the first complex travel fulfillment, the first online banking system that fulfilled accounts and loans totally online and converted documents for the likes of AT&T and the Catholic Church to the web with automatic links and glossaries. Our web expertise made us very valuable until the dot com crash. I turned to process automation and financial services, online trading and  arbitrage products. We won a DARPA cyber security research award on determining risk based on maximum relative entropy ([Relative_Entropy.md](Relative_Entropy.md)).
+
+Then it was back to my roots in transportation problems. I had been job hunting for a while, so I shaved my beard and cut my hair, and got hired at the first interview, at UPS. A delivery company echoed my past at Whitescarver Transportation, and it felt like a completion of my career. Because of my experience I was very effective there, and well liked by my colleagues.
+
+Later I finally landed my dream job.
 
 ### The trail and the water
 
