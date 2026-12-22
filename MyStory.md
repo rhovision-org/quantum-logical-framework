@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.22 (22 December 2026) 
+**Document version:** 0.23 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -24,7 +24,7 @@ Dad taught me that the only thing happening in this world are quantum mechanical
 
 My dad was Frank, and I quote him constantly. Here is some of what he taught me. Where QLF bears on a saying, I say how.
 
-![My dad, Frank, aboard the Sea King on his honeymoon with my mother](FrankSeaKing.jpg)
+![My dad, Frank, aboard the Sea King on his honeymoon with my mother, Florida, 1947](FrankSeaKing.jpg)
 
 **"Do one thing and you can't fail. Do two things and you can't succeed."** QLF does one thing. It rests on one conjecture, Zero Free Action, and everything else has to be derived, named with its source, or labelled as a reading ([Framing.md](Framing.md)).
 
@@ -163,7 +163,9 @@ Many people have told me to go take a hike, so at the end of August 2006 I did, 
 
 That October I sailed the *Lucky Duck* in Florida with my cousin Ted. My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything.
 
-![My mother aboard the Sea King on their honeymoon](MomSeaKing.jpg)
+![My mother aboard the Sea King on their honeymoon, Florida, 1947](MomSeaKing.jpg)
+
+![My dad on the same trip](FrankSeaKing.jpg)
 
 I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 17 and worked my way up, and finally I got the boat of my dreams, a MacGregor 26 sailing cruiser. Then I found I had lost my sea legs after a couple of surgeries. So the boat is at my brother Bob's in New Jersey, and we go on a family sailing reunion every year, hopefully.
 
