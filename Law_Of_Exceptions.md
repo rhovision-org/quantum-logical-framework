@@ -89,6 +89,11 @@ arbitrarily long histories (length `~R²` typically, a balanced walk's mean maxi
 still be broken by one short history that strays a single step too far. The exception
 `[+^{R+1} −^{R+1}]` is precisely the *shortest* such history.
 
+**In plain words.** Jim's father Frank used to say *"the impossible just takes longer"*
+([`MyStory.md`](MyStory.md), *Frankly Speaking*). For these exceptions that is exact: what is impossible at
+capacity `R` closes at `R+1`. It is not a promise about everything. An unbalanced history closes at no
+capacity, so the saying holds for what can close, and only the limit was too small.
+
 ---
 
 ## §3 Why the exception clause is not special pleading

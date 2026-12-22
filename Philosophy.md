@@ -257,6 +257,8 @@ break a finite closure" — and its QLF formalization are Jim's and Amy's.*
 
 ## 3c. Agency: the capacity to do, and why determinism does not touch it
 
+> *"Don't talk about it. DO IT!"* — Frank Whitescarver, Jim's father ([`MyStory.md`](MyStory.md), *Frankly Speaking*)
+
 **Agency is the ability to do things.** In QLF that has a direct substrate reading and needs no
 metaphysics to prop it up: **to do is to close**. An agent is a system that closes — and, in the
 interesting case, one that changes *how many ways* close around it. That definition is complete as it
