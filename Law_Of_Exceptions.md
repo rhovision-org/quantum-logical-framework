@@ -14,6 +14,9 @@ century, standing behind the Latin `exceptio probat regulam in casibus non excep
 self-referential twist — *"…except this rule"* — is common folklore with no traceable first author. So
 the wording is not the contribution, and shouldn't be claimed as one.
 
+The author's own WikiWorld page [LawOfExceptions](https://wikiworld.com/view/lawofexceptions/) (archived 2006) carried that wording and
+called it undecidable by self-reference; the argument below replaces that reading.
+
 What is *not* folklore is a proof. And the two arguments usually offered do not supply one.
 
 **Self-reference proves nothing.** Write `X(L)` for "`L` has an exception" and let
