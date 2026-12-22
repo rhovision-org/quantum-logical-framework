@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.18 (22 December 2026) 
+**Document version:** 0.19 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -83,6 +83,8 @@ I tested my hypothesis about useless humans on the road, hitchhiking to Californ
 Years later I wrote it all down on WikiWorld, on a page called "I Am an Asshole." When people didn't agree with me I thought they weren't listening, and I got pissed off and started shouting. Everybody else just wants to be right, I complained, when to learn you must find you are wrong. And there I was, trying to build a collective intelligence, still unable to communicate with anyone. How stupid could I be?
 
 I also offered a proof. Most people choose not to befriend at least two out of three of the people they meet. So by popular vote, we are all assholes. But a confession of self-righteousness is not exactly humility, and life slaps me in the face with my own stupidity all the time. I will never give up. I will try and try again, and hopefully learn from my failures.
+
+Then there was the bad joke. When I was consulting at UPS, it was primary time, with Barack Obama and Hillary Clinton running. I was in the parking lot with a Filipino and a woman, Jenny, and I said, wow, just think, when I was a kid they thought a Catholic couldn't be elected President, and now this time we could have a woman or a black. "So Jenny, who are you gonna vote for, the bimbo or the n*****?" I was fired the next day.
 
 At least I am upfront about it. When I met Charlotte I said, "We have not been formally introduced. My name is Jim Whitescarver. I am an asshole."
 
