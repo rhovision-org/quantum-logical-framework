@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.16 (22 December 2026) 
+**Document version:** 0.17 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -68,7 +68,7 @@ Around seventh grade I hung around the stables in our community, and the Little 
 
 We also rented a horse named Lucky in the off season for $25 a month. It cost $500 a month to keep your own horse there, so we couldn't pass up that deal. When I wasn't training Flapjack I rode Lucky in the North Jersey mountains, until I stopped using the reins. I was in seventh grade, about twelve. Galloping at the bottom of a hill, I didn't pull his head up, and he did a somersault. I landed on my head, wrenched my neck, and wore a neck brace for a month. My dad took over riding Lucky for the rest of the season.
 
-Years later, outside Aspen, I heard of a mean horse kept in a hay barn because no cowboy could get a halter on him. He had been beaten by the men who tried to break him. I washed dishes at the Pomegranate Inn next door for my dinner and a bunk off the boiler room, until the insurance inspector kicked us hippies out. So I moved under the bridge on the other side of the ranch's frontage, by the hay barn where Moozic was isolated. It still took me three days to halter him. When his owner came to visit, I handed her the lead. She held it a moment and handed it back: "He is your horse now." On the open range the others went out with ropes to lasso their horses; I called "Moozic!" and he ran happily to greet me. I lost him after I left Aspen, to pay back his board, but he was proof to me that horses are never mean.
+Years later, outside Aspen, I heard of a mean horse kept in a hay barn because no cowboy could get a halter on him. He had been beaten by the men who tried to break him. I washed dishes at the Pomegranate Inn next door for my dinner and a bunk off the boiler room, until the insurance inspector kicked us hippies out. So I moved under the bridge on the other side of the frontage of the Lazy Chair Ranch, whose brand was a chair on its back, by the hay barn where Moozic was isolated. It still took me three days to halter him. When his owner came to visit, I handed her the lead. She held it a moment and handed it back: "He is your horse now." On the open range the others went out with ropes to lasso their horses; I called "Moozic!" and he ran happily to greet me. I lost him after I left Aspen, to pay back his board, but he was proof to me that horses are never mean.
 
 ### I Was the Jerk
 
