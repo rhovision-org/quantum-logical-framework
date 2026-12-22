@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.19 (22 December 2026) 
+**Document version:** 0.20 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -162,6 +162,12 @@ Many people have told me to go take a hike, so at the end of August 2006 I did, 
 That October I sailed the *Lucky Duck* in Florida with my cousin Ted. My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything.
 
 I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 17 and worked my way up, and finally I got the boat of my dreams, a MacGregor 26 sailing cruiser. Then I found I had lost my sea legs after a couple of surgeries. So the boat is at my brother Bob's in New Jersey, and we go on a family sailing reunion every year, hopefully.
+
+![A small sailboat passing the stone tower on the lake, May 2007](SailTower.jpg)
+
+![On watch in a life jacket, June 2012](SailDog2012.jpg)
+
+![Pulled up on the beach](SailBeach.jpg)
 
 ![Sailing in Florida, October 2006](JimSail2006.jpg)
 
