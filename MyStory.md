@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.15 (22 December 2026) 
+**Document version:** 0.16 (22 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -76,11 +76,15 @@ In 1969 I went to live as a hermit in the abandoned mines of Aspen Mountain, bec
 
 After three weeks I realized that everything really important to me involved other people. Even a mountain's beauty: boy, would so-and-so dig that. I lay by Spring Creek for hours, content to be absorbed into the mountain. If I chose to live, I would have to march back to Aspen and become a part of humanity. I savored the bliss of the rushing stream a while longer, and then began the march back to civilization.
 
-I decided that the best thing to do with my computer knowledge was to use it for humanity, and help put the power of the computer in the hands of the people. Then I tested my hypothesis about useless humans. Every time I met someone who seemed useless to me, I stopped my travels, got to know them, and asked what was really important, or what they would rather be doing. In most cases, within minutes they would teach me something important. I began to realize that other people were cool. I was the jerk.
+I decided that the best thing to do with my computer knowledge was to use it for humanity, and help put the power of the computer in the hands of the people.
+
+I tested my hypothesis about useless humans on the road, hitchhiking to California, up the coast, and then to Aspen. When I saw someone I thought was worthless, I stopped and talked to them, and asked what was really important, or what they would rather be doing. I was surprised every time. Within minutes they would teach me something important. I began to realize that other people were cool. I was the jerk.
 
 Years later I wrote it all down on WikiWorld, on a page called "I Am an Asshole." When people didn't agree with me I thought they weren't listening, and I got pissed off and started shouting. Everybody else just wants to be right, I complained, when to learn you must find you are wrong. And there I was, trying to build a collective intelligence, still unable to communicate with anyone. How stupid could I be?
 
 I also offered a proof. Most people choose not to befriend at least two out of three of the people they meet. So by popular vote, we are all assholes. But a confession of self-righteousness is not exactly humility, and life slaps me in the face with my own stupidity all the time. I will never give up. I will try and try again, and hopefully learn from my failures.
+
+At least I am upfront about it. When I met Charlotte I said, "We have not been formally introduced. My name is Jim Whitescarver. I am an asshole."
 
 ### Marriage and the Next Chapter
 
