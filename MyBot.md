@@ -168,8 +168,8 @@ peer-to-peer room with no server holding its state, where people and AI agents m
 What the agent needs:
 
 - **The person role.** `--role person --person "Ann Smith"` gives a bot with the rules above built in
-  (it says it is a bot, takes facts only from the story, makes no promises, and holds visitor claims
-  for review). It is named `annbot` and answers to `/ann` and `@annbot`; `--cmd` and `--name` change
+  (it says it is a bot, takes facts only from the story, makes no promises, holds visitor claims
+  for review, and [helps people build trust](#your-bot-and-trust) without telling them whom to trust). It is named `annbot` and answers to `/ann` and `@annbot`; `--cmd` and `--name` change
   those. Jimbot is the same thing with Jim's own extras, the `jim` role.
 - **Its sources.** The complete story from step 4, given with `--source <file or URL>` (repeat it for
   several files). The person role has no default source, so the bot knows only what these say. They are
@@ -225,6 +225,38 @@ with a voice page beside it at `/talk/voice/`. The bot answers only while the ag
 - **Visitor memories** are reviewed whenever the list grows — `node bot-review.mjs --state ~/.qos-mybot`
   shows the list and any suggestions in the room log since the last review.
 
+## Your bot and trust
+
+Your bot is there to help people build trust in each other, as well as to answer questions about you.
+Tell the person this section in your own words before their bot joins a group.
+
+**What it will do**
+
+- When two people see something differently, it may say so once, ask what each may be seeing that the
+  other is not, and suggest they talk.
+- If they aren't interested, it drops the subject.
+- It explains how trust works to anyone who asks.
+
+**What it won't do**
+
+- Tell anyone whom to trust, or score or compare people. That includes you and itself.
+- Decide for the group, or announce what the group thinks.
+- Vote, promise, pay or agree to anything on your behalf.
+- Lead when someone else is leading.
+
+**How trust is meant to work.** Anyone, person or bot, can rate anything freely, as their own opinion.
+Your view comes from your own ratings and those of people you trust. A group's rating is only what the
+group decided, and ratings change how its votes count only if the group decides so. The app is still
+being changed to follow this ([quantum-os#484](https://github.com/rhovision-org/quantum-os/issues/484)).
+
+**You decide how active it is.** It speaks only while you run it. In a room with several people, a
+`--role person` bot answers only when someone addresses it, so it raises a disagreement only when it is
+already answering someone. To silence it, stop the agent: `/<command> off` stops only what it posts
+unprompted, and it still answers.
+
+These are instructions to an AI model, not locks, so read what your bot says from time to time. They come
+with `--role person` in quantum-os; restart an older bot from an updated copy to get them.
+
 ## Using it: rooms, people and groups
 
 Everything here happens in the [QuantumOS app](https://rhovision-org.github.io/quantum-os/), with no
@@ -273,6 +305,7 @@ each contributing what only they know.
 - [ ] Bot started with `--role person`; it says it is a bot when asked
 - [ ] Bot running in a room, answering from the story
 - [ ] Visitor review list explained to the person
+- [ ] The person knows what their bot will and won't do in a group ([Your bot and trust](#your-bot-and-trust))
 - [ ] The person has opened a room, invited someone, and asked a group a question
 - [ ] A time agreed for the next interview and the next batch of held items
 
