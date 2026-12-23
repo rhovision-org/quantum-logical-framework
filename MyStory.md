@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.26 (23 December 2026) 
+**Document version:** 0.27 (23 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -190,6 +190,8 @@ My father won the sailing race, way ahead of the pack, at 92 years old.
 My mother painted the chapel. She added my dad's boat after she watched him win at 92, and the geese came later. She was always munging her paintings.
 
 ![My mother's painting of the chapel, with my dad's boat](ChapelPainting.jpg)
+
+![Sailing with Amy, her husband Mike, and three of my grandchildren, September 2009](SailAmy2009.jpg)
 
 ![On watch in a life jacket, June 2012](SailDog2012.jpg)
 
