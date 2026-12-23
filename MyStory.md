@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.23 (22 December 2026) 
+**Document version:** 0.24 (23 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -97,6 +97,16 @@ After a year I started home by bicycle, rode about 500 miles, hitched the rest o
 The kids and I did a lot together: hiking, camping and sailing, and a weekly excursion, usually to Grandma's, singing all the way. Our favorite was "Side by Side." The Johnson O'Connor tests had said I had no musical aptitude, and I mused at how all my children turned out so musical. My daughter Amy explained it: "Dad, you may not have rhythm, and you sing off key, but Dad, you taught us to sing with heart."
 
 Eventually I grew tired of writing the same payroll, accounts payable, general ledger, etc. that thousands of other programmers were writing. Shouldn’t computers eliminate this redundancy? Maybe AI was the answer. I wrote an Eliza-like program that passed the Turing test trivially by including specific information about people in the office. I took courses at Fairleigh Dickinson, and in 1974 I went back to school in earnest to learn real AI.
+
+### Charlotte
+
+I was devastated when Marion announced the end of our marriage. I stopped drinking, did all the laundry and most of the cooking, but it was too late. She was in love with someone else.
+
+Some colleagues of mine were performing at a gig, and Marion refused to go. Charlotte's son Morgan was best friends with my kids, and I knew Charlotte worked at the jewelry counter at Jamesway. So I went and introduced myself. "We have not been formally introduced. My name is Jim Whitescarver. I am an asshole." She lit up when I admitted it, and she said yes.
+
+For ten years we did everything together. Then we didn't, and eventually she moved out.
+
+Strangely, I ended up in the same community. I stop by each day walking the dog. She can stand me for ten minutes, long enough for Felix to get his treats.
 
 ### NJIT, EIES, Murray Turoff & Roxanne Hiltz
 
