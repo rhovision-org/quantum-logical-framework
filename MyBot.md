@@ -248,7 +248,9 @@ purpose: be open, make expectations clear, keep your commitments, and extend tru
 - Vote, promise, pay or agree to anything on your behalf.
 - Lead when someone else is leading.
 
-**How trust is meant to work.** Anyone, person or bot, can rate anything freely, as their own opinion.
+**How trust is meant to work.** Everyone starts with zero trust, you and your bot included. Having none
+usually means someone is new, not that they did anything wrong. It grows from there, for instance by
+keeping commitments. Anyone, person or bot, can rate anything freely, as their own opinion.
 Your view comes from your own ratings and those of people you trust. A group's rating is only what the
 group decided, and ratings change how its votes count only if the group decides so. The app is still
 being changed to follow this ([quantum-os#484](https://github.com/rhovision-org/quantum-os/issues/484)).
