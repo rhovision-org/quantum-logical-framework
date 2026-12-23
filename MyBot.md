@@ -230,6 +230,10 @@ with a voice page beside it at `/talk/voice/`. The bot answers only while the ag
 Your bot is there to help people build trust in each other, as well as to answer questions about you.
 Tell the person this section in your own words before their bot joins a group.
 
+Why trust matters: in [*The Speed of Trust*](https://www.goodreads.com/book/show/36076) (2006), Stephen
+M. R. Covey argues that groups work faster when people trust each other, and that trust can be built on
+purpose: be open, make expectations clear, keep your commitments, and extend trust to others.
+
 **What it will do**
 
 - When two people see something differently, it may say so once, ask what each may be seeing that the
