@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.24 (23 December 2026) 
+**Document version:** 0.25 (23 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -104,7 +104,9 @@ I was devastated when Marion announced the end of our marriage. I stopped drinki
 
 Some colleagues of mine were performing at a gig, and Marion refused to go. Charlotte's son Morgan was best friends with my kids, and I knew Charlotte worked at the jewelry counter at Jamesway. So I went and introduced myself. "We have not been formally introduced. My name is Jim Whitescarver. I am an asshole." She lit up when I admitted it, and she said yes.
 
-For ten years we did everything together. Then we didn't, and eventually she moved out.
+For ten years we did everything together. After those ten years of bliss she was constantly annoyed by me, and rarely wanted to go anywhere with me. Eventually she moved out.
+
+It seems she could only stand people for ten minutes. The one job she loved was working in a photo booth, where she would see people for ten minutes and then they were gone. Her customers loved her, and she got lots of presents from them at Christmas.
 
 Strangely, I ended up in the same community. I stop by each day walking the dog. She can stand me for ten minutes, long enough for Felix to get his treats.
 
