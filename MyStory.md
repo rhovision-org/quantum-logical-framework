@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.27 (23 December 2026) 
+**Document version:** 0.28 (24 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -46,9 +46,45 @@ My dad was Frank, and I quote him constantly. Here is some of what he taught me.
 
 **"If you need to turn, lean!"** I leaned twenty feet too soon and met a fire hydrant.
 
+He was an Eagle Scout, and I never met many people of his character. In his later years he sat down and typed every day, and deleted it when he was done.
+
 He hated to admit it, but whatever position you took, he gave you the other side. He taught me that we do not know what we think we know. In 2007, when I was going on about the future of science, he reminded me that theory is not experimental science, and that it is enough to know there will be exceptions, because the human condition is success by luck. I agreed with the first point and argued with the second.
 
 It didn't only run one way. I tried for 35 years to convince him that the universe was discrete and digital, until I gave him Wolfram's *A New Kind of Science* for Father's Day and he was converted. The three rules he taught me about the physical world are in the [Origin Story](Origin_Story.md).
+
+### Growing Up
+
+I was born in December 1949, in New Jersey. My mother was passion and my father was reason. In *The Prophet*, Gibran calls them the rudder and the sails, and without either you can but drift. I had both. In my mother's eyes I never did anything wrong, and I could do anything. She taught me to use a sewing machine. My father taught me to question everything. All the kids in the neighborhood wished they had my parents.
+
+I learned to ride a bike in Springfield, when I was four. My father took off the training wheels, held the seat until I got the hang of it, and sent me off with one instruction: "If you need to turn, lean!" I leaned twenty feet before the corner and caught a fire hydrant square in the forehead. When I woke up nobody was on the street. From then on I stammered, and I have been slow ever since, and left-handed besides.
+
+Soon after that I was in our garage trying to get the fenders off that bike, because all the cool older kids had no fenders. My brother Bill came in. He was almost six, but he sounded exactly like my dad: copying them won't make you cool, it just makes you like everybody else, and if they jumped off a bridge, would you? The fenders keep mud from spraying all over you. Mom and Dad paid good money for that bike. So I got the idea that if I ruined the fender, it would have to come off. I raised the hammer high, closed my eyes and brought it down hard. Thud. It hit Bill's head. He must have ducked when he saw the hammer coming. He got a minor concussion, and I already had mine from the hydrant. I guess we know now why we are the way we are.
+
+When I was five we moved to Mountainside. I put on magic shows for the little kids at a nickel apiece. We raced soapbox derbies, turned the basement into a dungeon of horrors for Halloween, swung on vines, and caught turtles and frogs on the mountainside.
+
+When I was nine we moved to Smoke Rise. My father called it Shangri-La, and for me it was: a lake with a beach, club boats, and 2,500 acres of undeveloped land for camping and fishing. We could go into the woods, smoke cigars, turn green and fall down. It was my freedom that made every place I grew up great.
+
+I was a child of the fifties. They were building the interstates and getting ready to send men to the moon, and I expected robots would do all the work and make us all rich in my lifetime. My first heroes were Zorro, Mighty Mouse and Tom Terrific, who figured out that the planet Munimula must be hollow, since it is aluminum spelled backwards. Later it was Mr. Spock.
+
+I knew from an early age that I was not like other people. What is simple to others, I don't get, and vice versa. I figured I must be from outer space. My parents sent me for counseling, and it took about four years to convince my analyst that I really am different. The Johnson O'Connor aptitude tests, when I was eleven, put me above the 99th percentile in abstract reasoning and near zero in objective reasoning. They recommended corporate law. On the math SAT I scored above the 99th percentile with fourteen problems left unfinished. I told you I was slow.
+
+### My Family
+
+There were four Scarver brothers, in this order: Bill, Jim, Bob and John.
+
+Bill is what a great big brother should be. He always gave me the bigger piece of cake. Well, not always, but you know. He looked out for me and tried to steer me from my wayward ways, and he put up with a lot.
+
+Once we were on a business trip, with a stop in San Francisco on the way to Reno. The temperature was dropping like a rock and it started to snow. Bill let me have the window seat. The plane headed down the runway in the driving snow and started to slide sideways, and we barely made it into the air. We were the last plane out that night before they closed the airport. Then the rough ride turned wild over the mountains. The plane was dropping and swinging, I was really scared, and I was turning green. I looked over at Bill to see how he was faring. He had a sly grin on his face. The grin broke into a smile and he shouted, "Yippie! Yahoo! Yea ha!" The rest of the passengers laughed, and so did I. He turned utter fear into a wild west bronco ride. Ya gotta love him.
+
+My godfather was my Uncle Ted Herrmann, the great white hunter. He taught me to shoot, and to clean and prepare game. I owe him more than that: his gusto for living life fully, with passion and purpose, following your heart's desire. I sail with his son, my cousin Ted.
+
+In 2004 the descendants of Charles and Julia Muller, my mother's side, held the first MullerFest at a family place in Pennsylvania. There was dirt biking and mountain biking, volleyball, a sack race and a three-legged race, camping, church, and a class in family history. It rained until it flooded. We drank, ate, talked, laughed, cried and loved anyway, and we did it again in 2006.
+
+My grandfather had a Fifth Avenue apartment with a doorman. His last words to me were, "Get rich, Jim. Get rich." It seemed very silly to me. He was rich, and what did wealth get him? I'd be happy living in a tent.
+
+My mother had triple bypass surgery and a stroke in 2005. It took her five years to recover completely, and singing got her speaking again. When my parents were in their final year I stayed in New Jersey to care for them. I was blessed to be able to do that.
+
+The family tree on WikiWorld goes back a good deal further. The name was Weissgerber. Tillmann Weissgerber was born in Germany in 1713. He came from Niederndorf, near Siegen, with his wife Anna and their children, and landed in Philadelphia on 31 August 1750. They settled in Culpeper County, Virginia, where the name turned into Whitescarver, and in 1752 he was granted 329 acres on the fork of Crooked Run. From him it runs down through Harman, who made the crossing as a boy of seven, to Frederick, to Charles Francis, who taught school in Blacksburg, to Frank, to my grandfather Paul, to my dad, Franklin, and to me. On one of the Virginia sides there are Strothers and Brownings, and the tree says one of those Brownings is an ancestor of Barack Obama too. I haven't checked it.
 
 ### School Days and the Family Business
 
@@ -90,6 +126,22 @@ Then there was the bad joke. When I was consulting at UPS, it was primary time, 
 
 At least I am upfront about it. When I met Charlotte I said, "We have not been formally introduced. My name is Jim Whitescarver. I am an asshole."
 
+### An Atheist Meets Jesus
+
+When my mother told me what an atheist was, I realized I was one. Until then I had thought I was the only pious person in a church full of hypocrites. I was even president of the youth fellowship in high school. It was a non-denominational church, and the minister did not mind that I was an atheist.
+
+Living with witches in my hippie years forced spiritualism into my atheism. I experienced ESP, and it was undeniable, though formal experiments always failed. I escaped back to science, but I could not erase the experience of spiritual existence.
+
+I kept up a Spock-like rationalism, talking with my science and philosophy idols in spirit. One day I was arguing with Socrates about why he chose death over exile. I just didn't get it. Socrates bid me to consult Jesus on the matter. I was in shock.
+
+Boy, was I in for a surprise. Jesus was nothing like what I thought I had been taught. He had a great vision of God's world coming to earth and a path to make it be, and he also really knew how to party. So I decided to devote my life to him. "Use me," I said. "You don't get it," he told me. There wasn't really anything I could do for him at present. I had much to learn. I should live my life and learn all that I could, and someday he would have use for me.
+
+It took me twenty years to reconcile science and spirit. I came to see God as whatever creates, and love as action and commitment, not feeling. Then I went back to Jesus about Socrates. Jesus had a prophecy to fulfill, but Socrates didn't, so how could he love life and choose death? If either one of us had not borne his cross, he said, we would not now be alive in you, and we would have missed your pleasant acquaintance. Oh yeah. Duh.
+
+I am a mail-order ordained minister. I have called myself a Buddhist and a Christian at once, which is at times confusing. I practiced Zen, fifteen minutes three times a day, and gave it up for science and for other people. I am a doubting Thomas: I don't ever really believe anything, because there are always other possibilities to consider. But being human I have beliefs, over which I have no control.
+
+At the solstice I like to send my friends a message. One year it was the parable of the cracked pot. A water bearer had two pots, and one leaked half its water on the way home every day. The cracked pot was ashamed, until the bearer showed it the flowers that grew only on its side of the path. Blessings to all my crackpot friends.
+
 ### Marriage and the Next Chapter
 
 After a year I started home by bicycle, rode about 500 miles, hitched the rest of the way and stopped at Widener, where I met the woman who would become my wife. We eventually had five children. When I got home my mother demanded that I stay, so I went back to work as a programmer for the family business.
@@ -97,6 +149,22 @@ After a year I started home by bicycle, rode about 500 miles, hitched the rest o
 The kids and I did a lot together: hiking, camping and sailing, and a weekly excursion, usually to Grandma's, singing all the way. Our favorite was "Side by Side." The Johnson O'Connor tests had said I had no musical aptitude, and I mused at how all my children turned out so musical. My daughter Amy explained it: "Dad, you may not have rhythm, and you sing off key, but Dad, you taught us to sing with heart."
 
 Eventually I grew tired of writing the same payroll, accounts payable, general ledger, etc. that thousands of other programmers were writing. Shouldn’t computers eliminate this redundancy? Maybe AI was the answer. I wrote an Eliza-like program that passed the Turing test trivially by including specific information about people in the office. I took courses at Fairleigh Dickinson, and in 1974 I went back to school in earnest to learn real AI.
+
+### Being a Dad
+
+In many ways I was the worst dad ever. I did not get involved in my kids' activities, and they had to live through my growing up. But I always treated them as adults. Being a dad is not being above the child, it is being with them when you are with them. The greatest dad and mom were my own, and I am happy to pass it down in spite of myself.
+
+I never had a generation gap with my kids, because I never grew up. The day I turned 53 the party started at noon with my parents, my daughters and my grandchildren, and wine by the water glass. Then I took the train to a new apartment in Brooklyn, tapped a keg, and partied till after midnight with my kids, my former students and all their friends, like one big happy family.
+
+The kids came up with the term "Daddy Jokes" for what I do. "I'm in shape. Round is a shape." "I spilled spot remover on my dog and haven't seen Spot since."
+
+They turned out musical, as I said. James wrote, performed and produced his own songs, and his band played New York. He wrote and produced the first demo by Michelle, whom we call Meeshy, and in April 2006 she gave her senior recital at Rowan. I am biased, a proud pop, but it really is great. When Jeff turned thirty, Greg and I flew to Colorado for the party of the century, in the shadow of Pikes Peak.
+
+In June 2003 James left me a message on the front page of WikiWorld:
+
+> Happy Father's Day. For giving freely of all the knowledge, money and wisdom you have ever earned. For sharing your love of nature with us. For leaving all the doors of opportunity and possibility OPEN. For allowing us to make our mistakes. For trumpeting our successes. For loving unconditionally. For dedicating your life to the greater good.
+
+I had already had a great Father's Day of sailing, hiking and swimming. That was the icing on the cake.
 
 ### Charlotte
 
@@ -109,6 +177,22 @@ For ten years we did everything together. After those ten years of bliss she was
 It seems she could only stand people for ten minutes. The one job she loved was working in a photo booth, where she would see people for ten minutes and then they were gone. Her customers loved her, and she got lots of presents from them at Christmas.
 
 Strangely, I ended up in the same community. I stop by each day walking the dog. She can stand me for ten minutes, long enough for Felix to get his treats.
+
+### Dr. Dolittle and the Sixty Rabbits
+
+They call me Dr. Dolittle, because I do little around the house, I'm on the computer all the time, and I talk to the animals.
+
+In Hopatcong, New Jersey, Charlotte ran a rabbit rescue. In the summer of 2004 we had twelve, and then three more, plus two more degus. One Saturday in July a truck delivered five. By May of 2005 we had twenty-six, one of them named Tibbar, which is rabbit spelled backwards, and two weeks later thirty-one. At the end of 2007 there were sixty, with five running around the house. It was like the *Star Trek* episode with the tribbles. She worked night and day caring for them.
+
+A rabbit ate my mouse cord. Another time it was the keyboard cord. I finally got a wireless keyboard and mouse. "I got no strings...," happy, happy day.
+
+We also had cats, birds, and always a dog. Between the cats and the rabbits, the lion lay down with the lamb at our house. Thor was a Norwegian elkhound who confronted a deer in the snow. A moment later the deer attacked, and Thor ran. Baby, our eldest bird, once dominated the house, the cats, the dog and us.
+
+![Lake Hopatcong station in the snow, March 2005](HopatcongSnow2005.jpg)
+
+Then there was Luke, a perfect gentleman. He pretended to show perfect obedience, allowing me to be lead dog on demand, while he subversively got everything he wanted. One Christmas there was an ice storm coming, and we left the gate open so it would not freeze shut. I was thinking how stupid Luke was not to notice. He was waiting patiently for me to come and usher him out. The next morning the gate was open by mistake, and he stood by it gloating: he had been right not to pass without my permission. I may be deluded, but I think he laughed at my blissful ignorance.
+
+My dog now is Felix, a gentleman in fur that looks like a tuxedo. Everyone in the community knows his name. Most don't know mine.
 
 ### NJIT, EIES, Murray Turoff & Roxanne Hiltz
 
@@ -140,6 +224,36 @@ When I became director of EIES2 things became political. I am no good at politic
 
 The fully decentralized Smalltalk communication language we built is lost to history. It was the intellectual property of our sponsors.
 
+### EIES: What We Built and What We Learned
+
+Murray came to NJIT in 1974 from the President's Office of Emergency Preparedness, where he had built the first computer conferencing system, EMISARI, for managing crises. In 1975 he met with faculty and staff to go over his proposal for an Electronic Information Exchange System. The National Science Foundation funded it, and EIES was on line in 1976. Roxanne was a sociologist at Upsala College then. She ran the controlled experiments while we built the tools for each one. Together they wrote *The Network Nation*.
+
+We served a family of thousands of users. IBM, Exxon, 3M, Digital, Xerox, NASA and the Army were among those who tried it early. The old centralized EIES ran at capacity for over a decade. In 1982 my friend Tom Moulton had EIES running over a ham packet radio network he helped develop, though it could take a couple of days to get a packet from New Jersey to Florida.
+
+Here is some of what we learned about groups on line:
+
+- About a quarter of the members get addicted, and use the system for things it was never meant for. Another quarter use it effectively, a quarter use it because of group pressure, and a quarter never use it.
+- Up to five experts can improve a group's decision. Without structure, more people only make it worse.
+- The ideal group size is two. Larger groups work best when you break the work down into pairs.
+- People will collaborate only if their privacy and their control are protected. Competitors will collaborate only on principles they already share.
+- Anonymity and pen names help people say what they really think, especially where there is a boss.
+- When a group can tailor its own system, it feels that it owns it, and uses it more.
+- On line, everyone takes part about equally, men and women. A few subjects had to be physically restrained from going after the people who objected to their dictates.
+
+Roxanne had the idea of a classroom without walls, and it became the Virtual Classroom. We found it as effective as the traditional kind, without having to be there at a set time and place.
+
+EIES also got hacked. In 1978 the first one was dialing random addresses on Telenet. Most systems of the day were not friendly. Ours said, "Welcome. Name or number?" He typed "John," which was his name, and when his access code was wrong our help told him that often your initials are your first code. A few guesses later he was somebody else named John, who had never used his account. Our policy was to give free accounts to hackers who showed us a hole, in exchange for their help with security.
+
+In 1984 the State of New Jersey asked for a better EIES and helped pay for it, along with IBM and the state's Commission on Science and Technology. That was EIES2, built on our distributed Smalltalk. You kept ownership of what you wrote, and could change or delete it after you sent it. There were nodes in Denmark, Oslo, Oklahoma, Oregon and the Virgin Islands. In 1988 it took ten seconds to answer when ten people were on. By 1994 it took one.
+
+Around 1986 I gave a public address to the people funding the collaborative system I had designed for the state. A colleague told the audience that for some the cup is half empty, for some it is half full, but for Jim it is flowing over the top. Right after that I came down with Bell's palsy, which the doctor said was a delayed result of Lyme disease. I could not speak above a whisper for three months. Needless to say, I did not get the funding to complete the project.
+
+We joined the World Wide Web people in 1991 and opened public access to the web at NJIT in 1992. We gave away a free browser that ran on a plain text screen, and we showed how a simple script could put a manual, a calculator or a phone book on the web. As far as we knew, we were the first to put group communication on it.
+
+Years later, when Murray and Roxanne retired, I presented a paper on our 25 years of research. Ben Shneiderman spoke there too, and called their work Science 2.0. Remember when very few in computer science believed that email or group applications would ever be worthwhile? I guess we have the last laugh now.
+
+There is more on the old wiki, in [EIES History](https://wikiworld.com/view/eies-history/) and [EIES Legacy](https://wikiworld.com/view/eies-legacy/).
+
 ### Ultimate Reality conference
 I attended the Science and Ultimate Reality conference held in March 2002 at Princeton University to honor John Archibald Wheeler's 90th birthday. Wheeler was my hero. He asked all the tough questions, named black holes and wrote the book on gravity. The gathering celebrated Wheeler's visionary work in Information Physics. Over 300 world-class scientists attended, including Freeman Dyson, Anton Zeilinger, and David Deutsch (who presented his paper "It from Qubit").
 I had discussions with many of them. Few were responsive to my ideas. At breakfast with the leaders in the field, I mentioned that the number of dimensions is the number of variables. Surprisingly, nobody seemed to know what I was talking about until Wheeler chimed in. 
@@ -147,17 +261,45 @@ I had discussions with many of them. Few were responsive to my ideas. At breakfa
 After the conference I visited him and had sherry with him and his wife. We walked along the river sharing ideas. He loved my idea that [time](Time.md) was local and everything is a clock. “That’s a wonderful way of looking at it,” he said. He was not satisfied with my answers to his own question, “Why the quantum?”, and told me there is still much more to be understood. When I spoke of wanting to teach information physics, he spoke of the responsibility to teach that learning brings with it.
 He commanded me to “carry the torch.”  
 
+That was 27 December 2002. He had a new iMac in the corner, buried under books and papers, and said he didn't know how to use it, so I offered to show him. It took me a while to find the power button. Sherry had been spilled all over it, including in the keyboard, and it was stuck to the table. Amazingly, it worked. All he wanted was to type and print letters, so I got the printer going and showed him how to make a document, print it, and turn the computer off. Then I asked him to sit down and turn it on himself, and he staunchly refused. I could see I had overloaded him. I should have left it on, as he might have tried it. Silly me.
+
+He was halfway through Smolin's *Three Roads to Quantum Gravity*. He said he had to keep reading physics. I took the train back to the office. Life is wonderful, I wrote in my diary.
+
 ![2006](JimXmas2006.jpg)
 
 ### WikiWorld and the querks
 
-From 2002 I kept a public wiki, WikiWorld, where anyone could think out loud with me. One page, NetOS, imagined the Internet as one huge computer that everyone’s machine is part of: “An operating system is simply a collection of services. Now the services can be distributed anywhere on the Internet.” [QuantumOS](https://github.com/rhovision-org/quantum-os) is close to that dream.
+From June 2002 I kept a public wiki, WikiWorld, where anyone could think out loud with me. I want to do everything, and it was a place where I could. StarPilot, David Siegel, Lorraine Lee and Ken Schry were regulars. Anyone could change anything, and if nobody objected, it stood. We called that consensus by default.
+
+One day in January 2003 I opened a chat room called Collective Intelligence, and a stranger asked me what it was. "We are many," I said. He asked how many people call me a nut case. "Many." He asked about my education. I told him I had a B.S. in computer science, went back to school after three kids, and taught at NJIT for twenty years. "I'm lexdysic, can't spell, figured you thought I was a hillbilly." And the goal? To populate the galaxy and beyond.
+
+In November 2006 vandals with a lot of time on their hands destroyed the whole site, and it was a week of hell bringing it back. Thank God I made lots of backups. I sympathized with the vandals, because the site stood for freedom of thought.
+
+One page, NetOS, imagined the Internet as one huge computer that everyone’s machine is part of: “An operating system is simply a collection of services. Now the services can be distributed anywhere on the Internet.” [QuantumOS](https://github.com/rhovision-org/quantum-os) is close to that dream.
 
 On 19 November 2006 I started a page called Querk Calculus, my attempt at Wheeler’s challenge of getting *it* from *bit*. A querk is a distinction that always comes with its equal opposite. I wrote them as four pairs: `^` up and `v` down, `>` right and `<` left, `o` away and `.` toward, `/` elsewhere and `\` otherwise. Each fold was a square root of minus one into an independent dimension, each action was one bit, and the creation operator always made equal and opposite potentials. “It is not a process of finding out what is already true,” I wrote, “it is the process of synthesizing what is becoming.”
 
 ![The querk diagram from WikiWorld, 2006](Querks2006.gif)
 
 There were no proofs then. The eight twists of today’s [QuCalc](QuCalc.md) are again four equal and opposite pairs, and now the proofs are checked by machine. The wiki is back on line at [wikiworld.com](https://wikiworld.com/view/querkcalculus/), half-baked ideas and all.
+
+### Half-Baked Ideas
+
+I am always having business ideas that never go anywhere. WikiWorld was full of them.
+
+**Levelators.** I rode crowded trains to Newark for years, and dreamed about something better. Picture light cars hanging under a monorail, running along the interstates and the old railroad beds. You push a button and the next car stops for you, like an elevator. You punch in where you want to go, lay your seat back, and nap until it tells you to get off.
+
+**Laptops in Paradise.** Laptops are duty free in St. Thomas. So buy your laptop, pick it up there, and the savings help pay for the trip. In my informal survey, everyone said they would go.
+
+**Tax the bad things.** We tax income and sales, which are signs that things are going well. I would tax the using up of resources instead.
+
+**ItFromChit.** Money anyone can issue, backed by trust and value. The notes in [QuantumOS](https://github.com/rhovision-org/quantum-os) are much like it, so that one got somewhere.
+
+**We, Inc.** A company that belongs to everybody and invests in the future, with one vote for each owner no matter how many shares they have.
+
+**A Declaration of Interdependence.** You start out dependent, you grow to be independent, and then you learn to be interdependent. "Our success collectively results from the thriving of our individuals."
+
+A friend made up a word, JimSpeak, for the way I talk. "Busy" means I have discovered the structure of matter but have no time to write it up.
 
 ### Consulting, Shannon Labs, and the Patent
 
@@ -167,19 +309,61 @@ Then it was back to my roots in transportation problems. I had been job hunting 
 
 Later I finally landed my dream job.
 
+### Xanthus
+
+When I left NJIT I went with Al to run Xanthus, the company we had started with people from NJIT and EIES. I had been part time there for fifteen years, and then I was full time for five. Al is a turkey. Gobble gobble gobble! Actually he is just about the most professional person you can find.
+
+We put vacation packages on line for Liberty Travel and GoGo Worldwide Vacations, and on-line banking for Sovereign Bank. We delivered great technology at great prices, I enjoyed solving the problems, and we just couldn't seem to make a profit.
+
+The part I enjoyed most was the war on spam. Our machines were getting over 8,000 spams a day. I wrote a program that blocked the address each one came from, and if three came from the same neighborhood, the whole neighborhood was blocked. In a month I went through 176,000 of them. "Spam me once, shame on you. Spam me twice, shame on me!" After a week I forgave the first offense.
+
+In November 2003 we lost the main disk on our office server. Everyone said it was impossible to get anything back. Being a Unix god, I thought I could do it. I worked like a madman, and in the end a little C program I wrote pulled seven gigabytes of text off it, including most of our source code. But the rest was gone, and all the hair fell off my face. Actually, Charlotte made me take the beard off, and then she wouldn't speak to me until it grew back.
+
+The bank took its work in house after four years, and in May 2005 I left. I was gainfully unemployed. "I can't afford myself," I wrote. By the next fall I had a regular job, and boy was it great to be working and not selling myself. I have been in the right place at the right time in technology again and again, but I lack the business sense to make it pay.
+
+### A Legend in My Own Mind
+
+From 1974 to 2001 I was a regular at McGovern's, the Irish bar in Newark near NJIT. One December night in 2003 I missed my train and lucked into Skipper's retirement party. Skipper gave me his usual greeting: "Jimbo, a hell of a man. Good to see you." Then Scully, who used to own the place and has always been a god to me, gave me a hug and announced, "Jimbo, a legend in his own mind."
+
+I decided that should be the title of my autobiography. Nobody had put me in my place like that since Frank Zappa, live in '69: "You are a groovy man! ... You ain't gone nowhere, man."
+
+So in my own mind I am many things. I am Buckaroo Banzai: rock star, rocket scientist, race driver, crime fighter. I am King of the Beach. I built the best igloo in Aspen. I am a sort of pathetic but noble Don Quixote, knight of the truth table, a lonely crusader for collaboration, incapable of it.
+
+Pessimists claim to be realists. I say they are victims of their future. Optimists create theirs.
+
+I am not very socially aware, and I don't say thank you as often as I should. But one Thanksgiving I wrote that I was sweetly surprised at how truly wonderful my pathetic life really is. I am not rich financially, but my life is rich.
+
 ### The trail and the water
 
 Many people have told me to go take a hike, so at the end of August 2006 I did, on the Appalachian Trail through Pennsylvania to the Delaware Water Gap. My plan was to stop often to enjoy the view when climbing out of the gaps, because it becomes more spectacular at each stop. I had hiked from the Water Gap to High Point one February, when there were no leaves to block the view and just enough snow to make it more beautiful.
 
 ![On the Appalachian Trail, August 2006](JimHike2006.jpg)
 
-That October I sailed the *Lucky Duck* in Florida with my cousin Ted. My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything.
+Nobody came along that time. The next weekend I went back alone for a part I had missed in the rain, from Wind Gap to Smith Gap. I got a late start and barely made the five miles to the shelter by nightfall. In the morning I had to be out by noon, and did the last three and a half miles in two hours without stopping. I got good exercise and hurt plenty, but I prefer a more relaxed pace.
+
+![At the shelter, September 2006](TrailShelter2006.jpg)
+
+That Thanksgiving weekend I hiked three days. I went to Craigmire and Splitrock with my brother John and my nephew Travis. Then I climbed Mt. Minsi, mostly in the dark, to catch the sunrise with my brother Bob. It turned into a great day, and later we were sunbathing on the rocks.
+
+![Sunrise from Mt. Minsi, over the Delaware Water Gap, November 2006](MinsiSunrise2006.jpg)
+
+The summer of 2003 was for campouts, and I invited all of WikiWorld. We went to Cedar Lake in July, and I came home sore from head to toe: a perfect campout. In August a crew of us went to Sunfish Pond, up on the Appalachian Trail. The deluge started just when we found the campsite, right on the lake. Most of us got a bit wet, but Sunday was perfect, and there was a big fire. On the last trip we came to the high cliff over Terrace Pond, and I was hot from hiking, so I leaped off without hesitation. Bob seemed surprised. We saw signs of bears about every fifty feet in those woods, but the only food the bears got was what we had left behind in my parents' garage.
+
+My mother spoiled me with unconditional love and my father taught me that the impossible just takes longer, so I want to do everything. The water has [its own chapter](https://jimscarver.com/view/sailing/).
+
+### Sailing
+
+I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 17 and worked my way up, and finally I got the boat of my dreams, a MacGregor 26 sailing cruiser. Then I found I had lost my sea legs after a couple of surgeries. So the boat is at my brother Bob's in New Jersey, and we go on a family sailing reunion every year, hopefully.
+
+In October 2006 I flew to Florida for $79 to see a dentist, and sailed the *Lucky Duck* with my cousin Ted while I was there. I flew back for $69. Then I booked another appointment, and a second excursion on the *Lucky Duck*. For 2007 I posted a bigger plan: the Delaware River, the Chesapeake, and an overnight sail from Miami to Bimini, fifty miles to paradise.
+
+![Sailing in Florida, October 2006](JimSail2006.jpg)
+
+My parents spent their honeymoon on a boat too, the *Sea King*, in Florida in 1947.
 
 ![My mother aboard the Sea King on their honeymoon, Florida, 1947](MomSeaKing.jpg)
 
 ![My dad on the same trip](FrankSeaKing.jpg)
-
-I have been a sailor since I was nine. I started on a Sailfish, got a MacGregor 17 and worked my way up, and finally I got the boat of my dreams, a MacGregor 26 sailing cruiser. Then I found I had lost my sea legs after a couple of surgeries. So the boat is at my brother Bob's in New Jersey, and we go on a family sailing reunion every year, hopefully.
 
 My father won the sailing race, way ahead of the pack, at 92 years old.
 
@@ -196,8 +380,6 @@ My mother painted the chapel. She added my dad's boat after she watched him win 
 ![On watch in a life jacket, June 2012](SailDog2012.jpg)
 
 ![Pulled up on the beach](SailBeach.jpg)
-
-![Sailing in Florida, October 2006](JimSail2006.jpg)
 
 ### AT&T Shannon Research Labs
 
