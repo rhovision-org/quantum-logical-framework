@@ -9,8 +9,9 @@ observables are *integer counts* of twists (action in units of `ħ`), so constra
 continuum-valued parameter onto the integer lattice leaves an irreducible spread — the half-width
 of one bin, `ħ/2`. This module machine-checks that core (the substrate-specific content): in natural
 units `ħ = 1`, "rounding a real to its nearest integer count" is `round`, and the irreducible spread
-is `|x − round x|`, which is `≤ 1/2` and *attains* `1/2` — so the characteristic uncertainty is
-**exactly** `ħ/2`, not a loose bound.
+is `|x − round x|`, which is `≤ 1/2` and *attains* `1/2` — so the largest error is
+**exactly** `ħ/2`, not a loose bound. Over a uniform bin the root mean square is `ħ/√12`
+(`binning_mean_square`).
 
 The §5 verification-plan lemma (`uncertainty_bound`) is thereby anchored on its honest, substrate
 side. What this does *not* re-derive (and does not need to): the conjugate-pair **product** form
@@ -30,7 +31,7 @@ namespace QLF.Uncertainty
 theorem binning_halfwidth_le (x : ℝ) : |x - (round x : ℝ)| ≤ 1 / 2 :=
   abs_sub_round x
 
-/-- **The bound is tight — `ħ/2` is the *exact* characteristic spread, not a loose upper limit.** At
+/-- **The bound is tight — `ħ/2` is the *exact* largest error, not a loose upper limit.** At
     a half-integer the binning error equals `1/2` exactly, so no quantization onto integer counts can
     do better than `ħ/2`. -/
 theorem binning_halfwidth_tight : ∃ x : ℝ, |x - (round x : ℝ)| = 1 / 2 := by
@@ -46,6 +47,11 @@ theorem binning_halfwidth_tight : ∃ x : ℝ, |x - (round x : ℝ)| = 1 / 2 := 
 theorem uncertainty_quantum_eq_half :
     (∀ x : ℝ, |x - (round x : ℝ)| ≤ 1 / 2) ∧ (∃ x : ℝ, |x - (round x : ℝ)| = 1 / 2) :=
   ⟨binning_halfwidth_le, binning_halfwidth_tight⟩
+
+/-- **The mean square over a bin is `1/12`.** For a value uniformly distributed over one bin the
+    root-mean-square rounding error is `1/√12` (`ħ/√12`), smaller than the maximum `1/2`. -/
+theorem binning_mean_square : ∫ x in (-(1 / 2) : ℝ)..(1 / 2), x ^ 2 = 1 / 12 := by
+  rw [integral_pow]; norm_num
 
 /-- **Status — the `ħ/2` quantum is machine-checked** (`uncertainty_quantum_eq_half`), anchoring the
     substrate side of `UncertaintyPrinciple.md` §2/§5. The conjugate-pair *product* `Δx·Δp ≥ ħ/2`

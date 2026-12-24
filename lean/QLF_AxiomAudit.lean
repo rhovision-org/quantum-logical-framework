@@ -243,6 +243,8 @@ import QLF_DiscreteTwistor
 import QLF_ZFAHedron
 import QLF_VacuumHelicity
 import QLF_InsightSynergy
+import QLF_TwoSidedUncertainty
+import QLF_Uncertainty
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -2080,3 +2082,40 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.InsightSynergy.verdict_needs_partner
 #print axioms QLF.InsightSynergy.verdict_needs_first
 #print axioms QLF.InsightSynergy.integration_narrows
+
+-- The uncertainty bound is one-sided.
+#print axioms QLF.TwoSidedUncertainty.var2_eq_variance
+#print axioms QLF.TwoSidedUncertainty.one_sided_varZ
+#print axioms QLF.TwoSidedUncertainty.one_sided_varX
+#print axioms QLF.TwoSidedUncertainty.one_sided_spin_bound
+#print axioms QLF.TwoSidedUncertainty.two_sided_spin_sharp
+#print axioms QLF.TwoSidedUncertainty.average_over_future
+#print axioms QLF.TwoSidedUncertainty.count_sharp_phase_flat
+#print axioms QLF.TwoSidedUncertainty.phaseAmp_phaseState
+#print axioms QLF.TwoSidedUncertainty.two_sided_count_phase_sharp
+#print axioms QLF.TwoSidedUncertainty.gaussian_fusion
+#print axioms QLF.TwoSidedUncertainty.fuse_pos
+#print axioms QLF.TwoSidedUncertainty.fuse_comm
+#print axioms QLF.TwoSidedUncertainty.fuse_lt_left
+#print axioms QLF.TwoSidedUncertainty.two_sided_product_lt
+#print axioms QLF.TwoSidedUncertainty.two_sided_below_bound
+#print axioms QLF.TwoSidedUncertainty.two_sided_can_exceed_bound
+#print axioms QLF.TwoSidedUncertainty.symmetric_below_iff
+#print axioms QLF.TwoSidedUncertainty.symmetric_floor
+#print axioms QLF.TwoSidedUncertainty.no_two_sided_floor
+#print axioms QLF.TwoSidedUncertainty.info_pos
+#print axioms QLF.TwoSidedUncertainty.fuse_eq_exp_info
+#print axioms QLF.TwoSidedUncertainty.two_sided_information_gain
+#print axioms QLF.TwoSidedUncertainty.sgn_sq
+#print axioms QLF.TwoSidedUncertainty.corr_self
+#print axioms QLF.TwoSidedUncertainty.corr_perm
+#print axioms QLF.TwoSidedUncertainty.corr_const
+#print axioms QLF.TwoSidedUncertainty.corr_row_sum
+#print axioms QLF.TwoSidedUncertainty.corr_offdiag
+#print axioms QLF.TwoSidedUncertainty.card_prefix
+#print axioms QLF.TwoSidedUncertainty.sum_net_sq
+#print axioms QLF.TwoSidedUncertainty.closure_bridge
+#print axioms QLF.TwoSidedUncertainty.free_walk
+#print axioms QLF.TwoSidedUncertainty.closure_sharpens_count
+#print axioms QLF.TwoSidedUncertainty.closure_bridge_four
+#print axioms QLF.Uncertainty.binning_mean_square
