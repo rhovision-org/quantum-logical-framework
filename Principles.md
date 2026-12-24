@@ -477,6 +477,34 @@ physical law by association.
   closure (C13). Deterministic records only. The human readings are C45.
 - **Status.** Proved; extends P26.
 
+### P32 · A belief kept for its ease reinforces itself
+- **Statement.** In a mind that takes in a record `C` by conditioning, at cost `−log p(C)` within a
+  budget `K`: a belief makes a closure cheaper exactly when counting that closure strengthens the
+  belief. Under an assumed update that counts replays as independent records, `n` of them at a finite
+  factor `r > 1` multiply its odds by `rⁿ`, so at every budget the belief becomes a *blind spot* after finitely many: every contradiction
+  is refused, and no sequence of records confirming or contradicting it as a whole lowers it.
+- **Anchors.** `ease_iff_reinforces`, `ease_iff_likelier`, `replay_weighs_as_record`, `replays_mass`,
+  `perfect_fit_certain`,
+  `replay_makes_blind_spot`, `ease_makes_blind_spot`, `contrary_cost_ge`, `blind_spot_refuses`,
+  `refusal_forgets`, `blind_spot_permanent`, `single_story_permanent`
+  ([`QLF_BlindSpot`](lean/QLF_BlindSpot.lean); [`Blind_Spots.md`](Blind_Spots.md)), on
+  `closure_conditioning_minimizes_kl` and P31.
+- **Derived instance.** No rule on the closed result tells the routes `[+,−]` and `[−,+]` apart
+  (`closure_cannot_mark_replay`).
+- **Exceptions.** A replay marked as one's own is neutral (`marked_replay_neutral`); steady weak
+  contrary evidence erodes the belief when it outweighs the replay (`round_factor`,
+  `erosion_tendsto_zero`; this is the factor update, to which no budget applies); replay whose total
+  factor is bounded stays short of certainty (`fading_replay_bounded`); a belief
+  with parts can be dismantled in affordable steps (`dismantled_in_steps`); a pool of `n` minds pays at
+  most `log n` more than its most open member (`pooled_cost_le`), and clones gain nothing
+  (`clones_share_blind_spot`).
+- **Limits.** The budget `K` and the replay update are assumed. That a completion is indistinguishable
+  under the retained abstraction (`replay_weighs_as_record`) is not statistical independence. The
+  finite factor needs positive mass for the belief, its complement, and the closure in each.
+  `refusal_forgets` is about the belief distribution, not about records kept elsewhere. The prior is an
+  input, and no amplitudes are used. Minds and AI are C46.
+- **Status.** Proved in the model.
+
 ---
 
 ## C. Candidate principles
@@ -530,6 +558,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C43** | **Manifestation is closure within a perspective's capacity.** *A synthesis manifests within capacity `R` exactly when its shortest completion fits: `ManifestsWithin R h ↔ distance h ≤ R`; the least manifesting capacity is `distance h`.* | `manifestsWithin_iff_distance_le` and `manifestation_from_accessibility` ([`QLF_ManifestationAccess`](lean/QLF_ManifestationAccess.lean)); `manifestation_somewhere`, `manifestation_monotone`, `same_distance_same_manifestation_threshold`. The finite model is the accessible→manifest step of [`Entropy.md`](Entropy.md) §0a. | Perspective is a **capacity budget**, not a record map or Markov blanket; the physical realization of `R`, the record-indexed version and persistence/dominance are open. No new selector and no observer potency. | **Proved finite model; record-indexed bridge open.** |
 | **C44** | **Coherent organization.** *When `N` contributions are phase-matched by a periodic constraint, their summed amplitude is `N` times the one-period overlap, with no added action* (Jim, 2026-12-09, quantum grating proposal). | `quasi_phase_matching`, `unmatched_stays_zero`, `alternating_matched_grows` ([`QLF_QuantumGrating`](lean/QLF_QuantumGrating.lean); [`Quantum_Grating.md`](Quantum_Grating.md)): the amplitude law in the formal model. | A rate comparison (Dicke's `N²` against `N`) is not established: no amplitude-to-rate map. Within the model a grating acts on a channel only through its variation across it (`grating_lifts_some_zero_iff`), by at most `K·ℓ·Σ\|A_i\|` given a variation bound `K` (`lipschitz_window_lift`); with the physical assumption of a smooth grating, `K ≤ 2π/λ`, the factor is about `10⁻⁴` for a lattice and `10⁻⁷` for an optical wave. Whole-period pairs are never lifted (`translation_protected_zero_survives`); a grating that injects no action opens no open channel (`balanced_grating_completes_only_closed`). Nuclear organization is not excluded in general. No empirical comparator. | Amplitude law proved; organization a reading; rate and nuclear application not established. |
 | **C45** | **Memory loss leaves abstractions that feed fantasy and connect people** (Jim, 2026-12-19: "when we lose specific memories we retain an abstraction that feeds dreams/fantasies. Aging connects us at an abstract level when we have memory loss"). *Dreams and fantasies are completions of retained abstractions; age-related forgetting is a common coarsening, so it merges people onto shared abstractions.* | The structure is P31: forgetting only adds completions, a completion is indistinguishable from the memory by the abstraction, keeps what survived and varies only what was lost; a common forgetting merges and never separates ([`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean); [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md)). Known data: confabulation in dementia and Korsakoff's syndrome (Kopelman 1987; Schnider 2003) agrees with `completion_indistinguishable`. | That aging forgets *in common* is the hypothesis; idiosyncratic forgetting separates (`idiosyncratic_forgetting_separates`). Merging is common ground, not communication (C13). The loss destroys information (`merge_cost`, C40). Tests run retrospectively ([`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md) §6a, [`QLF_CommonForgetting`](lean/QLF_CommonForgetting.lean)): gist kept, detail varied **holds** in healthy aging (Koutstaal & Schacter 1997; Piolino et al. 2002) and temporal-context confabulation (Schnider & Ptak 1999); **exceptions** in Alzheimer's disease, where gist degrades too (Budson et al. 2000), and in fantastic confabulation (`gist_violation_excluded`). Idiosyncratic forgetting still merges through chains (`common_coarsening_iff`, `chain_merges_without_common_step`); projection onto a shared gist is common (`shared_gist_merges`); whether gists are shared across people is open. Dreams carry fragments, not replays (Fosse et al. 2003): agreement only. | Structure proved (P31, `QLF_CommonForgetting`); gist clause restricted by retrospective agreement; aging and dream clauses conjecture. |
+| **C46** | **Blind spots in minds and AI are self-reinforcing forced closures** (Jim, 2026-12-24: "wanting to believe things just because it makes other things easier in spite of having information to the contrary, blind spots actively reinforced?"). *A mind or a trained model that has lost the source of its own completions counts them as records, until contradiction costs more than it can pay.* | The structure is P32 ([`QLF_BlindSpot`](lean/QLF_BlindSpot.lean); [`Blind_Spots.md`](Blind_Spots.md) §7). Retrospective agreements: repeated suggestion creates confident false memories (Zaragoza & Mitchell 1996); repetition raises belief (Hassan & Barber 2021); models trained on their own output lose the tails (Shumailov et al. 2024), and keeping the real data avoids it (Gerstgrasser et al. 2024). | The truth effect flattens in rated truth; without a calibrated map to odds that does not decide whether the replay factor is constant, or whether its product is bounded (`fading_replay_bounded`). Most tested beliefs are not blind spots: corrections are generally accepted (Wood & Porter). Neither `K` nor `r` has been measured. Gate, not run: labelled against unlabelled self-generated support in a language model. Nothing here is special to a quantum brain. | Structure proved (P32); minds and AI conjecture, restricted by the exceptions. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

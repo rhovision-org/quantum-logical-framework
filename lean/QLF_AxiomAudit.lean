@@ -215,6 +215,7 @@ import QLF_ForgettingMerge
 import QLF_CommonForgetting
 import QLF_Agency
 import QLF_ClosureInference
+import QLF_BlindSpot
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
@@ -1640,6 +1641,40 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Agency.agency_preserved_by_abstraction
 #print axioms QLF.Agency.forgetting_context_loses_agency
 #print axioms QLF.Agency.operation_repertoire_monotone
+#print axioms QLF.BlindSpot.mass_cond
+#print axioms QLF.BlindSpot.ease_iff_reinforces
+#print axioms QLF.BlindSpot.mass_add_compl
+#print axioms QLF.BlindSpot.ease_iff_likelier
+#print axioms QLF.BlindSpot.replay_weighs_as_record
+#print axioms QLF.BlindSpot.closure_cannot_mark_replay
+#print axioms QLF.BlindSpot.same_record_counts_once
+#print axioms QLF.BlindSpot.replay_mass
+#print axioms QLF.BlindSpot.replay_mass_compl
+#print axioms QLF.BlindSpot.replays_mass
+#print axioms QLF.BlindSpot.replay_tendsto_one
+#print axioms QLF.BlindSpot.replay_makes_blind_spot
+#print axioms QLF.BlindSpot.perfect_fit_certain
+#print axioms QLF.BlindSpot.ease_makes_blind_spot
+#print axioms QLF.BlindSpot.accepts_iff_cost
+#print axioms QLF.BlindSpot.contrary_mass_le
+#print axioms QLF.BlindSpot.contrary_cost_ge
+#print axioms QLF.BlindSpot.blind_spot_refuses
+#print axioms QLF.BlindSpot.refusal_forgets
+#print axioms QLF.BlindSpot.step_nonneg
+#print axioms QLF.BlindSpot.step_sum
+#print axioms QLF.BlindSpot.blind_spot_step
+#print axioms QLF.BlindSpot.blind_spot_permanent
+#print axioms QLF.BlindSpot.single_story_permanent
+#print axioms QLF.BlindSpot.marked_replay_neutral
+#print axioms QLF.BlindSpot.erosion_tendsto_zero
+#print axioms QLF.BlindSpot.round_factor
+#print axioms QLF.BlindSpot.replays_vary
+#print axioms QLF.BlindSpot.fading_replay_bounded
+#print axioms QLF.BlindSpot.dismantled_in_steps
+#print axioms QLF.BlindSpot.pool_mass
+#print axioms QLF.BlindSpot.pooled_cost_le
+#print axioms QLF.BlindSpot.clones_share_blind_spot
+#print axioms QLF.BlindSpot.pool_sees_blind_spot
 #print axioms QLF.ClosureInference.closure_infers_complement
 #print axioms QLF.ClosureInference.term_ge
 #print axioms QLF.ClosureInference.term_eq

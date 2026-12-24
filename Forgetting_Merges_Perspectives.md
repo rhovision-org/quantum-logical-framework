@@ -83,6 +83,9 @@ continuations close (`thought_changes_continuations_iff_open`,
 the other side: one record, many completions. Dreams as internally sourced closures are discussed in
 [`Open_Eternal_Mind.md`](Open_Eternal_Mind.md) §3.
 
+**When a completion is counted as a record.** A belief that makes other closures easier can then
+reinforce itself until contradictions are refused: P32, [`Blind_Spots.md`](Blind_Spots.md).
+
 ## 4. The exception: idiosyncratic forgetting
 
 Merging needs a **common** forgetting. Two perspectives with the same memory, each forgetting in its
