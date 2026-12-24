@@ -235,6 +235,8 @@ content is about the census's own phase structure, which is a theorem (`QLF_Edge
 an exact property of the model. It is not yet evidence about nature; it becomes a physical claim only
 through NC's bridge, and the next section names the first place to test that bridge.
 
+**In Lean: the sign and the floor.** Two facts in the table are theorems for every length. [`QLF_StationaryPhase`](lean/QLF_StationaryPhase.lean) proves `A_{2m} = (−1)^m · Σ_y amp(m)(0,y)²` (`return_amplitude_sum_sq`): the signed census is a signed sum of squares of half-way amplitudes. [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean) proves that the sum never vanishes: **`(−1)^m · A_{2m} ≥ 8` for every `m ≥ 1`** (`signed_census_floor`), tight at `A_2 = −8`. So the sign alternates exactly, and the signed census never cancels (`signed_census_ne_zero`). The floor is the straight line. The history `t^m` is the only way to reach its endpoint in `m` steps (`filter_straight`), so the amplitude there is a single phase `±1` that nothing can cancel, and the eight twists give eight such endpoints. A straight history is never a closure (S1), and straight histories are a vanishing share of all histories (S3). Yet the closures that run straight out and straight back are what keeps the signed census away from zero. The floor `8` is far below the measured `|A_L|`, so the theorem fixes the sign, not the growth rate R2.
+
 **Why this belongs with the straight line.** The straight trajectory and the smooth Gaussian field are
 the same move made twice. Average over ways with unsigned weights and the central limit gives a
 straight drift with diffusive spread; average with independent phases and you get the Gaussian sea in
@@ -444,6 +446,7 @@ reached. Following the project's depth rule, this is unsupported at `L ≤ 8`, n
 | S1, S2: no census closure is straight; slower-than-one-step net motion needs a reversal | **Proved** in Lean (`closure_not_straight`, `slower_iff_reversal`, [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean)) |
 | S3: straight histories are at most `16·2^{−L}` of all | **Proved** for the census (counting formula, brute-force checked) |
 | R1: excess coherence `κ_L` over the random-sign model, `4 ≤ L ≤ 40` | **Exact computation**, model-relative |
+| The signed census has sign exactly `(−1)^m` and `\|A_{2m}\| ≥ 8`; it never cancels | **Proved** in Lean (`signed_census_floor`, [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)) |
 | R2: growth rate `(2+2√3)²` per two steps | **Numerical evidence** |
 | NC3: classical laws are laws of means; physical histories are closures | **Modeling assumption** |
 | NC-E: electron interaction carries excess joint coherence | **Conjecture**; T3 **passed** at lengths 10–14 (collinear `κ` 50 → 2,340); orthogonal passes `κ = 4` at 12 |
