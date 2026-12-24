@@ -33,14 +33,17 @@ has a finite budget `K` for one revision (`Accepts`); a record that costs more i
   factor `r`, then `n` replays multiply its odds by `rⁿ` (`replays_mass`). For `r > 1` belief tends to
   certainty (`replay_tendsto_one`), so every budget is overrun after finitely many replays, however
   weakly `B` was first held (`replay_makes_blind_spot`). With §1: a belief that makes some closure
-  easier becomes a blind spot by replaying that closure (`ease_makes_blind_spot`).
+  easier becomes a blind spot by replaying that closure (`ease_makes_blind_spot`), provided `B`, its
+  complement, and the part of `C` in each have positive mass, so that the factor is finite. If `C`
+  leaves the rivals no mass, taking `C` in once makes `B` certain (`perfect_fit_certain`).
 * §4 **The blind spot.** Contrary records cost at least `−log (1 − p(B))`
   (`contrary_cost_ge`). Once `1 − p(B) < e^{−K}` (`IsBlindSpot`) every contrary record is refused
-  (`blind_spot_refuses`), all of them leave the mind in one state (`refusal_forgets`), and no
+  (`blind_spot_refuses`), all of them leave the modeled distribution the same (`refusal_forgets`), and no
   sequence of records that confirm or contradict `B` as a whole ever lowers it
   (`blind_spot_permanent`). For a belief in one definite story that is *every* sequence
   (`single_story_permanent`).
-* §5 **Exceptions.** Replay with a source mark is neutral (`marked_replay_neutral`). Steady weak
+* §5 **Exceptions.** These use the likelihood-factor update of §3, not the budget-gated `step`,
+  except the last. Replay with a source mark is neutral (`marked_replay_neutral`). Steady weak
   contrary evidence wins when it outweighs the replay (`erosion_tendsto_zero`), and at exact balance
   nothing moves (`round_factor`). Replays that fade, so that their total factor stays bounded, never
   reach certainty, and a large enough budget is never overrun (`fading_replay_bounded`). A belief with parts can be dismantled in affordable steps although the direct
@@ -49,9 +52,10 @@ has a finite budget `K` for one revision (`Accepts`); a record that costs more i
   would pay (`pooled_cost_le`), so a pool can accept what a member refuses
   (`pool_sees_blind_spot`); a pool of clones is the clone (`clones_share_blind_spot`).
 
-**Assumed, not derived:** the finite budget `K`, and that replays are counted as fresh records. §2
-shows why the second is available to a mind that has lost the source; it does not show that a mind
-does it. **Scope.** This is finite probability. No amplitudes are used, so nothing here is special to
+**Assumed, not derived:** the finite budget `K`, and the update of §3, in which replays are counted as
+independent records. §2 proves indistinguishability under a retained abstraction, which is not
+statistical independence; it shows that such a mind has no mark by which to discount a replay, not
+that it counts one as independent. **Scope.** This is finite probability. No amplitudes are used, so nothing here is special to
 a *quantum* brain. That human minds and trained models satisfy the model is C46. A blind spot is not
 an error by definition: a true belief can be held this way too; what is lost is the ability to find
 out.
@@ -222,8 +226,19 @@ theorem replay_makes_blind_spot {B : Finset Ω} {r : ℝ} {p : Ω → ℝ} (hr :
     ∃ N, ∀ n ≥ N, IsBlindSpot K ((replay B r)^[n] p) B :=
   eventually_atTop.1 ((replay_tendsto_one hr hs hB hB1).eventually (gt_mem_nhds (exp_pos (-K))))
 
-/-- **A belief kept for its ease becomes a blind spot.** If `B` makes some closure `C` easier, then
-replaying `C` as if it were a fresh record each time makes `B` a blind spot at every budget. -/
+omit [Fintype Ω] in
+/-- **Perfect fit, the degenerate case.** If the rivals of `B` have no mass in `C`, the likelihood
+ratio is infinite, and taking `C` in once makes `B` certain. -/
+theorem perfect_fit_certain {p : Ω → ℝ} {B C : Finset Ω} (hC : 0 < mass p C)
+    (h0 : mass p (C \ B) = 0) : mass (cond p C) B = 1 := by
+  have hsplit : mass p C = mass p (B ∩ C) + mass p (C \ B) := by
+    unfold mass
+    rw [Finset.inter_comm, Finset.sum_inter_add_sum_sdiff]
+  rw [mass_cond, ← add_zero (mass p (B ∩ C)), ← h0, ← hsplit, div_self hC.ne']
+
+/-- **A belief kept for its ease becomes a blind spot.** If `B` makes some closure `C` easier, with
+positive mass for `B`, its complement, and the part of `C` in each, then replaying `C` as if it were
+a fresh record each time makes `B` a blind spot at every budget. -/
 theorem ease_makes_blind_spot {p : Ω → ℝ} {B C : Finset Ω} (hs : ∑ k, p k = 1)
     (hB : 0 < mass p B) (hB' : 0 < mass p Bᶜ) (hBC : 0 < mass p (B ∩ C))
     (hBC' : 0 < mass p (Bᶜ ∩ C)) (hE : Eases p B C) (K : ℝ) :
@@ -280,8 +295,9 @@ theorem blind_spot_refuses {K : ℝ} {p : Ω → ℝ} {B D : Finset Ω} (hp : �
   exact ⟨h, ite_eq_right h⟩
 
 omit [DecidableEq Ω] in
-/-- **Refusal forgets.** All contradictions leave the same state, so the mind keeps no trace of which
-one it met: a forced closure, which destroys the distinction instead of using it. -/
+/-- **Refusal forgets.** All contradictions leave the same distribution, so it holds no distinction
+between them. `step` leaves the distribution unchanged on refusal by definition; the theorem says
+nothing about a separate record of the refused observation, which could survive elsewhere. -/
 theorem refusal_forgets {K : ℝ} {p : Ω → ℝ} {B D D' : Finset Ω} (hp : ∀ k, 0 ≤ p k)
     (hs : ∑ k, p k = 1) (hb : IsBlindSpot K p B) (hD : Disjoint B D) (hD' : Disjoint B D')
     (hne : D ≠ D') : QLF.RecordForgetting.Forgets (step K p) D D' :=

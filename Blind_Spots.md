@@ -10,10 +10,11 @@ memory loss and hallucination, indistinguishable from real memory."* (Spelling c
 
 **The answer in one paragraph.** A belief makes another closure easier exactly when counting that
 closure as done strengthens the belief. If the mind has forgotten which closures were records and
-which were its own completions, it can count its own completion as a fresh record, and each such
-replay multiplies the odds of the belief. After finitely many replays, contradicting the belief costs
+which were its own completions, nothing it retains marks a completion as its own. If it then counts
+its completions as independent records, which the model assumes, each replay multiplies the odds of
+the belief. After finitely many replays, contradicting the belief costs
 more than the mind can pay in one revision. From then on contrary records are refused, and they leave
-no trace. The way out is to mark the source, to take the contradiction in smaller steps, or to pool
+no distinction in the modeled belief distribution. The way out is to mark the source, to take the contradiction in smaller steps, or to pool
 with a mind that does not share the belief.
 
 The proofs are in [`QLF_BlindSpot`](lean/QLF_BlindSpot.lean), with no axioms. Registry entries: P32
@@ -27,8 +28,9 @@ which is the least revision that respects the record and costs `−log p(C)`
 (`closure_conditioning_minimizes_kl`, [`QLF_ClosureInference`](lean/QLF_ClosureInference.lean)). A
 mind has a finite budget `K` for one revision. A record that costs more is not taken in.
 
-Two things are assumed and not derived: the finite budget, and that a mind counts replays as fresh
-records. §3 shows why nothing inside a mind that has lost the source prevents the second.
+Two things are assumed and not derived: the finite budget, and the replay update of §4, in which a
+mind counts replays as independent records. §3 proves something weaker than the second: a mind that
+keeps only the abstraction has no mark by which to discount a replay.
 
 ## 2. Ease is reinforcement (proved)
 
@@ -40,7 +42,7 @@ This is the symmetry of Bayes' rule, stated on closures. It says why *wanting* t
 dangerous: the beliefs that make other things easier are exactly the ones those things will appear to
 confirm.
 
-## 3. A completion counts as a record (proved)
+## 3. A completion cannot be told from a record (proved)
 
 By P31 ([`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md) §3), once the source
 is forgotten, a completion and the memory are one abstraction.
@@ -50,18 +52,26 @@ is forgotten, a completion and the memory are one abstraction.
 - ZFA closure is already such an abstraction: the routes `[+,−]` and `[−,+]` close alike, and no rule
   on the closed result can tell them apart (`closure_cannot_mark_replay`).
 - A record still known to be the *same* record counts once, however often it is recalled
-  (`same_record_counts_once`). It is the lost source that lets it count again.
+  (`same_record_counts_once`): conditioning twice on one event is conditioning once.
 
-## 4. The reinforcement step (proved)
+These are statements about provenance, not about independence. Being indistinguishable under what is
+retained does not make a replay an independent record. That it is *counted* as one is the assumption
+of §4.
 
-Let a replay favour `B` over its rivals by a factor `r`.
+## 4. The reinforcement step (proved for the assumed update)
+
+The update is stipulated: each replay is counted as an independent record that favours `B` over its
+rivals by a finite factor `r`.
 
 - After `n` replays the odds of `B` are multiplied by `rⁿ` (`replays_mass`).
 - For `r > 1` the belief tends to certainty (`replay_tendsto_one`).
 - So for **every** budget, and however weakly `B` was first held, finitely many replays make it a
   blind spot (`replay_makes_blind_spot`).
-- With §2: any belief that makes some closure easier becomes a blind spot by replaying that closure
-  (`ease_makes_blind_spot`).
+- With §2: a belief `B` that makes a closure `C` easier becomes a blind spot by replaying `C`
+  (`ease_makes_blind_spot`). This needs positive mass for `B`, for its complement, and for the part of
+  `C` in each, so that `r` is the finite likelihood ratio.
+- In the degenerate case, where the rivals have no mass in `C`, the ratio is infinite and no replay is
+  needed: taking `C` in once makes `B` certain (`perfect_fit_certain`).
 
 ## 5. What a blind spot does (proved)
 
@@ -70,8 +80,10 @@ Let a replay favour `B` over its rivals by a factor `r`.
 - **Contradiction gets dearer with belief.** A contrary record costs at least `−log(1 − p(B))`
   (`contrary_cost_ge`).
 - **Every contradiction is refused** and the mind is left exactly as it was (`blind_spot_refuses`).
-- **Refusal forgets.** All contradictions lead to the same state, so the mind cannot say which one it
-  met (`refusal_forgets`). This is the *forced closure* reading: the distinction is destroyed, not
+- **Refusal forgets.** All contradictions leave the same belief distribution, so it holds no
+  distinction between them (`refusal_forgets`). The model leaves the distribution unchanged on refusal
+  by definition. A separate record of the refused observation could survive elsewhere, and the theorem
+  does not exclude it. This is the *forced closure* reading: the distinction is destroyed, not
   used, which is the bad direction of C40 ([`Information_Selection.md`](Information_Selection.md)).
 - **It is permanent.** No sequence of records that confirm or contradict `B` as a whole ever lowers
   it (`blind_spot_permanent`). If the belief is one definite story, that covers every possible record
@@ -82,13 +94,18 @@ ability to find out.
 
 ## 6. Exceptions and ways out (proved)
 
-| Way out | What is proved |
-|---|---|
-| **Mark the source** | A replay counted at factor 1, as one's own, changes nothing (`marked_replay_neutral`) |
-| **Steady weak evidence** | A round of replay `r` and weak contrary evidence `c` acts as one factor `c·r` (`round_factor`). Below 1, the belief tends to zero (`erosion_tendsto_zero`) |
-| **Replay that fades** | If the total factor stays bounded, belief stays short of certainty and a large enough budget is never overrun (`fading_replay_bounded`) |
-| **Smaller steps** | A belief with parts can be dismantled in affordable steps although the direct contradiction is refused (`dismantled_in_steps`) |
-| **Another perspective** | A pool of `n` minds pays at most `log n` more for a record than its most open member (`pooled_cost_le`), so it can accept what a member refuses (`pool_sees_blind_spot`) |
+Two different updates appear here. The **factor update** is §4's: evidence multiplies the odds and no
+budget applies. The **budgeted update** is §5's: a record is taken in whole or refused. That weak
+contrary evidence escapes the budget is part of the factor update's assumption, not a theorem about
+the budgeted one.
+
+| Way out | Update | What is proved |
+|---|---|---|
+| **Mark the source** | Factor | A replay counted at factor 1, as one's own, changes nothing (`marked_replay_neutral`) |
+| **Steady weak evidence** | Factor | A round of replay `r` and weak contrary evidence `c` acts as one factor `c·r` (`round_factor`). Below 1, the belief tends to zero (`erosion_tendsto_zero`) |
+| **Bounded replay** | Factor | If the product of all factors stays below a fixed bound, belief stays short of certainty and a large enough budget is never overrun (`fading_replay_bounded`). Factors that merely decrease are not enough: `1 + 1/n` decreases to 1 and its product is unbounded |
+| **Smaller steps** | Budgeted | A belief with parts can be dismantled in affordable steps although the direct contradiction is refused (`dismantled_in_steps`) |
+| **Another perspective** | Budgeted | A pool of `n` minds pays at most `log n` more for a record than its most open member (`pooled_cost_le`), so it can accept what a member refuses (`pool_sees_blind_spot`) |
 
 The last one fails for copies: a pool of clones is the clone, blind spot included
 (`clones_share_blind_spot`). That is the echo chamber of C34 and C37
@@ -99,12 +116,13 @@ helps, not their number.
 
 That human minds and trained models work this way is a conjecture. The comparisons below are
 **retrospective**, made from the published findings and not from a new analysis. None of them measures
-`K` or `r`.
+`K` or `r`, and none has a calibrated map from its response scale to the odds in the model. So they can
+agree or disagree in direction only.
 
 | Part of the model | Published finding | Verdict |
 |---|---|---|
 | Replays are counted as records (§3) | Repeating a misleading suggestion makes people more likely to say, with confidence, that they saw the event (Zaragoza & Mitchell, *Psychol. Sci.* 7 (1996), [doi](https://doi.org/10.1111/j.1467-9280.1996.tb00377.x)) | Agrees |
-| Repetition raises belief (§4) | The illusory truth effect, first reported by Hasher et al. in 1977. The gain is logarithmic: the second exposure adds most, and by about nine it is nearly flat (Hassan & Barber, *Cogn. Res.* 6:38 (2021), [PMC8116821](https://pmc.ncbi.nlm.nih.gov/articles/PMC8116821)) | Direction agrees. **A constant `r` does not fit**: the replay fades, so repetition alone may stop short of a blind spot (`fading_replay_bounded`) |
+| Repetition raises belief (§4) | The illusory truth effect, first reported by Hasher et al. in 1977. The gain is logarithmic: the second exposure adds most, and by about nine it is nearly flat (Hassan & Barber, *Cogn. Res.* 6:38 (2021), [PMC8116821](https://pmc.ncbi.nlm.nih.gov/articles/PMC8116821)) | Direction agrees. The flattening is in rated truth, not in odds, so it does not decide between a constant and a decreasing `r`. Whether the product of factors is bounded in people (`fading_replay_bounded`) is a separate hypothesis, untested |
 | Contradiction leaves the belief unchanged (§5) | Across five experiments and 52 issues, no correction made people believe the false claim more, and people generally accepted the facts (Wood & Porter, *Political Behavior*, [doi](https://doi.org/10.1007/s11109-018-9443-y)) | Agrees that contradiction does not itself reinforce. **Restricts the domain**: most beliefs tested were not blind spots |
 | A model trained on its own output (§4) | Training on model-generated data loses the tails of the original distribution (Shumailov et al., *Nature* 631 (2024) 755–759, [record](https://ora.ox.ac.uk/objects/uuid:fa1155e9-c2ff-436a-8391-455b622f4e64)) | Agrees |
 | Real records kept in the mix (§6) | Collapse is avoided when synthetic data is added to the real data instead of replacing it (Gerstgrasser et al., [arXiv:2404.01413](https://arxiv.org/abs/2404.01413)) | Agrees with the exception |

@@ -1653,6 +1653,7 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.BlindSpot.replays_mass
 #print axioms QLF.BlindSpot.replay_tendsto_one
 #print axioms QLF.BlindSpot.replay_makes_blind_spot
+#print axioms QLF.BlindSpot.perfect_fit_certain
 #print axioms QLF.BlindSpot.ease_makes_blind_spot
 #print axioms QLF.BlindSpot.accepts_iff_cost
 #print axioms QLF.BlindSpot.contrary_mass_le
