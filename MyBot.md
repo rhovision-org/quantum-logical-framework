@@ -49,7 +49,7 @@ runs as a live service, the second column links to it.
 | [rholo](https://github.com/rhovision-org/rholo) | [rholo.org](https://rholo.org) | The blockchain node (RChain in Rust) that records what needs to outlive a room. A dev node with a faucet runs at `https://playground.rhobot.net` (its HTTP API, not a web page) |
 | [BYOID](https://github.com/rhovision-org/BYOID) | [rhovision-org.github.io/BYOID](https://rhovision-org.github.io/BYOID/) | Bring your own identity: self-sovereign identity and verifiable credentials on rholo |
 | [rhobuilder](https://github.com/rhovision-org/rhobuilder) | [rhovision-org.github.io/rhobuilder](https://rhovision-org.github.io/rhobuilder/) | An AI app builder for rhovision apps on rholo |
-| [visual-rhobuilder](https://github.com/rhovision-org/visual-rhobuilder) | [rhovision-org.github.io/visual-rhobuilder](https://rhovision-org.github.io/visual-rhobuilder/) | A visual workbench for rhobuilder designs, with no wallet needed |
+| [visual-rhobuilder](https://github.com/rhovision-org/visual-rhobuilder) | [visual.rholo.org](https://visual.rholo.org/) | A visual workbench for rhobuilder designs, with no wallet needed |
 | [r-gen](https://github.com/rhovision-org/r-gen) | [rhovision-org.github.io/r-gen](https://rhovision-org.github.io/r-gen/) | Rholang contracts and Lean proofs for the CoEngineers and Ingenesist project |
 | [rhovision-org.github.io](https://github.com/rhovision-org/rhovision-org.github.io) | [rhovision-org.github.io](https://rhovision-org.github.io/) | The rhovision site and Rholang documentation |
 | [jimscarver.github.io](https://github.com/jimscarver/jimscarver.github.io) | [jimscarver.com](https://jimscarver.com/) | Jim's site, with Jimbot's room at [jimscarver.com/talk](https://jimscarver.com/talk/) |
