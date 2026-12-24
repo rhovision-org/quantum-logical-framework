@@ -18,21 +18,23 @@ second boundary does. The rule is taken as input (it is Born's rule applied twic
 
 * **Spin-½, exact.** `one_sided_spin_bound`: every state has `Var σz + Var σx ≥ 1`.
   `two_sided_spin_sharp`: between a `z` boundary and an `x` boundary both variances are `0`.
-  `average_over_future`: summed over the future's outcomes the weights are Born's again, so the
-  future boundary selects, it does not signal.
+  `average_over_future`: summed over `E` and `1 − E` the unnormalized weights are the one-sided
+  ones. For a complete valid future measurement and nonzero total weight, the future boundary
+  selects, it does not signal.
 * **Count and phase on `N` steps.** `count_sharp_phase_flat`: a definite count has a perfectly flat
   phase. `two_sided_count_phase_sharp`: between a count boundary and a phase boundary only one count
   and only one phase have non-zero weight.
 * **Gaussian quadratures** (`ħ = 1`, bound `1/4` on the product of variances). `gaussian_fusion`: the
   two boundaries' variances combine as `ac/(a+c)`. `two_sided_product_lt`: the product is strictly
   below each one-sided product, always. `two_sided_below_bound`: strictly below `1/4` when either
-  boundary is pure. `two_sided_can_exceed_bound`: **not** below `1/4` in general.
-  `symmetric_below_iff` is the exact threshold for equal quadratures, `symmetric_floor` the factor-two
-  (3 dB) floor there, and `no_two_sided_floor` shows there is no floor without that symmetry.
+  boundary has the minimum product `1/4` (purity alone is not enough if the quadratures correlate). `two_sided_can_exceed_bound`: **not** below `1/4` in general.
+  `symmetric_below_iff` is the exact threshold for equal quadratures, `symmetric_floor` the floor
+  `1/4` there, 3 dB below the one-boundary limit `1/2`, and `no_two_sided_floor` shows there is no floor without that symmetry.
   `two_sided_information_gain`: the reduction factor is `exp(−2(Iₓ+Iₚ))`, with `I = ½ log(1 + a/c)`
   the Gaussian mutual information carried by the future record.
 * **The census: closure is a future boundary for the count.** `closure_bridge`: over the balanced
-  words of length `n` on one axis the mean square net count after `k` steps is `k(n−k)/(n−1)`;
+  words of length `n` on one axis the mean square net count after `k` steps is `k(n−k)/(n−1)`, for `n ≥ 2` and a nonempty
+  closing set (the theorem is the cross-multiplied form);
   `free_walk` gives `k` when the end is left open, and `closure_sharpens_count` is the strict
   inequality for `1 < k`.
 
@@ -113,7 +115,9 @@ theorem two_sided_spin_sharp :
     try norm_num
 
 /-- **The future selects, it does not signal.** Summed over a future measurement's two outcomes `E`
-    and `1 − E`, the two-sided weights are the one-sided ones. -/
+    and `1 − E`, the unnormalized two-sided weights are the one-sided ones. Reading this as a
+    statement about the normalized earlier distribution needs a valid effect `0 ≤ E ≤ 1` and a
+    nonzero total weight; the identity itself needs neither. -/
 theorem average_over_future (E P ρ : Matrix (Fin 2) (Fin 2) ℂ) :
     weight E P ρ + weight (1 - E) P ρ = weight 1 P ρ := by
   simp only [weight, ← Complex.add_re, ← Matrix.trace_add, ← Matrix.add_mul, add_sub_cancel]
@@ -217,11 +221,11 @@ theorem two_sided_product_lt {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 <
     exact mul_lt_mul'' (fuse_lt_left hc ha) (fuse_lt_left hd hb)
       (fuse_pos hc ha).le (fuse_pos hd hb).le
 
-/-- **Below the Heisenberg value** when the past boundary is pure (`ab = 1/4`), whatever the future
+/-- **Below the Heisenberg value** when the past boundary has the minimum product (`ab = 1/4`), whatever the future
     record. By `fuse_comm` the same holds with the roles exchanged. -/
 theorem two_sided_below_bound {a b c d : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
-    (pure : a * b = 1/4) : fuse a c * fuse b d < 1/4 :=
-  pure ▸ (two_sided_product_lt ha hb hc hd).1
+    (hmin : a * b = 1/4) : fuse a c * fuse b d < 1/4 :=
+  hmin ▸ (two_sided_product_lt ha hb hc hd).1
 
 /-- **Not below it in general.** Two noisy boundaries, each allowed, whose two-sided product is still
     above `1/4`. A second boundary always helps; it does not always beat the bound. -/
@@ -239,8 +243,9 @@ theorem symmetric_below_iff {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
   rw [h, lt_div_iff₀ hp]
   constructor <;> intro h' <;> nlinarith
 
-/-- **Factor-two floor** for equal quadratures: each boundary has variance at least `1/2`, so the
-    two-sided variance is at least `1/4`, reached when both are pure. In decibels, 3 dB. -/
+/-- **Floor for equal quadratures.** Each boundary has variance at least `1/2`, so the two-sided
+    variance is at least `1/4`, reached when both are `1/2`: 3 dB below the one-boundary limit. This
+    is an absolute floor, not a cap on the improvement over a noisy boundary. -/
 theorem symmetric_floor {a c : ℝ} (ha : 1/2 ≤ a) (hc : 1/2 ≤ c) :
     1/4 ≤ fuse a c ∧ fuse (1/2) (1/2) = 1/4 := by
   constructor
@@ -249,7 +254,7 @@ theorem symmetric_floor {a c : ℝ} (ha : 1/2 ≤ a) (hc : 1/2 ≤ c) :
   · norm_num [fuse]
 
 /-- **No floor without that symmetry.** A past squeezed in one quadrature and a future squeezed in the
-    other, both pure, bring the two-sided product below any positive number. -/
+    other, both of minimum product, bring the two-sided product below any positive number. -/
 theorem no_two_sided_floor {ε : ℝ} (hε : 0 < ε) :
     ∃ a b c d : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a * b = 1/4 ∧ c * d = 1/4 ∧
       fuse a c * fuse b d < ε := by
