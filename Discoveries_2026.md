@@ -8,7 +8,8 @@ where a result is a test that QLF could fail. The proofs are in
 [Part I](#part-i) takes the twelve segments of Nap Theory's video
 [*The Most Insane Physics Discoveries Of 2026 (That You Haven't Heard Of)*](https://youtu.be/NwKzvBN9wh4)
 in order. The experimental details in Part I are as the video reports them; the papers it names are
-cited. [Part II](#part-ii) covers other 2026 results the video does not.
+cited. [Part II](#part-ii) covers other 2026 results the video does not. [Part III](#part-iii) adds the
+results of late 2026 and points to QLF's own formal results of the year.
 
 <a id="part-i"></a>
 
@@ -194,6 +195,27 @@ in `α` than atomic clocks.
   through. A measured drift would therefore show `α` is not a substrate count.
 - **No ultralight dark-matter field.** QLF predicts no dark-matter particle or field (Part II §8), so
   Vienna's null is the expected result.
+
+**Update, December 2026.** The two teams share the Physics World 2026 Breakthrough of the Year
+([PTB][pwboty]), and the nuclear clock is also in *Science*'s 2026 top ten ([S&T Daily][sci10]). There
+are now three working devices:
+
+| Clock | Instability | What it reports |
+|---|---|---|
+| TU Wien / PTB ([arXiv:2606.04997][thwien]) | `3·10⁻¹²/√(τ/s)` | no dark-matter oscillation; frequency drift against Yb⁺ of `(2 ± 4)·10⁻¹⁴` per day over about 23 hours, consistent with zero |
+| Tsinghua ([arXiv:2606.08870][thtsinghua]) | `5·10⁻¹³/√(τ/s)` | two separately made crystals agree at the `10⁻¹³` level |
+| USTC ([arXiv:2610.10056][thustc]) | `1.3·10⁻¹¹/√(τ/s)` | locked for 30 hours; line b reads `12.2 ± 4.1` kHz above Vienna and `7.2 ± 5.3` kHz above JILA |
+
+*Status of the prediction.* The first drift number is null, as `alpha_cannot_drift` requires. With a
+nuclear sensitivity of `10⁴` it reads `(2 ± 4)·10⁻¹⁸` per day for `ln α`. That is not yet the strongest
+limit: Yb⁺ and Sr atomic clocks, compared over years, give `(1.8 ± 2.5)·10⁻¹⁹` per **year**
+([arXiv:2301.03433][filzinger]). The nuclear clock's advantage in sensitivity still has to be turned
+into running time.
+
+*What does not count against it.* The USTC offsets are differences between crystals and laboratories.
+The authors cannot yet separate temperature, lock-point and sample shifts. An offset between two samples
+is not a drift. The kill condition above stands as written: a confirmed variation in **time**, seen
+against atomic clocks.
 
 <a id="v9"></a>
 
@@ -487,6 +509,10 @@ dark-matter particle" null is **falsified**. QLF's derived RAR would survive onl
 the baryonic sector beside a real particle. One event at 2.6σ moves nothing. It is recorded here so the
 outcome cannot be rationalised after the fact.
 
+**Status, 24 December 2026.** Unchanged. We found no published background explanation and no second
+event. Theory preprints offer new-physics readings, for example atmospheric neutrinos up-scattering
+into a new heavy particle ([arXiv:2609.04185][lznu]).
+
 <a id="p9"></a>
 
 ## 9. The B-meson tension — a prediction of no new particle
@@ -564,11 +590,173 @@ The 2026 [SPARC paper](https://arxiv.org/abs/2608.11575v1) uses inverse reconstr
 
 **What can fail.** A selected QLF clock/redshift map must preserve finite clock records and independently select its evolution and scale. Compare ages only after fixing the same operational clock. A scoped invariant obstruction rejects that map; absent selection leaves it underdetermined. Matched SPARC and 2026 BBN/clock tests remain unexecuted. Status: external numerical reference established at self-run scope; QLF bridge **B-OPEN**.
 
+<a id="part-iii"></a>
+
+# Part III — Late 2026
+
+Results that appeared, or were widely recognised, after Parts I and II were written. The nuclear-clock
+news is under [V8](#v8), and the LZ status under [§8](#p8).
+
+| # | Result (late 2026) | QLF's prior view | What is new here | Status |
+|---|---|---|---|---|
+| [14](#p14) | Past values of two conjugate quadratures inferred below the Heisenberg bound (Shanxi, Fudan, Copenhagen) | A closure is read from both ends; the bound is on a one-ended state | The scope of the bound: prediction, not retrodiction | **consistency**; a reading |
+| [15](#p15) | X(2370) as a glueball-dominated particle (BESIII) | Every closure is a colour singlet; three gluons meet as a Borromean triple | A gluon triple joined to its mirror closes with `B = 0` and `Q = 0`; the word cannot yet tell gluons from quarks | **proved** (closure); identification **open** |
+| [16](#p16) | One-positron quantum cyclotron (Northwestern) | The antiparticle is the time-mirror | A second, sharper CPT test for V1's theorem | null predicted; **test pending** |
+| [17](#p17) | Superconductivity onset near 270 K in La–Sc–H (Mainz/Hamburg, Jilin) | Cooper pairs as shared closures | What a closure account would have to compute | **open** |
+| [18](#p18) | QLF's own formal results | n/a | Pointers to modules | **proved**, with scope |
+
 <a id="p14"></a>
 
-## 14. Not yet covered
+## 14. Retrodiction below the Heisenberg bound — what the bound is about
 
-Later 2026 results go here, each with a source before a reading is written.
+**The result.** Li, Duan, Jia, Mølmer and Xiao ([arXiv:2611.08104][retro], November 2026) continuously
+and weakly monitored a spin oscillator of `5.17 × 10¹⁰` rubidium atoms. Using the measurement record from
+both before and after a moment, they inferred the values of two non-commuting quadratures at that moment.
+The product of the two spreads was `1.01 ± 0.15` dB below the Heisenberg bound, for over 1.4 hours. With
+the earlier record alone, the spreads were at best at the standard quantum limit. A 2020 experiment had
+shown the same effect with pulsed measurements ([*Nature Communications* 11, 5658][retro2020]).
+
+The authors are careful about what this means. These are conditional estimates of past outcomes, not joint
+projective measurements, so quantum mechanics is not violated. The Heisenberg relation bounds how well a
+state **predicts** two incompatible outcomes. It never bounded how well a past outcome can be inferred
+once later data are in.
+
+**The QLF reading.** The method pairs a state carried forward from the past with an effect carried back
+from the future. In QLF a ket is a forward history and a bra its mirror
+([`BraKetRhoQuCalc`](lean/BraKetRhoQuCalc.lean)), and a closed history can be read from either end:
+every reversed reading of the census is the census (`every_reading_is_the_census`,
+[`QLF_TimeReversalPerspective`](lean/QLF_TimeReversalPerspective.lean)). An open history has one end
+fixed, and the bound applies to it. A history held at both ends has more fixed, so its middle has less
+freedom. That agrees with the experiment. The size of the reduction is not derived here.
+
+**Kill condition.** A reproducible product below the bound from the earlier record **alone**. This would
+break standard quantum mechanics as well as QLF, so passing it does not favour QLF over the standard
+theory.
+
+The bound itself, and its one-sided and two-sided forms, belong in
+[`UncertaintyPrinciple.md`](UncertaintyPrinciple.md).
+
+<a id="p15"></a>
+
+## 15. A particle made of glue? — X(2370)
+
+**The result.** BESIII reported at ICHEP on 5 August 2026 that the dominant constituent of `X(2370)` is
+the lightest pseudoscalar glueball ([IHEP][glueihep], [arXiv:2607.20366][gluebes]). The evidence is
+cumulative:
+
+- its quantum numbers are `0⁻⁺`, above 9.8σ (2024);
+- its mass, `2395 ± 11 (+26/−94)` MeV in the 2024 analysis, matches a lattice prediction of `2395 ± 14` MeV
+  for a pseudoscalar glueball ([CERN Courier][gluecourier]);
+- the decay to `K*(892)K̄` is absent, as expected of a flavour singlet: the signal is 0.1σ, with an upper
+  limit.
+
+The result is in the 2026 top tens of both *Science* ([S&T Daily][sci10]) and Physics World
+([Xinhua][pw10]).
+
+**It is not settled.** Zhang, Wan and Qiao argue that being a flavour singlet does not single out a
+glueball: a hybrid, a tetraquark and a three-gluon glueball all fit, and the hybrid fits the decay ratios
+best ([arXiv:2609.05908][gluedoubt]). The CERN Courier reports a `ΣΣ̄` molecule proposal too, and notes that the
+continuum lattice spectrum it is compared with leaves out quarks.
+
+**What QLF has.** Every closure is a colour singlet (`closure_is_colour_singlet`), and three spatial gluons
+meet exactly when they form a Borromean triple, one twist on each axis with a common orientation
+(`spatial_vertex_iff_borromean`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)). Gluons therefore
+carry **spatial** twists. The gauge twists `+` and `−` are colour-trivial (`colourVec_gauge`,
+[`QLF_QuarkSignature`](lean/QLF_QuarkSignature.lean)), so a glueball is not a pure-gauge-twist history.
+
+**What is proved.** `borromean_mirror_neutral`: each of the twelve Borromean triples, joined to its
+mirror, is a closure of six spatial twists with baryon number 0 and charge 0. So the substrate has closed,
+neutral histories built only from the three-gluon vertex.
+
+**What is open.** The same letters `>^/` are the junction of a baryon (`baryon_proton`). A QLF word does not yet
+say whether its spatial twists are gluons or valence quarks, so QLF cannot tell a glueball from a hybrid or a
+tetraquark. That is exactly the question in dispute at BESIII. Nor does QLF derive the `0⁻⁺` assignment or
+the mass. [`YangMills_MassGap_QLF.md`](YangMills_MassGap_QLF.md) §7 sets out what a derived glueball mass
+would need. **Kill condition:** a free, colour-charged state, which `colour_charged_not_closed` excludes.
+Standard QCD excludes it too.
+
+<a id="p16"></a>
+
+## 16. One positron, held for a month
+
+**The result.** Gabrielse's group at Northwestern held a single positron in a Penning trap and resolved its
+lowest quantum states: the first one-positron quantum cyclotron ([*Phys. Rev. Lett.* 137, 173001][positron],
+21 October 2026; [arXiv:2605.08147][positronarxiv]). **They have not yet measured its magnetic moment this
+way.** The aim is one part in `10¹³`, matching the electron, which would test CPT in leptons more than 30
+times better than before.
+
+**QLF.** This is [V1](#v1) again with leptons. The positron's word is the electron's time-mirror, with the
+same length and opposite charge, for every word (`antiparticle_length`, `charge3W_antiparticle`,
+[`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean)). QLF has no parameter that could separate their
+magnetic moments. **Prediction, stated before the measurement:** the moments are equal in size and opposite
+in sign, at any precision. **Kill condition:** a reproducible difference in size. The Standard Model
+makes the same prediction, so agreement would not favour QLF over it.
+
+<a id="p17"></a>
+
+## 17. Superconductivity near the ice point, under pressure
+
+**The result.** Three papers in *Nature* on 16 December 2026 report superconductivity in lanthanum–scandium
+hydrides at about two million atmospheres and above:
+
+- Du et al. (Max Planck, Mainz and Hamburg): onset between −15 and −6 °C, about 258–267 K, in four samples
+  ([MPG][lasc-mpg], [*Nature*][lasc-du]);
+- Wu et al. (Jilin): onset at about 270 K, falling when hydrogen is replaced by deuterium
+  ([*Nature*][lasc-wu]);
+- Song et al. (Jilin): above 270 K, sometimes persisting to about 287 K ([*Nature*][lasc-song]).
+
+Per-team details are from the Max Planck release and [Science News][lasc-sn]. We could not open the *Nature*
+papers themselves.
+
+**Caveats.** All three teams saw a magnetic field lower the transition, but nobody has shown the Meissner
+effect, which is very hard with samples this small. The samples contain several crystal phases, and which
+one superconducts is unknown. Earlier, another group made seven attempts at the predicted compound
+`LaSc₂H₂₄` and saw no superconductivity between 245 and 300 K ([arXiv:2605.29985][lasc-null]).
+
+**QLF.** A Cooper pair is a shared closure ([`Carbon_Superconductivity.md`](Carbon_Superconductivity.md)).
+The isotope shift points to pairing through the hydrogen lattice's vibrations, the conventional
+mechanism, and nothing here needs more. It is tempting to say that pressure packs shared
+closures more densely and so raises `T_c`. QLF has not derived that. It has no `T_c` for any material, and
+its simplest guess for the pairing energy, one `log 2` per pair, already failed for layered carbon (§15a there). What would make
+this a result is a pairing census for a hydrogen cage that gives the sign and size of the isotope shift
+without fitting them. **Open.**
+
+<a id="p18"></a>
+
+## 18. QLF's own results of 2026
+
+These are theorems, not experiments. Each module is described in [`lean/README.md`](lean/README.md), and the
+full list of principles with their status is in [`Principles.md`](Principles.md).
+
+| Result | What is proved | What it does not say | Where |
+|---|---|---|---|
+| **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing queries at random does not escape the cost (`randomized_worst_witness`, `closure_randomized_search`) | It is a black-box bound, so it does not settle P vs NP | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md) |
+| **The horizon belongs to the perspective** | On standard general relativity: the infaller's own horizon recedes ahead of them (`infaller_horizon_lt_position`), standing still or escaping is possible exactly outside `r_s` (`static_exists_iff`, `escape_possible_iff_radius`), a spinning hole drags its horizon at no more than `1/(2M)` (`horizonOmega_le`), and half a hole's mass has an eighth of its lifetime (`last_half_eighth`, from Hawking's `M³` law, which is imported) | That the infaller never reaches a horizon at all is a QLF conjecture; general relativity gives a finite crossing time (`fall_time_finite`) | [`QLF_BlackHoleInfall`](lean/QLF_BlackHoleInfall.lean), [`Falling_Into_Black_Holes.md`](Falling_Into_Black_Holes.md) |
+| **Accelerating away has a horizon too** | At constant `g`, signals sent from Earth after time `c/g` never arrive (`earth_signal_reaches_iff`), and Earth fades past any redshift limit `N` at ship time `(c/g)·ln N` (`redshift_limit_iff`) | Special relativity, proved; the choice of `N` is a reading | [`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean), [`Rocket_To_The_Horizon.md`](Rocket_To_The_Horizon.md) |
+
+[`Everything_Is_Relative.md`](Everything_Is_Relative.md) draws the last two together.
+
+**Proposals, not results.** Two related programmes are open and are listed here only so they are not
+mistaken for discoveries:
+
+- **Low-energy fusion.** None of the gates CF0–CF7 in [`Fusion.md`](Fusion.md) §3d is derived, so QLF has no
+  fusion rate or branching ratio.
+- **Density-dependent hadron unfolding** ([#377](https://github.com/rhovision-org/quantum-logical-framework/issues/377)).
+  [`QLF_EffectiveHadron`](lean/QLF_EffectiveHadron.lean) proves model-level bookkeeping, such as baryon
+  number surviving the unfolding (`unfolding_preserves_baryon_charge`). That real protons do this is a
+  conjecture, with its tests still to run ([`Quarks.md`](Quarks.md),
+  [`Open_Problems.md`](Open_Problems.md#qm-dis--density-dependent-hadron-unfolding-issue-377)).
+
+<a id="p19"></a>
+
+## 19. Not yet covered
+
+Later 2026 results go here, each with a source before a reading is written. Sources found, no reading yet:
+
+- a family of three all-charm tetraquarks, `X(6600)`, `X(6900)` and `X(7100)` (CMS, [arXiv:2602.02252][cms4c]);
+- coherent control of a polariton time crystal in a semiconductor microcavity
+  ([*Phys. Rev. Lett.* 137, 256902][polariton]);
+- a fibre interface to an average of 155 individually addressable atoms ([arXiv:2603.21812][fibre]).
 
 ## Sources
 
@@ -586,6 +774,13 @@ Later 2026 results go here, each with a source before a reading is written.
 - Vacuum-enhanced superconductivity in NbSe₂ — [*Nature*][nbse2]; no-go preprint — [arXiv:2608.14784][nogo]
 - Conformal ladder — [ScienceDaily][cft]
 - UTe₂ pair density wave — [arXiv:2603.08688][pdw]; bulk X-ray null — [NIST][nist]
+- Nuclear clocks: [PTB release on the Physics World award][pwboty]; [TU Wien/PTB][thwien]; [Tsinghua][thtsinghua]; [USTC][thustc]; atomic-clock limit on `α` drift — [Filzinger et al. 2023][filzinger]
+- *Science* 2026 top ten — [Science and Technology Daily, in Chinese][sci10]; Physics World 2026 top ten — [Xinhua, in Chinese][pw10]
+- LZ event as neutrino up-scattering (preprint) — [arXiv:2609.04185][lznu]
+- Retrodiction — [Li et al., arXiv:2611.08104][retro]; [Bao et al., *Nature Communications* 11, 5658 (2020)][retro2020]
+- X(2370) — [IHEP][glueihep]; [BESIII, arXiv:2607.20366][gluebes]; [CERN Courier][gluecourier]; dissent — [Zhang, Wan and Qiao, arXiv:2609.05908][gluedoubt]
+- One-positron quantum cyclotron — [Myers et al., PRL 137, 173001][positron]; [arXiv:2605.08147][positronarxiv]
+- La–Sc–H — [Max Planck Society][lasc-mpg]; *Nature*: [Du et al.][lasc-du], [Wu et al.][lasc-wu], [Song et al.][lasc-song]; [Science News][lasc-sn]; null synthesis — [Semenok et al., arXiv:2605.29985][lasc-null]
 
 [star]: https://news.rice.edu/news/2026/scientists-uncover-new-clue-how-protons-maintain-their-identity
 [xicc]: https://arxiv.org/abs/2603.28456
@@ -603,3 +798,28 @@ Later 2026 results go here, each with a source before a reading is written.
 [cft]: https://www.sciencedaily.com/releases/2026/09/260928100554.htm
 [pdw]: https://arxiv.org/abs/2603.08688
 [nist]: https://www.nist.gov/node/1866511
+[pwboty]: https://www.eurekalert.org/news-releases/1156505
+[sci10]: https://www.stdaily.com/web/gdxw/2026-12/18/content_631723.html
+[pw10]: https://www.news.cn/tech/20261214/5883b8c5a489471cb92f6e14fa1753ac/c.html
+[thwien]: https://arxiv.org/abs/2606.04997
+[thtsinghua]: https://arxiv.org/abs/2606.08870
+[thustc]: https://arxiv.org/abs/2610.10056
+[filzinger]: https://arxiv.org/abs/2301.03433
+[lznu]: https://arxiv.org/abs/2609.04185
+[retro]: https://arxiv.org/abs/2611.08104
+[retro2020]: https://www.nature.com/articles/s41467-020-19495-1
+[glueihep]: https://english.ihep.cas.cn/nw/han/y26/202608/t20260804_1186878.html
+[gluebes]: https://arxiv.org/abs/2607.20366
+[gluecourier]: https://cerncourier.com/a/a-case-for-pure-glue/
+[gluedoubt]: https://arxiv.org/abs/2609.05908
+[positron]: https://journals.aps.org/prl/abstract/10.1103/gbkc-6nlj
+[positronarxiv]: https://arxiv.org/abs/2605.08147
+[lasc-mpg]: https://www.mpg.de/27158329/superconductivity-in-high-pressure-hydrides-confirmed-near-the-ice-point
+[lasc-du]: https://www.nature.com/articles/s41586-026-11367-w
+[lasc-wu]: https://www.nature.com/articles/s41586-026-11437-z
+[lasc-song]: https://www.nature.com/articles/s41586-026-11438-y
+[lasc-sn]: https://www.sciencenews.org/article/superconductor-zero-degrees-celsius
+[lasc-null]: https://arxiv.org/abs/2605.29985
+[cms4c]: https://arxiv.org/abs/2602.02252
+[polariton]: https://journals.aps.org/prl/abstract/10.1103/44jl-1b99
+[fibre]: https://arxiv.org/abs/2603.21812
