@@ -134,4 +134,6 @@ Rule 4 of the working method ([`CLAUDE.md`](CLAUDE.md), *ZFA first, then every w
 
 Not derived here: that `J` or word reversal *is* physical time reversal, an antimatter identification, any horizon or no-signalling law between domains, or any age relation. Those stay with the obligations of [`Time_Reversed_Clock_Domains.md`](Time_Reversed_Clock_Domains.md) (issue #236), where `J` was already shown not to double the census and not to supply an age factor.
 
+Conditioning on a later closure is not one of the sixteen readings. It sharpens what can be inferred about the time in between, below the one-sided uncertainty bound, and signals nothing backward ([`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b, [`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean)).
+
 The arrow of time is unaffected. Reversibility of the laws (the dagger involution) and irreversibility of the process (closure is many-to-one, `time_reverse_involutive_but_closure_degenerate` in [`QLF_Reversibility`](lean/QLF_Reversibility.lean)) both stand. What this module adds is that the reversed reading, which the involution guarantees exists, lives inside the same census: it is a perspective on the one collection of closures, not a rival history.

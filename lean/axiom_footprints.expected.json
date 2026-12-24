@@ -6474,6 +6474,172 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.TwoSidedUncertainty.average_over_future": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.card_prefix": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.closure_bridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.closure_bridge_four": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.closure_sharpens_count": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.corr_const": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.corr_offdiag": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.corr_perm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.corr_row_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.corr_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.count_sharp_phase_flat": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.free_walk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.fuse_comm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.fuse_eq_exp_info": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.fuse_lt_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.fuse_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.gaussian_fusion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.info_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.no_two_sided_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.one_sided_spin_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.one_sided_varX": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.one_sided_varZ": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.phaseAmp_phaseState": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.sgn_sq": [],
+  "QLF.TwoSidedUncertainty.sum_net_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.symmetric_below_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.symmetric_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_below_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_can_exceed_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_count_phase_sharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_information_gain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_product_lt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.two_sided_spin_sharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.TwoSidedUncertainty.var2_eq_variance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.UniformMeasure.symm_of_perm_invariant": [
     "Classical.choice",
     "Quot.sound",

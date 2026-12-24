@@ -89,6 +89,10 @@ backwards included, by perspective. A reversed reading is a selection among hist
 the same observer (`no_congruence_reverses_time`). See
 [`Time_Reversed_Universe.md`](Time_Reversed_Universe.md).
 
+Knowing a later closure as well as an earlier one is a different thing from reading backwards, and it
+has its own theorem: the uncertainty bound limits prediction from one boundary, not inference between
+two ([`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b).
+
 **No time loops.** Every way is not every loop. Each perspective's record only grows: under the law of
 weakening, construction only adds (`weakening_iff_persistence`, `closedAtHorizon_mono`), and from
 that alone no history returns to its own past (`no_time_loops_from_logic`,
