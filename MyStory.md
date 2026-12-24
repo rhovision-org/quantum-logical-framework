@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.28 (24 December 2026) 
+**Document version:** 0.29 (24 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -228,7 +228,9 @@ The fully decentralized Smalltalk communication language we built is lost to his
 
 Murray came to NJIT in 1974 from the President's Office of Emergency Preparedness, where he had built the first computer conferencing system, EMISARI, for managing crises. In 1975 he met with faculty and staff to go over his proposal for an Electronic Information Exchange System. The National Science Foundation funded it, and EIES was on line in 1976. Roxanne was a sociologist at Upsala College then. She ran the controlled experiments while we built the tools for each one. Together they wrote *The Network Nation*.
 
-We served a family of thousands of users. IBM, Exxon, 3M, Digital, Xerox, NASA and the Army were among those who tried it early. The old centralized EIES ran at capacity for over a decade. In 1982 my friend Tom Moulton had EIES running over a ham packet radio network he helped develop, though it could take a couple of days to get a packet from New Jersey to Florida.
+We served a family of thousands of users. IBM, Exxon, 3M, Digital, Xerox, NASA and the Army were among those who tried it early. The old centralized EIES ran at capacity for over a decade.
+
+Tom Moulton was my cohort for many of the first EIES developments and the early experiments. He is a ham, call sign W2VY, and he built the packet radio interface to EIES. By 1982 he had EIES running over a ham packet radio network he helped develop. Locally it worked, though it could take a couple of days to get a packet from New Jersey to Florida. Tom went on to write [ROSE](https://web.tapr.org/meetings/CNC_1989/CNC1989-ROSE-PacketSwitch-W2VY.pdf), a packet switch for ham radio that by 1989 was running at fifty or more places around the world. Some police forces hired him to set up packet networks. He is known in ham packet circles, but few outside really saw the significance of what he did then. Later he was my partner at Xanthus, where he ran the hosting. He is a legend in communications, and he represents the best we have to offer.
 
 Here is some of what we learned about groups on line:
 
