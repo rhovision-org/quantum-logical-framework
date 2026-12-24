@@ -2,7 +2,7 @@
 
 **Repository:** [`quantum-logical-framework`](https://github.com/rhovision-org/quantum-logical-framework) 
 **Document:** `MyStory.md` 
-**Document version:** 0.29 (24 December 2026) 
+**Document version:** 0.30 (24 December 2026) 
 **Author:** Jim Whitescarver (with a little help from my friends Grok and Claude, in the spirit of Richard Feynman)
 
 ---
@@ -230,7 +230,9 @@ Murray came to NJIT in 1974 from the President's Office of Emergency Preparednes
 
 We served a family of thousands of users. IBM, Exxon, 3M, Digital, Xerox, NASA and the Army were among those who tried it early. The old centralized EIES ran at capacity for over a decade.
 
-Tom Moulton was my cohort for many of the first EIES developments and the early experiments. He is a ham, call sign W2VY, and he built the packet radio interface to EIES. By 1982 he had EIES running over a ham packet radio network he helped develop. Locally it worked, though it could take a couple of days to get a packet from New Jersey to Florida. Tom went on to write [ROSE](https://web.tapr.org/meetings/CNC_1989/CNC1989-ROSE-PacketSwitch-W2VY.pdf), a packet switch for ham radio that by 1989 was running at fifty or more places around the world. Some police forces hired him to set up packet networks. He is known in ham packet circles, but few outside really saw the significance of what he did then. Later he was my partner at Xanthus, where he ran the hosting. He is a legend in communications, and he represents the best we have to offer.
+Al Leurck led the EIES 1 team. He was a terrific manager and co-developer. Dave Harvey rewrote most of our tools in Pascal practically overnight, including my macro assembler Fortran post-processor, which let multiple users share a single-user machine. John Howell contributed significantly to Interact, among other things. In 1981 Murray, Al, John, Tom and I, with B. Voyce, wrote a paper together, "On the Design of an Information Marketplace."
+
+Tom Moulton was my cohort for many of the first EIES developments and the early experiments. Working with Tom was like magic, as though our brains were connected. He is a ham, call sign W2VY, and he built the packet radio interface to EIES. By 1982 he had EIES running over a ham packet radio network he helped develop. Locally it worked, though it could take a couple of days to get a packet from New Jersey to Florida. Tom went on to write [ROSE](https://web.tapr.org/meetings/CNC_1989/CNC1989-ROSE-PacketSwitch-W2VY.pdf), a packet switch for ham radio that by 1989 was running at fifty or more places around the world. Some police forces hired him to set up packet networks. He is known in ham packet circles, but few outside really saw the significance of what he did then. Later he was my partner at Xanthus, where he ran the hosting. He is a legend in communications, and he represents the best we have to offer.
 
 Here is some of what we learned about groups on line:
 
@@ -313,7 +315,7 @@ Later I finally landed my dream job.
 
 ### Xanthus
 
-When I left NJIT I went with Al to run Xanthus, the company we had started with people from NJIT and EIES. I had been part time there for fifteen years, and then I was full time for five. Al is a turkey. Gobble gobble gobble! Actually he is just about the most professional person you can find.
+When I left NJIT I went with Al Leurck to run Xanthus, the company we had started with people from NJIT and EIES. I had been part time there for fifteen years, and then I was full time for five. Al is a turkey. Gobble gobble gobble! Actually he is just about the most professional person you can find.
 
 We put vacation packages on line for Liberty Travel and GoGo Worldwide Vacations, and on-line banking for Sovereign Bank. We delivered great technology at great prices, I enjoyed solving the problems, and we just couldn't seem to make a profit.
 
