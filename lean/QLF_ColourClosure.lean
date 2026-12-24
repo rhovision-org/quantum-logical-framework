@@ -174,6 +174,20 @@ theorem borromean_baryon (t u v : Twist) (h : borromean t u v) :
   unfold borromean
   cases t <;> cases u <;> cases v <;> decide
 
+/-- **A gluon triple joined to its mirror closes, and nothing on it names a quark.** For all twelve
+    Borromean triples `ts`, the six-twist history `ts ++ antiparticle ts` is count-balanced, with
+    junction baryon number `0` and charge `0`. The triple alone carries `±1` (`borromean_baryon`), and
+    the same letters `>^/` are the junction of a baryon, so the word does not say whether its twists are
+    gluons or valence quarks. -/
+theorem borromean_mirror_neutral (t u v : Twist) (h : borromean t u v) :
+    countBalanced ([t, u, v] ++ QLF.Majorana.antiparticle [t, u, v]) ∧
+    junctionBaryon ([t, u, v] ++ QLF.Majorana.antiparticle [t, u, v]) = 0 ∧
+    QLF.QuarkSignature.charge3W ([t, u, v] ++ QLF.Majorana.antiparticle [t, u, v]) = 0 := by
+  refine ⟨mirror_closes _, ?_⟩
+  revert h
+  unfold borromean
+  cases t <;> cases u <;> cases v <;> decide
+
 /-- **Spatial colour singlets of three twists**: Borromean, or one twist repeated three times. -/
 theorem spatial_singlet_triple (t u v : Twist)
     (ht : axOf t ≠ none) (hu : axOf u ≠ none) (hv : axOf v ≠ none) :

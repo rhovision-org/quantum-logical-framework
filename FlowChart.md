@@ -82,10 +82,11 @@ alphabet `{+I,−I}`) vs *zero* for a single-valued vector `{+I}` — the `2π` 
 explicit rotation matrices and grounding the spinor **Cartan** discovered in 1913 as the carrier of information
 ([`lean/QLF_SpinorInformation.lean`](lean/QLF_SpinorInformation.lean), [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) §Rung 5a).
 
-**The 2026 discoveries, read on the substrate:** [`Discoveries_2026.md`](Discoveries_2026.md) takes 24
+**The 2026 discoveries, read on the substrate:** [`Discoveries_2026.md`](Discoveries_2026.md) takes 29
 results of 2026: [Part I](Discoveries_2026.md#part-i), the twelve segments of Nap Theory's video
-[*The Most Insane Physics Discoveries Of 2026*](https://youtu.be/NwKzvBN9wh4), and
-[Part II](Discoveries_2026.md#part-ii), twelve results the video does not cover. For each it gives what QLF already said, what is now proved
+[*The Most Insane Physics Discoveries Of 2026*](https://youtu.be/NwKzvBN9wh4),
+[Part II](Discoveries_2026.md#part-ii), thirteen results the video does not cover, and
+[Part III](Discoveries_2026.md#part-iii), four from late 2026, with pointers to QLF's own results of the year. For each it gives what QLF already said, what is now proved
 ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean), no axioms), and a prediction or kill condition.
 They land in domains 7, 10 and 11 below. One of them corrected QLF: STAR's baryon junction exposed that the
 windowed winding reads the neutron as `B = 0`, so baryon number now lives on the junction, the spatial
@@ -208,6 +209,9 @@ the carrier, not on STAR's factor-of-two stopping excess. On the same junction L
 baryons sit on `3Q = 6 − 3k` with `B = 1` on every rung, and the antiparticle is the time mirror with the
 same length and opposite charge and baryon number, for every word
 ([`Discoveries_2026.md`](Discoveries_2026.md) §1, §2, V1; [`QLF_BaryonWinding`](lean/QLF_BaryonWinding.lean)).
+A three-gluon (Borromean) triple joined to its mirror closes with `B = 0` and `Q = 0`
+(`borromean_mirror_neutral`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)); whether BESIII's `X(2370)` is such a glueball is open
+([`Discoveries_2026.md`](Discoveries_2026.md) §15).
 
 **It from bit — information is the ½-spin closure.** The unit of information is the two-valued spinor closure: one bit (`log 2`) for `{+I,−I}` vs *zero* for a single-valued vector `{+I}` (a single-valued object cannot express a distinction). The `2π` double-valuedness is reproven from the explicit rotation matrices (`spinor_double_valued_vector_blind`: `+I` on the vector `SO(3)` rep, `−I` on the spin-½ `SU(2)` rep), grounding **Cartan**'s 1913 spinor as its carrier. Priority runs *abstraction → physical*: information **is** the distinction, the ½-spin closure its minimal realization ([`lean/QLF_SpinorInformation.lean`](lean/QLF_SpinorInformation.lean), [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) §Rung 5a).
 
