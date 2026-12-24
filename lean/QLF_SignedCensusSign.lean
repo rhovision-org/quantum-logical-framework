@@ -51,7 +51,7 @@ open QLF QLF.PhaseRule QLF.EdgeSign QLF.StationaryPhase Finset
 theorem step_gain (x : Pos) (s t : Twist) :
     twistStep t * (stepPos x s (axisOf t) - x (axisOf t))
       = if s = t then 1 else if axisOf s = axisOf t then -1 else 0 := by
-  cases s <;> cases t <;> simp [stepPos, axisOf, twistStep, isNegTwist] <;> omega
+  cases s <;> cases t <;> simp [stepPos, axisOf, twistStep, isNegTwist]
 
 /-- How far `u`, walked from `x`, moves the walker in the direction of `t`. -/
 def gain (t : Twist) (x : Pos) (u : List Twist) : ℤ :=
@@ -116,12 +116,12 @@ def straightEnd (m : ℕ) (x : Pos) (t : Twist) : Pos := positionFrom x (List.re
 theorem filter_straight (m : ℕ) (x : Pos) (t : Twist) :
     (paths m).filter (fun u => positionFrom x u = straightEnd m x t) = {List.replicate m t} := by
   ext u
-  simp only [Finset.mem_filter, paths, mem_words, Finset.mem_singleton, straightEnd]
+  rw [Finset.mem_filter, Finset.mem_singleton]
   constructor
   · rintro ⟨hl, hp⟩
-    exact eq_replicate_of_reach hl hp
+    exact eq_replicate_of_reach ((mem_words m u).1 hl) hp
   · rintro rfl
-    exact ⟨by simp, rfl⟩
+    exact ⟨(mem_words m _).2 (by simp), rfl⟩
 
 /-- The amplitude at a straight endpoint is the phase of the one straight history. -/
 theorem amp_straight (m : ℕ) (x : Pos) (t : Twist) :
