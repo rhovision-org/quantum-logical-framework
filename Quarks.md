@@ -430,7 +430,10 @@ from the signature, `3Q = 6 − 3k` (`baryon_charge_ladder`), since generation d
 a flaw here: the windowed `baryonNumber` reads the neutron word as `0`. Read on the junction, both
 nucleons have `B = 1`, and no gauge twist can change it (`junction_insert_gauge`)
 ([§1](Discoveries_2026.md#p1)). CMS excluded quark substructure up to 17–37 TeV; in QLF a quark is one twist and is
-point-like down to the event scale ([V9](Discoveries_2026.md#v9)).
+point-like down to the event scale ([V9](Discoveries_2026.md#v9)). BESIII reads `X(2370)` as
+mostly glueball. In QLF a three-gluon triple joined to its mirror closes with `B = 0` and `Q = 0`
+(`borromean_mirror_neutral`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)), but a word does not yet say whether its spatial twists are gluons or
+quarks ([§15](Discoveries_2026.md#p15)).
 
 ## References
 
