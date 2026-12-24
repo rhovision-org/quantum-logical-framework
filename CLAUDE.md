@@ -287,6 +287,11 @@ satisfy it trivially. The outcome decides whether it is a boundary, a citation, 
 
 **Zero sorry policy**: Do not introduce `sorry`. For genuinely unprovable goals, use `axiom` declarations following the `spectral_hilbert_polya` precedent — makes the logical boundary explicit.
 
+### Jim's notes for other machines and cloud sessions
+
+- **Claude referral link.** Where a doc tells readers to get Claude (for example [`MyBot.md`](MyBot.md)'s AI-provider step), use Jim's referral link: https://claude.ai/referral/SLtgzDjOTg. Use it only for sign-up links. Install, download and apt-repository URLs stay on Anthropic's own domains.
+- **Claude Desktop for MyBot (planned, 2026-12-24).** Jim plans to install Claude Desktop on his home machine, possibly for running MyBot. His work machine can't run it: it's Debian 11 (glibc 2.31) and can't be upgraded, while the package needs Debian 12+ or Ubuntu 22.04+. Install it from Anthropic's apt repository so it updates with the rest of the system; the steps are at https://code.claude.com/docs/en/desktop-linux.
+
 ---
 
 ## Philosophical foundations

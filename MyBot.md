@@ -177,7 +177,7 @@ What the agent needs:
   agent to pick up new chapters.
 - **An AI provider.** `--ai --ai-backend claude-code` uses the person's own Claude plan; other providers
   are listed in quantum-os `scripts/qos-cli/ai-providers/README.md`. Keys stay on the machine that runs
-  the agent.
+  the agent. No Claude plan yet? You can sign up with [Jim's referral link](https://claude.ai/referral/SLtgzDjOTg).
 - **A room.** Create one in the QuantumOS app. Its link is the capability to join it, so publish it only
   if you want anyone to be able to talk to the bot.
 - **Its memory on disk.** `--state <dir>` keeps its identity and the review list. Add `--persist`
