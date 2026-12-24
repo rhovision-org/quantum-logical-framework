@@ -6640,6 +6640,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Uncertainty.binning_mean_square": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.UniformMeasure.symm_of_perm_invariant": [
     "Classical.choice",
     "Quot.sound",

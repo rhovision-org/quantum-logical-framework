@@ -243,6 +243,7 @@ import QLF_ZFAHedron
 import QLF_VacuumHelicity
 import QLF_InsightSynergy
 import QLF_TwoSidedUncertainty
+import QLF_Uncertainty
 
 /-! ## The combinatorial core — expected: no QLF axiom -/
 
@@ -2082,3 +2083,4 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.TwoSidedUncertainty.free_walk
 #print axioms QLF.TwoSidedUncertainty.closure_sharpens_count
 #print axioms QLF.TwoSidedUncertainty.closure_bridge_four
+#print axioms QLF.Uncertainty.binning_mean_square

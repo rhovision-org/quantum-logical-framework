@@ -17,9 +17,9 @@ In the Quantum Logical Framework (QLF), the Heisenberg uncertainty principle
 
 No extra postulates are required.
 
-All physical observables are ultimately integer counts of directional twists (or net re-entries) in irreducible history strings. When a classical continuum variable is mapped onto these integer counts (the only admissible observables under ZFA closure), an inherent discretization error appears. The average error in any such mapped observable is exactly ( hbar / 2 ).
+All physical observables are ultimately integer counts of directional twists (or net re-entries) in irreducible history strings. When a classical continuum variable is mapped onto these integer counts (the only admissible observables under ZFA closure), an inherent discretization error appears. The error in any such mapped observable is at most ( hbar / 2 ), and that maximum is attained; its root mean square over a uniform bin is ( hbar / √12 ).
 
-This error is not noise or measurement imperfection - it is the irreducible topological price of embedding a continuum into a discrete, ZFA-balanced logical lattice. The conjugate variable must therefore carry the complementary spread, yielding the ( hbar / 2 ) bound as a direct consequence of symmetric binning around each integer multiple of ( hbar ).
+This error is not noise or measurement imperfection - it is the irreducible topological price of embedding a continuum into a discrete, ZFA-balanced logical lattice. The product bound ( Delta x Delta p >= hbar / 2 ) comes from the Fourier conjugacy of the count and the phase (§3, §3a), not from the bin width alone.
 
 **Scope.** The product bound, and its entropic form (§3a), limit what **one** boundary, a preparation or a single closure, says about the outcomes of two conjugate measurements. When a later closure is known as well, the outcome of a measurement made in between can be inferred more sharply than the bound allows for prediction. That is §3b, proved in Lean and seen in the laboratory.
 
@@ -33,7 +33,7 @@ In QLF every admissible history is a string of 8-twist symbols (^ v < > / \ + -)
 Thus every observable ( O ) that is a count ( n in Z ) satisfies  
 ( O = n hbar )   ( n in Z ).
 
-## 2. Continuum-to-Discrete Mapping and the hbar/2 Average Error
+## 2. Continuum-to-Discrete Mapping and the hbar/2 Maximum Error
 
 Classical physics treats ( x ), ( p ), ( E ), ( t ), etc. as real-valued continua. In QLF these emerge only in the thermodynamic (large-history) limit. To obtain a definite measurement outcome:
 
@@ -44,10 +44,13 @@ Classical physics treats ( x ), ( p ), ( E ), ( t ), etc. as real-valued continu
 The mapping error ( delta O ) for any single realization is therefore bounded by  
 ( |delta O| <= hbar / 2 ).
 
-Assuming uniform distribution over the bin (the natural ensemble average under RhoQuCalc parallelism and ZFA closure), the characteristic uncertainty - the root-mean-square half-width of the bin - is exactly ( hbar / 2 ). This is the minimal spread that must be assigned to the observable once it has been constrained onto the integer lattice.
+The bound is attained at a half-integer, so ( hbar / 2 ) is exactly the largest error (`uncertainty_quantum_eq_half`, [`lean/QLF_Uncertainty.lean`](lean/QLF_Uncertainty.lean)).
 
-Hence, for any observable quantized in ( hbar ) increments we have the lower bound  
-( Delta O >= hbar / 2 ).
+For a parameter uniformly distributed over the bin, the root-mean-square error is smaller:  
+( sqrt(<delta O^2>) = hbar / √12 ≈ 0.289 hbar )  
+(`binning_mean_square`, same module: the mean square is 1/12 in natural units).
+
+These are statements about one observable rounded to its count. They do not bound its spread from below, since a definite count has no spread at all. The lower bound is on the product of two conjugate spreads, and it comes from §3.
 
 ## 3. Conjugate Pairs and the Product Bound
 
@@ -76,7 +79,7 @@ The minimal equality case occurs for Gaussian-like history ensembles (minimum-un
 
 $$H(\text{count}) + H(\text{phase}) \;\ge\; \log(e\pi)\quad(\text{in natural units}),$$
 
-a lower bound on the **sum of the two Shannon entropies** of the conjugate faces. This is *stronger* than Heisenberg — it **implies** `Δx·Δp ≥ ħ/2` (via the maximum-entropy bound on a distribution of given variance), but not conversely. So the right statement is not "uncertainty without Fourier"; it is that **uncertainty *is* the Fourier conjugacy between QLF's count and phase faces, and its exact Shannon expression is the entropic uncertainty relation.** The `ħ/2` of §2 is the variance-form shadow of this entropy-form bound; the half-spin `1/2` is, as in §4 below, the smallest ZFA-balanced unit of the count axis.
+a lower bound on the **sum of the two Shannon entropies** of the conjugate faces. This is *stronger* than Heisenberg — it **implies** `Δx·Δp ≥ ħ/2` (via the maximum-entropy bound on a distribution of given variance), but not conversely. So the right statement is not "uncertainty without Fourier"; it is that **uncertainty *is* the Fourier conjugacy between QLF's count and phase faces, and its exact Shannon expression is the entropic uncertainty relation.** The `ħ/2` of the product bound (§3) is the variance-form shadow of this entropy-form bound; the half-spin `1/2` is, as in §4 below, the smallest ZFA-balanced unit of the count axis.
 
 **Reading.** Sharpen the count (a definite number of twists — equivalently a definite frequency `f`, momentum, or energy) and the phase (the order, equivalently position or time) must spread; sharpen the phase and the count must spread. The double-slit experiment is the cleanest demonstration — which-path knowledge is count-definiteness, and it destroys the phase-coherent fringe ([`Double_Slit.md`](Double_Slit.md)).
 
@@ -121,7 +124,7 @@ strictly less for every `k > 1` (`closure_bridge`, `closure_sharpens_count`). Fo
 - No hidden variables, no non-locality issue — The error is purely logical-topological. Entanglement is shared history-string structure; the ( hbar / 2 ) bound on prediction is preserved locally for each observer.
 - Emergent in the continuum limit — In macroscopic limits the relative error ( hbar / 2 ) becomes negligible, recovering classical determinism (consistent with [SpaceTime.md](SpaceTime.md) synthesis).
 - Testable via simulation — Run [quantum_simulator.py](quantum_simulator.py) --example minimum-uncertainty or [path_integral.py](path_integral.py) on a Gaussian history packet; the product ( Delta x Delta p ) saturates ( hbar / 2 ) exactly.
-- Formal verification path — **done (the `ħ/2` quantum):** the binning half-width is machine-checked in [`lean/QLF_Uncertainty.lean`](lean/QLF_Uncertainty.lean) — `binning_halfwidth_le` (`|x − round x| ≤ 1/2`) and `binning_halfwidth_tight` (`= 1/2` is attained), so the discretization spread is *exactly* `ħ/2`. The conjugate-pair *product* rests on the non-commuting Fourier-dual axes (`QLF_Spin.su2_comm_xy`), and the sharp Shannon form is the entropic uncertainty relation (§3a).
+- Formal verification path — **done (the `ħ/2` quantum):** the binning half-width is machine-checked in [`lean/QLF_Uncertainty.lean`](lean/QLF_Uncertainty.lean) — `binning_halfwidth_le` (`|x − round x| ≤ 1/2`) and `binning_halfwidth_tight` (`= 1/2` is attained), so the largest rounding error is *exactly* `ħ/2`. The conjugate-pair *product* rests on the non-commuting Fourier-dual axes (`QLF_Spin.su2_comm_xy`), and the sharp Shannon form is the entropic uncertainty relation (§3a).
 - Philosophical payoff — The universe never “knows” a continuum value more precisely than ( hbar / 2 ); reality is the distorted view of nothingness expressed in integer logical counts. Uncertainty is not a limitation of knowledge — it is the price of existence under Zero Free Action.
 
 ## 5. Verification Plan
