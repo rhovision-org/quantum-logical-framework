@@ -158,7 +158,7 @@ I never had a generation gap with my kids, because I never grew up. The day I tu
 
 The kids came up with the term "Daddy Jokes" for what I do. "I'm in shape. Round is a shape." "I spilled spot remover on my dog and haven't seen Spot since."
 
-They turned out musical, as I said. James wrote, performed and produced his own songs, and his band played New York. He wrote and produced the first demo by Michelle, whom we call Meeshy, and in April 2006 she gave her senior recital at Rowan. I am biased, a proud pop, but it really is great. When Jeff turned thirty, Greg and I flew to Colorado for the party of the century, in the shadow of Pikes Peak.
+They turned out musical. James wrote, performed and produced his own songs, and his band played New York. He wrote and produced the first demo by Michelle, whom we call Meeshy, and in April 2006 she gave her senior recital at Rowan. I am biased, a proud pop, but it really is great. When Jeff turned thirty, Greg and I flew to Colorado for the party of the century, in the shadow of Pikes Peak.
 
 In June 2003 James left me a message on the front page of WikiWorld:
 
@@ -339,7 +339,7 @@ Many people have told me to go take a hike, so at the end of August 2006 I did, 
 
 ![On the Appalachian Trail, August 2006](JimHike2006.jpg)
 
-Nobody came along that time. The next weekend I went back alone for a part I had missed in the rain, from Wind Gap to Smith Gap. I got a late start and barely made the five miles to the shelter by nightfall. In the morning I had to be out by noon, and did the last three and a half miles in two hours without stopping. I got good exercise and hurt plenty, but I prefer a more relaxed pace.
+The next weekend I went back alone for a part I had missed in the rain, from Wind Gap to Smith Gap. I got a late start and barely made the five miles to the shelter by nightfall. In the morning I had to be out by noon, and did the last three and a half miles in two hours without stopping. I got good exercise and hurt plenty, but I prefer a more relaxed pace.
 
 ![At the shelter, September 2006](TrailShelter2006.jpg)
 
