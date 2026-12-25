@@ -85,7 +85,9 @@
    "SP>BIT": "log 2 = one bit",
    "TH>BJ": "spatial projection (STAR 2026)",
    "BJ>DC": "doubly charmed (LHCb 2026)",
-   "TH>CPT": "Hermitian conjugate (BASE 2026)"
+   "TH>CPT": "Hermitian conjugate (BASE 2026)",
+   "TH>GB": "three gluons meet",
+   "GB>X23": "BESIII 2026, disputed"
   },
   {
    "H8>S": "domain 8",

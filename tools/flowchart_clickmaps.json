@@ -95,7 +95,9 @@
   "BIT": "Mathematics_From_QLF.md",
   "BJ": "lean/QLF_BaryonWinding.lean",
   "DC": "Discoveries_2026.md#p2",
-  "CPT": "Discoveries_2026.md#v1"
+  "CPT": "Discoveries_2026.md#v1",
+  "GB": "lean/QLF_ColourClosure.lean",
+  "X23": "Discoveries_2026.md#p15"
  },
  {
   "H8": "#master-map--the-substrate-and-its-ten-domains",
@@ -180,6 +182,8 @@
   "PHIL": "Philosophy.md",
   "BORN": "Born_Rule.md",
   "BP": "Proof_to_Physics.md",
+  "UNC": "UncertaintyPrinciple.md",
+  "TWO": "lean/QLF_TwoSidedUncertainty.lean",
   "LOE": "Law_Of_Exceptions.md",
   "PG": "Possibility_Growth.md",
   "PGQ": "P_vs_NP_QLF.md",
