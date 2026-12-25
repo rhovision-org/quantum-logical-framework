@@ -9,7 +9,7 @@ where a result is a test that QLF could fail. The proofs are in
 [*The Most Insane Physics Discoveries Of 2026 (That You Haven't Heard Of)*](https://youtu.be/NwKzvBN9wh4)
 in order. The experimental details in Part I are as the video reports them; the papers it names are
 cited. [Part II](#part-ii) covers other 2026 results the video does not. [Part III](#part-iii) adds the
-results of late 2026 and points to QLF's own formal results of the year.
+results of late 2026 and lists a selection of [pure QLF results](#p18) of the year.
 
 <a id="part-i"></a>
 
@@ -603,7 +603,7 @@ news is under [V8](#v8), and the LZ status under [§8](#p8).
 | [15](#p15) | X(2370) as a glueball-dominated particle (BESIII) | Every closure is a colour singlet; three gluons meet as a Borromean triple | A gluon triple joined to its mirror closes with `B = 0` and `Q = 0`; the word cannot yet tell gluons from quarks | **proved** (closure); identification **open** |
 | [16](#p16) | One-positron quantum cyclotron (Northwestern) | The antiparticle is the time-mirror | A second, sharper CPT test for V1's theorem | null predicted; **test pending** |
 | [17](#p17) | Superconductivity onset near 270 K in La–Sc–H (Mainz/Hamburg, Jilin) | Cooper pairs as shared closures | What a closure account would have to compute | **open** |
-| [18](#p18) | QLF's own formal results | n/a | Pointers to modules | **proved**, with scope |
+| [18](#p18) | Pure QLF results: theorems, not experiments | n/a | Each with its module, pull request and status | **proved**, with scope |
 
 <a id="p14"></a>
 
@@ -633,8 +633,9 @@ freedom. That agrees with the experiment. The size of the reduction is not deriv
 break standard quantum mechanics as well as QLF, so passing it does not favour QLF over the standard
 theory.
 
-The bound itself, and its one-sided and two-sided forms, belong in
-[`UncertaintyPrinciple.md`](UncertaintyPrinciple.md).
+The one-sided and two-sided forms of the bound are proved in
+[`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean) and explained in
+[`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b.
 
 <a id="p15"></a>
 
@@ -723,18 +724,58 @@ without fitting them. **Open.**
 
 <a id="p18"></a>
 
-## 18. QLF's own results of 2026
+## 18. Pure QLF results of 2026
 
-These are theorems, not experiments. Each module is described in [`lean/README.md`](lean/README.md), and the
-full list of principles with their status is in [`Principles.md`](Principles.md).
+These are theorems, not experiments, and a selection rather than a full list. Each module is described in
+[`lean/README.md`](lean/README.md), and the principles with their status are in
+[`Principles.md`](Principles.md).
 
-| Result | What is proved | What it does not say | Where |
-|---|---|---|---|
-| **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing queries at random does not escape the cost (`randomized_worst_witness`, `closure_randomized_search`) | It is a black-box bound, so it does not settle P vs NP | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md) |
-| **The horizon belongs to the perspective** | On standard general relativity: the infaller's own horizon recedes ahead of them (`infaller_horizon_lt_position`), standing still or escaping is possible exactly outside `r_s` (`static_exists_iff`, `escape_possible_iff_radius`), a spinning hole drags its horizon at no more than `1/(2M)` (`horizonOmega_le`), and half a hole's mass has an eighth of its lifetime (`last_half_eighth`, from Hawking's `M³` law, which is imported) | That the infaller never reaches a horizon at all is a QLF conjecture; general relativity gives a finite crossing time (`fall_time_finite`) | [`QLF_BlackHoleInfall`](lean/QLF_BlackHoleInfall.lean), [`Falling_Into_Black_Holes.md`](Falling_Into_Black_Holes.md) |
-| **Accelerating away has a horizon too** | At constant `g`, signals sent from Earth after time `c/g` never arrive (`earth_signal_reaches_iff`), and Earth fades past any redshift limit `N` at ship time `(c/g)·ln N` (`redshift_limit_iff`) | Special relativity, proved; the choice of `N` is a reading | [`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean), [`Rocket_To_The_Horizon.md`](Rocket_To_The_Horizon.md) |
+Status uses the codes of [`Claim_Status.md`](Claim_Status.md), which sit under the two axes of
+[`ScientificApproach.md`](ScientificApproach.md) §3:
 
-[`Everything_Is_Relative.md`](Everything_Is_Relative.md) draws the last two together.
+- **`F`**: proved in Lean, with its axiom footprint reviewed in
+  [`QLF_AxiomAudit`](lean/QLF_AxiomAudit.lean). None of these uses a QLF axiom.
+- **`F-CANDIDATE`**: proved in Lean with no axiom declared in its module, but not yet listed in that audit.
+- **`N`**: a reproducible computation.
+- **`B-OPEN`**: the step from the theorem to the world is not yet derived.
+
+An `F` is a fact about the mathematics. It is not evidence about nature by itself.
+
+**The substrate**
+
+| Result | What is proved | Status | What it does not say | Where |
+|---|---|---|---|---|
+| **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing queries at random does not escape the cost (`randomized_worst_witness`, `closure_randomized_search`) | `F-CANDIDATE` | It is a black-box bound, so it does not settle P vs NP | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md); [#319](https://github.com/rhovision-org/quantum-logical-framework/pull/319), [#420](https://github.com/rhovision-org/quantum-logical-framework/pull/420) |
+| **Most possibility never closes** | Extend a history by uniformly chosen twists: at least a quarter of the total weight never closes (`at_least_quarter_never_closes`) | `F-CANDIDATE` for the bound; `N` for the measured share, about 80.7 % never closing | A weight on histories, not a physical probability | [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean), [`Closure_Walk.md`](Closure_Walk.md); [#158](https://github.com/rhovision-org/quantum-logical-framework/pull/158), [#160](https://github.com/rhovision-org/quantum-logical-framework/pull/160) |
+
+**Quantum mechanics**
+
+| Result | What is proved | Status | What it does not say | Where |
+|---|---|---|---|---|
+| **The tensor product is derived** | If the relative order of two bodies' events makes no difference, their joint fold factors through `M ⊗ M` in exactly one way (`composite_is_tensor`) | `F` | Assumes each body has its own twist algebra and that joint folds multiply | [`QLF_TensorFromClosure`](lean/QLF_TensorFromClosure.lean), [`The_QLF_State_Space.md`](The_QLF_State_Space.md); [#219](https://github.com/rhovision-org/quantum-logical-framework/pull/219) |
+| **The substrate's operations are quantum-universal** | One-qubit gates and CNOT build every unitary exactly (`universality`); on presence strands, native closure operations approximate every unitary as closely as wanted, up to a global scalar (`native_universal`) | `F` | No device, and no bound on how many operations it takes. The first theorem is Barenco et al. (1995), here machine-checked | [`QLF_Barenco`](lean/QLF_Barenco.lean), [`QLF_NativeUniversality`](lean/QLF_NativeUniversality.lean), [`Barenco_Universality.md`](Barenco_Universality.md); [#325](https://github.com/rhovision-org/quantum-logical-framework/pull/325), [#334](https://github.com/rhovision-org/quantum-logical-framework/pull/334) |
+| **Local statistics do not signal, and no local hidden model fits** | What one body measures does not depend on the other's setting (`no_signalling_typed`), yet no finite factorizable model gives the singlet's correlations (`no_factorizable_model`). A signed count of joint closures reaches the same `2√2` (`two_way_chsh`) | `F`; that nature uses this count is `B-OPEN` | The first two are standard quantum results in QLF's two-body representation. The count covers free pairs, and its square-root normalization is an input | [`QLF_PerspectiveLocality`](lean/QLF_PerspectiveLocality.lean), [`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean), [`Locality.md`](Locality.md), [`Substrate_Measure.md`](Substrate_Measure.md); [#317](https://github.com/rhovision-org/quantum-logical-framework/pull/317), [#353](https://github.com/rhovision-org/quantum-logical-framework/pull/353) |
+| **The uncertainty bound is one-sided** | It limits prediction from one boundary. With a later boundary as well, the Gaussian product is below each one-sided product (`two_sided_product_lt`), and below `1/4` when either boundary has the minimum product (`two_sided_below_bound`). Requiring closure at the end already sharpens the count in the middle (`closure_sharpens_count`) | `F`; the two-boundary rule on the substrate is `B-OPEN` | Two noisy boundaries can stay above the bound (`two_sided_can_exceed_bound`). The two-boundary rule is standard quantum mechanics, taken as input. See [§14](#p14) | [`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean), [`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b; [#448](https://github.com/rhovision-org/quantum-logical-framework/pull/448) |
+
+**Space, time and gravity**
+
+| Result | What is proved | Status | What it does not say | Where |
+|---|---|---|---|---|
+| **An area law from locality** | If shared pairs reach at most `d` steps, a ball of radius `R` cuts at most `4d(2d+1)³(2R+1)²` of them (`local_area_law`); the lattice sphere has exactly `4R² + 2` sites (`sphere3_card`) | `F`; that this sphere is a physical horizon is `B-OPEN` | Locality is a premise, and at most one shared pair is counted per pair of sites | [`QLF_LocalAreaLaw`](lean/QLF_LocalAreaLaw.lean), [`QLF_SphereCount`](lean/QLF_SphereCount.lean), [`Holography_Audit.md`](Holography_Audit.md); [#220](https://github.com/rhovision-org/quantum-logical-framework/pull/220), [#316](https://github.com/rhovision-org/quantum-logical-framework/pull/316) |
+| **Linearized field equations from horizon equilibrium** | On the lattice, horizon focusing equals the curvature term exactly in the horizon's own gauge (`horizon_raychaudhuri`), and a heat balance on each cell plus conservation gives the linearized Einstein equations (`einstein_from_clausius`) | `F`; the heat balance is a hypothesis, `B-OPEN` | Linearized only. Full general relativity is not derived | [`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md); [#373](https://github.com/rhovision-org/quantum-logical-framework/pull/373) |
+| **The horizon belongs to the perspective** | On standard general relativity: the infaller's own horizon recedes ahead of them (`infaller_horizon_lt_position`), standing still or escaping is possible exactly outside `r_s` (`static_exists_iff`, `escape_possible_iff_radius`), a spinning hole drags its horizon at no more than `1/(2M)` (`horizonOmega_le`), and half a hole's mass has an eighth of its lifetime (`last_half_eighth`, from Hawking's `M³` law, which is imported) | `F`; the QLF reading is `B-OPEN` | That the infaller never reaches a horizon at all is a QLF conjecture; general relativity gives a finite crossing time (`fall_time_finite`) | [`QLF_BlackHoleInfall`](lean/QLF_BlackHoleInfall.lean), [`Falling_Into_Black_Holes.md`](Falling_Into_Black_Holes.md); [#326](https://github.com/rhovision-org/quantum-logical-framework/pull/326) |
+| **Accelerating away has a horizon too** | At constant `g`, signals sent from Earth after time `c/g` never arrive (`earth_signal_reaches_iff`), and Earth fades past any redshift limit `N` at ship time `(c/g)·ln N` (`redshift_limit_iff`) | `F` | Special relativity, proved; the choice of `N` is a reading | [`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean), [`Rocket_To_The_Horizon.md`](Rocket_To_The_Horizon.md); [#326](https://github.com/rhovision-org/quantum-logical-framework/pull/326) |
+| **A closure is a twistor family through its own origin** | A history is count-balanced exactly when its twistor has `ω = 0` for every spinor (`closed_iff_omega_zero`) | `F`; the geometry of twistor space is `B-OPEN` | Being null does not single out closures: every history's twistor is null (`history_twistor_null`) | [`QLF_DiscreteTwistor`](lean/QLF_DiscreteTwistor.lean), [`Twistors_In_QLF.md`](Twistors_In_QLF.md); [#407](https://github.com/rhovision-org/quantum-logical-framework/pull/407) |
+
+**Information and minds**
+
+| Result | What is proved | Status | What it does not say | Where |
+|---|---|---|---|---|
+| **Only variety absorbs variety** | A regulator that closes every disturbance needs at least as many responses as there are disturbance ledgers (`perfect_regulation_needs_variety`), and that many is enough (`requisite_variety_tight`) | `F` | Ashby's law (1956), with regulation read as equal and opposite action | [`QLF_RequisiteVariety`](lean/QLF_RequisiteVariety.lean), [`Requisite_Variety.md`](Requisite_Variety.md); [#366](https://github.com/rhovision-org/quantum-logical-framework/pull/366) |
+| **Forgetting merges perspectives** | Two perspectives merge exactly when what they forget is their difference (`merges_iff_forgets`), and shared forgetting never separates them (`forgetting_never_separates`) | `F`; dreams as completions is a conjecture (C45) | Elementary mathematics about records, not a finding about brains | [`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean), [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md); [#413](https://github.com/rhovision-org/quantum-logical-framework/pull/413) |
+| **A belief kept for its ease reinforces itself** | If replays are counted as fresh evidence, the belief becomes a blind spot after finitely many (`replay_makes_blind_spot`), and no record that confirms or contradicts it as a whole then lowers it (`blind_spot_permanent`) | `F` in the model; minds and AI are a conjecture (C46) | The finite budget and the counting of replays are assumed | [`QLF_BlindSpot`](lean/QLF_BlindSpot.lean), [`Blind_Spots.md`](Blind_Spots.md); [#447](https://github.com/rhovision-org/quantum-logical-framework/pull/447) |
+
+[`Everything_Is_Relative.md`](Everything_Is_Relative.md) draws the two horizon results together.
 
 **Proposals, not results.** Two related programmes are open and are listed here only so they are not
 mistaken for discoveries:

@@ -86,7 +86,7 @@ explicit rotation matrices and grounding the spinor **Cartan** discovered in 191
 results of 2026: [Part I](Discoveries_2026.md#part-i), the twelve segments of Nap Theory's video
 [*The Most Insane Physics Discoveries Of 2026*](https://youtu.be/NwKzvBN9wh4),
 [Part II](Discoveries_2026.md#part-ii), thirteen results the video does not cover, and
-[Part III](Discoveries_2026.md#part-iii), four from late 2026, with pointers to QLF's own results of the year. For each it gives what QLF already said, what is now proved
+[Part III](Discoveries_2026.md#part-iii), four from late 2026, and the [pure QLF results](Discoveries_2026.md#p18) of the year, each with its status. For each it gives what QLF already said, what is now proved
 ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean), no axioms), and a prediction or kill condition.
 They land in domains 7, 10 and 11 below. One of them corrected QLF: STAR's baryon junction exposed that the
 windowed winding reads the neutron as `B = 0`, so baryon number now lives on the junction, the spatial
@@ -190,7 +190,7 @@ Dark matter is the closure-balance RAR, tested retrospectively on 147 SPARC gala
 ## 7. Particles and the Standard Model
 
 
-**Connectors:** *axis count* &rarr; 3 fermion generations &middot; *Q = 2/3* &rarr; Koide -> m_tau &middot; *3 angles + CP* &rarr; CKM / PMNS mixing &middot; *self-conjugate* &rarr; neutrino is Majorana &middot; *DeltaL = 2* &rarr; beta-decay / 0nubetabeta &middot; *one scale x ratios* &rarr; mass spectrum &middot; *m = 1/R fold delay* &rarr; mass (Higgs mechanism) &middot; *log 2 = one bit* &rarr; spin-1/2 = one bit (it from bit) &middot; *spatial projection (STAR 2026)* &rarr; baryon number = junction winding &middot; *doubly charmed (LHCb 2026)* &rarr; charge ladder 3Q = 6 - 3k &middot; *Hermitian conjugate (BASE 2026)* &rarr; antiparticle = time mirror
+**Connectors:** *axis count* &rarr; 3 fermion generations &middot; *Q = 2/3* &rarr; Koide -> m_tau &middot; *3 angles + CP* &rarr; CKM / PMNS mixing &middot; *self-conjugate* &rarr; neutrino is Majorana &middot; *DeltaL = 2* &rarr; beta-decay / 0nubetabeta &middot; *one scale x ratios* &rarr; mass spectrum &middot; *m = 1/R fold delay* &rarr; mass (Higgs mechanism) &middot; *log 2 = one bit* &rarr; spin-1/2 = one bit (it from bit) &middot; *spatial projection (STAR 2026)* &rarr; baryon number = junction winding &middot; *doubly charmed (LHCb 2026)* &rarr; charge ladder 3Q = 6 - 3k &middot; *Hermitian conjugate (BASE 2026)* &rarr; antiparticle = time mirror &middot; *three gluons meet* &rarr; Borromean triple + mirror closes &middot; *BESIII 2026, disputed* &rarr; X(2370) as a glueball
 
 **Open:** [`Standard_Model.md`](Standard_Model.md) · [`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) · [`Per_Qubit_Mass_Quantum.md`](Per_Qubit_Mass_Quantum.md) · [`Spin_QLF.md`](Spin_QLF.md) · [`Higgs.md`](Higgs.md) · [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) · [`Discoveries_2026.md`](Discoveries_2026.md)
 
@@ -210,8 +210,9 @@ baryons sit on `3Q = 6 − 3k` with `B = 1` on every rung, and the antiparticle 
 same length and opposite charge and baryon number, for every word
 ([`Discoveries_2026.md`](Discoveries_2026.md) §1, §2, V1; [`QLF_BaryonWinding`](lean/QLF_BaryonWinding.lean)).
 A three-gluon (Borromean) triple joined to its mirror closes with `B = 0` and `Q = 0`
-(`borromean_mirror_neutral`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)); whether BESIII's `X(2370)` is such a glueball is open
-([`Discoveries_2026.md`](Discoveries_2026.md) §15).
+(`borromean_mirror_neutral`, [`QLF_ColourClosure`](lean/QLF_ColourClosure.lean)); BESIII reads its `X(2370)` as mostly such a glueball, but that is disputed:
+a hybrid or a tetraquark also fits. A QLF word does not yet say whether its spatial twists are gluons or valence quarks, so QLF cannot decide it
+([`Discoveries_2026.md`](Discoveries_2026.md#p15) §15).
 
 **It from bit — information is the ½-spin closure.** The unit of information is the two-valued spinor closure: one bit (`log 2`) for `{+I,−I}` vs *zero* for a single-valued vector `{+I}` (a single-valued object cannot express a distinction). The `2π` double-valuedness is reproven from the explicit rotation matrices (`spinor_double_valued_vector_blind`: `+I` on the vector `SO(3)` rep, `−I` on the spin-½ `SU(2)` rep), grounding **Cartan**'s 1913 spinor as its carrier. Priority runs *abstraction → physical*: information **is** the distinction, the ½-spin closure its minimal realization ([`lean/QLF_SpinorInformation.lean`](lean/QLF_SpinorInformation.lean), [`Mathematics_From_QLF.md`](Mathematics_From_QLF.md) §Rung 5a).
 
@@ -260,6 +261,8 @@ data settle it ([`Discoveries_2026.md`](Discoveries_2026.md)): a nuclear-clock d
 (`alpha_cannot_drift`, since `α = 1/(128 + d²)` has no time argument), a reproducible proton–antiproton
 difference at BASE, a confirmed dark-matter signal at LZ, a new particle behind the `B → Kπμμ` tension,
 and a collapse-model signal in large superpositions or a random walk in time. All are predicted null.
+
+**Nuclear clocks, December 2026.** Three thorium-229 clocks now work (TU Wien/PTB, Tsinghua, USTC). The first drift reading, `(2 ± 4)·10⁻¹⁴` per day against Yb⁺, is consistent with zero, as `alpha_cannot_drift` requires. It is not yet the strongest limit: atomic clocks compared over years still are. The step from the structural `α` to the measured one stays `B-OPEN` ([`Discoveries_2026.md`](Discoveries_2026.md#v8) V8).
 
 ---
 
@@ -361,6 +364,8 @@ This is the cross-cutting evidence layer. It does not add a thirteenth domain; i
 **Paper and evidence:** [Paper I v0.3 Gist](https://gist.github.com/jimscarver/71a87155e7e65099c9bfd8ba710462f1) · [`verification/paper-i-v0.3/`](verification/paper-i-v0.3/README.md) · [`Claim_Status.md`](Claim_Status.md) · [`Proof_Trust.md`](Proof_Trust.md) · [`Proof_to_Physics.md`](Proof_to_Physics.md) · [`Manifestation.md`](Manifestation.md) · [`Einstein_Equations.md`](Einstein_Equations.md) · [`Paper_I_v0.3_Handoff.md`](Paper_I_v0.3_Handoff.md) · [live HTML](https://rhovision-org.github.io/quantum-logical-framework/FlowChart.html) · [`Strange_Loops.md`](Strange_Loops.md) · [`Map_Is_Territory.md`](Map_Is_Territory.md) · [`verification/strange-loop/`](verification/strange-loop/README.md) · [`rho_correspondence_target.md`](verification/strange-loop/rho_correspondence_target.md) · [`self_knowledge_target.md`](verification/strange-loop/self_knowledge_target.md) · [`tools/strange_loop_observer.py`](tools/strange_loop_observer.py).
 
 **Locality and the substrate measure (issues #315, #318):** operational no-signalling and the Bell audit are `F` in the two-body operator representation ([`QLF_PerspectiveLocality`](lean/QLF_PerspectiveLocality.lean)); uniform counting over joint closures signals (`census_postselection_signals`, `F`). The substrate measure `mu_QLF` stays `B-OPEN`. Its pre-registered candidate M1 weighs every pair of ways by its signed joint-closure value, with Bob's record read through conjugation as a shared pair's halves are. On free pairs it is no-signalling, reaches `2√2` with two-way settings, and equals `probT` on the singlet ([`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean), `F`); single-twist settings are classical (`alphabet_chsh_le_two`). The square-root normalization and the moment form are inputs, not derived. See [`Substrate_Measure.md`](Substrate_Measure.md).
+
+**Uncertainty, one-sided and two-sided:** `Δx·Δp ≥ ħ/2` limits what one boundary predicts. With a later boundary as well, the inferred Gaussian product is below each one-sided product (`two_sided_product_lt`, `F`), and below the bound when either boundary has the minimum product (`two_sided_below_bound`, `F`), though not always (`two_sided_can_exceed_bound`). The two-boundary rule is standard quantum mechanics, taken as input; deriving it from the signed census is open. Li et al. (2026, a preprint) report it in the laboratory, `1.01 ± 0.15` dB below the bound. See [`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b and [`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean).
 
 **Issue #11 boundary:** this layer does not claim a new empirical prediction. It specifies the missing operational return and keeps first-order `F`/`N` results from being promoted to `E`; issue #11 remains open until a prediction or derivation is actually tested.
 
