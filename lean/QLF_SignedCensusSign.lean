@@ -3,7 +3,7 @@ import QLF_StationaryPhase
 set_option linter.unusedVariables false
 
 /-!
-# QLF_SignedCensusSign — **the signed census never cancels, and straight lines are the floor**
+# QLF_SignedCensusSign — **the signed census never cancels at return lengths `2m ≥ 2`, and straight lines are the floor**
 
 Companion to [`No_Continuum_Conjecture.md`](../No_Continuum_Conjecture.md) §4, part of the
 [Quantum Logical Framework (QLF)](../README.md). ZFA is equal and opposite quantum logical action
@@ -25,9 +25,10 @@ This module closes that gap, and the floor it finds is the straight line.
 * **`straightEnd_injective`** — the eight twists reach eight different straight endpoints.
 * **`sum_sq_ge_eight`** — the half-way sum of squares is at least `8` for `m ≥ 1`.
 * **`signed_census_floor`** — **`(−1)^m · A_{2m} ≥ 8`** for every `m ≥ 1`, from any start point.
-  Tight at `m = 1` (`A_2 = −8`).
+  The computed `A_2 = −8` attains it at `m = 1` (a computation, not a theorem here).
 * **`signed_census_ne_zero`**, **`signed_census_pos_of_even`**, **`signed_census_neg_of_odd`** —
-  the signed census is never zero, and its sign is exactly `(−1)^m`.
+  for `m ≥ 1` the signed census at length `2m` is never zero, and its sign is exactly `(−1)^m`.
+  (Odd lengths cannot close; the empty return, `m = 0`, has amplitude `1`.)
 
 The reading for the straight line law: a straight history is never a closure
 (`closure_not_straight`, [`QLF_StraightLineKakeya`](QLF_StraightLineKakeya.lean)), and it carries a
@@ -179,7 +180,7 @@ theorem sum_sq_ge_eight (m : ℕ) (x : Pos) (hm : 0 < m) :
         Finset.sum_le_sum_of_subset_of_nonneg hsub (fun y _ _ => sq_nonneg _)
 
 /-- **The signed census never cancels:** `(−1)^m · A_{2m} ≥ 8` for every `m ≥ 1`, from any start
-    point. Tight at `m = 1`, where `A_2 = −8`. -/
+    point. The computed `A_2 = −8` attains it at `m = 1`. -/
 theorem signed_census_floor (m : ℕ) (x : Pos) (hm : 0 < m) :
     8 ≤ (-1) ^ m * amp (m + m) x x := by
   rw [return_amplitude_sum_sq, ← mul_assoc, ← mul_pow]
