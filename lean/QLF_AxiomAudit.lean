@@ -81,6 +81,7 @@ import QLF_DiracWalk
 import QLF_BornFromWays
 import QLF_FirstReturn
 import QLF_PossibilityGrowth
+import QLF_SignedCensusSign
 import QLF_GaugeAxis
 import QLF_LocalGauge
 import QLF_LatticeGauge
@@ -976,6 +977,11 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.PossibilityGrowth.DTree.randomized_worst_witness
 #print axioms QLF.PossibilityGrowth.closure_randomized_search
 #print axioms QLF.FirstReturn.at_least_quarter_never_closes
+#print axioms QLF.SignedCensusSign.signed_census_floor
+#print axioms QLF.SignedCensusSign.signed_census_ne_zero
+#print axioms QLF.SignedCensusSign.signed_census_pos_of_even
+#print axioms QLF.SignedCensusSign.signed_census_neg_of_odd
+#print axioms QLF.SignedCensusSign.filter_straight
 
 #print axioms QLF.RelativityScale.step_census_frame_dependent
 #print axioms QLF.RelativityScale.covariance_isotropic

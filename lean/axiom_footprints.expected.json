@@ -5545,6 +5545,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.SignedCensusSign.filter_straight": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusSign.signed_census_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusSign.signed_census_ne_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusSign.signed_census_neg_of_odd": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusSign.signed_census_pos_of_even": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.SocialPrinciples.anchored_ideation_adds_no_information": [
     "Classical.choice",
     "Quot.sound",
