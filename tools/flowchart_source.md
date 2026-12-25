@@ -586,8 +586,8 @@ flowchart TD
   MO2 --> TP["Three-polarizer 1/8 (first-order F+N established; return incomplete)"]
   MTH --> BORN["Born uniqueness (first-order F established; return incomplete)"]
   BORN --> BP["Operational probability bridge (B-OPEN)"]
-  BORN --> UNC["Uncertainty bound is one-sided: it limits prediction from one boundary (F)"]
-  UNC --> TWO["Two boundaries, past and future: sharper retrodiction, sometimes below the bound (F; two-boundary rule is an input)"]
+  BORN --> UNC["Uncertainty relation (standard QM): limits what one preparation predicts"]
+  UNC --> TWO["Retrodiction between two boundaries, Gaussian: below 1/4 if either has the minimum product (F, conditional; two-boundary rule is an input; signed count-phase B-OPEN)"]
   BORN --> LOCF["Operator locality: perspective_locality, no_signalling_typed, Bell audit, CHSH 2√2 (F; issue #315)"]
   LOCF --> P6C["Uniform joint census signals: census_postselection_signals (F counterexample)"]
   LOCF --> MUQ["Substrate measure mu_QLF (B-OPEN; issue #318)"]
@@ -601,7 +601,7 @@ flowchart TD
   MSM --> TOE["ToE claim map"]
   MNF --> TOE
   MTH --> LOE["Law of Exceptions: capacity-relative; exception to capacity R closes at R+1; unbounded ZFA exceptionless (F)"]
-  LOE --> PG["Possibility growth: 16^n <= (2n+1)^2 #closures(2n); blind search exact only at exponential cost, randomized too (F)"]
+  LOE --> PG["Possibility growth: 16^n <= (2n+1)^2 #closures(2n); exact blind search costs every candidate; seeds with k queries and no false positives miss some witness (F)"]
   PG --> PGQ["Relativized query bound (Baker-Gill-Solovay): P vs NP open, qlf_cost_model untouched"]
   PG --> PGO["Open: W_L ~ (8/pi^2) 8^L/L^2 in Lean (N to L = 1000); quantum Theta(sqrt N); structured hardness"]
   LOE --> LN["Large numbers: closure invariants vs capacity counts; Dirac N1 ~ N2 is an epoch, not a law"]
@@ -613,7 +613,7 @@ flowchart TD
 
 **Locality and the substrate measure (issues #315, #318):** operational no-signalling and the Bell audit are `F` in the two-body operator representation ([`QLF_PerspectiveLocality`](lean/QLF_PerspectiveLocality.lean)); uniform counting over joint closures signals (`census_postselection_signals`, `F`). The substrate measure `mu_QLF` stays `B-OPEN`. Its pre-registered candidate M1 weighs every pair of ways by its signed joint-closure value, with Bob's record read through conjugation as a shared pair's halves are. On free pairs it is no-signalling, reaches `2√2` with two-way settings, and equals `probT` on the singlet ([`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean), `F`); single-twist settings are classical (`alphabet_chsh_le_two`). The square-root normalization and the moment form are inputs, not derived. See [`Substrate_Measure.md`](Substrate_Measure.md).
 
-**Uncertainty, one-sided and two-sided:** `Δx·Δp ≥ ħ/2` limits what one boundary predicts. With a later boundary as well, the inferred Gaussian product is below each one-sided product (`two_sided_product_lt`, `F`), and below the bound when either boundary has the minimum product (`two_sided_below_bound`, `F`), though not always (`two_sided_can_exceed_bound`). The two-boundary rule is standard quantum mechanics, taken as input; deriving it from the signed census is open. Li et al. (2026, a preprint) report it in the laboratory, `1.01 ± 0.15` dB below the bound. See [`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b and [`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean).
+**Uncertainty, one-sided and two-sided:** `Δx·Δp ≥ ħ/2` limits what one preparation predicts, and nothing here beats that. Retrodiction is a different question: between two boundaries with positive Gaussian variances, the inferred product is below each one-sided product (`two_sided_product_lt`, `F`), and below the bound when either boundary has the minimum product `1/4` (`two_sided_below_bound`, `F`), though not always (`two_sided_can_exceed_bound`). The two-boundary rule is standard quantum mechanics, taken as input; deriving it from the signed census, and a joint count–phase statement there, stay `B-OPEN`. Li et al. (2026, a preprint) report it in the laboratory, `1.01 ± 0.15` dB below the bound. See [`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b and [`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean).
 
 **Issue #11 boundary:** this layer does not claim a new empirical prediction. It specifies the missing operational return and keeps first-order `F`/`N` results from being promoted to `E`; issue #11 remains open until a prediction or derivation is actually tested.
 
@@ -623,7 +623,7 @@ flowchart TD
 
 **Capacity and large numbers:** the [Law of Exceptions](Law_Of_Exceptions.md) is capacity-relative
 (`law_of_exceptions`, `F`), and possibility growth lives on the same ladder: closures grow exponentially,
-so exact blind search costs every candidate, and a randomized search finds some closure witness with
+so exact blind search costs every candidate, and a randomized search with at most `k` queries and no false positives on the empty instance finds some closure witness with
 probability at most `k(2n+1)²/16^n` (`closure_randomized_search`, `F`). The bound is a query bound, so
 it is relativized and settles nothing about P vs NP ([`Possibility_Growth.md`](Possibility_Growth.md)).
 Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
