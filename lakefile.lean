@@ -269,6 +269,7 @@ lean_lib QLF where
     `QLF_StationaryAction,
     `QLF_CensusActionLimit,
     `QLF_StationaryPhase,
+    `QLF_SignedCensusSign,
     `QLF_GoldenSilver,
     `QLF_InflationObserver,
     `QLF_DeSitterCount,
