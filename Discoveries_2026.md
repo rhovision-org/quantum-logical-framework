@@ -735,7 +735,6 @@ Status uses the codes of [`Claim_Status.md`](Claim_Status.md), which sit under t
 
 - **`F`**: proved in Lean, with its axiom footprint reviewed in
   [`QLF_AxiomAudit`](lean/QLF_AxiomAudit.lean). None of these uses a QLF axiom.
-- **`F-CANDIDATE`**: proved in Lean with no axiom declared in its module, but not yet listed in that audit.
 - **`N`**: a reproducible computation.
 - **`B-OPEN`**: the step from the theorem to the world is not yet derived.
 
@@ -745,8 +744,8 @@ An `F` is a fact about the mathematics. It is not evidence about nature by itsel
 
 | Result | What is proved | Status | What it does not say | Where |
 |---|---|---|---|---|
-| **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing queries at random does not escape the cost (`randomized_worst_witness`, `closure_randomized_search`) | `F-CANDIDATE` | It is a black-box bound, so it does not settle P vs NP | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md); [#319](https://github.com/rhovision-org/quantum-logical-framework/pull/319), [#420](https://github.com/rhovision-org/quantum-logical-framework/pull/420) |
-| **Most possibility never closes** | Extend a history by uniformly chosen twists: at least a quarter of the total weight never closes (`at_least_quarter_never_closes`) | `F-CANDIDATE` for the bound; `N` for the measured share, about 80.7 % never closing | A weight on histories, not a physical probability | [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean), [`Closure_Walk.md`](Closure_Walk.md); [#158](https://github.com/rhovision-org/quantum-logical-framework/pull/158), [#160](https://github.com/rhovision-org/quantum-logical-framework/pull/160) |
+| **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing queries at random does not escape the cost (`randomized_worst_witness`, `closure_randomized_search`) | `F` | It is a black-box bound, so it does not settle P vs NP | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md); [#319](https://github.com/rhovision-org/quantum-logical-framework/pull/319), [#420](https://github.com/rhovision-org/quantum-logical-framework/pull/420) |
+| **Most possibility never closes** | Extend a history by uniformly chosen twists: at least a quarter of the total weight never closes (`at_least_quarter_never_closes`) | `F` for the bound; `N` for the measured share, about 80.7 % never closing | A weight on histories, not a physical probability | [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean), [`Closure_Walk.md`](Closure_Walk.md); [#158](https://github.com/rhovision-org/quantum-logical-framework/pull/158), [#160](https://github.com/rhovision-org/quantum-logical-framework/pull/160) |
 
 **Quantum mechanics**
 

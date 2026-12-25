@@ -2794,6 +2794,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.FirstReturn.at_least_quarter_never_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FirstReturn.prime_event_reciprocal_open": [
     "Classical.choice",
     "Quot.sound",
@@ -4672,6 +4677,31 @@
     "propext"
   ],
   "QLF.PoleFactorization.resolvent_partial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PossibilityGrowth.DTree.randomized_worst_witness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PossibilityGrowth.DTree.search_must_query_all": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PossibilityGrowth.closure_randomized_search": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PossibilityGrowth.closure_search_lower_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.PossibilityGrowth.closures_exponential": [
     "Classical.choice",
     "Quot.sound",
     "propext"

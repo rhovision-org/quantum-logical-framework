@@ -80,6 +80,7 @@ import QLF_Mass
 import QLF_DiracWalk
 import QLF_BornFromWays
 import QLF_FirstReturn
+import QLF_PossibilityGrowth
 import QLF_GaugeAxis
 import QLF_LocalGauge
 import QLF_LatticeGauge
@@ -969,6 +970,12 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ObservationalEquivalence.first_closure_decides
 #print axioms QLF.ObservationalEquivalence.obs_conservative_return
 #print axioms QLF.FirstReturn.prime_event_reciprocal_open
+#print axioms QLF.PossibilityGrowth.closures_exponential
+#print axioms QLF.PossibilityGrowth.DTree.search_must_query_all
+#print axioms QLF.PossibilityGrowth.closure_search_lower_bound
+#print axioms QLF.PossibilityGrowth.DTree.randomized_worst_witness
+#print axioms QLF.PossibilityGrowth.closure_randomized_search
+#print axioms QLF.FirstReturn.at_least_quarter_never_closes
 
 #print axioms QLF.RelativityScale.step_census_frame_dependent
 #print axioms QLF.RelativityScale.covariance_isotropic
