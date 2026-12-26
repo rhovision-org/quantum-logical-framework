@@ -243,6 +243,8 @@ through NC's bridge, and the next section names the first place to test that bri
 
 It gives `8, 120, 2144, 41896, 868608` for `m = 1…5` (`S_values`). With `ρ = 2 + 2√3`, `ρ^{2m}/(2(2m+1)⁴) ≤ |A_{2m}| ≤ ρ^{2m}` (`S_ge`, `S_le`), so `|A_{2m}|^{1/m} → ρ² = 16 + 8√3 ≈ 29.86` (`signed_census_growth`). Two consequences hold for the full census of each length. The coherent share of all ways vanishes, `|A_{2m}|/W_{2m} → 0` (`coherent_share_tendsto_zero`, R3). And the excess coherence is unbounded, `κ_{2m} = |A_{2m}|/√W_{2m} → ∞` (`excess_coherence_tendsto_atTop`, R1 in the limit). The power of `L` in front, `L^{−2}`, is still numerical; the proof only bounds it.
 
+**In Lean: which histories survive.** The signed census is itself a count. Call a site *silent* when two or more of its three spatial coordinates are odd. The amplitude between a silent site and the origin is zero at every length (`amp_silent_zero`), and a closure that never visits a silent site has phase exactly `(−1)^m` (`ampIn_eq_waysIn`). So `|A_{2m}|` is the number of closures that avoid the silent sites, and everything else cancels (`signed_census_counts_quiet_closures`, [`QLF_CavityWalls`](lean/QLF_CavityWalls.lean)). The coherent share `|A|/W` is the fraction of closures that do so.
+
 **Why this belongs with the straight line.** The straight trajectory and the smooth Gaussian field are
 the same move made twice. Average over ways with unsigned weights and the central limit gives a
 straight drift with diffusive spread; average with independent phases and you get the Gaussian sea in
@@ -455,6 +457,7 @@ reached. Following the project's depth rule, this is unsupported at `L ≤ 8`, n
 | For every return length `2m` with `m ≥ 1`, the signed census has sign exactly `(−1)^m` and `\|A_{2m}\| ≥ 8`; it never cancels there | **Proved** in Lean (`signed_census_floor`, [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)) |
 | R2: growth rate `(2+2√3)²` per two steps | **Proved** in Lean (`signed_census_growth`, [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)); the `L^{−2}` prefactor is numerical evidence |
 | R3: the coherent share `\|A_{2m}\|/W_{2m}` tends to zero | **Proved** in Lean (`coherent_share_tendsto_zero`) |
+| `\|A_{2m}\|` is the number of closures that never visit a silent site | **Proved** in Lean (`signed_census_counts_quiet_closures`, [`QLF_CavityWalls`](lean/QLF_CavityWalls.lean)) |
 | NC3: classical laws are laws of means; physical histories are closures | **Modeling assumption** |
 | NC-E: electron interaction carries excess joint coherence | **Conjecture**; T3 **passed** at lengths 10–14 (collinear `κ` 50 → 2,340); orthogonal passes `κ = 4` at 12 |
 | D-MT toy diagnostic (nine line families, not MT) | **Failed as registered** at `L ≤ 8`: coherent and random-phase line constants grow together (§5a) |

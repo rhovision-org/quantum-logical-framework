@@ -83,6 +83,9 @@ import QLF_FirstReturn
 import QLF_PossibilityGrowth
 import QLF_SignedCensusSign
 import QLF_SignedCensusGrowth
+import QLF_MirrorDepth
+import QLF_CavityWalls
+import QLF_CavityBound
 import QLF_GaugeAxis
 import QLF_LocalGauge
 import QLF_LatticeGauge
@@ -1035,6 +1038,22 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SignedCensusGrowth.coherent_share_tendsto_zero
 #print axioms QLF.SignedCensusGrowth.excess_coherence_tendsto_atTop
 #print axioms QLF.SignedCensusGrowth.spatial_sq
+#print axioms QLF.MirrorDepth.depth_antiparticle
+#print axioms QLF.MirrorDepth.mirror_depth_eq
+#print axioms QLF.MirrorDepth.mirror_depth_gap_le
+#print axioms QLF.MirrorDepth.mirror_depth_gap_sharp
+#print axioms QLF.CavityWalls.waysIn_le_ways
+#print axioms QLF.CavityWalls.amp_silent_zero
+#print axioms QLF.CavityWalls.ampIn_eq_amp
+#print axioms QLF.CavityWalls.ampIn_eq_waysIn
+#print axioms QLF.CavityWalls.signed_census_counts_quiet_closures
+#print axioms QLF.CavityWalls.silent_wall
+#print axioms QLF.CavityWalls.quiet_wall_le_free
+#print axioms QLF.CavityBound.energy_le
+#print axioms QLF.CavityBound.ampIn_le_edge
+#print axioms QLF.CavityBound.cavity_gain_polynomial
+#print axioms QLF.CavityBound.cavity_return_sign
+#print axioms QLF.CavityBound.cavity_average_le_free
 
 #print axioms QLF.RelativityScale.step_census_frame_dependent
 #print axioms QLF.RelativityScale.covariance_isotropic

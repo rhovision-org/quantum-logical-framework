@@ -44,8 +44,11 @@ to 16 parts per trillion and its magnetic moment to about 1.5 parts per billion.
 
 - `antiparticle_length`: the mirror has the same number of events. A mass read from the word's length,
   or from its count of gauge-fold pairs as in [`Higgs.md`](Higgs.md), therefore cannot tell the two apart.
-  A mass read from closure *depth* could: for an open word the greatest distance from the start may
-  differ (`++-` reaches 2, its mirror `+--` reaches 1).
+  A mass read from closure *depth*, the greatest distance a history gets from its start, cannot
+  either once the word closes: a count-balanced history and its mirror reach equally deep
+  (`mirror_depth_eq`, [`QLF_MirrorDepth`](lean/QLF_MirrorDepth.lean)). For an open word the two depths
+  can differ, by at most its distance from closure (`mirror_depth_gap_le`). The bound is attained:
+  `++-` stands 1 from closure and reaches 2, its mirror `+--` reaches 1 (`mirror_depth_gap_sharp`).
 - `charge3W_antiparticle`: the charge is exactly opposite.
 - `junctionBaryon_antiparticle`: the baryon number on the junction is exactly opposite (Part II §1).
 
@@ -315,7 +318,7 @@ as dark matter, the CMB parity asymmetry) are theirs, not QLF's.
 | [7](#p7) | IceCube and the 2026 Nobel Prize (Halzen) | Neutrino is Majorana; mixing angles open ([`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md)) | μ–τ symmetric mixing sends a `1:2:0` source to exactly `1:1:1` | **proved**, conditional on μ–τ symmetry |
 | [8](#p8) | A single unexplained event at LZ | No dark-matter particle ([`DarkMatter.md`](DarkMatter.md)) | Kill condition stated | **test pending** |
 | [9](#p9) | `B → Kπμμ` tension, "charming penguins" (LHCb) | No new particles; hadronic sector open | GIM: only mass differences enter; the tension should resolve inside the Standard Model | **proved** (GIM); prediction falsifiable |
-| [10](#p10) | Vacuum-enhanced superconductivity in a cavity (NbSe₂) | The Casimir effect as a finite census ([`QLF_Casimir`](lean/QLF_Casimir.lean)) | A reading, and the disputed point it has to face | **open bridge** |
+| [10](#p10) | Vacuum-enhanced superconductivity in a cavity (NbSe₂) | The Casimir effect as a finite census ([`QLF_Casimir`](lean/QLF_Casimir.lean)) | A passive wall never adds a way to close, nor raises the signed return averaged over the cavity ([`QLF_CavityBound`](lean/QLF_CavityBound.lean)); it can remove the cancellation | walls **proved**; `T_c` an **open bridge** |
 | [11](#p11) | A 40-year-old CFT energy ladder measured (Caltech) | Ising exponents tested ([`ising_exponent_test.py`](ising_exponent_test.py)) | Where QLF would have to reproduce it | **open** |
 | [12](#p12) | Pair density waves in UTe₂ | Cooper pairs as shared closures ([`Carbon_Superconductivity.md`](Carbon_Superconductivity.md)) | A reading only | **open** |
 | [13](#p13) | CCC+TL consistency studies: BBN, rotation curves and clocks | Cosmic tick count N remains open ([`AgeOfUniverse.md`](AgeOfUniverse.md)) | External 2023 age benchmark reproduced; a QLF bridge falsification program is specified | **numerical reference with independent rerun report; B-OPEN** |
@@ -556,8 +559,34 @@ the walls change which closures exist, and the force is a finite difference of c
 a cavity changes how many ways a closure can happen, so it can change which closure happens first.
 Whether that raises or lowers `T_c` is a sign the census would have to compute. The no-go preprint says
 the minimal-coupling sign is negative, so a QLF account of the enhancement would have to come from
-outside minimal coupling, where the experiment's own resonance points. Nothing is derived here. The open
-bridge is the cavity-restricted pairing census, and its sign is the test.
+outside minimal coupling, where the experiment's own resonance points.
+
+**What is proved about passive walls.** Take a wall to be a set of forbidden sites on the closure walk
+that changes nothing else ([`QLF_CavityWalls`](lean/QLF_CavityWalls.lean),
+[`QLF_CavityBound`](lean/QLF_CavityBound.lean)). At each return length `2m`:
+
+- **It never adds a way to close** (`waysIn_le_ways`).
+- **It can remove exactly the cancellation.** Call a site *silent* when two or more of its three spatial
+  coordinates are odd. The signed amplitude between a silent site and the origin is zero at every length
+  (`amp_silent_zero`), so closing any or all silent sites leaves the signed census exactly unchanged
+  (`ampIn_eq_amp`). With all of them closed, every surviving closure has the same phase
+  (`ampIn_eq_waysIn`). So `|A_{2m}|` *is* a number of histories, the closures that never visit a silent
+  site: `8, 120, 2144, 41896, …` out of `8, 168, 5120, 190120, …`
+  (`signed_census_counts_quiet_closures`).
+- **No finite cavity gains on average.** Whatever its shape, the signed returns `|A|` summed over its
+  sites are at most what the same number of sites have in free space (`cavity_average_le_free`).
+- **No wall raises the growth rate.** Between any two sites the gain over the free return is at most the
+  polynomial factor `2(2m+1)⁴` (`cavity_gain_polynomial`).
+
+Whether some wall could raise the return at one single site is not decided. None did in
+[`cavity_walls.py`](cavity_walls.py): all 1,288 one-site walls and a search over thousands of shapes, to
+length 12.
+
+So in this model a passive cavity can raise the *coherent share* of the closures, up to all of them, but
+not the average signed return itself. That is on the side of the no-go preprint, and it says where an
+enhancement would have to come from: a cavity that does more than forbid sites (a resonant one adds
+phases or closures of its own), or a `T_c` that follows the share rather than the total. Which of these a
+real cavity does is the open bridge; no `T_c` is derived here.
 
 <a id="p11"></a>
 
@@ -756,6 +785,8 @@ An `F` is a fact about the mathematics. It is not evidence about nature by itsel
 | **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing the queries at random does not escape it: for any finite family of seeds, each making at most `k` queries on the empty instance and never erring on it, some single closure is found by at most a fraction `k(2n+1)²/16ⁿ` of the seeds (`randomized_worst_witness`, `closure_randomized_search`) | `F` | It is a black-box query bound, so it does not settle P vs NP. The randomized part covers searches with no false positives on the empty instance, not every randomized algorithm | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md); [#319](https://github.com/rhovision-org/quantum-logical-framework/pull/319), [#420](https://github.com/rhovision-org/quantum-logical-framework/pull/420) |
 | **At least a quarter of possibility never closes** | Extend a history by uniformly chosen twists: at least a quarter of the total weight never closes (`at_least_quarter_never_closes`) | `F` for the 25 % lower bound only; `N` for the limiting share, about 80.7 % | That *most* never closes is the numerical value, not the theorem. It is a weight on histories, not a physical probability | [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean), [`Closure_Walk.md`](Closure_Walk.md); [#158](https://github.com/rhovision-org/quantum-logical-framework/pull/158), [#160](https://github.com/rhovision-org/quantum-logical-framework/pull/160) |
 | **The signed count of closures never cancels** | Add up the phases `±1` of every closure of length `2m`, `m ≥ 1`. The total has sign exactly `(−1)^m` and size at least 8 (`signed_census_floor`, `signed_census_ne_zero`), because nothing can cancel the eight histories that go straight out: each is the only way to its endpoint (`filter_straight`). An exact formula with only positive terms (`signed_census_formula`) gives the growth: `\|A_{2m}\|^{1/m} → (2+2√3)² ≈ 29.86` (`signed_census_growth`), while the total's share of all ways to close tends to zero (`coherent_share_tendsto_zero`) | `F` for the sign, the floor, the formula and the rate; `N` for the `1/L²` in front | It is a property of the model, not evidence about nature. Odd lengths have no closures, and the empty history counts 1 | [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean), [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean), [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §4; [#450](https://github.com/rhovision-org/quantum-logical-framework/pull/450) |
+| **The signed census is a count of histories** | Closures through a *silent* site (two or more odd spatial coordinates) cancel exactly, and all the others share one phase, so `\|A_{2m}\|` is the number of closures that never visit one (`signed_census_counts_quiet_closures`). A wall on those sites changes nothing in the signed total (`ampIn_eq_amp`). A wall of any shape never adds a way (`waysIn_le_ways`), never raises the growth rate (`cavity_gain_polynomial`), and gains nothing on average over a finite cavity (`cavity_average_le_free`) | `F`; that no wall raises the return at any single site is `N`, to length 12 | A wall is a set of forbidden sites. That a laboratory cavity is one is `B-OPEN` | [`QLF_CavityWalls`](lean/QLF_CavityWalls.lean), [`QLF_CavityBound`](lean/QLF_CavityBound.lean), [§10](#p10) |
+| **A closed history and its mirror reach equally deep** | Depth is the greatest distance from the start. It is the same for a count-balanced history and its time-mirror (`mirror_depth_eq`); for an open one the two differ by at most its distance from closure (`mirror_depth_gap_le`), and that bound is attained at every size (`mirror_depth_gap_sharp`) | `F` | That a mass is read from depth is a reading | [`QLF_MirrorDepth`](lean/QLF_MirrorDepth.lean), [V1](#v1) |
 
 **Quantum mechanics**
 
