@@ -564,6 +564,30 @@ physical law by association.
   discrete values is not derived.
 - **Status.** Proved. Kill condition for the physical reading: a confirmed drift of `α`.
 
+### P38 · A closed history and its mirror reach equally deep
+- **Statement.** The depth of a history is the farthest its walk gets from its start. The mirror's depth
+  is the original's measured from its end, so the two agree whenever the history is count-balanced, and
+  otherwise differ by at most its distance from closure.
+- **Anchors.** `depth_antiparticle`, `mirror_depth_eq`, `mirror_depth_gap_le`
+  ([`QLF_MirrorDepth`](lean/QLF_MirrorDepth.lean); [`Discoveries_2026.md`](Discoveries_2026.md#v1) V1).
+- **Exceptions.** Open histories: `+²ⁿ−ⁿ` reaches `2n` and its mirror `n`, with distance `n` from closure
+  (`mirror_depth_gap_sharp`).
+- **Limits.** That a mass or a clock is read from this depth is a reading.
+- **Status.** Proved; *Internal*.
+
+### P39 · A passive wall adds no way to close and no average signed return
+- **Statement.** Forbid any set of sites on the closure walk. The number of ways to close never rises; the
+  signed returns summed over a finite cavity are at most the free ones; and the exponential growth rate is
+  never raised. Forbidding the silent sites (two or more odd spatial coordinates) removes exactly the
+  closures that cancel, so `|A_{2m}|` is the number of closures that avoid them.
+- **Anchors.** `waysIn_le_ways`, `ampIn_eq_amp`, `signed_census_counts_quiet_closures`
+  ([`QLF_CavityWalls`](lean/QLF_CavityWalls.lean)); `cavity_average_le_free`, `cavity_gain_polynomial`
+  ([`QLF_CavityBound`](lean/QLF_CavityBound.lean); [`Discoveries_2026.md`](Discoveries_2026.md#p10) §10).
+- **Limits.** A gain at one single site is not excluded by proof; none was found to length 12
+  ([`cavity_walls.py`](cavity_walls.py)). That a laboratory cavity acts as a set of forbidden sites is an
+  open bridge.
+- **Depends on.** P02, P34. **Status.** Proved; *Internal*.
+
 ---
 
 ## C. Candidate principles

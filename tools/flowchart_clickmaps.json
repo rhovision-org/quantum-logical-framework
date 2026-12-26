@@ -189,6 +189,7 @@
   "PGQ": "P_vs_NP_QLF.md",
   "PGO": "Closure_Walk.md",
   "SCG": "lean/QLF_SignedCensusGrowth.lean",
+  "CAV": "lean/QLF_CavityBound.lean",
   "LN": "Large_Numbers_QLF.md"
  }
 ]

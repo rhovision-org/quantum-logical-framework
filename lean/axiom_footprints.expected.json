@@ -874,6 +874,31 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.CavityBound.ampIn_le_edge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityBound.cavity_average_le_free": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityBound.cavity_gain_polynomial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityBound.cavity_return_sign": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityBound.energy_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.CavityCurrent.closed_classes_carry_no_current": [
     "Classical.choice",
     "Quot.sound",
@@ -893,6 +918,41 @@
     "propext"
   ],
   "QLF.CavityCurrent.reweighting_changes_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.ampIn_eq_amp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.ampIn_eq_waysIn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.amp_silent_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.quiet_wall_le_free": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.signed_census_counts_quiet_closures": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.silent_wall": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.CavityWalls.waysIn_le_ways": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -4167,6 +4227,26 @@
     "propext"
   ],
   "QLF.MetricSinglet.product_annihilator_iff_singlet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.MirrorDepth.depth_antiparticle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.MirrorDepth.mirror_depth_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.MirrorDepth.mirror_depth_gap_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.MirrorDepth.mirror_depth_gap_sharp": [
     "Classical.choice",
     "Quot.sound",
     "propext"

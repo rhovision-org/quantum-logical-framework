@@ -79,6 +79,8 @@ each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors ar
 | P24 Organization carries phase | Same inventory, opposite fold | `same_inventory_opposite_phase` | "`−I` iff handed" holds at length 4 only | Proved |
 | P33 Baryon number on the junction | The three-axis winding with gauge twists removed | `junction_insert_gauge`, `junctionBaryon_antiparticle` | The whole-word winding is not gauge-invariant (`windowed_not_gauge_invariant`) | Proved |
 | P34 The signed census never cancels | At length `2m ≥ 2` the signed count has sign `(−1)^m` and size at least 8 | `signed_census_floor`, `signed_census_formula`, `signed_census_growth` | Total over all closures of a length only | Proved |
+| P38 Mirror depth | A closed history and its mirror reach equally deep | `mirror_depth_eq`, `mirror_depth_gap_le` | Open histories differ by up to their distance from closure (`mirror_depth_gap_sharp`) | Proved |
+| P39 Passive walls | A wall adds no way to close and no average signed return; closing the silent sites removes exactly what cancels | `waysIn_le_ways`, `signed_census_counts_quiet_closures`, `cavity_average_le_free` | A gain at one single site is not excluded by proof | Proved |
 
 ## 3. History selection
 
