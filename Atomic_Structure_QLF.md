@@ -181,12 +181,13 @@ So the proton/neutron knot is the atom's nucleus seen from inside: three colour 
 threaded by the gauge/charge direction (`uud`/`udd`), and the electron is in or out. Runnable demo:
 [`proton_neutron_demo.py`](proton_neutron_demo.py).
 
-**One honest tension.** `B=+1` is a net *winding* (`junctionBaryon ≠ 0`, needing unbalanced axis
-directions), whereas ZFA *closure* forces every signed count to zero (`wcount_zero_on_ZFA`) and a
-count-balanced string tends to `B=0` (the meson cancellation, `baryon_meson`). So the **Part II catalog
-string `^<v>^>v</\+-` is a depth-ladder representative, almost certainly `B=0` — it is *not* a literal
-`uud + e⁻` encoding.** The quark structure here is the topological winding-plus-charge reading *layered
-on* the closure knot, not a claim about that twist string.
+**Winding is not a count.** `B` is an ordered *winding* (`junctionBaryon`): it reads which axes follow
+one another, not the directions along them. So balance does not force it to zero. ZFA *closure* makes every
+signed count vanish (`wcount_zero_on_ZFA`), yet the count-balanced word `>^/<v\` has junction winding `+4`.
+The **Part II catalog string `^<v>^>v</\+-`** has junction winding `−1` as written. It is a depth-ladder
+representative, *not* a literal `uud + e⁻` encoding, and that `−1` is a geometric winding, not a baryon
+number assigned to an atom. The quark structure here is the topological winding-plus-charge reading
+*layered on* the closure knot, not a claim about that twist string.
 
 **Honest scope (§7).**
 - ✓ **Grounded:** colour = the 3 axes; `B=+1` for the Borromean triple (`junction_nucleons`/`junctionBaryon`);
