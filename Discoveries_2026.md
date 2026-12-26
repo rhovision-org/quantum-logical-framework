@@ -42,8 +42,10 @@ to 16 parts per trillion and its magnetic moment to about 1.5 parts per billion.
 **QLF.** The antiparticle is the Hermitian conjugate read backwards (`antiparticle`, from
 [`QLF_Majorana`](lean/QLF_Majorana.lean)). Section §8 of the module proves, for **every** word:
 
-- `antiparticle_length`: the mirror has the same number of events. Any mass read off the word, such
-  as the gauge-fold depth of [`Higgs.md`](Higgs.md), therefore cannot tell the two apart.
+- `antiparticle_length`: the mirror has the same number of events. A mass read from the word's length,
+  or from its count of gauge-fold pairs as in [`Higgs.md`](Higgs.md), therefore cannot tell the two apart.
+  A mass read from closure *depth* could: for an open word the greatest distance from the start may
+  differ (`++-` reaches 2, its mirror `+--` reaches 1).
 - `charge3W_antiparticle`: the charge is exactly opposite.
 - `junctionBaryon_antiparticle`: the baryon number on the junction is exactly opposite (Part II §1).
 

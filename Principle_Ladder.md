@@ -77,6 +77,8 @@ each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors ar
 | P18 First-return decomposition | Unique factorization into prime closures | `prime_prefix_unique`, `card_balanced_eq_sum_prime` | `unknown` | Proved |
 | P23 Colour singlets | Every closure has zero `F₃²` colour | `closure_is_colour_singlet` | Converse fails (`colour_singlet_not_closure`); SU(3) identification conditional | Proved |
 | P24 Organization carries phase | Same inventory, opposite fold | `same_inventory_opposite_phase` | "`−I` iff handed" holds at length 4 only | Proved |
+| P33 Baryon number on the junction | The three-axis winding with gauge twists removed | `junction_insert_gauge`, `junctionBaryon_antiparticle` | The whole-word winding is not gauge-invariant (`windowed_not_gauge_invariant`) | Proved |
+| P34 The signed census never cancels | At length `2m ≥ 2` the signed count has sign `(−1)^m` and size at least 8 | `signed_census_floor`, `filter_straight` | Total over all closures of a length only | Proved |
 
 ## 3. History selection
 
@@ -126,6 +128,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | P15 Depth is latency | Passes to closure = maximum excursion | `closureDepth_eq_maxExcursion`, `firstPassageAt_iff_maxExcursion` | Needs balance and no gauge twist (`no_first_passage_gauge`) | Proved |
 | P16 / C03 Time is not event count | Same inventory, different latency | `same_census_different_latency`, `latency_spectrum_exact` | Pass count is not proper time | Proved |
 | P17 Listening | A horizon `R` hears exactly excursion `≤ R` | `closedAtHorizon_iff_maxExcursion_le` | `unknown` | Proved |
+| P37 Discrete constants cannot drift | A continuous history through discrete values is constant | `alpha_cannot_drift` | That the measured `α` is discrete-valued is not derived | Proved |
 | P25 Dependency clock | Depth belongs to dependencies, not serialization | `rc0_record_does_not_determine_clock`, `dependency_increases_capacity` | General partial order not formalized | Proved in stated cases |
 | C15 History carries memory | Latency does not descend to the inventory (P26b again) | `census_cannot_determine_first_passage` | Readings for memory or consciousness are conjecture | Proved (projection) |
 
@@ -134,6 +137,8 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
 | P21 Perspective locality | Remote local operations do not change local statistics | `no_signalling`, `chsh_factorizable_le` | A naive census record does signal (`record_signals`) | Proved (two bodies) |
+| P35 Tensor composition | Independent bodies' joint fold factors through `M ⊗ M` uniquely | `composite_is_tensor`, `n_composite_is_tensor` | A shared closure is not independent (`shared_closure_not_independent`) | Proved; separate algebras assumed |
+| P36 One-sided uncertainty | A second boundary sharpens what one preparation leaves open | `two_sided_product_lt`, `closure_sharpens_count` | Two noisy boundaries can stay above the bound (`two_sided_can_exceed_bound`) | Proved; the two-boundary rule is an input |
 | C11 Interaction is shared closure | Shared events are not reconstructible from the bodies' words | `shared_event_not_from_bodies`, `bind_iff_opposite` | "First" not formalized | Partial |
 | C13 Shared reality is overlap | What two perspectives share is their overlap | `shared_iff_overlap`, `relay_phase_transfer` | Global ZFA does not follow from pairs (`global_zfa_not_from_pair`) | Partial |
 | C23 Recursive perspectival existence | Three spatial axes plus one relational | `frame_contains_I`, `two_spatial_axes_force_three` | Shared closure does not need the fourth axis (`vector_pair_shared`); participation is not tree-shaped (`tree_edges_insufficient`) | Clause 1 proved; clause 2 conjecture |

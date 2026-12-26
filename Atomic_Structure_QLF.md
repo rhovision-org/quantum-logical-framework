@@ -140,7 +140,7 @@ theorems below instead takes the three colour axes to be the spatial `<>`, `^v`,
 the gauge `+−`. They are two labellings of the same eight twists; the proofs use the formal one.*
 
 **The three internal qubits = the three colour axes.** The six spatial twists are three orthogonal
-Hermitian pairs — the three axes of `baryonNumber` ([`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean),
+Hermitian pairs — the three axes of `junctionBaryon` ([`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean),
 `axOf`): `<>`→x, `^v`→y, `/\`→z (gauge `+−` carries no axis). Label them the three **colours**
 R = x = `<>`, G = y = `^v`, B = z = `/\` — *one convention / an assignment*; the explicit per-quark twist
 string is open ([`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md) §4). Split one colour axis per
@@ -181,7 +181,7 @@ So the proton/neutron knot is the atom's nucleus seen from inside: three colour 
 threaded by the gauge/charge direction (`uud`/`udd`), and the electron is in or out. Runnable demo:
 [`proton_neutron_demo.py`](proton_neutron_demo.py).
 
-**One honest tension.** `B=+1` is a net *winding* (`baryonNumber ≠ 0`, needing unbalanced axis
+**One honest tension.** `B=+1` is a net *winding* (`junctionBaryon ≠ 0`, needing unbalanced axis
 directions), whereas ZFA *closure* forces every signed count to zero (`wcount_zero_on_ZFA`) and a
 count-balanced string tends to `B=0` (the meson cancellation, `baryon_meson`). So the **Part II catalog
 string `^<v>^>v</\+-` is a depth-ladder representative, almost certainly `B=0` — it is *not* a literal
@@ -189,7 +189,7 @@ string `^<v>^>v</\+-` is a depth-ladder representative, almost certainly `B=0` �
 on* the closure knot, not a claim about that twist string.
 
 **Honest scope (§7).**
-- ✓ **Grounded:** colour = the 3 axes; `B=+1` for the Borromean triple (`baryon_proton`/`baryonNumber`);
+- ✓ **Grounded:** colour = the 3 axes; `B=+1` for the Borromean triple (`junction_nucleons`/`junctionBaryon`);
   charge = gauge-phase count; `u↔d` = a gauge-fold pair-flip; `charged_not_closed` (a bare proton is a
   deficit needing its completer); `n → H + ν̄` with `m_n − m_H = 0.782 MeV`.
 - ⚠ **Structural reading:** the `1/3`-charge-per-colour sharing; the one-axis-per-quark split; the

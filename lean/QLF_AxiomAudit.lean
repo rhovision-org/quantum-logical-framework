@@ -904,6 +904,47 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 #print axioms QLF.Discoveries2026.charge3W_antiparticle
 #print axioms QLF.Majorana.neutrino_majorana
 
+-- The rest of QLF_Discoveries2026 (Discoveries_2026.md, Parts I and II)
+#print axioms QLF.Discoveries2026.windowed_neutron_zero
+#print axioms QLF.Discoveries2026.junction_beta_decay
+#print axioms QLF.Discoveries2026.junction_antiproton
+#print axioms QLF.Discoveries2026.baryon_charge_ladder
+#print axioms QLF.Discoveries2026.baryon_ladder_junction
+#print axioms QLF.Discoveries2026.doubly_charmed
+#print axioms QLF.Discoveries2026.countBalanced_append_iff
+#print axioms QLF.Discoveries2026.forced_sharing
+#print axioms QLF.Discoveries2026.vector_pair_shared
+#print axioms QLF.Discoveries2026.collide_perm
+#print axioms QLF.Discoveries2026.collide_involutive
+#print axioms QLF.Discoveries2026.run_perm
+#print axioms QLF.Discoveries2026.run_count
+#print axioms QLF.Discoveries2026.run_conserved
+#print axioms QLF.Discoveries2026.alt_compensated
+#print axioms QLF.Discoveries2026.alt_nonzero
+#print axioms QLF.Discoveries2026.alt_inversion_even
+#print axioms QLF.Discoveries2026.alt_swap_odd
+#print axioms QLF.Discoveries2026.dwave_forced
+#print axioms QLF.Discoveries2026.uniform_not_swap_odd
+#print axioms QLF.Discoveries2026.pairs_balanced
+#print axioms QLF.Discoveries2026.pairs_length
+#print axioms QLF.Discoveries2026.flavour_ratio_mu_tau
+#print axioms QLF.Discoveries2026.count_map_conj
+#print axioms QLF.Discoveries2026.count_antiparticle
+#print axioms QLF.Discoveries2026.mirror_closes
+#print axioms QLF.Discoveries2026.sigma_x_ne_one
+#print axioms QLF.Discoveries2026.period_doubling
+#print axioms QLF.Discoveries2026.alt_counts
+#print axioms QLF.Discoveries2026.alt_spatial_zero
+#print axioms QLF.Discoveries2026.ring_closes_iff_even
+#print axioms QLF.Discoveries2026.critical_mass_floor
+#print axioms QLF.Discoveries2026.gim_shift
+#print axioms QLF.Discoveries2026.gim_degenerate
+#print axioms QLF.Discoveries2026.density_maximum
+#print axioms QLF.Discoveries2026.no_anomaly_single
+#print axioms QLF.Discoveries2026.vortex_speed_unbounded
+#print axioms QLF.Discoveries2026.tick_error_bounded
+#print axioms QLF.Discoveries2026.random_walk_unbounded
+
 /-! ## QLF_Manifestation — orientation, isolation, unbounded closures, distance = delay, proton
 
 These anchors are added by PR #226 and reviewed in the 319-anchor baseline. -/

@@ -149,7 +149,7 @@ The proton is the sharpest physical instance, because its stability is not folkl
 
 * **baryon number is a signed 3-axis winding invariant** — proton `+1`, antiproton `−1`, leptons and
   mesons `0`, with conjugation-oddness proven for *all* histories
-  ([`baryonNumber`, `baryon_dagger_odd`](lean/QLF_BaryonWinding.lean));
+  ([`junctionBaryon`, `junctionBaryon_antiparticle`](lean/QLF_BaryonWinding.lean));
 * **a lone quark cannot close** — only the singlet closes
   ([`charged_not_closed`, `singlet_closure`](lean/QLF_Confinement.lean));
 * **the prime-3 lock** — a closure of prime period has no nontrivial sub-closure repeat, so the vacuum
@@ -251,7 +251,7 @@ zero-temperature sphaleron energy is `E_sph ≈ 9 TeV` (Klinkhamer–Manton). Be
 carries the Boltzmann suppression `~exp(−E_sph/T)`.
 
 **What fails.** Baryon number — which in QLF *is* a signed 3-axis linking (winding) number,
-[`baryonNumber`](lean/QLF_BaryonWinding.lean) (proton `+1`, antiproton `−1`, leptons and mesons `0`,
+[`junctionBaryon`](lean/QLF_BaryonWinding.lean) (proton `+1`, antiproton `−1`, leptons and mesons `0`,
 conjugation-odd for all histories) — **changes**. The winding is not protected.
 
 **Why QLF expects this instead of being embarrassed by it.** QLF *proves* that baryon number cannot be a
@@ -274,7 +274,7 @@ invariant its proof uses*:
 | Invariant type | Example | Capacity? | Exception |
 |---|---|---|---|
 | composite binding | the proton as a bound closure | yes | **dissolves** at `T_c ≈ 155 MeV` — observed (RHIC/LHC) |
-| winding / topological | baryon number ([`baryonNumber`](lean/QLF_BaryonWinding.lean)) | yes | **violated** above `T_EW ≈ 160 GeV` — sphalerons |
+| winding / topological | baryon number ([`junctionBaryon`](lean/QLF_BaryonWinding.lean)) | yes | **violated** above `T_EW ≈ 160 GeV` — sphalerons |
 | annihilation-odd signed count | electric charge ([`signed_count_conserved`](lean/QLF_BMinusL.lean)) | **no** | **none** — exact at every scale |
 
 

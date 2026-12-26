@@ -71,7 +71,8 @@ electromagnetically with strength `α`, giving the *EM* factor `1/α`
 produces two coupled consequences: the mass factor and whether the horizon evaporates.**
 Particle decay *is* Hawking evaporation of a small quantum black hole; hadron stability *is* a
 non-radiating composite horizon. The meson-vs-baryon split is machine-anchored on
-`baryonNumber` (`pion_meson_horizon`: `B=0`; `proton_baryon_horizon`: `B=1`).
+`junctionBaryon`, the three-axis winding of the word with its gauge twists removed
+([`QLF_BaryonWinding`](lean/QLF_BaryonWinding.lean)) (`pion_meson_horizon`: `B=0`; `proton_baryon_horizon`: `B=1`).
 
 ## Honest scope
 

@@ -355,8 +355,8 @@ throughout.
 
 **The observed instance — the proton.** "Information is physical" here has a *measured* consequence, not
 only a thermodynamic toll. The proton's stability is **derived** structurally in QLF three times over —
-baryon number as a signed 3-axis winding invariant ([`baryonNumber`,
-`baryon_dagger_odd`](lean/QLF_BaryonWinding.lean)), only the singlet closes
+baryon number as a signed 3-axis winding invariant ([`junctionBaryon`,
+`junctionBaryon_antiparticle`](lean/QLF_BaryonWinding.lean)), only the singlet closes
 ([`singlet_closure`](lean/QLF_Confinement.lean)), and the prime-3 irreducibility lock
 ([`prime_freq_irreducible`](lean/QLF_PrimeResonance.lean)) — and QLF predicts the absence of cold proton
 decay ([`Forces_From_Three_Axes.md`](Forces_From_Three_Axes.md) §5a), which stands. But a structural lock
@@ -381,7 +381,7 @@ capacity exists at all:
 | Maintained by | Capacity | Fails at |
 |---|---|---|
 | a **composite binding** (the proton as a bound closure) | finite | `T_c ≈ 155 MeV` — dissolution, observed |
-| a **winding** invariant (baryon number, [`baryonNumber`](lean/QLF_BaryonWinding.lean)) | finite | `T_EW ≈ 160 GeV` — sphalerons; QLF *proves* `B` cannot be a conserved signed count ([`wcount_zero_on_ZFA`](lean/QLF_BMinusL.lean)), so its conservation was capacity-relative from the start |
+| a **winding** invariant (baryon number, [`junctionBaryon`](lean/QLF_BaryonWinding.lean)) | finite | `T_EW ≈ 160 GeV` — sphalerons; QLF *proves* `B` cannot be a conserved signed count ([`wcount_zero_on_ZFA`](lean/QLF_BMinusL.lean)), so its conservation was capacity-relative from the start |
 | an **annihilation-odd signed count** (electric charge, [`signed_count_conserved`](lean/QLF_BMinusL.lean)) | **none** — the proof quantifies over *all* histories, with no depth or excursion budget | never; exact at every scale |
 
 
