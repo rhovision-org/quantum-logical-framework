@@ -42,8 +42,10 @@ to 16 parts per trillion and its magnetic moment to about 1.5 parts per billion.
 **QLF.** The antiparticle is the Hermitian conjugate read backwards (`antiparticle`, from
 [`QLF_Majorana`](lean/QLF_Majorana.lean)). Section §8 of the module proves, for **every** word:
 
-- `antiparticle_length`: the mirror has the same number of events. Any mass read off the word, such
-  as the gauge-fold depth of [`Higgs.md`](Higgs.md), therefore cannot tell the two apart.
+- `antiparticle_length`: the mirror has the same number of events. A mass read from the word's length,
+  or from its count of gauge-fold pairs as in [`Higgs.md`](Higgs.md), therefore cannot tell the two apart.
+  A mass read from closure *depth* could: for an open word the greatest distance from the start may
+  differ (`++-` reaches 2, its mirror `+--` reaches 1).
 - `charge3W_antiparticle`: the charge is exactly opposite.
 - `junctionBaryon_antiparticle`: the baryon number on the junction is exactly opposite (Part II §1).
 
@@ -205,6 +207,13 @@ are now three working devices:
 | TU Wien / PTB ([arXiv:2606.04997][thwien]) | `3·10⁻¹²/√(τ/s)` | no dark-matter oscillation; frequency drift against Yb⁺ of `(2 ± 4)·10⁻¹⁴` per day over about 23 hours, consistent with zero |
 | Tsinghua ([arXiv:2606.08870][thtsinghua]) | `5·10⁻¹³/√(τ/s)` | two separately made crystals agree at the `10⁻¹³` level |
 | USTC ([arXiv:2610.10056][thustc]) | `1.3·10⁻¹¹/√(τ/s)` | locked for 30 hours; line b reads `12.2 ± 4.1` kHz above Vienna and `7.2 ± 5.3` kHz above JILA |
+
+*What sets the last digits does not matter.* `countable_valued_cannot_drift` proves the same for any
+countable set of values, and `history_reading_cannot_drift` for any rule that reads `α` off a finite twist
+history, corrections beyond `1/137` included. So a confirmed smooth drift would count against `α` being set
+by discrete substrate states at all, not only against the leading formula. Two things are assumed, not
+derived: that the measured `α` is such a reading, and that it varies continuously. A sudden jump between
+two values is not excluded.
 
 *Status of the prediction.* The first drift number is null, as `alpha_cannot_drift` requires. With a
 nuclear sensitivity of `10⁴` it reads `(2 ± 4)·10⁻¹⁸` per day for `ln α`. That is not yet the strongest
@@ -746,7 +755,7 @@ An `F` is a fact about the mathematics. It is not evidence about nature by itsel
 |---|---|---|---|---|
 | **Possibility grows exponentially, and blind search pays for it** | `16ⁿ ≤ (2n+1)² · #closures(2n)` (`closures_exponential`); an exact search for an arbitrary property must query every candidate (`search_must_query_all`, `closure_search_lower_bound`), and choosing the queries at random does not escape it: for any finite family of seeds, each making at most `k` queries on the empty instance and never erring on it, some single closure is found by at most a fraction `k(2n+1)²/16ⁿ` of the seeds (`randomized_worst_witness`, `closure_randomized_search`) | `F` | It is a black-box query bound, so it does not settle P vs NP. The randomized part covers searches with no false positives on the empty instance, not every randomized algorithm | [`QLF_PossibilityGrowth`](lean/QLF_PossibilityGrowth.lean), [`Possibility_Growth.md`](Possibility_Growth.md); [#319](https://github.com/rhovision-org/quantum-logical-framework/pull/319), [#420](https://github.com/rhovision-org/quantum-logical-framework/pull/420) |
 | **At least a quarter of possibility never closes** | Extend a history by uniformly chosen twists: at least a quarter of the total weight never closes (`at_least_quarter_never_closes`) | `F` for the 25 % lower bound only; `N` for the limiting share, about 80.7 % | That *most* never closes is the numerical value, not the theorem. It is a weight on histories, not a physical probability | [`QLF_FirstReturn`](lean/QLF_FirstReturn.lean), [`Closure_Walk.md`](Closure_Walk.md); [#158](https://github.com/rhovision-org/quantum-logical-framework/pull/158), [#160](https://github.com/rhovision-org/quantum-logical-framework/pull/160) |
-| **The signed count of closures never cancels** | Add up the phases `±1` of every closure of length `2m`, `m ≥ 1`. The total has sign exactly `(−1)^m` and size at least 8 (`signed_census_floor`, `signed_census_ne_zero`), because nothing can cancel the eight histories that go straight out: each is the only way to its endpoint (`filter_straight`) | `F` for the sign and the floor; `N` for how fast the total grows | It is a property of the model, not evidence about nature. Odd lengths have no closures, and the empty history counts 1 | [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean), [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §4; [#450](https://github.com/rhovision-org/quantum-logical-framework/pull/450) |
+| **The signed count of closures never cancels** | Add up the phases `±1` of every closure of length `2m`, `m ≥ 1`. The total has sign exactly `(−1)^m` and size at least 8 (`signed_census_floor`, `signed_census_ne_zero`), because nothing can cancel the eight histories that go straight out: each is the only way to its endpoint (`filter_straight`). An exact formula with only positive terms (`signed_census_formula`) gives the growth: `\|A_{2m}\|^{1/m} → (2+2√3)² ≈ 29.86` (`signed_census_growth`), while the total's share of all ways to close tends to zero (`coherent_share_tendsto_zero`) | `F` for the sign, the floor, the formula and the rate; `N` for the `1/L²` in front | It is a property of the model, not evidence about nature. Odd lengths have no closures, and the empty history counts 1 | [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean), [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean), [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §4; [#450](https://github.com/rhovision-org/quantum-logical-framework/pull/450) |
 
 **Quantum mechanics**
 

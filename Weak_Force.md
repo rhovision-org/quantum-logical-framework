@@ -103,8 +103,9 @@ the baryon. The **joint** `p + e⁻` closure restructures: the baryon's flavour 
 `uud → udd`, and the neutrino carries off the residual weak relation.
 
 **What is conserved, stated exactly.** Electric charge: `(+1) + (−1) = 0 → 0`. Baryon number:
-`1 → 1` — the signed 3-axis winding is untouched (`baryonNumber`,
-[`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean)), which is what makes this
+`1 → 1` — the signed 3-axis winding of the word's spatial skeleton is untouched by any gauge twist
+(`junctionBaryon`, `junction_insert_gauge`, `junction_beta_decay`, [`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean),
+[`lean/QLF_Discoveries2026.lean`](lean/QLF_Discoveries2026.lean)), which is what makes this
 **not proton decay**. Lepton number is a different matter and QLF has already committed: the
 neutrino is Majorana, so it carries no conserved lepton charge and `L` is not exact
 ([`Beta_Decay_Neutrino_Nature.md`](Beta_Decay_Neutrino_Nature.md) §1). Nothing here needs `L`.

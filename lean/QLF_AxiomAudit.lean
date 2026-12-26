@@ -82,6 +82,7 @@ import QLF_BornFromWays
 import QLF_FirstReturn
 import QLF_PossibilityGrowth
 import QLF_SignedCensusSign
+import QLF_SignedCensusGrowth
 import QLF_GaugeAxis
 import QLF_LocalGauge
 import QLF_LatticeGauge
@@ -890,6 +891,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.Discoveries2026.countable_valued_cannot_drift
+#print axioms QLF.Discoveries2026.history_reading_cannot_drift
 #print axioms QLF.no_cosmological_drift_of_alpha
 #print axioms QLF.alpha_constant_of_dim_fixed
 
@@ -903,6 +906,47 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 #print axioms QLF.Discoveries2026.antiparticle_length
 #print axioms QLF.Discoveries2026.charge3W_antiparticle
 #print axioms QLF.Majorana.neutrino_majorana
+
+-- The rest of QLF_Discoveries2026 (Discoveries_2026.md, Parts I and II)
+#print axioms QLF.Discoveries2026.windowed_neutron_zero
+#print axioms QLF.Discoveries2026.junction_beta_decay
+#print axioms QLF.Discoveries2026.junction_antiproton
+#print axioms QLF.Discoveries2026.baryon_charge_ladder
+#print axioms QLF.Discoveries2026.baryon_ladder_junction
+#print axioms QLF.Discoveries2026.doubly_charmed
+#print axioms QLF.Discoveries2026.countBalanced_append_iff
+#print axioms QLF.Discoveries2026.forced_sharing
+#print axioms QLF.Discoveries2026.vector_pair_shared
+#print axioms QLF.Discoveries2026.collide_perm
+#print axioms QLF.Discoveries2026.collide_involutive
+#print axioms QLF.Discoveries2026.run_perm
+#print axioms QLF.Discoveries2026.run_count
+#print axioms QLF.Discoveries2026.run_conserved
+#print axioms QLF.Discoveries2026.alt_compensated
+#print axioms QLF.Discoveries2026.alt_nonzero
+#print axioms QLF.Discoveries2026.alt_inversion_even
+#print axioms QLF.Discoveries2026.alt_swap_odd
+#print axioms QLF.Discoveries2026.dwave_forced
+#print axioms QLF.Discoveries2026.uniform_not_swap_odd
+#print axioms QLF.Discoveries2026.pairs_balanced
+#print axioms QLF.Discoveries2026.pairs_length
+#print axioms QLF.Discoveries2026.flavour_ratio_mu_tau
+#print axioms QLF.Discoveries2026.count_map_conj
+#print axioms QLF.Discoveries2026.count_antiparticle
+#print axioms QLF.Discoveries2026.mirror_closes
+#print axioms QLF.Discoveries2026.sigma_x_ne_one
+#print axioms QLF.Discoveries2026.period_doubling
+#print axioms QLF.Discoveries2026.alt_counts
+#print axioms QLF.Discoveries2026.alt_spatial_zero
+#print axioms QLF.Discoveries2026.ring_closes_iff_even
+#print axioms QLF.Discoveries2026.critical_mass_floor
+#print axioms QLF.Discoveries2026.gim_shift
+#print axioms QLF.Discoveries2026.gim_degenerate
+#print axioms QLF.Discoveries2026.density_maximum
+#print axioms QLF.Discoveries2026.no_anomaly_single
+#print axioms QLF.Discoveries2026.vortex_speed_unbounded
+#print axioms QLF.Discoveries2026.tick_error_bounded
+#print axioms QLF.Discoveries2026.random_walk_unbounded
 
 /-! ## QLF_Manifestation — orientation, isolation, unbounded closures, distance = delay, proton
 
@@ -982,6 +1026,15 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SignedCensusSign.signed_census_pos_of_even
 #print axioms QLF.SignedCensusSign.signed_census_neg_of_odd
 #print axioms QLF.SignedCensusSign.filter_straight
+#print axioms QLF.SignedCensusGrowth.signed_census_formula
+#print axioms QLF.SignedCensusGrowth.S_values
+#print axioms QLF.SignedCensusGrowth.S_le
+#print axioms QLF.SignedCensusGrowth.S_ge
+#print axioms QLF.SignedCensusGrowth.signed_census_growth
+#print axioms QLF.SignedCensusGrowth.edge_sq
+#print axioms QLF.SignedCensusGrowth.coherent_share_tendsto_zero
+#print axioms QLF.SignedCensusGrowth.excess_coherence_tendsto_atTop
+#print axioms QLF.SignedCensusGrowth.spatial_sq
 
 #print axioms QLF.RelativityScale.step_census_frame_dependent
 #print axioms QLF.RelativityScale.covariance_isotropic

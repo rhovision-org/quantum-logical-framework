@@ -111,9 +111,9 @@ The matter excess of the universe (`η_B = n_B/n_γ ≈ 6×10⁻¹⁰`) follows,
 any dynamics with **(1) baryon-number violation, (2) C and CP violation, (3) departure from
 thermal equilibrium**. The substrate meets all three, so a matter excess is **generic**:
 
-1. **B-violation** — baryon number is a signed 3-axis *winding* (`baryonNumber`,
+1. **B-violation** — baryon number is a signed 3-axis *winding* (`junctionBaryon`,
    [`lean/QLF_BaryonWinding.lean`](lean/QLF_BaryonWinding.lean)), not a conserved signed count;
-   it flips under conjugation (`baryon_dagger_odd`), so matter and antimatter carry *opposite*
+   it flips under conjugation (`junctionBaryon_antiparticle`), so matter and antimatter carry *opposite*
    winding (`matter_antimatter_opposite`, [`lean/QLF_Baryogenesis.lean`](lean/QLF_Baryogenesis.lean)),
    and `B−L` is violated in the lepton sector (the neutrino is Majorana, `neutrino_majorana`).
 2. **C and CP violation** — the chirality engine of §3–§4 spontaneously breaks LH/RH symmetry;

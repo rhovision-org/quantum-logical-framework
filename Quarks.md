@@ -463,7 +463,7 @@ quarks ([§15](Discoveries_2026.md#p15)).
 - Georgi, H., Glashow, S. L. (1974). *Unity of all elementary-particle forces.* Phys. Rev. Lett. **32**,
   438 — SU(5); the tracelessness charge-quantisation argument behind the *thirds-from-three-colours* (§3).
 - Skyrme, T. H. R. (1962). *A unified field theory of mesons and baryons.* Nucl. Phys. **31**, 556 —
-  baryon number as a topological winding (QLF's `baryonNumber`).
+  baryon number as a topological winding (QLF's `junctionBaryon`).
 - Poincaré, H. (1890). *Sur le problème des trois corps et les équations de la dynamique.* Acta Math.
   **13**, 1 — non-integrability of the three-body problem (the chaos behind the 3-axis confinement
   threshold, §2).

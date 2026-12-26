@@ -151,7 +151,8 @@ path-integral measure only where all phases agree. Two facts locate that:
   there**, and amplitude and count agree up to an overall sign. (Derived from the stated phase rule.)
 * With the full alphabet, phases differ between histories and they cancel. The signed census grows like
   `(2+2√3)^L / L²` against `8^L / L²` unsigned, a loss of `ln(8/(2+2√3)) ≈ 0.381` per step
-  ([`YangMills_MassGap_QLF.md`](YangMills_MassGap_QLF.md), census table). That is QLF's own measured case
+  ([`YangMills_MassGap_QLF.md`](YangMills_MassGap_QLF.md), census table). The rate `2+2√3` is proved for even lengths
+  (`signed_census_growth`, [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)); the `1/L²` is numerical. That is QLF's own measured case
   of "many ways, little amplitude".
 
 ### 4.2 What replaces "most ways" when ways have phases  *(Standard)*

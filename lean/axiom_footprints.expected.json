@@ -2551,10 +2551,174 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Discoveries2026.alt_compensated": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.alt_counts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.alt_inversion_even": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.alt_nonzero": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.alt_spatial_zero": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.alt_swap_odd": [
+    "propext"
+  ],
   "QLF.Discoveries2026.antiparticle_length": [
     "propext"
   ],
+  "QLF.Discoveries2026.baryon_charge_ladder": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.baryon_ladder_junction": [
+    "propext"
+  ],
   "QLF.Discoveries2026.charge3W_antiparticle": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.collide_involutive": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.collide_perm": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.countBalanced_append_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.count_antiparticle": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.count_map_conj": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.countable_valued_cannot_drift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.critical_mass_floor": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.density_maximum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.doubly_charmed": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.dwave_forced": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.flavour_ratio_mu_tau": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.forced_sharing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.gim_degenerate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.gim_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.history_reading_cannot_drift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.junction_antiproton": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.junction_beta_decay": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.mirror_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.no_anomaly_single": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.pairs_balanced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.pairs_length": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.period_doubling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.random_walk_unbounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.ring_closes_iff_even": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.run_conserved": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.run_count": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.run_perm": [
+    "propext"
+  ],
+  "QLF.Discoveries2026.sigma_x_ne_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.tick_error_bounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.uniform_not_swap_odd": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.vector_pair_shared": [],
+  "QLF.Discoveries2026.vortex_speed_unbounded": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.windowed_neutron_zero": [
     "propext"
   ],
   "QLF.DiscreteTwistor.act_eq_mulVec": [
@@ -5541,6 +5705,51 @@
     "propext"
   ],
   "QLF.SharedReality.zfa_not_from_one_body": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_values": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.coherent_share_tendsto_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.edge_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.excess_coherence_tendsto_atTop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.signed_census_formula": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.signed_census_growth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.spatial_sq": [
     "Classical.choice",
     "Quot.sound",
     "propext"

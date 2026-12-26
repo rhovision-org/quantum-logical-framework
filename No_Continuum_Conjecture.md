@@ -223,7 +223,7 @@ illustration of how far the census is from that model, not a probability of anyt
   of a four-dimensional walk taken out it reads `29.70`, consistent with `(2 + 2√3)² = 29.86`, the
   square of the band edge of the π-flux hopping on the three spatial axes (`2√3`) plus the commuting
   gauge axis (`2`). `W_L` grows at `8² = 64` per two steps. So `κ_L` grows like
-  `((2+2√3)/√8)^L ≈ 1.93^L`. This identification is numerical; nothing below depends on it.
+  `((2+2√3)/√8)^L ≈ 1.93^L`. The two-step rate `(2+2√3)²` is now a theorem (below); the `L^{−2}` correction is numerical.
 - **(R3) Excess coherence does not mean "most ways in phase".** `|A_L|/W_L` falls toward zero, like
   `((2+2√3)/8)^L ≈ 0.68^L`. The net coherent excess is a vanishing fraction of the ways. The amplitude is
   enormous compared with the random-sign model and small compared with full alignment. Both
@@ -235,7 +235,13 @@ content is about the census's own phase structure, which is a theorem (`QLF_Edge
 an exact property of the model. It is not yet evidence about nature; it becomes a physical claim only
 through NC's bridge, and the next section names the first place to test that bridge.
 
-**In Lean: the sign and the floor.** Two facts in the table are theorems for every positive even return length `2m`, `m ≥ 1` (odd lengths cannot close, and the empty return has amplitude `1`). [`QLF_StationaryPhase`](lean/QLF_StationaryPhase.lean) proves `A_{2m} = (−1)^m · Σ_y amp(m)(0,y)²` (`return_amplitude_sum_sq`): the signed census is a signed sum of squares of half-way amplitudes. [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean) proves that the sum never vanishes: **`(−1)^m · A_{2m} ≥ 8` for every `m ≥ 1`** (`signed_census_floor`). The computed `A_2 = −8` shows the floor is attained; that equality is computed, not a separate Lean theorem. So the sign alternates exactly, and the signed census never cancels at any return length `2m ≥ 2` (`signed_census_ne_zero`). The floor is the straight line. The history `t^m` is the only way to reach its endpoint in `m` steps (`filter_straight`), so the amplitude there is a single phase `±1` that nothing can cancel, and the eight twists give eight such endpoints. A straight history is never a closure (S1), and straight histories are a vanishing share of all histories (S3). Yet the closures that run straight out and straight back are what keeps the signed census away from zero. The floor `8` is far below the measured `|A_L|`, so the theorem fixes the sign, not the growth rate R2.
+**In Lean: the sign and the floor.** Two facts in the table are theorems for every positive even return length `2m`, `m ≥ 1` (odd lengths cannot close, and the empty return has amplitude `1`). [`QLF_StationaryPhase`](lean/QLF_StationaryPhase.lean) proves `A_{2m} = (−1)^m · Σ_y amp(m)(0,y)²` (`return_amplitude_sum_sq`): the signed census is a signed sum of squares of half-way amplitudes. [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean) proves that the sum never vanishes: **`(−1)^m · A_{2m} ≥ 8` for every `m ≥ 1`** (`signed_census_floor`). The computed `A_2 = −8` shows the floor is attained; that equality is computed, not a separate Lean theorem. So the sign alternates exactly, and the signed census never cancels at any return length `2m ≥ 2` (`signed_census_ne_zero`). The floor is the straight line. The history `t^m` is the only way to reach its endpoint in `m` steps (`filter_straight`), so the amplitude there is a single phase `±1` that nothing can cancel, and the eight twists give eight such endpoints. A straight history is never a closure (S1), and straight histories are a vanishing share of all histories (S3). Yet the closures that run straight out and straight back are what keeps the signed census away from zero. The floor `8` is far below the measured `|A_L|`, so the floor alone does not give the growth rate R2.
+
+**In Lean: the exact formula and the rate.** [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean) proves R2. The gauge hop commutes with the spatial hops and the three spatial hops anticommute, so the cross terms drop out (`spatial_sq`) and the census is a sum of positive terms, with nothing left to cancel (`signed_census_formula`):
+
+`A_{2m} = (−1)^m · Σ_i C(2m,2i) C(2i,i) · Σ_{a+b+c=m−i} (m−i)!/(a! b! c!) · C(2a,a) C(2b,b) C(2c,c)`.
+
+It gives `8, 120, 2144, 41896, 868608` for `m = 1…5` (`S_values`). With `ρ = 2 + 2√3`, `ρ^{2m}/(2(2m+1)⁴) ≤ |A_{2m}| ≤ ρ^{2m}` (`S_ge`, `S_le`), so `|A_{2m}|^{1/m} → ρ² = 16 + 8√3 ≈ 29.86` (`signed_census_growth`). Two consequences hold for the full census of each length. The coherent share of all ways vanishes, `|A_{2m}|/W_{2m} → 0` (`coherent_share_tendsto_zero`, R3). And the excess coherence is unbounded, `κ_{2m} = |A_{2m}|/√W_{2m} → ∞` (`excess_coherence_tendsto_atTop`, R1 in the limit). The power of `L` in front, `L^{−2}`, is still numerical; the proof only bounds it.
 
 **Why this belongs with the straight line.** The straight trajectory and the smooth Gaussian field are
 the same move made twice. Average over ways with unsigned weights and the central limit gives a
@@ -445,9 +451,10 @@ reached. Following the project's depth rule, this is unsupported at `L ≤ 8`, n
 | NC1: every observable is a census observable | **Modeling assumption** (finiteness does not imply rational values) |
 | S1, S2: no census closure is straight; slower-than-one-step net motion needs a reversal | **Proved** in Lean (`closure_not_straight`, `slower_iff_reversal`, [`QLF_StraightLineKakeya`](lean/QLF_StraightLineKakeya.lean)) |
 | S3: straight histories are at most `16·2^{−L}` of all | **Proved** for the census (counting formula, brute-force checked) |
-| R1: excess coherence `κ_L` over the random-sign model, `4 ≤ L ≤ 40` | **Exact computation**, model-relative |
+| R1: excess coherence `κ_L` over the random-sign model, `4 ≤ L ≤ 40` | **Exact computation**, model-relative; that `κ_{2m} → ∞` is **proved** (`excess_coherence_tendsto_atTop`) |
 | For every return length `2m` with `m ≥ 1`, the signed census has sign exactly `(−1)^m` and `\|A_{2m}\| ≥ 8`; it never cancels there | **Proved** in Lean (`signed_census_floor`, [`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)) |
-| R2: growth rate `(2+2√3)²` per two steps | **Numerical evidence** |
+| R2: growth rate `(2+2√3)²` per two steps | **Proved** in Lean (`signed_census_growth`, [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)); the `L^{−2}` prefactor is numerical evidence |
+| R3: the coherent share `\|A_{2m}\|/W_{2m}` tends to zero | **Proved** in Lean (`coherent_share_tendsto_zero`) |
 | NC3: classical laws are laws of means; physical histories are closures | **Modeling assumption** |
 | NC-E: electron interaction carries excess joint coherence | **Conjecture**; T3 **passed** at lengths 10–14 (collinear `κ` 50 → 2,340); orthogonal passes `κ = 4` at 12 |
 | D-MT toy diagnostic (nine line families, not MT) | **Failed as registered** at `L ≤ 8`: coherent and random-phase line constants grow together (§5a) |

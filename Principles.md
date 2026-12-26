@@ -505,6 +505,65 @@ physical law by association.
   input, and no amplitudes are used. Minds and AI are C46.
 - **Status.** Proved in the model.
 
+### P33 · Baryon number is read on the junction
+- **Statement.** Baryon number is the signed three-axis winding of a word with its gauge twists
+  removed. No gauge twist inserted anywhere changes it, and the antiparticle carries the opposite value.
+- **Anchors.** `junction_insert_gauge`, `junction_nucleons`, `junctionBaryon_antiparticle`,
+  `junctionBaryon_eq_of_noGauge` ([`QLF_BaryonWinding`](lean/QLF_BaryonWinding.lean);
+  [`Discoveries_2026.md`](Discoveries_2026.md#p1) §1).
+- **Exceptions.** The winding read on the whole word (`baryonNumber`) does change under a gauge twist
+  (`windowed_not_gauge_invariant`) and reads the neutron as 0 (`windowed_neutron_zero`,
+  [`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean)). It remains the geometric winding.
+- **Limits.** Agreement with STAR (2026) is on the carrier, not on the measured factor of two.
+- **Status.** Proved.
+
+### P34 · The signed census never cancels
+- **Statement.** For every even length `2m ≥ 2`, the signed count of closures has sign exactly `(−1)^m`
+  and size at least 8. The eight straight half-histories, each the only way to its endpoint, supply the
+  floor. Its size is a sum of positive terms growing at exactly `(2+2√3)²` per two steps, a vanishing
+  share of all ways to close.
+- **Anchors.** `signed_census_floor`, `signed_census_ne_zero`, `filter_straight`
+  ([`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)); `signed_census_formula`,
+  `signed_census_growth`, `coherent_share_tendsto_zero`
+  ([`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)); `return_amplitude_sum_sq`
+  ([`QLF_StationaryPhase`](lean/QLF_StationaryPhase.lean);
+  [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §4).
+- **Limits.** This is the total over all closures of a length, not a class of them. That a physical
+  amplitude is a signed census is an open bridge.
+- **Depends on.** P02, P24. **Status.** Proved; *Internal*.
+
+### P35 · Independent bodies compose as a tensor product
+- **Statement.** If each body has its own twist algebra and the relative order of the two bodies' events
+  makes no difference, their joint fold factors through `M ⊗ M` in exactly one way.
+- **Anchors.** `composite_is_tensor`, `composite_faithful`, `n_composite_is_tensor`
+  ([`QLF_TensorFromClosure`](lean/QLF_TensorFromClosure.lean);
+  [`The_QLF_State_Space.md`](The_QLF_State_Space.md)).
+- **Exceptions.** A shared closure is not independent (`shared_closure_not_independent`).
+- **Limits.** Separate twist algebras and multiplying joint folds are premises.
+- **Status.** Proved under those premises.
+
+### P36 · The uncertainty bound is one-sided
+- **Statement.** The standard relation limits what one preparation predicts. Between two boundaries with
+  positive Gaussian variances, the fused product of variances is below each one-sided product. On the
+  substrate, requiring a word to close sharpens its intermediate count.
+- **Anchors.** `two_sided_product_lt`, `two_sided_below_bound`, `closure_sharpens_count`
+  ([`QLF_TwoSidedUncertainty`](lean/QLF_TwoSidedUncertainty.lean);
+  [`UncertaintyPrinciple.md`](UncertaintyPrinciple.md) §3b).
+- **Exceptions.** Two noisy boundaries can stay above the bound (`two_sided_can_exceed_bound`).
+- **Limits.** No state beats the one-preparation relation. The two-boundary rule is standard quantum
+  mechanics, taken as input; a joint count–phase statement for the signed census is open.
+- **Status.** Proved, conditional on that rule.
+
+### P37 · A discrete constant cannot drift
+- **Statement.** A quantity that varies continuously in time and takes values only in a countable set is
+  constant. In particular `α` cannot drift if each value is read, by any rule, off a finite twist history.
+- **Anchors.** `countable_valued_cannot_drift`, `history_reading_cannot_drift`, `alpha_cannot_drift`
+  ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean);
+  [`Discoveries_2026.md`](Discoveries_2026.md#v8) V8).
+- **Limits.** Continuity is a hypothesis, so jumps are not excluded. That the measured `α` takes only such
+  discrete values is not derived.
+- **Status.** Proved. Kill condition for the physical reading: a confirmed drift of `α`.
+
 ---
 
 ## C. Candidate principles

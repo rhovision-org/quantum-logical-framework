@@ -174,7 +174,7 @@ amplitude in path length. Exact counts to `L = 24`:
 | census | growth | reading |
 |---|---|---|
 | unsigned `W_L` | `→ (8/π²) · 8^L / L²` | the massless 4-D propagator (Pólya, [`QLF_PolyaTransience`](lean/QLF_PolyaTransience.lean)) |
-| half-spin signed `A_L` ([`QLF_EdgeSign`](lean/QLF_EdgeSign.lean)) | `≈ 3.9 · (2+2√3)^L / L²` | continuous band edge |
+| half-spin signed `A_L` ([`QLF_EdgeSign`](lean/QLF_EdgeSign.lean)) | `≈ 3.9 · (2+2√3)^L / L²`; the rate is proved (`signed_census_growth`, [`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)), the prefactor numerical | continuous band edge |
 | colour `C_L = Σ ω^B` (7d) | `∝ 7.088^L` × power | continuous band edge |
 
 Each phase suppresses its sector relative to the unsigned one, at `ln(8/ρ)` per step: `0.381`
