@@ -694,7 +694,10 @@ zero, `(2 ± 4)·10⁻¹⁸` per day for `ln α`. It is not yet the strongest li
 years give `(1.8 ± 2.5)·10⁻¹⁹` per year. The nuclear clocks can become the sharpest test once they have
 run long enough. The prediction that `α` does not drift now has a real Lean anchor: `alpha_cannot_drift`
 (`QLF_Discoveries2026`) proves that a continuous history of `α` whose values are all of the form
-`1/(128 + d²)` is constant, because that value set is countable. `no_cosmological_drift_of_alpha`,
+`1/(128 + d²)` is constant, because that value set is countable.
+`countable_valued_cannot_drift` extends this to any countable value set, and `history_reading_cannot_drift` to
+any rule reading `α` off a finite twist history, so the corrections beyond the leading value are covered if
+they are set that way (an assumption; jumps are not excluded). `no_cosmological_drift_of_alpha`,
 once `True := trivial`, now proves that α changes exactly when `d` does. **Kill condition:** any confirmed variation of
 `α` ([Discoveries_2026 V8](Discoveries_2026.md#v8)).
 

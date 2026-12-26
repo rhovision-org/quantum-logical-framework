@@ -520,9 +520,12 @@ physical law by association.
 ### P34 · The signed census never cancels
 - **Statement.** For every even length `2m ≥ 2`, the signed count of closures has sign exactly `(−1)^m`
   and size at least 8. The eight straight half-histories, each the only way to its endpoint, supply the
-  floor.
+  floor. Its size is a sum of positive terms growing at exactly `(2+2√3)²` per two steps, a vanishing
+  share of all ways to close.
 - **Anchors.** `signed_census_floor`, `signed_census_ne_zero`, `filter_straight`
-  ([`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)); `return_amplitude_sum_sq`
+  ([`QLF_SignedCensusSign`](lean/QLF_SignedCensusSign.lean)); `signed_census_formula`,
+  `signed_census_growth`, `coherent_share_tendsto_zero`
+  ([`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)); `return_amplitude_sum_sq`
   ([`QLF_StationaryPhase`](lean/QLF_StationaryPhase.lean);
   [`No_Continuum_Conjecture.md`](No_Continuum_Conjecture.md) §4).
 - **Limits.** This is the total over all closures of a length, not a class of them. That a physical
@@ -552,12 +555,13 @@ physical law by association.
 - **Status.** Proved, conditional on that rule.
 
 ### P37 · A discrete constant cannot drift
-- **Statement.** A continuous history of `α` whose every value is `1/(128 + d²)`, for some natural `d`,
-  is constant.
-- **Anchors.** `alpha_cannot_drift` ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean);
+- **Statement.** A quantity that varies continuously in time and takes values only in a countable set is
+  constant. In particular `α` cannot drift if each value is read, by any rule, off a finite twist history.
+- **Anchors.** `countable_valued_cannot_drift`, `history_reading_cannot_drift`, `alpha_cannot_drift`
+  ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean);
   [`Discoveries_2026.md`](Discoveries_2026.md#v8) V8).
-- **Limits.** It covers the structural leading value. That the measured `α` takes only such discrete
-  values is not derived.
+- **Limits.** Continuity is a hypothesis, so jumps are not excluded. That the measured `α` takes only such
+  discrete values is not derived.
 - **Status.** Proved. Kill condition for the physical reading: a confirmed drift of `α`.
 
 ---

@@ -2600,6 +2600,11 @@
   "QLF.Discoveries2026.count_map_conj": [
     "propext"
   ],
+  "QLF.Discoveries2026.countable_valued_cannot_drift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Discoveries2026.critical_mass_floor": [
     "Classical.choice",
     "Quot.sound",
@@ -2633,6 +2638,11 @@
     "propext"
   ],
   "QLF.Discoveries2026.gim_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Discoveries2026.history_reading_cannot_drift": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -5695,6 +5705,51 @@
     "propext"
   ],
   "QLF.SharedReality.zfa_not_from_one_body": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.S_values": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.coherent_share_tendsto_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.edge_sq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.excess_coherence_tendsto_atTop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.signed_census_formula": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.signed_census_growth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.SignedCensusGrowth.spatial_sq": [
     "Classical.choice",
     "Quot.sound",
     "propext"

@@ -78,7 +78,7 @@ each with two opposite twists, `^ v`, `> <`, `/ \`, `+ −`, which as vectors ar
 | P23 Colour singlets | Every closure has zero `F₃²` colour | `closure_is_colour_singlet` | Converse fails (`colour_singlet_not_closure`); SU(3) identification conditional | Proved |
 | P24 Organization carries phase | Same inventory, opposite fold | `same_inventory_opposite_phase` | "`−I` iff handed" holds at length 4 only | Proved |
 | P33 Baryon number on the junction | The three-axis winding with gauge twists removed | `junction_insert_gauge`, `junctionBaryon_antiparticle` | The whole-word winding is not gauge-invariant (`windowed_not_gauge_invariant`) | Proved |
-| P34 The signed census never cancels | At length `2m ≥ 2` the signed count has sign `(−1)^m` and size at least 8 | `signed_census_floor`, `filter_straight` | Total over all closures of a length only | Proved |
+| P34 The signed census never cancels | At length `2m ≥ 2` the signed count has sign `(−1)^m` and size at least 8 | `signed_census_floor`, `signed_census_formula`, `signed_census_growth` | Total over all closures of a length only | Proved |
 
 ## 3. History selection
 
@@ -128,7 +128,7 @@ relations invariant under the distinctions lost.* Elementary mathematics, proved
 | P15 Depth is latency | Passes to closure = maximum excursion | `closureDepth_eq_maxExcursion`, `firstPassageAt_iff_maxExcursion` | Needs balance and no gauge twist (`no_first_passage_gauge`) | Proved |
 | P16 / C03 Time is not event count | Same inventory, different latency | `same_census_different_latency`, `latency_spectrum_exact` | Pass count is not proper time | Proved |
 | P17 Listening | A horizon `R` hears exactly excursion `≤ R` | `closedAtHorizon_iff_maxExcursion_le` | `unknown` | Proved |
-| P37 Discrete constants cannot drift | A continuous history through discrete values is constant | `alpha_cannot_drift` | That the measured `α` is discrete-valued is not derived | Proved |
+| P37 Discrete constants cannot drift | A continuous history through discrete values is constant | `countable_valued_cannot_drift`, `alpha_cannot_drift` | Jumps are not excluded; that the measured `α` is discrete-valued is not derived | Proved |
 | P25 Dependency clock | Depth belongs to dependencies, not serialization | `rc0_record_does_not_determine_clock`, `dependency_increases_capacity` | General partial order not formalized | Proved in stated cases |
 | C15 History carries memory | Latency does not descend to the inventory (P26b again) | `census_cannot_determine_first_passage` | Readings for memory or consciousness are conjecture | Proved (projection) |
 

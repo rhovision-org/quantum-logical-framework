@@ -604,6 +604,7 @@ flowchart TD
   LOE --> PG["Possibility growth: 16^n <= (2n+1)^2 #closures(2n); exact blind search costs every candidate; seeds with k queries and no false positives miss some witness (F)"]
   PG --> PGQ["Relativized query bound (Baker-Gill-Solovay): P vs NP open, qlf_cost_model untouched"]
   PG --> PGO["Open: W_L ~ (8/pi^2) 8^L/L^2 in Lean (N to L = 1000); quantum Theta(sqrt N); structured hardness"]
+  PG --> SCG["Signed census: never cancels, sign (-1)^m; exact positive formula, growth (2+2 sqrt3)^2 per two steps; coherent share -> 0 (F)"]
   LOE --> LN["Large numbers: closure invariants vs capacity counts; Dirac N1 ~ N2 is an epoch, not a law"]
   MTH --> PAPER["Paper I v0.3 integrated draft"]
   PAPER --> GIST["Gist / verification/paper-i-v0.3/"]
@@ -626,6 +627,10 @@ flowchart TD
 so exact blind search costs every candidate, and a randomized search with at most `k` queries and no false positives on the empty instance finds some closure witness with
 probability at most `k(2n+1)²/16^n` (`closure_randomized_search`, `F`). The bound is a query bound, so
 it is relativized and settles nothing about P vs NP ([`Possibility_Growth.md`](Possibility_Growth.md)).
+Counted with their phases, the closures of length `2m ≥ 2` never cancel: the total has sign `(−1)^m`
+(`signed_census_floor`, `F`) and grows at exactly `(2+2√3)²` per two steps (`signed_census_growth`, `F`),
+while its share of all ways to close tends to zero (`coherent_share_tendsto_zero`, `F`;
+[`QLF_SignedCensusGrowth`](lean/QLF_SignedCensusGrowth.lean)).
 Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
 [`Large_Numbers_QLF.md`](Large_Numbers_QLF.md) sorts Dirac's ratios into closure invariants (`α`, `m_p/m_e`,
 `m_P/m_p`) and capacity counts (the census depth `n`), so `N₁ ≈ N₂` is an epoch and `G` stays fixed, as

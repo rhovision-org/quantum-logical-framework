@@ -1,3 +1,4 @@
+import QLF_KraftMeasure
 import QLF_QuarkSignature
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -427,16 +428,13 @@ theorem critical_mass_floor (C γ ε : ℝ) (B : ℕ) (hC : 0 < C) (hγ : 0 < γ
 -- §12  α cannot drift
 -- ============================================================================
 
-/-- **A substrate constant cannot drift.** If `α` varies continuously in time but every value it takes is
-    `1/(128 + d²)` for some natural `d`, it is constant. The value set is countable, so it contains no
-    interval, and the intermediate value theorem leaves `α` no room to move. -/
-theorem alpha_cannot_drift (α : ℝ → ℝ) (hc : Continuous α)
-    (hS : ∀ t, ∃ d : ℕ, α t = 1 / (128 + (d:ℝ) ^ 2)) (a b : ℝ) : α a = α b := by
-  have hsub : Set.range α ⊆ Set.range (fun d : ℕ => 1 / (128 + (d:ℝ) ^ 2)) := by
-    rintro _ ⟨t, rfl⟩
-    obtain ⟨d, hd⟩ := hS t
-    exact ⟨d, hd.symm⟩
-  have hcount : (Set.range α).Countable := (Set.countable_range _).mono hsub
+/-- **A quantity with countably many possible values cannot drift.** If it varies continuously in time
+    and every value it takes lies in a countable set `V`, it is constant. `V` contains no interval, so
+    the intermediate value theorem leaves it no room to move. `V` may be dense, and jumps are excluded
+    by the continuity hypothesis, not by this theorem. -/
+theorem countable_valued_cannot_drift (α : ℝ → ℝ) (hc : Continuous α) {V : Set ℝ}
+    (hV : V.Countable) (hS : ∀ t, α t ∈ V) (a b : ℝ) : α a = α b := by
+  have hcount : (Set.range α).Countable := hV.mono (Set.range_subset_iff.2 hS)
   have key : ∀ x y : ℝ, α x < α y → False := by
     intro x y hlt
     have hI : Set.Ioo (α x) (α y) ⊆ Set.range α :=
@@ -448,6 +446,22 @@ theorem alpha_cannot_drift (α : ℝ → ℝ) (hc : Continuous α)
   · exact (key a b h).elim
   · exact h
   · exact (key b a h).elim
+
+/-- **A substrate constant cannot drift.** If `α` varies continuously in time but every value it takes is
+    `1/(128 + d²)` for some natural `d`, it is constant. -/
+theorem alpha_cannot_drift (α : ℝ → ℝ) (hc : Continuous α)
+    (hS : ∀ t, ∃ d : ℕ, α t = 1 / (128 + (d:ℝ) ^ 2)) (a b : ℝ) : α a = α b :=
+  countable_valued_cannot_drift α hc
+    (Set.countable_range (fun d : ℕ => 1 / (128 + (d:ℝ) ^ 2)))
+    (fun t => let ⟨d, hd⟩ := hS t; ⟨d, hd.symm⟩) a b
+
+/-- **Whatever rule sets its digits.** If at each moment `α` is read off some finite twist history, by
+    any rule `F` at all, a continuous `α` is constant. The rule may include every correction beyond the
+    leading `1/137`; that the measured `α` is such a reading is the hypothesis, not a result. -/
+theorem history_reading_cannot_drift (α : ℝ → ℝ) (hc : Continuous α) (F : List Twist → ℝ)
+    (hS : ∀ t, ∃ h : List Twist, α t = F h) (a b : ℝ) : α a = α b :=
+  countable_valued_cannot_drift α hc (Set.countable_range F)
+    (fun t => let ⟨h, hh⟩ := hS t; ⟨h, hh.symm⟩) a b
 
 -- ============================================================================
 -- §13  The GIM cancellation

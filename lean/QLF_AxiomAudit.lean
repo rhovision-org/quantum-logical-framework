@@ -82,6 +82,7 @@ import QLF_BornFromWays
 import QLF_FirstReturn
 import QLF_PossibilityGrowth
 import QLF_SignedCensusSign
+import QLF_SignedCensusGrowth
 import QLF_GaugeAxis
 import QLF_LocalGauge
 import QLF_LatticeGauge
@@ -890,6 +891,8 @@ table.  The `True := trivial` summary markers in these modules are NOT anchors. 
 
 -- Alpha cannot drift (kill-condition anchor)
 #print axioms QLF.Discoveries2026.alpha_cannot_drift
+#print axioms QLF.Discoveries2026.countable_valued_cannot_drift
+#print axioms QLF.Discoveries2026.history_reading_cannot_drift
 #print axioms QLF.no_cosmological_drift_of_alpha
 #print axioms QLF.alpha_constant_of_dim_fixed
 
@@ -1023,6 +1026,15 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SignedCensusSign.signed_census_pos_of_even
 #print axioms QLF.SignedCensusSign.signed_census_neg_of_odd
 #print axioms QLF.SignedCensusSign.filter_straight
+#print axioms QLF.SignedCensusGrowth.signed_census_formula
+#print axioms QLF.SignedCensusGrowth.S_values
+#print axioms QLF.SignedCensusGrowth.S_le
+#print axioms QLF.SignedCensusGrowth.S_ge
+#print axioms QLF.SignedCensusGrowth.signed_census_growth
+#print axioms QLF.SignedCensusGrowth.edge_sq
+#print axioms QLF.SignedCensusGrowth.coherent_share_tendsto_zero
+#print axioms QLF.SignedCensusGrowth.excess_coherence_tendsto_atTop
+#print axioms QLF.SignedCensusGrowth.spatial_sq
 
 #print axioms QLF.RelativityScale.step_census_frame_dependent
 #print axioms QLF.RelativityScale.covariance_isotropic
