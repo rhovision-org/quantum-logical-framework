@@ -613,6 +613,7 @@ flowchart TD
   DIA --> BIG["Why big ideas are slow: a fixed listener receives a vanishing share of the ways a long idea closes (F); minds open"]
   DIA --> RAT["Rationalization: free support closes any conclusion; forgotten entropy is the room for a story (F); people and AI open"]
   LAT --> RAT
+  MTH --> VSM["Viable System Model: a centre costs the product of the units' varieties, autonomy the sum; one shared imbalance, one full correction; every whole closes iff every level balances itself (F); organizations open"]
   MTH --> PAPER["Paper I v0.3 integrated draft"]
   PAPER --> GIST["Gist / verification/paper-i-v0.3/"]
 ```
@@ -651,6 +652,11 @@ listener of fixed capacity receives a vanishing share of the ways a long idea cl
 (`bounded_share_tendsto_zero`, `F`; [`Big_Ideas.md`](Big_Ideas.md)). Wrong conclusions close because support made
 to fit closes anything (`free_support_says_nothing`, `F`; [`Rationalization.md`](Rationalization.md)). That minds,
 societies and language models follow these theorems is conjecture.
+Beer's Viable System Model reads as closure of ledgers: units that close their own need the sum of their
+varieties where a centre needs the product (`autonomy_gap`, `F`), a shared imbalance closes with one full
+correction and oscillates with two (`single_corrector_iff`, `F`), and no partial audit certifies the whole
+(`audit_certifies_iff`, `F`; [`QLF_ViableSystem`](lean/QLF_ViableSystem.lean),
+[`Viable_System_QLF.md`](Viable_System_QLF.md)). That real organizations are viable for these reasons is conjecture.
 Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
 [`Large_Numbers_QLF.md`](Large_Numbers_QLF.md) sorts Dirac's ratios into closure invariants (`α`, `m_p/m_e`,
 `m_P/m_p`) and capacity counts (the census depth `n`), so `N₁ ≈ N₂` is an epoch and `G` stays fixed, as

@@ -111,5 +111,5 @@ What one question is expected to tell is the entropy of its answer (P41, `inquir
 [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)); optimal design over sequences of questions is not formalized. Reading this as *science is
 the universe interrogating itself* is a reading.
 
-Related: [`Social_Principles.md`](Social_Principles.md) · [`Principle_Ladder.md`](Principle_Ladder.md) ·
+Related: [`Social_Principles.md`](Social_Principles.md) · [`Viable_System_QLF.md`](Viable_System_QLF.md) · [`Principle_Ladder.md`](Principle_Ladder.md) ·
 [`Principles.md`](Principles.md) · [`ScientificApproach.md`](ScientificApproach.md)

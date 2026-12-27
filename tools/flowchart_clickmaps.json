@@ -195,6 +195,7 @@
   "OBA": "lean/QLF_MultiObserver.lean",
   "DIA": "Big_Ideas.md",
   "BIG": "Big_Ideas.md",
-  "RAT": "Rationalization.md"
+  "RAT": "Rationalization.md",
+  "VSM": "Viable_System_QLF.md"
  }
 ]
