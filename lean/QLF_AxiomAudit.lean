@@ -223,6 +223,8 @@ import QLF_Agency
 import QLF_ClosureInference
 import QLF_BlindSpot
 import QLF_LatentPrediction
+import QLF_BigIdeas
+import QLF_Rationalization
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
@@ -1781,6 +1783,35 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.LatentPrediction.joint_inquiry_ge
 #print axioms QLF.LatentPrediction.copied_answer_adds_nothing
 #print axioms QLF.LatentPrediction.inquiry_needs_cooperation
+#print axioms QLF.BigIdeas.dp_run_le
+#print axioms QLF.BigIdeas.dp_block_le
+#print axioms QLF.BigIdeas.dp_blocks_le
+#print axioms QLF.BigIdeas.bounded_ways_le
+#print axioms QLF.BigIdeas.card_level
+#print axioms QLF.BigIdeas.all_ways
+#print axioms QLF.BigIdeas.bounded_share_tendsto_zero
+#print axioms QLF.BigIdeas.held_open_adds
+#print axioms QLF.BigIdeas.closed_parts_max
+#print axioms QLF.BigIdeas.closed_parts_within
+#print axioms QLF.BigIdeas.long_and_quick
+#print axioms QLF.BigIdeas.dialectic
+#print axioms QLF.BigIdeas.antithesis_exists
+#print axioms QLF.Rationalization.every_conclusion_closes
+#print axioms QLF.Rationalization.free_support_says_nothing
+#print axioms QLF.Rationalization.fixed_records_decide
+#print axioms QLF.Rationalization.allowance_iff
+#print axioms QLF.Rationalization.one_invented_twist
+#print axioms QLF.Rationalization.accounts_right_le_records
+#print axioms QLF.Rationalization.forgotten_zero_iff
+#print axioms QLF.Rationalization.forgotten_uniform
+#print axioms QLF.Rationalization.card_way
+#print axioms QLF.Rationalization.way_closes
+#print axioms QLF.Rationalization.closed_idea_forgets
+#print axioms QLF.Rationalization.story_of_closed_idea
+#print axioms QLF.Rationalization.square_commutes
+#print axioms QLF.Rationalization.square_operators
+#print axioms QLF.Rationalization.no_story_for_all_six
+#print axioms QLF.Rationalization.any_five_have_a_story
 #print axioms QLF.ClosureInference.closure_infers_complement
 #print axioms QLF.ClosureInference.term_ge
 #print axioms QLF.ClosureInference.term_eq

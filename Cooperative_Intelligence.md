@@ -462,5 +462,8 @@ It is a useful prior example for the Quantum-OS side, specifically the certifica
 4. Cooperation and inquiry together: about a parity, one member's answer is worth nothing and all of them a
    full bit (`inquiry_needs_cooperation`, [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean);
    [`JEPA_QLF.md`](JEPA_QLF.md) §4). Who asks which question next is open.
+   Agreement by everyone comes no more often than the slowest member, and a wrong conclusion each member can
+   close alone can fail only when they close together ([`Big_Ideas.md`](Big_Ideas.md),
+   [`Rationalization.md`](Rationalization.md)).
 5. The Quantum-OS side, as an issue there: cooperative listener, provenance graph, certificates and the
    five-arm experiment, kept separate from the frozen `quantum-os#322` controller experiment.

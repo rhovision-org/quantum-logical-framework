@@ -430,5 +430,6 @@ lean_lib QLF where
     `QLF_ConsciousFacets, `QLF_InformationSelection, `QLF_StraightLineKakeya, `QLF_FrequencyGradient,
     `QLF_PerpetualClock, `QLF_PerspectiveAction, `QLF_WhitescarverClock,
     `QLF_TargetRecovery, `QLF_DiscreteTwistor, `QLF_ZFAHedron, `QLF_VacuumHelicity, `QLF_InsightSynergy, `QLF_TwoSidedUncertainty, `QLF_BlindSpot,
-    `QLF_LatentPrediction
+    `QLF_LatentPrediction,
+    `QLF_BigIdeas, `QLF_Rationalization
   ]

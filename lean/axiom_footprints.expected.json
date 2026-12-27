@@ -454,6 +454,63 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.BigIdeas.all_ways": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.antithesis_exists": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.bounded_share_tendsto_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.bounded_ways_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.card_level": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.closed_parts_max": [
+    "propext"
+  ],
+  "QLF.BigIdeas.closed_parts_within": [
+    "propext"
+  ],
+  "QLF.BigIdeas.dialectic": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.dp_block_le": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.dp_blocks_le": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.dp_run_le": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.held_open_adds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.BigIdeas.long_and_quick": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.BlackHoleInfall.escape_possible_iff_radius": [
     "Classical.choice",
     "Quot.sound",
@@ -5256,6 +5313,82 @@
     "propext"
   ],
   "QLF.QuantumLogic.sup_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.accounts_right_le_records": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.allowance_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.any_five_have_a_story": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.card_way": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.closed_idea_forgets": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.every_conclusion_closes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.fixed_records_decide": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.forgotten_uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.forgotten_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.free_support_says_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.no_story_for_all_six": [
+    "propext"
+  ],
+  "QLF.Rationalization.one_invented_twist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.square_commutes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.square_operators": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.story_of_closed_idea": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Rationalization.way_closes": [
     "Classical.choice",
     "Quot.sound",
     "propext"

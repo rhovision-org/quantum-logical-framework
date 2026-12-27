@@ -618,6 +618,60 @@ physical law by association.
   closure network itself raises is open.
 - **Depends on.** P26. **Status.** Proved, elementary; *Internal*.
 
+### P42 · Almost every way of closing a long history is too deep for a fixed listener
+- **Statement.** For every capacity `R`, the share of the `C(2n,n)` balanced histories of length `2n` that
+  close within `R` tends to zero. Distinctions held open add to depth; parts that each close do not, so a
+  history made of closed parts is as deep as its deepest part.
+- **Anchors.** `bounded_share_tendsto_zero`, `bounded_ways_le`, `all_ways`, `held_open_adds`,
+  `closed_parts_max`, `closed_parts_within` ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean);
+  [`Big_Ideas.md`](Big_Ideas.md)).
+- **Exceptions.** Length alone does not make a history slow: the same `2d` distinctions can close in one
+  pass or need all `d` (`long_and_quick`).
+- **Limits.** One conjugate pair of phases, each history counted once. A share of ways is a frequency, not
+  a priority and not a probability in time. Passes are not seconds. Minds and societies are C48.
+- **Depends on.** P15, P16. **Status.** Proved; *Internal*.
+
+### P43 · An open thesis closes only with its exact opposite
+- **Statement.** If an open history `T` closes with `A`, then `A` is open too, carries the opposite ledger
+  and is at least as long as `T` is unbalanced. Such an `A` always exists, and the least has exactly that
+  length. The pair closes in either order and folds to a Pauli scalar.
+- **Anchors.** `dialectic`, `antithesis_exists` ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean);
+  [`Big_Ideas.md`](Big_Ideas.md) §5); `countBalanced_append_iff`, `forced_sharing`, `mirror_closes`
+  ([`QLF_Discoveries2026`](lean/QLF_Discoveries2026.lean)).
+- **Exceptions.** A history that is already closed needs no opposite, and only a closed one can be added to
+  it without opening it.
+- **Limits.** Composed from known ledger facts. That an argument's thesis and antithesis are such a pair is
+  a reading; a contrary that is not the exact opposite leaves the pair open.
+- **Depends on.** P01. **Status.** Proved, elementary; *Internal*.
+
+### P44 · Free support closes any conclusion; fixed records decide
+- **Statement.** Every open history has a completion, so whether a conclusion can be made to close is
+  settled in advance and worth zero information. With records fixed first, only one ledger closes. With at
+  most `k` invented twists, a conclusion closes iff it misses the records by at most `k`.
+- **Anchors.** `every_conclusion_closes`, `free_support_says_nothing`, `fixed_records_decide`,
+  `allowance_iff`, `one_invented_twist` ([`QLF_Rationalization`](lean/QLF_Rationalization.lean);
+  [`Rationalization.md`](Rationalization.md)). Quantum instance, after Peres (1990) and Mermin (1990):
+  any five of six joint questions have values fixed in advance and all six do not (`square_operators`,
+  `any_five_have_a_story`, `no_story_for_all_six`).
+- **Exceptions.** Completion is also how problems are solved; it misleads only when the completion is
+  counted as a record. A supplied reason can be true.
+- **Limits.** Fixed records decide which conclusion closes, not whether the records are true. People and
+  language models are C49.
+- **Depends on.** P41, P43. **Status.** Proved, elementary; the square is a classical theorem; *Internal*.
+
+### P45 · What was forgotten is the room a made-up story has
+- **Statement.** The forgotten entropy `H(X | D X)` is zero iff the memory settles the history. Any account
+  told from the memory alone is right for at most one history per memory. A closed length-`2n` history
+  forgets its route: at equal weight, `log C(2n,n)`, and an account of the route from the result is right
+  for at most one of the `C(2n,n)`.
+- **Anchors.** `forgotten_zero_iff`, `accounts_right_le_records`, `closed_idea_forgets`,
+  `story_of_closed_idea` ([`QLF_Rationalization`](lean/QLF_Rationalization.lean);
+  [`Rationalization.md`](Rationalization.md) §3).
+- **Exceptions.** A record that keeps the route forgets nothing about it, at the cost of holding that
+  entropy (`chain_rule`).
+- **Limits.** Finite, deterministic memories; the weight on routes is an input.
+- **Depends on.** P26, P31, P42. **Status.** Proved, elementary; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -673,6 +727,8 @@ Each row says what is already proved, what is not, and the gate.
 | **C45** | **Memory loss leaves abstractions that feed fantasy and connect people** (Jim, 2026-12-19: "when we lose specific memories we retain an abstraction that feeds dreams/fantasies. Aging connects us at an abstract level when we have memory loss"). *Dreams and fantasies are completions of retained abstractions; age-related forgetting is a common coarsening, so it merges people onto shared abstractions.* | The structure is P31: forgetting only adds completions, a completion is indistinguishable from the memory by the abstraction, keeps what survived and varies only what was lost; a common forgetting merges and never separates ([`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean); [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md)). Known data: confabulation in dementia and Korsakoff's syndrome (Kopelman 1987; Schnider 2003) agrees with `completion_indistinguishable`. | That aging forgets *in common* is the hypothesis; idiosyncratic forgetting separates (`idiosyncratic_forgetting_separates`). Merging is common ground, not communication (C13). The loss destroys information (`merge_cost`, C40). Tests run retrospectively ([`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md) §6a, [`QLF_CommonForgetting`](lean/QLF_CommonForgetting.lean)): gist kept, detail varied **holds** in healthy aging (Koutstaal & Schacter 1997; Piolino et al. 2002) and temporal-context confabulation (Schnider & Ptak 1999); **exceptions** in Alzheimer's disease, where gist degrades too (Budson et al. 2000), and in fantastic confabulation (`gist_violation_excluded`). Idiosyncratic forgetting still merges through chains (`common_coarsening_iff`, `chain_merges_without_common_step`); projection onto a shared gist is common (`shared_gist_merges`); whether gists are shared across people is open. Dreams carry fragments, not replays (Fosse et al. 2003): agreement only. | Structure proved (P31, `QLF_CommonForgetting`); gist clause restricted by retrospective agreement; aging and dream clauses conjecture. |
 | **C46** | **Blind spots in minds and AI are self-reinforcing forced closures** (Jim, 2026-12-24: "wanting to believe things just because it makes other things easier in spite of having information to the contrary, blind spots actively reinforced?"). *A mind or a trained model that has lost the source of its own completions counts them as records, until contradiction costs more than it can pay.* | The structure is P32 ([`QLF_BlindSpot`](lean/QLF_BlindSpot.lean); [`Blind_Spots.md`](Blind_Spots.md) §7). Retrospective agreements: repeated suggestion creates confident false memories (Zaragoza & Mitchell 1996); repetition raises belief (Hassan & Barber 2021); models trained on their own output lose the tails (Shumailov et al. 2024), and keeping the real data avoids it (Gerstgrasser et al. 2024). | The truth effect flattens in rated truth; without a calibrated map to odds that does not decide whether the replay factor is constant, or whether its product is bounded (`fading_replay_bounded`). Most tested beliefs are not blind spots: corrections are generally accepted (Wood & Porter). Neither `K` nor `r` has been measured. Gate, not run: labelled against unlabelled self-generated support in a language model. Nothing here is special to a quantum brain. | Structure proved (P32); minds and AI conjecture, restricted by the exceptions. |
 | **C47** | **A mind needs intelligence, cooperation and inquiry** (Jim, 2026-12-27: "key missing pieces are intelligence, cooperation, ?"; the third piece is proposed here). *Intelligence keeps the distinctions that predict and can be checked; cooperation resolves what no member can; inquiry asks where the answer is not settled.* | Each has a failure the others do not repair, proved in its own model: perfect prediction by a collapsed latent (`collapse_predicts`, P40); every proper coalition blind to parity (`parity_coalition_blind`); consensus with no observation the same in every world (`unobserved_consensus_world_free`); prediction error alone gives no reason to ask (`settled_question_least`, P41) ([`JEPA_QLF.md`](JEPA_QLF.md) §4). | That these three are all that is missing, and that they describe real minds or AI. Gate: a learner with each piece removed in turn, criterion fixed first. An inquiry that arises from the network's own closures is open. | Conjecture. |
+| **C48** | **Big ideas are slow because of what they hold open** (Jim, 2026-12-27: "why big ideas are slow"). *In minds and societies the time to acceptance follows the depth an idea must hold open, not its length.* | The structure is P42 ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean); [`Big_Ideas.md`](Big_Ideas.md)). Retrospective context, not tests: novel papers are recognized late (Wang, Veugelers & Stephan 2017); delayed recognition is not exceptional (Ke et al. 2015); outsiders enter a field after a star dies (Azoulay et al. 2019). | An idea whose parts close along the way is not slow, however long (`closed_parts_within`). Gate, not run: reorder an argument at fixed length and content, and compare who follows it and how soon. | Structure proved (P42); minds and societies conjecture. |
+| **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, not run: fix the records first, or keep the route, and compare the rate of well-argued wrong conclusions at equal effort. | Structure proved (P44, P45); people and AI conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

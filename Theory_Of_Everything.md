@@ -109,6 +109,8 @@ interaction; the logical complexity inside them is far larger.
 | Minds and collectives | [Consciousness.md](Consciousness.md), [Forgetting_Merges_Perspectives.md](Forgetting_Merges_Perspectives.md), [Blind_Spots.md](Blind_Spots.md), [Conscious_Update_Rule.md](Conscious_Update_Rule.md), [QLF_as_Intelligence.md](QLF_as_Intelligence.md), [Game_Theory_QLF.md](Game_Theory_QLF.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 | Regulation, inquiry and societies: only variety absorbs variety, the ledger is the minimal sufficient record, and the social principles built on them | [Requisite_Variety.md](Requisite_Variety.md), [Social_Principles.md](Social_Principles.md), [Information_Selection.md](Information_Selection.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 | Learned world models: the latent that can be predicted and checked is the ledger, and a question is worth the entropy of its answer | [JEPA_QLF.md](JEPA_QLF.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
+| Why big ideas are slow: a fixed listener can receive a vanishing share of the ways a long idea closes, unless its parts close along the way | [Big_Ideas.md](Big_Ideas.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
+| Why rationalization closes wrong conclusions: free support closes anything, and what was forgotten is the room for a story | [Rationalization.md](Rationalization.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 
 ### 4a. The cooperative-construction spine
 
