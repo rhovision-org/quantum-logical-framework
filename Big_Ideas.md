@@ -117,7 +117,11 @@ would start.
 - **C48 (conjecture).** *Ideas in minds and societies are slow for this reason: the time to acceptance
   follows the depth that must be held open, not the length.* It would fail if, with length and
   difficulty of the parts held fixed, reordering an argument to close parts early made no difference to
-  how many people follow it or how soon. No such test has been run here.
+  how many people follow it or how soon. No such test on people has been run here.
+- **What was tested.** In three small language models the prediction failed: at a fixed length, lists
+  that held more open were answered better, not worse. A published experiment on 50 code reviewers
+  leaned the predicted way without reaching significance. Both are in [`Conjecture_Tests.md`](Conjecture_Tests.md). For people and societies
+  C48 stays open.
 
 ## See also
 

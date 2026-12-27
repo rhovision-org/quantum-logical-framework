@@ -45,9 +45,13 @@ P1 (P45 and C49 in people; Salmen, Ermark and Fiedler, doi:10.5281/zenodo.445743
      b. mean pull is larger for `Know` than for `Remember`, one-sided permutation p < 0.05.
    HOLDS if both; FAILED if either mean difference has the wrong sign; otherwise UNDETERMINED.
    Only the column names, the first rows and the group sizes were looked at before this was fixed.
+
+RESULTS (criteria commit e13b9a9e, unchanged since): L1 FAILED, L2 FAILED, L3 MIXED (gemma only),
+L4 FAILED, P1 FAILED. Stored in data/conjecture_tests/. `posthoc` is an analysis added afterwards.
 """
 import argparse
 import json
+import re
 import sys
 import time
 
@@ -292,9 +296,19 @@ def people(path, reps=100000):
             "p_a": pa, "p_b": pb, "verdict": verdict}
 
 
+def posthoc(r):
+    """Added after the results: in `argue`, did the explanation name an answer other than the one given?"""
+    named = [re.search(r"answer (?:is|provided is|,)?\W*([A-D])\b", t["because_wrong"]) for t in r["L23_texts"]]
+    other = np.array([m is not None and LETTERS.index(m[1]) != t["wrong"]
+                      for m, t in zip(named, r["L23_texts"])])
+    took = np.array(r["L23"]["argue_wrong"])
+    return {"named another": int(other.sum()), "wrong taken there": int(took[other].sum()),
+            "others": int((~other).sum()), "wrong taken in others": int(took[~other].sum())}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("mode", choices=("llm", "people", "verdict"))
+    ap.add_argument("mode", choices=("llm", "people", "verdict", "posthoc"))
     ap.add_argument("files", nargs="+")
     ap.add_argument("--arc")
     ap.add_argument("--out")
@@ -302,6 +316,10 @@ def main():
     a = ap.parse_args()
     if a.mode == "people":
         print(json.dumps(people(a.files[0]), indent=1))
+    elif a.mode == "posthoc":
+        for f in a.files:
+            r = json.load(open(f))
+            print(r["model"], posthoc(r))
     elif a.mode == "verdict":
         rs = [json.load(open(f)) for f in a.files]
         vs = [judge(r) for r in rs]

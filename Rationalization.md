@@ -146,7 +146,12 @@ not write returns the verdict ([`AI.md`](AI.md)).
 - **Equal weights in §3 are a choice.** Other weights give a smaller entropy.
 - **C49 (conjecture).** *In people and language models, wrong conclusions close because the support is
   free and the route is forgotten.* It would fail if requiring the records first, or keeping the route,
-  did not lower the rate of well-argued wrong conclusions at equal effort. That has not been run here.
+  did not lower the rate of well-argued wrong conclusions at equal effort.
+- **What was tested.** In three small language models, writing facts first did not help: a wrong answer
+  proposed afterwards was accepted more often than one the model had to argue for. Keeping the route
+  helped in one model of three. In people, those who said they remembered a judgment were pulled toward
+  hindsight as much as those who only knew it. So the remedies in §6 are not supported by these tests.
+  Details and limits are in [`Conjecture_Tests.md`](Conjecture_Tests.md).
 
 ## See also
 
