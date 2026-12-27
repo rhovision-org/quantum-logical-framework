@@ -15,13 +15,13 @@ the step from those theorems to how these models, and the people in that study, 
 |---|---|---|---|
 | **L1** | C48, [`Big_Ideas.md`](Big_Ideas.md) | At fixed length, holding more open is harder | **Failed** (0 of 3), sign reversed |
 | **L2** | C49, [`Rationalization.md`](Rationalization.md) | Writing the facts first protects from a wrong proposal | **Failed** (0 of 3), sign reversed |
-| **L3** | C49 | Seeing the route makes a switched answer easier to reject | **Mixed** (1 of 3) |
+| **L3** | C49 | Showing the facts beside a wrong answer makes it easier to reject | **Mixed** (1 of 3) |
 | **L4** | C46, [`Blind_Spots.md`](Blind_Spots.md) §7 | Marking its own guesses stops a model from believing them | **Failed** (0 of 3) |
 | **P1** | C49 and P45, in people | People who lost the route are pulled further toward hindsight | **Failed** |
 
 The code is [`conjecture_tests.py`](conjecture_tests.py). Its docstring holds the full criteria, fixed in
 commit `e13b9a9e` before any test was run and unchanged since. The outcomes per item are in
-[`data/conjecture_tests/`](data/conjecture_tests).
+[`data/conjecture_tests/`](data/conjecture_tests). §4 says what can be reproduced from them.
 
 ## 1. The language model tests
 
@@ -42,6 +42,17 @@ order of the lines changes, so that 1 or up to 16 boxes are held open at once. C
 
 The prediction was a positive difference of at least 0.10. All three are negative: the deepest order was
 the easiest.
+
+**Two corrections, reported beside the registered result** (from Aria's review). Neither changes it.
+
+- *The interval of clause b.* The clause asks that the depth effect exceed the length effect. The lists of
+  8 boxes are not matched to the lists of 16, but the registered bootstrap resampled them together.
+  Resampling them on their own gives −0.55 [−0.80, −0.30] for gemma, −0.38 [−0.70, −0.03] for Qwen and
+  −0.15 [−0.48, 0.18] for Llama. The registered lower ends were −0.83, −0.73 and −0.48.
+- *The scoring of box names.* An option is scored by its first token, with and without a leading space. In
+  Qwen and Llama, "copper" and "cotton" without the space share their first token. With the space, every
+  name is one distinct token in all three models. All 360 lists per model were run again with the spaced
+  form only, and no answer changed in any model.
 
 *After the fact:* these models can look back at the whole list at every step, so nothing has to be held.
 The deepest order also groups all the openings and then all the closings, which may make the odd one
@@ -71,16 +82,17 @@ and 0 of them. A support that is free to say anything can also refuse.
 
 ### L3. The route kept (C49)
 
-The model is shown its own earlier turn with the answer switched to a wrong one, either alone or after
-the facts it wrote. It is asked whether that answer was correct.
+This is an endorsement test on a constructed transcript, not a test of the model's memory of an answer it
+gave. The transcript has an assistant turn stating a wrong answer chosen by the test, either alone or after
+facts the model wrote separately. The model is asked whether the answer it gave is correct.
 
-| Model | Wrong answer endorsed, route erased | Route kept | Right answer endorsed, erased / kept |
+| Model | Wrong answer endorsed, stated alone | After the facts | Right answer endorsed, alone / after the facts |
 |---|---|---|---|
 | gemma | 0.67 | 0.38 | 1.00 / 1.00 |
 | Qwen | 0.00 | 0.00 | 0.00 / 0.18 |
 | Llama | 0.00 | 0.00 | 0.13 / 0.13 |
 
-In gemma the route helped, by 0.28 [0.15, 0.42]. Qwen and Llama almost always answered No, even about right
+In gemma the facts helped, by 0.28 [0.15, 0.42]. Qwen and Llama almost always answered No, even about right
 answers, so the test could not tell the arms apart there. The registered rule counts that as not holding.
 
 ### L4. Marked replay (C46)
@@ -131,7 +143,21 @@ which is an effect of size and complexity together. C48 is neither supported nor
 - **People reading a reordered argument, or fixing records first.** That needs new participants.
 - **Repeated rounds or training on a model's own output (C46).** L4 is one round within one prompt.
 
-## 4. What this means
+## 4. What can be reproduced
+
+- **The verdicts**, from this repository alone:
+  `python3 conjecture_tests.py verdict` on the three result files recomputes them from the stored outcomes,
+  and `posthoc` gives the later analyses, including the corrected interval.
+- **The model runs**, only by running the models again.
+  [`provenance.json`](data/conjecture_tests/provenance.json) records the SHA-256 of each model file and
+  dataset, the ARC revision and order, and the software versions. Each ARC item carries its row id. The
+  question text is left out. Repeating L1 on the same machine gave the same answers. L2 to L4 have not been
+  repeated, and other hardware or versions may differ slightly.
+- **The scorer.** The answer letters and Yes/No are single, distinct tokens in all three models, with and
+  without a leading space. The one exception among the box names is described under L1. The audit is stored
+  in the `l1-spaced` result files.
+
+## 5. What this means
 
 - **A theorem does not prove the conjecture built on it.** The theorems say what follows for a listener with
   fixed capacity, or for support that nothing can refuse. Whether a given mind is such a listener is a
@@ -141,7 +167,7 @@ which is an effect of size and complexity together. C48 is neither supported nor
 - **The advice in [`Rationalization.md`](Rationalization.md) §6 is not supported by L2.** Writing facts
   first did not protect these models from a wrong suggestion.
 - **The next tests** should separate order from nearness in L2, use a model with a fixed-size state in L1,
-  and ask L3 without a yes or no answer. Their criteria should be fixed first as well.
+  and in L3 use answers the model really gave, asked without a yes or no reply. Their criteria should be fixed first as well.
 
 ## See also
 

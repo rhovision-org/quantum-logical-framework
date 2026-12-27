@@ -32,6 +32,20 @@ class Statistics(unittest.TestCase):
         v, lo, hi = ct.interval([[1] * 30, [0] * 30], lambda m: m[0] - m[1])
         self.assertEqual((v, lo, hi), (1, 1, 1))
 
+    def test_unpaired_interval_keeps_the_value(self):
+        c = {"n16d1": [0, 1] * 10, "n16d16": [1] * 20, "n8d1": [1] * 15}
+        v, lo, hi = ct.l1_unpaired(c, 500)
+        self.assertAlmostEqual(v, -1.0)
+        self.assertTrue(lo <= v <= hi)
+
+
+class Scoring(unittest.TestCase):
+    def test_audit_finds_a_shared_first_token(self):
+        words = {"copper": [1, 2], "cotton": [1, 3]}
+        out = ct.audit(lambda b: words.get(b.decode(), [hash(b)]))
+        self.assertEqual(out["boxes, bare"]["shared first token"], [["copper", "cotton"]])
+        self.assertEqual(out["boxes, spaced"]["shared first token"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

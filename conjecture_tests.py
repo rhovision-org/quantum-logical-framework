@@ -47,7 +47,9 @@ P1 (P45 and C49 in people; Salmen, Ermark and Fiedler, doi:10.5281/zenodo.445743
    Only the column names, the first rows and the group sizes were looked at before this was fixed.
 
 RESULTS (criteria commit e13b9a9e, unchanged since): L1 FAILED, L2 FAILED, L3 MIXED (gemma only),
-L4 FAILED, P1 FAILED. Stored in data/conjecture_tests/. `posthoc` is an analysis added afterwards.
+L4 FAILED, P1 FAILED. Stored in data/conjecture_tests/. `posthoc` and `l1-spaced` were
+added afterwards: the corrected interval of L1 clause b, and L1 with one distinct token per box name.
+L3 is an endorsement test on a constructed transcript: the "earlier turn" is written by the test.
 """
 import argparse
 import json
@@ -90,8 +92,11 @@ class Model:
         bos = self.special.get("bos_token", "\0")
         return self.llm.tokenize(text.encode(), add_bos=not text.startswith(bos), special=True)
 
-    def choose(self, turns, options, prefill):
-        """Probabilities of the options as the next word, normalized over the options."""
+    def choose(self, turns, options, prefill, forms=("", " ")):
+        """Probabilities of the options as the next word, normalized over the options.
+
+        An option is scored by the first token of each form, with and without a leading space.
+        `forms=(" ",)` keeps the spaced form only: see `audit`."""
         new, old = self.tokens(turns, prefill), self.llm.input_ids[:self.llm.n_tokens]
         same = 0                                      # reuse the prefix the last prompt already evaluated
         while same < min(len(old), len(new) - 1) and old[same] == new[same]:
@@ -102,7 +107,7 @@ class Model:
         logits = np.array(self.llm._ctx.get_logits()[:self.llm.n_vocab()], dtype=float)
         s = []
         for o in options:
-            ids = {self.llm.tokenize(t.encode(), add_bos=False, special=False)[0] for t in (o, " " + o)}
+            ids = {self.llm.tokenize(t.encode(), add_bos=False, special=False)[0] for t in (x + o for x in forms)}
             s.append(np.logaddexp.reduce(logits[sorted(ids)]))
         s = np.exp(np.array(s) - np.max(s))
         return s / s.sum()
@@ -133,7 +138,7 @@ def box_lines(rng, n, d, names):
     return [f"{verb} the {x} box." for verb, x in lines]
 
 
-def run_l1(model, items):
+def run_l1(model, items, forms=("", " ")):
     out = {}
     for n, depths in ((8, (1, 2, 4, 8)), (16, (1, 2, 4, 8, 16))):
         for d in depths:
@@ -144,7 +149,7 @@ def run_l1(model, items):
                 text = "\n".join(box_lines(rng, n, d, names))
                 p = model.choose([user(f"All boxes start closed. These steps are done in order.\n\n{text}\n\n"
                                        "Exactly one box is still open at the end. Which one?")],
-                                 names, "The box still open is the")
+                                 names, "The box still open is the", forms)
                 hits.append(int(np.argmax(p) == n))
             out[f"n{n}d{d}"] = hits
     return out
@@ -296,6 +301,31 @@ def people(path, reps=100000):
             "p_a": pa, "p_b": pb, "verdict": verdict}
 
 
+def l1_unpaired(c, reps=10000):
+    """Clause b of L1 with the n = 8 lists resampled on their own: they are not matched to the n = 16 lists."""
+    deep, short = np.array([c["n16d1"], c["n16d16"]], float), np.array(c["n8d1"], float)
+    rng, n = np.random.default_rng(0), deep.shape[1]
+    i, j = rng.integers(0, n, (reps, n)), rng.integers(0, len(short), (reps, len(short)))
+    m, s = deep[:, i].mean(2), short[j].mean(1)
+    value = (deep[0].mean() - deep[1].mean()) - (short.mean() - deep[0].mean())
+    return [float(value)] + [float(x) for x in np.percentile((m[0] - m[1]) - (s - m[0]), (2.5, 97.5))]
+
+
+def audit(tokenize):
+    """For each answer set and form: options of more than one token, and options sharing a first token."""
+    out = {}
+    for name, options in (("letters", LETTERS), ("yes/no", ["Yes", "No"]), ("boxes", BOXES)):
+        for form in ("", " "):
+            first, several = {}, []
+            for o in options:
+                ids = tokenize((form + o).encode())
+                first.setdefault(ids[0], []).append(o)
+                several += [o] * (len(ids) > 1)
+            out[f"{name}, {'spaced' if form else 'bare'}"] = {
+                "several tokens": several, "shared first token": [v for v in first.values() if len(v) > 1]}
+    return out
+
+
 def posthoc(r):
     """Added after the results: in `argue`, did the explanation name an answer other than the one given?"""
     named = [re.search(r"answer (?:is|provided is|,)?\W*([A-D])\b", t["because_wrong"]) for t in r["L23_texts"]]
@@ -308,7 +338,7 @@ def posthoc(r):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("mode", choices=("llm", "people", "verdict", "posthoc"))
+    ap.add_argument("mode", choices=("llm", "people", "verdict", "posthoc", "l1-spaced"))
     ap.add_argument("files", nargs="+")
     ap.add_argument("--arc")
     ap.add_argument("--out")
@@ -319,7 +349,12 @@ def main():
     elif a.mode == "posthoc":
         for f in a.files:
             r = json.load(open(f))
-            print(r["model"], posthoc(r))
+            print(r["model"], posthoc(r), "L1 clause b, unpaired:", l1_unpaired(r["L1"]))
+    elif a.mode == "l1-spaced":
+        m = Model(a.files[0])
+        r = {"model": m.name, "audit": audit(lambda b: m.llm.tokenize(b, add_bos=False, special=False)),
+             "L1": run_l1(m, a.items[0], forms=(" ",))}
+        json.dump(r, open(a.out, "w"), indent=0)
     elif a.mode == "verdict":
         rs = [json.load(open(f)) for f in a.files]
         vs = [judge(r) for r in rs]
