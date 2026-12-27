@@ -40,7 +40,9 @@ These are short proofs. They rest on `query_answer_iff_closure`
 
 A predictor proposes; something must decide. A test on the two embeddings decides closure iff the
 embedding refines the ledger (`gate_iff_refines_ledger`), so a collapsed latent checks nothing
-(`collapsed_cannot_gate`). Put the two halves together:
+(`collapsed_cannot_gate`). The theorem says such a relation on embeddings exists. It does
+not give a procedure for computing it from an arbitrary embedding. For the ledger itself the test is
+executable: compare two integer vectors (`latent_gate_sound`). Put the two halves together:
 
 > **An embedding is both exactly predictable and able to check a proposal iff it has exactly the
 > ledger's classes** (`predictable_and_checkable_iff_ledger`).
@@ -119,7 +121,8 @@ closures is open, as it is for agency ([`Principle_Ladder.md`](Principle_Ladder.
 
 [`masked_twist_learner.py`](masked_twist_learner.py) trains a small float network by masked prediction on
 closed histories of eight twists. It is told nothing about ledgers. The criteria were committed before
-the first full run, and all numbers are on held-out words, for three seeds.
+the first full run. There are three seeds, and the closed histories used to evaluate it are built from
+held-out words.
 
 | Test | Criterion | Result | |
 |---|---|---|---|
@@ -127,6 +130,18 @@ the first full run, and all numbers are on held-out words, for three seeds.
 | | ranks closed above one-twist errors, AUC above 0.95 | 0.982 to 0.990 | met |
 | T2 shuffled data (no closure) | AUC between 0.45 and 0.55 | 0.500 to 0.507 | pass |
 | T3 closed data, penalty off | collapses | error and variance below 10⁻⁴ | pass |
+
+**Corrected evaluation** (added after review; the table above is the registered one). In the registered
+AUC the closed pairs were held out but 74 to 76 % of the one-twist errors were words seen in training,
+and ties counted in favour of the closed side. With errors drawn only from held-out words and ties
+counted as one half, on the same trained models:
+
+| Test | Corrected AUC | Closed pairs with a held-out one-twist error | |
+|---|---|---|---|
+| T1 closed data, penalty on | 0.982 to 0.990 | at least 99.8 % | AUC met; T1 still **fails** on the variance |
+| T2 shuffled data | 0.487 to 0.502 | at least 99.7 % | pass |
+
+T3 has no AUC criterion and is unchanged. The few pairs without a held-out error are left out.
 
 T1 needed both parts, so it fails. The learner checks closure well on words it has not seen, but its latent
 is not cleanly the ledger. For scale, about 70 % of the variance sits inside ledger classes when the data are shuffled.

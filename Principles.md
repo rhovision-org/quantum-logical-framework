@@ -600,7 +600,9 @@ physical law by association.
   `collapsed_cannot_gate`). With no constraint between context and mask, only a constant one is
   predictable (`unconstrained_only_collapse`). The fold phase is not predictable
   (`phase_not_predictable`).
-- **Limits.** Exact and noiseless; says nothing about what training finds. A toy learner checks closure
+- **Limits.** Exact and noiseless; says nothing about what training finds. "Can check" means that a
+  relation on embeddings exists, not that a procedure for it is given; the integer ledger comparison is
+  the executable case. A toy learner checks closure
   well but misses its registered criterion for the ledger classes
   ([`masked_twist_learner.py`](masked_twist_learner.py)). P28 is the measure form.
 - **Depends on.** P26, P28. **Status.** Proved, elementary; *Internal*.

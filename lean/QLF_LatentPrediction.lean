@@ -115,7 +115,9 @@ theorem phase_not_predictable : ¬ ∃ P, Predicts Closes twistMatrixFold P := b
 
 /-! ## 3. What a latent can check -/
 
-/-- A test `g` on the embeddings of context and proposal decides closure. -/
+/-- The relation `g` on the embeddings of context and proposal holds exactly when they close. `g` is any
+relation: its existence is not a decision procedure. The integer comparison of `latent_gate_sound` is the
+executable instance. -/
 def Gates {V : Type*} (E : List Twist → V) (g : V → V → Prop) : Prop :=
   ∀ c m, g (E c) (E m) ↔ Closes c m
 

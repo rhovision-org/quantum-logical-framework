@@ -15,8 +15,8 @@ What lean/QLF_LatentPrediction.lean proves about the exact case, and what is mea
                             -> `auc`: ranking closed above near-miss proposals by latent error
   collapse_predicts, unconstrained_only_collapse   -> the two controls
 
-CRITERIA, fixed before the first full run. All numbers are on words held out of training, and must
-hold for every seed:
+CRITERIA, fixed before the first full run, and must hold for every seed. Closed pairs and `within` use
+words held out of training; for the registered `auc`, see CORRECTED below:
   T1  closed data, penalty on:   within < 0.05 and auc > 0.95
   T2  shuffled data, penalty on: 0.45 < auc < 0.55   (no closure, nothing to learn)
   T3  closed data, penalty off:  latent error < 1e-3 and total variance of E < 1e-2   (collapse)
@@ -24,6 +24,10 @@ Near misses differ from a closed proposal in one twist, so length and most of th
 
 RESULT (default settings, three seeds): T1 FAILS, T2 and T3 pass. In T1 the check criterion holds
 (auc 0.982 to 0.990) but 8 to 9 % of the latent variance stays inside ledger classes (criterion 5 %).
+CORRECTED evaluation, added after review on PR #456, same models and closed pairs: the registered near
+misses were 74 to 76 % training words, and ties counted for the closed side. With held-out near misses
+and ties at one half, auc is 0.982 to 0.990 in T1 and 0.487 to 0.502 in T2 (coverage at least 99.7 %).
+No verdict changes: T1 still fails, T2 and T3 still pass.
 Post hoc, --steps 20000 brings one seed to 0.018 and leaves the other two at 0.08.
 This is a toy: it shows whether gradient descent finds the ledger here, not that it does at scale.
 """
@@ -110,8 +114,41 @@ def train(rng, pairs, steps, lam, shuffle, batch=512, lr=2e-3):
     return p
 
 
+def auc_score(good, bad):
+    """Chance that a random `good` error is below a random `bad` one. A tie counts one half."""
+    bad = np.sort(bad)
+    below = np.searchsorted(bad, good, "left")
+    upto = np.searchsorted(bad, good, "right")
+    return 1 - (below + upto).sum() / (2 * len(good) * len(bad))
+
+
+def neighbours(idx):
+    """The 28 one-twist changes of each word in `idx`."""
+    w = WORDS[idx]
+    out = np.repeat(w[:, None], 7 * L, axis=1)
+    j = np.arange(7 * L)
+    out[:, j, j // 7] = (out[:, j, j // 7] + j % 7 + 1) % 8
+    return (out * 8 ** np.arange(L - 1, -1, -1)).sum(2)
+
+
+def held_misses(rng, m, held):
+    """For each `m`, a uniform one-twist change that is itself held out. Returns the misses and a mask
+    of the entries that have one."""
+    is_held = np.zeros(len(WORDS), bool)
+    is_held[held] = True
+    near = neighbours(m)
+    score = np.where(is_held[near], rng.random(near.shape), -1)
+    pick = score.argmax(1)
+    row = np.arange(len(m))
+    return near[row, pick], score[row, pick] >= 0
+
+
 def evaluate(rng, p, held, n=4000):
-    """Held-out latent error, total variance, within-ledger variance share, near-miss AUC."""
+    """Held-out latent error, total variance, within-ledger variance share, and two near-miss AUCs.
+
+    `auc` is the evaluation registered before the first run: its near misses may be training words, and
+    a tie counts for the closed side. `auc_held` is the corrected one, added after review: near misses
+    are held out too and a tie counts one half. Both use the same model and the same closed pairs."""
     c, m = Pairs(held).draw(rng, n)
     bad = WORDS[m].copy()
     pos = rng.integers(0, L, n)
@@ -128,7 +165,17 @@ def evaluate(rng, p, held, n=4000):
     total = ((z - z.mean(0)) ** 2).sum()
     inside = sum(((z[KEY[held] == k] - z[KEY[held] == k].mean(0)) ** 2).sum()
                  for k in np.unique(KEY[held]))
-    return good_err.mean(), total / len(held), inside / total, auc
+    fresh, has = held_misses(np.random.default_rng(len(held)), m, held)
+    fresh_err = ((pred - encode(p, X[fresh])[1]) ** 2).sum(1)
+    return {"error": good_err.mean(), "variance": total / len(held), "within": inside / total,
+            "auc": auc, "auc_held": auc_score(good_err[has], fresh_err[has]), "coverage": has.mean(),
+            "miss_seen": 1 - np.isin(miss, held).mean()}
+
+
+def passes(name, e, auc):
+    """The registered criteria, with whichever AUC is given."""
+    return {"T1": e["within"] < .05 and auc > .95, "T2": .45 < auc < .55,
+            "T3": e["error"] < 1e-3 and e["variance"] < 1e-2}[name[:2]]
 
 
 def main():
@@ -139,17 +186,19 @@ def main():
     runs = [("T1 closed, penalty on", 1.0, False), ("T2 shuffled, penalty on", 1.0, True),
             ("T3 closed, penalty off", 0.0, False)]
     for name, lam, shuffle in runs:
-        ok = True
+        ok = ok_held = True
         for seed in range(a.seeds):
             rng = np.random.default_rng(seed)
             perm = rng.permutation(len(WORDS))
             held, seen = perm[:len(perm) // 4], perm[len(perm) // 4:]
-            err, var, within, auc = evaluate(rng, train(rng, Pairs(seen), a.steps, lam, shuffle), held)
-            ok &= {"T1": within < .05 and auc > .95, "T2": .45 < auc < .55,
-                   "T3": err < 1e-3 and var < 1e-2}[name[:2]]
-            print(f"{name:25s} seed {seed}  error {err:.2e}  variance {var:.2e}  "
-                  f"within {within:.3f}  auc {auc:.3f}")
-        print(f"{name:25s} {'PASS' if ok else 'FAIL'}\n")
+            e = evaluate(rng, train(rng, Pairs(seen), a.steps, lam, shuffle), held)
+            ok &= passes(name, e, e["auc"])
+            ok_held &= passes(name, e, e["auc_held"])
+            print(f"{name:25s} seed {seed}  error {e['error']:.2e}  variance {e['variance']:.2e}  "
+                  f"within {e['within']:.3f}  auc {e['auc']:.3f}  | corrected: auc {e['auc_held']:.3f}  "
+                  f"coverage {e['coverage']:.4f}  (registered misses in training: {e['miss_seen']:.2f})")
+        print(f"{name:25s} registered {'PASS' if ok else 'FAIL'}   "
+              f"corrected {'PASS' if ok_held else 'FAIL'}\n", flush=True)
 
 
 if __name__ == "__main__":
