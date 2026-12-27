@@ -222,6 +222,7 @@ import QLF_CommonForgetting
 import QLF_Agency
 import QLF_ClosureInference
 import QLF_BlindSpot
+import QLF_LatentPrediction
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_InformationSelection
@@ -1762,6 +1763,24 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.BlindSpot.pooled_cost_le
 #print axioms QLF.BlindSpot.clones_share_blind_spot
 #print axioms QLF.BlindSpot.pool_sees_blind_spot
+#print axioms QLF.LatentPrediction.collapse_predicts
+#print axioms QLF.LatentPrediction.unconstrained_only_collapse
+#print axioms QLF.LatentPrediction.closes_wordOf
+#print axioms QLF.LatentPrediction.latent_predictable_iff
+#print axioms QLF.LatentPrediction.ledger_predicts
+#print axioms QLF.LatentPrediction.mask_not_predictable
+#print axioms QLF.LatentPrediction.phase_not_predictable
+#print axioms QLF.LatentPrediction.gate_iff_refines_ledger
+#print axioms QLF.LatentPrediction.collapsed_cannot_gate
+#print axioms QLF.LatentPrediction.predictable_and_checkable_iff_ledger
+#print axioms QLF.LatentPrediction.latent_gate_sound
+#print axioms QLF.LatentPrediction.inquiryValue_eq
+#print axioms QLF.LatentPrediction.inquiryValue_nonneg
+#print axioms QLF.LatentPrediction.inquiryValue_zero_iff
+#print axioms QLF.LatentPrediction.settled_question_least
+#print axioms QLF.LatentPrediction.joint_inquiry_ge
+#print axioms QLF.LatentPrediction.copied_answer_adds_nothing
+#print axioms QLF.LatentPrediction.inquiry_needs_cooperation
 #print axioms QLF.ClosureInference.closure_infers_complement
 #print axioms QLF.ClosureInference.term_ge
 #print axioms QLF.ClosureInference.term_eq

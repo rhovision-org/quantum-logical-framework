@@ -107,7 +107,8 @@ Adaptivity, meaning choosing each question from the previous answers, does not b
 impossible ([`Framing.md`](Framing.md) §4). Closure queries without phase cannot see the route.
 Phase-sensitive tests see more: the gauge twist on one body passes every phase-blind test
 (`phase_is_needed`, [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)).
-Optimal experimental design in expected information is not formalized. Reading this as *science is
+What one question is expected to tell is the entropy of its answer (P41, `inquiryValue_eq`,
+[`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)); optimal design over sequences of questions is not formalized. Reading this as *science is
 the universe interrogating itself* is a reading.
 
 Related: [`Social_Principles.md`](Social_Principles.md) · [`Principle_Ladder.md`](Principle_Ladder.md) ·

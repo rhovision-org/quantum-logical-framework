@@ -21,6 +21,10 @@ hold for every seed:
   T2  shuffled data, penalty on: 0.45 < auc < 0.55   (no closure, nothing to learn)
   T3  closed data, penalty off:  latent error < 1e-3 and total variance of E < 1e-2   (collapse)
 Near misses differ from a closed proposal in one twist, so length and most of the content agree.
+
+RESULT (default settings, three seeds): T1 FAILS, T2 and T3 pass. In T1 the check criterion holds
+(auc 0.982 to 0.990) but 8 to 9 % of the latent variance stays inside ledger classes (criterion 5 %).
+Post hoc, --steps 20000 brings one seed to 0.018 and leaves the other two at 0.08.
 This is a toy: it shows whether gradient descent finds the ledger here, not that it does at scale.
 """
 import argparse

@@ -3690,6 +3690,81 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.LatentPrediction.closes_wordOf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.collapse_predicts": [],
+  "QLF.LatentPrediction.collapsed_cannot_gate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.copied_answer_adds_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.gate_iff_refines_ledger": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.inquiryValue_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.inquiryValue_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.inquiryValue_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.inquiry_needs_cooperation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.joint_inquiry_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.latent_gate_sound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.latent_predictable_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.ledger_predicts": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.mask_not_predictable": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.phase_not_predictable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.predictable_and_checkable_iff_ledger": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.settled_question_least": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.LatentPrediction.unconstrained_only_collapse": [],
   "QLF.LatticeCalculus.field_equations_hold_on_the_lattice": [
     "Classical.choice",
     "Quot.sound",

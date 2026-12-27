@@ -426,7 +426,7 @@ physical law by association.
 - **Exceptions.** Phase-sensitive tests see more than the ledger (`phase_is_needed`,
   [`QLF_ObservationalEquivalence`](lean/QLF_ObservationalEquivalence.lean)); models equal on every
   admissible query stay undetermined.
-- **Limits.** Optimal design in expected information is not formalized.
+- **Limits.** The expected information of one question is P41; optimal design over sequences of questions is not formalized.
 - **Status.** Proved; *Internal*.
 
 ### P30 · Common manifestation
@@ -588,6 +588,36 @@ physical law by association.
   open bridge.
 - **Depends on.** P02, P34. **Status.** Proved; *Internal*.
 
+### P40 · The latent that can be predicted and checked is the ledger
+- **Statement.** Hide the end `m` of a closed history `c ++ m` and predict an embedding of it from `c`.
+  The embedding is exactly predictable iff it depends on `m` only through the ledger. It can check
+  whether a proposed `m` closes iff it refines the ledger. Both hold iff it has exactly the ledger's
+  classes.
+- **Anchors.** `latent_predictable_iff`, `gate_iff_refines_ledger`, `predictable_and_checkable_iff_ledger`,
+  `latent_gate_sound`, `ledger_predicts` ([`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean);
+  [`JEPA_QLF.md`](JEPA_QLF.md)).
+- **Exceptions.** A constant embedding is predicted perfectly and checks nothing (`collapse_predicts`,
+  `collapsed_cannot_gate`). With no constraint between context and mask, only a constant one is
+  predictable (`unconstrained_only_collapse`). The fold phase is not predictable
+  (`phase_not_predictable`).
+- **Limits.** Exact and noiseless; says nothing about what training finds. A toy learner checks closure
+  well but misses its registered criterion for the ledger classes
+  ([`masked_twist_learner.py`](masked_twist_learner.py)). P28 is the measure form.
+- **Depends on.** P26, P28. **Status.** Proved, elementary; *Internal*.
+
+### P41 · A question is worth the entropy of its answer
+- **Statement.** For a deterministic answer, the expected information `H(X) − H(X | a X)` is the entropy
+  of the answer. It is zero iff every live possibility already gives the same answer. Another's answer
+  never lowers it, and a copy adds nothing.
+- **Anchors.** `inquiryValue_eq`, `inquiryValue_zero_iff`, `joint_inquiry_ge`, `copied_answer_adds_nothing`,
+  `inquiry_needs_cooperation` ([`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)).
+- **Exceptions.** A settled question has no prediction error and least value, so minimizing prediction
+  error alone gives no reason to ask (`settled_question_least`). An answer worth nothing alone can be
+  worth a full bit with a partner's (parity).
+- **Limits.** Finite Shannon theory; the prior is an input; answers are noiseless. Which question a
+  closure network itself raises is open.
+- **Depends on.** P26. **Status.** Proved, elementary; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -642,6 +672,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C44** | **Coherent organization.** *When `N` contributions are phase-matched by a periodic constraint, their summed amplitude is `N` times the one-period overlap, with no added action* (Jim, 2026-12-09, quantum grating proposal). | `quasi_phase_matching`, `unmatched_stays_zero`, `alternating_matched_grows` ([`QLF_QuantumGrating`](lean/QLF_QuantumGrating.lean); [`Quantum_Grating.md`](Quantum_Grating.md)): the amplitude law in the formal model. | A rate comparison (Dicke's `N²` against `N`) is not established: no amplitude-to-rate map. Within the model a grating acts on a channel only through its variation across it (`grating_lifts_some_zero_iff`), by at most `K·ℓ·Σ\|A_i\|` given a variation bound `K` (`lipschitz_window_lift`); with the physical assumption of a smooth grating, `K ≤ 2π/λ`, the factor is about `10⁻⁴` for a lattice and `10⁻⁷` for an optical wave. Whole-period pairs are never lifted (`translation_protected_zero_survives`); a grating that injects no action opens no open channel (`balanced_grating_completes_only_closed`). Nuclear organization is not excluded in general. No empirical comparator. | Amplitude law proved; organization a reading; rate and nuclear application not established. |
 | **C45** | **Memory loss leaves abstractions that feed fantasy and connect people** (Jim, 2026-12-19: "when we lose specific memories we retain an abstraction that feeds dreams/fantasies. Aging connects us at an abstract level when we have memory loss"). *Dreams and fantasies are completions of retained abstractions; age-related forgetting is a common coarsening, so it merges people onto shared abstractions.* | The structure is P31: forgetting only adds completions, a completion is indistinguishable from the memory by the abstraction, keeps what survived and varies only what was lost; a common forgetting merges and never separates ([`QLF_ForgettingMerge`](lean/QLF_ForgettingMerge.lean); [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md)). Known data: confabulation in dementia and Korsakoff's syndrome (Kopelman 1987; Schnider 2003) agrees with `completion_indistinguishable`. | That aging forgets *in common* is the hypothesis; idiosyncratic forgetting separates (`idiosyncratic_forgetting_separates`). Merging is common ground, not communication (C13). The loss destroys information (`merge_cost`, C40). Tests run retrospectively ([`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md) §6a, [`QLF_CommonForgetting`](lean/QLF_CommonForgetting.lean)): gist kept, detail varied **holds** in healthy aging (Koutstaal & Schacter 1997; Piolino et al. 2002) and temporal-context confabulation (Schnider & Ptak 1999); **exceptions** in Alzheimer's disease, where gist degrades too (Budson et al. 2000), and in fantastic confabulation (`gist_violation_excluded`). Idiosyncratic forgetting still merges through chains (`common_coarsening_iff`, `chain_merges_without_common_step`); projection onto a shared gist is common (`shared_gist_merges`); whether gists are shared across people is open. Dreams carry fragments, not replays (Fosse et al. 2003): agreement only. | Structure proved (P31, `QLF_CommonForgetting`); gist clause restricted by retrospective agreement; aging and dream clauses conjecture. |
 | **C46** | **Blind spots in minds and AI are self-reinforcing forced closures** (Jim, 2026-12-24: "wanting to believe things just because it makes other things easier in spite of having information to the contrary, blind spots actively reinforced?"). *A mind or a trained model that has lost the source of its own completions counts them as records, until contradiction costs more than it can pay.* | The structure is P32 ([`QLF_BlindSpot`](lean/QLF_BlindSpot.lean); [`Blind_Spots.md`](Blind_Spots.md) §7). Retrospective agreements: repeated suggestion creates confident false memories (Zaragoza & Mitchell 1996); repetition raises belief (Hassan & Barber 2021); models trained on their own output lose the tails (Shumailov et al. 2024), and keeping the real data avoids it (Gerstgrasser et al. 2024). | The truth effect flattens in rated truth; without a calibrated map to odds that does not decide whether the replay factor is constant, or whether its product is bounded (`fading_replay_bounded`). Most tested beliefs are not blind spots: corrections are generally accepted (Wood & Porter). Neither `K` nor `r` has been measured. Gate, not run: labelled against unlabelled self-generated support in a language model. Nothing here is special to a quantum brain. | Structure proved (P32); minds and AI conjecture, restricted by the exceptions. |
+| **C47** | **A mind needs intelligence, cooperation and inquiry** (Jim, 2026-12-27: "key missing pieces are intelligence, cooperation, ?"; the third piece is proposed here). *Intelligence keeps the distinctions that predict and can be checked; cooperation resolves what no member can; inquiry asks where the answer is not settled.* | Each has a failure the others do not repair, proved in its own model: perfect prediction by a collapsed latent (`collapse_predicts`, P40); every proper coalition blind to parity (`parity_coalition_blind`); consensus with no observation the same in every world (`unobserved_consensus_world_free`); prediction error alone gives no reason to ask (`settled_question_least`, P41) ([`JEPA_QLF.md`](JEPA_QLF.md) §4). | That these three are all that is missing, and that they describe real minds or AI. Gate: a learner with each piece removed in turn, criterion fixed first. An inquiry that arises from the network's own closures is open. | Conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

@@ -385,6 +385,10 @@ while its share of all ways to close tends to zero (`coherent_share_tendsto_zero
 never visit a silent site (`signed_census_counts_quiet_closures`, `F`), so a wall on the silent sites removes
 only what cancels, and a wall of any shape gains nothing on average over a finite cavity
 (`cavity_average_le_free`, `F`; [`QLF_CavityBound`](lean/QLF_CavityBound.lean)).
+Learned world models meet the framework here: hide part of a closed history, and the only embedding of it that
+the rest predicts and that can check a completion is its ledger (`predictable_and_checkable_iff_ledger`, `F`),
+while a question is worth the entropy of its answer (`inquiryValue_eq`, `F`;
+[`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean), [`JEPA_QLF.md`](JEPA_QLF.md)). What training finds is open.
 Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
 [`Large_Numbers_QLF.md`](Large_Numbers_QLF.md) sorts Dirac's ratios into closure invariants (`α`, `m_p/m_e`,
 `m_P/m_p`) and capacity counts (the census depth `n`), so `N₁ ≈ N₂` is an epoch and `G` stays fixed, as

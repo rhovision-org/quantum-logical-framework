@@ -186,6 +186,15 @@ Retrieval can take time; recollection is an atomic admission event. A memory doe
 statement about `cap:` tokens remains correct; it does not describe the journal, the QKB concept
 layer, or listener-relative accessibility.
 
+### Where a latent world model fits
+
+A model such as JEPA can stand where the LLM stands: it proposes, and the closure check decides. On
+twist histories the check is exact, because a proposal closes iff its ledger is the negative of the
+context's (`latent_gate_sound`, [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)). Choosing which
+open question to work on is a separate job. A question is worth the entropy of its answer, and
+prediction error alone never asks for it (`inquiryValue_eq`, `settled_question_least`). The design and
+its limits are in [`JEPA_QLF.md`](JEPA_QLF.md); it is not built.
+
 ### Affect-like control state, not a literal feeling
 
 For an LLM, the analogue of feeling is a **control/listener state**, not a claim of affect:

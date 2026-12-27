@@ -459,5 +459,8 @@ It is a useful prior example for the Quantum-OS side, specifically the certifica
 2. An `n`-origin `StrongCoIncides` and a census of how many irreducible `k`-party closures are strong.
 3. CC4 beyond needs and offers: an order-sensitive domain needs a closure that sees order, which ZFA
    count balance provably does not (§5a, §5g).
-4. The Quantum-OS side, as an issue there: cooperative listener, provenance graph, certificates and the
+4. Cooperation and inquiry together: about a parity, one member's answer is worth nothing and all of them a
+   full bit (`inquiry_needs_cooperation`, [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean);
+   [`JEPA_QLF.md`](JEPA_QLF.md) §4). Who asks which question next is open.
+5. The Quantum-OS side, as an issue there: cooperative listener, provenance graph, certificates and the
    five-arm experiment, kept separate from the frozen `quantum-os#322` controller experiment.
