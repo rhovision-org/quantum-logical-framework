@@ -81,8 +81,8 @@ closure is joint, local wins by targeted harm, and no time bound on *eventually*
 
 Beer's Viable System Model asks what an organization needs in order to keep going. Read on closures, its
 systems 1–5, audit line, alarm channel and recursion each repair a failure that is proved to occur without
-them, in a stated model: central regulation costs a product where autonomy costs a sum, two full correctors
-of one imbalance oscillate for ever, and no partial audit certifies the whole. That real organizations are
+them, in a stated model: a centre needs a product of joint responses where autonomous units need a sum, two full correctors
+of one imbalance oscillate for ever, and no partial audit of reports that sum to zero certifies the whole. That real organizations are
 viable for these reasons is C50, a conjecture. See [`Viable_System_QLF.md`](Viable_System_QLF.md) and
 [`QLF_ViableSystem`](lean/QLF_ViableSystem.lean).
 

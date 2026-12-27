@@ -16,7 +16,9 @@ ledgers `A(w) ∈ ℤ⁴`:
 
 * **§1 System 1, autonomy.** A centre that answers every unit's disturbance needs at least the
   *product* of the units' ledger varieties (`central_regulation_cost`); units that answer their own
-  need only their own, a *sum* (`local_regulation_cost`, `autonomy_gap`).
+  need only their own, a *sum* (`local_regulation_cost`, `autonomy_gap`). This counts distinct joint
+  responses against summed repertoire sizes; it does not bound a centre's storage or computation, since
+  a factorized centre can hold the same local repertoires.
 * **§2 System 2, coordination.** If `k` units each correct the whole of one shared imbalance, round
   after round, the ledger is multiplied by `1 − k` each round (`netAction_correct_iterate`): it
   closes iff `k = 1` or it was closed already (`single_corrector_iff`). Two correctors oscillate for
@@ -25,13 +27,14 @@ ledgers `A(w) ∈ ℤ⁴`:
   (`metasystem_absorbs_residual`); two layers of regulation multiply their varieties
   (`layered_requisite_variety`); the whole can close with every unit open
   (`whole_closed_every_unit_open`).
-* **§4 System 3\*, audit.** Checking the reports of a set `S` of units certifies the whole iff `S` is
-  every unit (`audit_certifies_iff`).
+* **§4 System 3\*, audit.** When the reported ledgers sum to zero, checking the reports of a set `S` of
+  units certifies the whole iff `S` is every unit (`audit_certifies_iff`).
 * **§5 The algedonic channel.** A threshold on the size of the signal misses no open unit iff the
   threshold is zero (`threshold_sound_iff_zero`), and units below any positive threshold add up to an
   imbalance of any size (`silent_units_loud_whole`).
-* **§6 System 4, anticipation.** With `T` steps left after a disturbance arrives, `P` steps prepared in
-  advance suffice for some response iff `‖A(d)‖₁ ≤ P + T` (`anticipation_iff`); a prepared response
+* **§6 System 4, anticipation.** For a given disturbance `d`, its ledger known or correctly forecast,
+  some response with `P` steps prepared and `T` steps after arrival closes it iff `‖A(d)‖₁ ≤ P + T`
+  (`anticipation_iff`). This is not one preparation for an unknown `d`; a prepared response
   closes iff the forecast had the right ledger, not the right history (`forecast_closes_iff`).
 * **§7 System 5, policy.** One response closes two demands only if their ledgers agree
   (`one_response_two_demands`), so when present and future differ, something must choose or compose
@@ -92,7 +95,7 @@ section Autonomy
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The centre pays the product.** If one regulator sees every unit's disturbance and issues a joint
+/-- **A centre needs a product of joint responses.** If one regulator sees every unit's disturbance and issues a joint
     response that closes each unit, for every combination of disturbances, it needs at least the
     product of the units' ledger varieties. -/
 theorem central_regulation_cost (D : ι → Finset (List Twist))
@@ -291,7 +294,10 @@ theorem length_wordOf (v : Ledger) : (wordOf v).length = l1 v := by
   simp only [wordOf, rep, l1, List.length_append]
   split_ifs <;> simp <;> omega
 
-/-- **How much must be prepared.** A disturbance `d` can be closed with at most `P` steps prepared
+/-- **How much must be prepared, for a given disturbance.** `d` is fixed first and the prepared part `p`
+    is chosen for it, so the statement is conditional on knowing or correctly forecasting `A(d)`. With
+    `P = 1`, `T = 0`, both `^` and `v` meet the bound, yet no single `p` closes both
+    (`one_response_two_demands`). Such a `d` can be closed with at most `P` steps prepared
     before it arrives and at most `T` steps after iff its ledger is no larger than `P + T`. With too
     little time left, only preparation closes it. -/
 theorem anticipation_iff (d : List Twist) (P T : ℕ) :

@@ -674,14 +674,16 @@ physical law by association.
 - **Limits.** Finite, deterministic memories; the weight on routes is an input.
 - **Depends on.** P26, P31, P42. **Status.** Proved, elementary; *Internal*.
 
-### P46 · Regulating units separately costs a sum, centrally a product
+### P46 · Separate regulation needs a sum of responses, joint regulation a product
 - **Statement.** If unit `i` faces `kᵢ` disturbance ledgers, a centre whose joint response closes each unit,
   for every combination, needs at least `∏ kᵢ` joint responses. Units that close their own need `kᵢ` each.
 - **Anchors.** `central_regulation_cost`, `local_regulation_cost`, `autonomy_gap`,
   `layered_requisite_variety` ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §2, §4).
 - **Exceptions.** A centre that must close only the total can need less: one unit's excess cancels
   another's (`whole_closed_every_unit_open`).
-- **Limits.** Every combination of disturbances is assumed possible. The argument is Beer's and the counting
+- **Limits.** A comparison of cardinalities: distinct joint responses against the summed sizes of local
+  repertoires. It is not a lower bound on a centre's storage or computation, since a centre that factorizes
+  its response can hold the same local repertoires. Every combination of disturbances is assumed possible. The argument is Beer's and the counting
   Ashby's; that organizations follow it is C50.
 - **Depends on.** P27. **Status.** Proved; *Internal*.
 
@@ -699,24 +701,27 @@ physical law by association.
 - **Depends on.** P01, P27. **Status.** Proved, elementary; *Internal*.
 
 ### P48 · Totals, partial audits and thresholds do not certify closure
-- **Statement.** A whole can close with every unit open. True reports from a set of units guarantee that the
-  whole closes iff the set is every unit. A size threshold passes every open history iff it is zero.
+- **Statement.** A whole can close with every unit open. When the units' reported ledgers sum to zero, the
+  truth of the reports from a set of units guarantees that the whole closes iff the set is every unit. A size threshold passes every open history iff it is zero.
 - **Anchors.** `whole_closed_every_unit_open`, `audit_certifies_iff`, `threshold_sound_iff_zero`,
   `silent_units_loud_whole` ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §5).
-- **Exceptions.** An audit can still refute: one false report found is a false report.
+- **Exceptions.** The zero-sum premise is needed: truthful reports that sum to a nonzero ledger show that the
+  whole is open. An audit can still refute: one false report found is a false report.
 - **Limits.** Worst case, not probability: how likely a partial audit is to catch a fault needs a measure on
   faults. Filters on something other than size are not covered.
 - **Depends on.** P01, P28. **Status.** Proved, elementary; *Internal*.
 
 ### P49 · Preparation buys time, and differing demands need a choice
-- **Statement.** A disturbance closes with at most `P` steps prepared and `T` steps after arrival iff
-  `‖A(d)‖₁ ≤ P + T`. A prepared response closes iff the forecast had the right ledger. Two demands with
+- **Statement.** For a disturbance `d` whose ledger is known or correctly forecast, some response with at most
+  `P` steps prepared and `T` steps after arrival closes it iff `‖A(d)‖₁ ≤ P + T`. A prepared response closes iff the forecast had the right ledger. Two demands with
   different ledgers have no common response.
 - **Anchors.** `anticipation_iff`, `forecast_closes_iff`, `one_response_two_demands`, `policy_needed`
   ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §6).
 - **Exceptions.** A forecast with the wrong history and the right ledger is good enough; the two demands
   joined always have a response.
-- **Limits.** One twist per step. Who chooses is not derived.
+- **Limits.** The prepared part is chosen for the given `d`, so the bound is not a strategy for an unknown
+  disturbance: with `P = 1`, `T = 0`, both `^` and `v` meet it and no one prepared response closes both
+  (`one_response_two_demands`). One twist per step. Who chooses is not derived.
 - **Depends on.** P27. **Status.** Proved, elementary; *Internal*.
 
 ### P50 · Every whole in a nest closes iff every level balances its own part

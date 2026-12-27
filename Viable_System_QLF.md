@@ -26,12 +26,12 @@ organization only when that organization is encoded as closures by an encoding t
 
 | VSM | In eshbi (draft v0.2) | On closures | What is proved |
 |---|---|---|---|
-| **System 1**, operations | `s1Units`; each unit is itself a holon | Each unit closes its own disturbances | A centre needs the *product* of the units' varieties, autonomous units the *sum* (§2) |
+| **System 1**, operations | `s1Units`; each unit is itself a holon | Each unit closes its own disturbances | A centre needs as many joint responses as the *product* of the units' varieties, autonomous units the *sum* (§2) |
 | **System 2**, coordination (eshbi: *cohesion*) | `cohesion.handover`, then `cohesion.coord` naming one `writer` | A shared imbalance is corrected once | With `k` full correctors it closes iff `k = 1` (§3) |
 | **System 3**, control (eshbi: *coherence*) | `coherence.command`, `coherence.resourceBargain` | The metasystem absorbs what the units leave | It must carry exactly the opposite of the summed residual; two layers multiply their varieties (§4) |
-| **System 3\***, audit | `s3star.audit` | Reported ledgers are checked against actual ones | An audit certifies the whole iff it reaches every unit (§5) |
+| **System 3\***, audit | `s3star.audit` | Reported ledgers are checked against actual ones | When reports sum to zero, an audit certifies the whole iff it reaches every unit (§5) |
 | **Algedonic channel** | `algedonic.signal`, "never attenuated" | Every open unit is heard | A size threshold misses nothing iff it is zero (§5) |
-| **System 4**, anticipation | `anticipation.signal`, anticipated environments | Part of the response is prepared early | How much preparation is needed, exactly, and what a forecast must get right (§6) |
+| **System 4**, anticipation | `anticipation.signal`, anticipated environments | Part of the response is prepared early | How much preparation a correctly forecast disturbance needs, and what a forecast must get right (§6) |
 | **System 5**, policy (eshbi: *beliefs*) | `beliefs.directive`, `policies.policy` | Demands with different ledgers need a choice | No single response meets both (§6) |
 | **Recursion** | `s1Units` and `partOf` | Histories nested in histories | Every whole closes iff every level balances its own part (§7) |
 
@@ -40,7 +40,7 @@ constraints), C37 (copies add no information), C38 (synthesis) in
 [`Social_Principles.md`](Social_Principles.md), and the cooperative closure results in
 [`Cooperative_Intelligence.md`](Cooperative_Intelligence.md).
 
-## 2. System 1: why autonomy is cheap (P46)
+## 2. System 1: how many responses autonomy saves (P46)
 
 Let unit `i` face disturbances with `kᵢ` different ledgers.
 
@@ -50,7 +50,10 @@ Let unit `i` face disturbances with `kᵢ` different ledgers.
 - With `n` units facing `k` ledgers each, that is at least `kⁿ` against `n·k` (`autonomy_gap`). Ten units
   with four ledgers each: over a million joint responses, or forty.
 
-This is Beer's argument for autonomy, as a count on closures. It has an exception. A centre that only has
+This is Beer's argument for autonomy, as a count on closures. It compares
+how many distinct joint responses occur with the sizes of the local repertoires added up. It is not a lower
+bound on what a centre must store or compute: a centre that factorizes its response unit by unit can hold the
+same local repertoires. The count also has an exception. A centre that only has
 to close the *total* can do with less, because one unit's excess can cancel another's (§4).
 
 ## 3. System 2: one imbalance, one correction (P47)
@@ -114,9 +117,11 @@ than size is not covered.
 
 ## 6. Anticipation and policy (P49)
 
-**System 4.** A disturbance `d` can be closed with at most `P` steps prepared in advance and at most `T`
+**System 4.** Take a disturbance `d` whose ledger is known or correctly forecast. It can be closed with at most `P` steps prepared in advance and at most `T`
 steps after it arrives iff `‖A(d)‖₁ ≤ P + T` (`anticipation_iff`). When the ledger is larger than the time
-left, preparation is the only way to close. A prepared response closes iff the forecast had the right
+left, preparation is the only way to close. The bound is not a strategy for an unknown disturbance, because the
+prepared part is chosen for the given `d`. With one step prepared and none after, `^` and `v` each meet the
+bound, yet no one prepared response closes both (`one_response_two_demands`). A prepared response closes iff the forecast had the right
 *ledger*; the history may have been forecast wrongly, and a wrong ledger leaves exactly the difference
 (`forecast_closes_iff`).
 
