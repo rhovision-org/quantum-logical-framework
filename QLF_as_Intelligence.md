@@ -77,7 +77,7 @@ QLF generates each ZFA closure *exactly once*. Once a closure is established:
 
 Lean theorems make the persistence concrete at the proof-engineering layer. `alpha_QLF_eq : alpha_QLF = 1/137` (canonical doc [`Alpha.md`](Alpha.md)) is checked once. Once checked it persists as a verifiable proof object, importable by every other module ([`QLF_DiracCorrection.lean`](lean/QLF_DiracCorrection.lean), [`QLF_LambShift.lean`](lean/QLF_LambShift.lean), [`QLF_GMinusTwo.lean`](lean/QLF_GMinusTwo.lean) all use it).
 
-The 77 active Lean modules, zero `sorry`, are 77 persistent theorems. They don't drift, don't re-sample, don't depend on model state. They are the closure of QLF substrate algebra, generated once.
+The hundreds of Lean modules, zero `sorry` (the full count is in [`lean/README.md`](lean/README.md)), are persistent proofs. They don't drift, don't re-sample, don't depend on model state.
 
 ---
 
@@ -180,6 +180,10 @@ The operational form of the difference: in a QLF room a false claim **can be dis
 
 Standard LLMs are stateless next-token decoders. They do not minimise free energy at the architecture level; they minimise cross-entropy at training time. The agent-with-Markov-blanket structure is absent at inference. (Some recent agent frameworks add this as a wrapper layer, but it is not in the substrate of the model.)
 
+### Latent predictors are a different case
+
+The points above are about next-token models. A joint-embedding predictive architecture (JEPA, LeCun 2022) predicts an *embedding* of what is hidden, not the raw input, and under stated assumptions its training objective is a variational free energy (Arnez & Gomez-Villa 2026). On twist histories the exact case is a theorem: the only latent that is both predictable from the context and able to check a completion is the ledger (`predictable_and_checkable_iff_ledger`, [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)). Such a model still has no reject-and-persist layer and no term that seeks unsettled answers. See [`JEPA_QLF.md`](JEPA_QLF.md).
+
 ### Net
 
 QLF *synthesises* (one operation, three names, persistent output, falsehood-filtered). LLMs *retrieve* (statistical sampling, no persistence, no proof, no falsehood filter).
@@ -224,7 +228,10 @@ yet ship a closure-token learner, and whether integer-ledger transitions *train*
 gradient descent on floats (e.g. credit assignment without differentiability) is genuinely open
 (`qlf_native_ai_in_progress`, tracked in [`Open_Problems.md`](Open_Problems.md)). What is anchored is
 the *operation* (synthesis = disjunctive closure, Lean) and the *token-as-proof* primitive; the
-learning dynamics on that basis are the research frontier the issue points at.
+learning dynamics on that basis are the research frontier the issue points at. A first toy, a float
+learner trained by masked prediction on closed twist histories, learns to check closure on held-out
+words but misses its registered criterion for recovering the ledger itself
+([`masked_twist_learner.py`](masked_twist_learner.py), [`JEPA_QLF.md`](JEPA_QLF.md) §5).
 
 ### §6a The listener correction: the LLM generates inside a closure controller
 
@@ -602,3 +609,5 @@ The same operation at three scales, read so; the facets proved at each layer are
 - Wheeler, J. A. (1990). *Information, Physics, Quantum: The Search for Links*. Complexity, Entropy and the Physics of Information — "it from bit."
 - Popper, K. (1959). *The Logic of Scientific Discovery* — falsifiability as the demarcation criterion.
 - Vaswani et al. (2017). *Attention Is All You Need*. NeurIPS — Transformer architecture; the LLM substrate this doc contrasts with.
+- LeCun, Y. (2022). *A Path Towards Autonomous Machine Intelligence*. OpenReview — joint-embedding predictive architectures.
+- Arnez, F., Gomez-Villa, A. (2026). *The SIGReg Objective as Variational Free Energy*. arXiv:[2607.13612](https://arxiv.org/abs/2607.13612).

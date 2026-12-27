@@ -84,7 +84,8 @@ the other side: one record, many completions. Dreams as internally sourced closu
 [`Open_Eternal_Mind.md`](Open_Eternal_Mind.md) §3.
 
 **When a completion is counted as a record.** A belief that makes other closures easier can then
-reinforce itself until contradictions are refused: P32, [`Blind_Spots.md`](Blind_Spots.md).
+reinforce itself until contradictions are refused: P32, [`Blind_Spots.md`](Blind_Spots.md). The entropy of
+what was forgotten measures the room a made-up account has: P45, [`Rationalization.md`](Rationalization.md) §3.
 
 ## 4. The exception: idiosyncratic forgetting
 

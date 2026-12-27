@@ -89,6 +89,9 @@ rivals by a finite factor `r`.
   it (`blind_spot_permanent`). If the belief is one definite story, that covers every possible record
   (`single_story_permanent`).
 
+The closure being replayed can be a rationalization, a support made to fit the conclusion
+([`Rationalization.md`](Rationalization.md), P44).
+
 A blind spot is not the same as an error. A true belief can be held this way. What is lost is the
 ability to find out.
 

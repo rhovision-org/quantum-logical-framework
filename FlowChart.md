@@ -75,7 +75,7 @@ is collected in [`Category_Theory_QLF.md`](Category_Theory_QLF.md) (a descriptio
 **Truth is objective across observers, and in two ways** ([`lean/QLF_MultiObserver.lean`](lean/QLF_MultiObserver.lean),
 no axioms): whether a history closes, and the phase it carries, are the *same in every observer's frame*
 (the discrete axis-permutation × gauge-swap group) — so two or more perspectives agree on the truth
-(`observers_agree`), witnessed by two independent invariants, the count verdict and the Pauli scalar
+(`observers_agree`), witnessed by two invariants, the count verdict and the Pauli scalar it entails
 (`truth_from_two_perspectives_in_two_ways`). The `/solve` "meeting of minds" consensus is a theorem.
 **It from bit:** the unit of information is the two-valued **½-spin closure** — one bit (`log 2` for the spinor
 alphabet `{+I,−I}`) vs *zero* for a single-valued vector `{+I}` — the `2π` double-valuedness reproven from the
@@ -385,6 +385,16 @@ while its share of all ways to close tends to zero (`coherent_share_tendsto_zero
 never visit a silent site (`signed_census_counts_quiet_closures`, `F`), so a wall on the silent sites removes
 only what cancels, and a wall of any shape gains nothing on average over a finite cavity
 (`cavity_average_le_free`, `F`; [`QLF_CavityBound`](lean/QLF_CavityBound.lean)).
+Learned world models meet the framework here: hide part of a closed history, and the only embedding of it that
+the rest predicts and that can check a completion is its ledger (`predictable_and_checkable_iff_ledger`, `F`),
+while a question is worth the entropy of its answer (`inquiryValue_eq`, `F`;
+[`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean), [`JEPA_QLF.md`](JEPA_QLF.md)). What training finds is open.
+Listeners in different frames agree about one history (`observers_agree`, `F`), and an open thesis closes only
+with its exact opposite (`dialectic`, `F`; [`QLF_BigIdeas`](lean/QLF_BigIdeas.lean)). Big ideas are slow because a
+listener of fixed capacity receives a vanishing share of the ways a long idea closes
+(`bounded_share_tendsto_zero`, `F`; [`Big_Ideas.md`](Big_Ideas.md)). Wrong conclusions close because support made
+to fit closes anything (`free_support_says_nothing`, `F`; [`Rationalization.md`](Rationalization.md)). That minds,
+societies and language models follow these theorems is conjecture.
 Large numbers make deep exceptions rare at fixed capacity; they do not make coincidences.
 [`Large_Numbers_QLF.md`](Large_Numbers_QLF.md) sorts Dirac's ratios into closure invariants (`α`, `m_p/m_e`,
 `m_P/m_p`) and capacity counts (the census depth `n`), so `N₁ ≈ N₂` is an epoch and `G` stays fixed, as

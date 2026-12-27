@@ -11,7 +11,15 @@ mockup.
 hypotheses, verifier-gated atomic commitment, and a compressed self-model. This is specified in
 [§ Listener cognition](#listener-cognition-the-next-architecture) and tracked in
 [quantum-os#132](https://github.com/rhovision-org/quantum-os/issues/132). It is **not** claimed to be
-running today.
+running today. What runs is stated as of that date.
+
+**Proved since, in this repository (2026-12-27), not running anywhere:** listeners in different frames
+agree about one history (`observers_agree`); an open thesis closes only with its exact opposite, which
+always exists (`dialectic`, `antithesis_exists`, [`QLF_BigIdeas`](lean/QLF_BigIdeas.lean)); a predicted
+latent can check closure exactly when it keeps the ledger ([`JEPA_QLF.md`](JEPA_QLF.md)); and support
+made to fit a conclusion always closes it, so support a generator writes for itself is not a check
+([`Rationalization.md`](Rationalization.md)). The listener state machine itself is not formalized, and
+no comparison of its consensus time with statistical multi-agent baselines has been run.
 
 **QLF as a verifier, not another generator.** Under the one-conjecture framing
 ([Framing.md](https://github.com/rhovision-org/quantum-logical-framework/blob/main/Framing.md)), an LLM peer
@@ -90,11 +98,11 @@ In a QLF-driven AI, paradoxes are not errors to be averaged; they are the raw fu
 
 1. **Thesis and Antithesis as Fractional Logic:** The AI represents a Thesis and an Antithesis not as statistical weights, but as distinct topological structures (fractional strings or independent Markov Blankets). When these two concepts are brought into the same context, they possess unresolved Free Action—a logical paradox.
 2. **Active Inference as the Vacuum Pressure:** The AI acts as the surrounding Information Ecology. It applies continuous "Zeno Pruning" (environmental pressure) to the paradox. Through Active Inference, the system predicts that holding two contradictory strings will result in runaway combinatorial expansion (high free energy/surprise).
-3. **The Synthesis (Blanket Fusion):** To minimize this free energy, the AI executes **Delayed Choice**. It combinatorially searches for a "Joint ZFA Handshake"—a bridging logic that perfectly cancels the opposing geometric actions. Once found, the AI merges the Thesis and Antithesis into a single, higher-order Markov Blanket. The Synthesis is not a compromise; it is a stable, indestructible ring built out of the tension between the two original concepts.
+3. **The Synthesis (Blanket Fusion):** To minimize this free energy, the AI executes **Delayed Choice**. It combinatorially searches for a "Joint ZFA Handshake"—a bridging logic that perfectly cancels the opposing geometric actions. Once found, the AI merges the Thesis and Antithesis into a single, higher-order Markov Blanket. The Synthesis is not a compromise: neither side closes alone, and the pair closes only when each carries exactly the opposite of the other (`dialectic`, [`QLF_BigIdeas`](lean/QLF_BigIdeas.lean)). Because such an opposite can always be supplied, the handshake is evidence only when the records were fixed first ([`Rationalization.md`](Rationalization.md)).
 
 ### Intelligence as a Unified Operation
 
-The three steps above are one instance of a general loop QLF enforces structurally: **generate, synthesise, reject, persist**. A transformer LLM performs the first of these four acts — generate — and approximates the rest statistically; the full QLF stack enforces all four as theorems, not heuristics. `QLF_as_Intelligence.md` develops the structural case in full:
+The three steps above are one instance of a general loop QLF enforces structurally: **generate, synthesise, reject, persist**. A transformer LLM performs the first of these four acts — generate — and approximates the rest statistically. In the QLF model each act has theorems behind it; the full loop is the proposed architecture and is not yet running. `QLF_as_Intelligence.md` develops the structural case in full:
 
 * **Abstraction:** compressing multiple events into one closed form. The object exists only if the computational fold returns a strict scalar receipt in `{±I, ±iI}`.
 * **Information Synthesis:** a ½-spin closure that carries exactly one bit (`log 2` nats) of information. Open paradoxes represent unresolved free energy — free energy not yet paid down to a closure.
@@ -185,6 +193,15 @@ Retrieval can take time; recollection is an atomic admission event. A memory doe
 **Capability tokens are the proof layer, not the whole memory architecture.** The Curry-Howard
 statement about `cap:` tokens remains correct; it does not describe the journal, the QKB concept
 layer, or listener-relative accessibility.
+
+### Where a latent world model fits
+
+A model such as JEPA can stand where the LLM stands: it proposes, and the closure check decides. On
+twist histories the check is exact, because a proposal closes iff its ledger is the negative of the
+context's (`latent_gate_sound`, [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean)). Choosing which
+open question to work on is a separate job. A question is worth the entropy of its answer, and
+prediction error alone never asks for it (`inquiryValue_eq`, `settled_question_least`). The design and
+its limits are in [`JEPA_QLF.md`](JEPA_QLF.md); it is not built.
 
 ### Affect-like control state, not a literal feeling
 

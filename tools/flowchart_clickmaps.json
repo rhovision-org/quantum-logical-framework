@@ -190,6 +190,11 @@
   "PGO": "Closure_Walk.md",
   "SCG": "lean/QLF_SignedCensusGrowth.lean",
   "CAV": "lean/QLF_CavityBound.lean",
-  "LN": "Large_Numbers_QLF.md"
+  "LAT": "JEPA_QLF.md",
+  "LN": "Large_Numbers_QLF.md",
+  "OBA": "lean/QLF_MultiObserver.lean",
+  "DIA": "Big_Ideas.md",
+  "BIG": "Big_Ideas.md",
+  "RAT": "Rationalization.md"
  }
 ]
