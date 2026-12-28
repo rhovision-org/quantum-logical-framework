@@ -7570,6 +7570,149 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.ViableSystem.Holon.everyWhole_closes": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.Holon.everyWholes_close": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.Holon.every_whole_closes_iff_every_level": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.Holon.every_wholes_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.Holon.exchange_part_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.Holon.outer_closed_part_open": [],
+  "QLF.ViableSystem.Holon.words_append": [
+    "propext"
+  ],
+  "QLF.ViableSystem.allowances_safe_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.anticipation_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.audit_certifies_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.autonomy_gap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.central_regulation_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.closes_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.forecast_closes_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.l1_correct_iterate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.l1_eq_zero_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.l1_smul": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.layered_requisite_variety": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.length_wordOf": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.local_regulation_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.metasystem_absorbs_residual": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.netAction_append": [
+    "propext"
+  ],
+  "QLF.ViableSystem.netAction_correct": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.netAction_correct_iterate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.netAction_flatten": [
+    "propext"
+  ],
+  "QLF.ViableSystem.netAction_nil": [
+    "propext"
+  ],
+  "QLF.ViableSystem.one_response_two_demands": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.policy_needed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.reserve_not_enough": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.silent_units_loud_whole": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.single_corrector_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.threshold_sound_iff_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.two_correctors_oscillate": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.units_closed_whole_closed": [
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.ViableSystem.whole_closed_every_unit_open": [],
   "QLF.WalkCoupling.link_overlap": [
     "Classical.choice",
     "Quot.sound",

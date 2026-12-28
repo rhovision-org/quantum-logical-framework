@@ -77,6 +77,15 @@ closure is joint, local wins by targeted harm, and no time bound on *eventually*
 [`Information_Selection.md`](Information_Selection.md) and
 [`QLF_InformationSelection`](lean/QLF_InformationSelection.lean).
 
+## The Viable System Model (P46–P50)
+
+Beer's Viable System Model asks what an organization needs in order to keep going. Read on closures, its
+systems 1–5, audit line, alarm channel and recursion each repair a failure that is proved to occur without
+them, in a stated model: a centre needs a product of joint responses where autonomous units need a sum, two full correctors
+of one imbalance oscillate for ever, and no partial audit of reports that sum to zero certifies the whole. That real organizations are
+viable for these reasons is C50, a conjecture. See [`Viable_System_QLF.md`](Viable_System_QLF.md) and
+[`QLF_ViableSystem`](lean/QLF_ViableSystem.lean).
+
 ## How they fit together
 
 The five rows are one fact seen from five sides. Equal and opposite action makes every obligation a

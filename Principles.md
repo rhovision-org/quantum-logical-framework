@@ -674,6 +674,66 @@ physical law by association.
 - **Limits.** Finite, deterministic memories; the weight on routes is an input.
 - **Depends on.** P26, P31, P42. **Status.** Proved, elementary; *Internal*.
 
+### P46 · Separate regulation needs a sum of responses, joint regulation a product
+- **Statement.** If unit `i` faces `kᵢ` disturbance ledgers, a centre whose joint response closes each unit,
+  for every combination, needs at least `∏ kᵢ` joint responses. Units that close their own need `kᵢ` each.
+- **Anchors.** `central_regulation_cost`, `local_regulation_cost`, `autonomy_gap`,
+  `layered_requisite_variety` ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §2, §4).
+- **Exceptions.** A centre that must close only the total can need less: one unit's excess cancels
+  another's (`whole_closed_every_unit_open`).
+- **Limits.** A comparison of cardinalities: distinct joint responses against the summed sizes of local
+  repertoires. It is not a lower bound on a centre's storage or computation, since a centre that factorizes
+  its response can hold the same local repertoires. Every combination of disturbances is assumed possible. The argument is Beer's and the counting
+  Ashby's; that organizations follow it is C50.
+- **Depends on.** P27. **Status.** Proved; *Internal*.
+
+### P47 · One shared imbalance closes with one full correction
+- **Statement.** When `k` units each correct the whole of an imbalance they all see, every round multiplies
+  the ledger by `1 − k`. An open ledger closes iff `k = 1`; two correctors oscillate for ever and more
+  diverge.
+- **Anchors.** `netAction_correct_iterate`, `single_corrector_iff`, `two_correctors_oscillate`,
+  `l1_correct_iterate`; with a metasystem, `metasystem_absorbs_residual`; for shared budgets,
+  `allowances_safe_iff`, `reserve_not_enough` ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §3, §4).
+- **Exceptions.** Shares that add up to the opposite of the imbalance close it with any number of units
+  (`metasystem_absorbs_residual`), so one writer is sufficient, not necessary.
+- **Limits.** Full correction, no lag, one common view. Partial gains and delays are control theory, not
+  treated.
+- **Depends on.** P01, P27. **Status.** Proved, elementary; *Internal*.
+
+### P48 · Totals, partial audits and thresholds do not certify closure
+- **Statement.** A whole can close with every unit open. When the units' reported ledgers sum to zero, the
+  truth of the reports from a set of units guarantees that the whole closes iff the set is every unit. A size threshold passes every open history iff it is zero.
+- **Anchors.** `whole_closed_every_unit_open`, `audit_certifies_iff`, `threshold_sound_iff_zero`,
+  `silent_units_loud_whole` ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §5).
+- **Exceptions.** The zero-sum premise is needed: truthful reports that sum to a nonzero ledger show that the
+  whole is open. An audit can still refute: one false report found is a false report.
+- **Limits.** Worst case, not probability: how likely a partial audit is to catch a fault needs a measure on
+  faults. Filters on something other than size are not covered.
+- **Depends on.** P01, P28. **Status.** Proved, elementary; *Internal*.
+
+### P49 · Preparation buys time, and differing demands need a choice
+- **Statement.** For a disturbance `d` whose ledger is known or correctly forecast, some response with at most
+  `P` steps prepared and `T` steps after arrival closes it iff `‖A(d)‖₁ ≤ P + T`. A prepared response closes iff the forecast had the right ledger. Two demands with
+  different ledgers have no common response.
+- **Anchors.** `anticipation_iff`, `forecast_closes_iff`, `one_response_two_demands`, `policy_needed`
+  ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §6).
+- **Exceptions.** A forecast with the wrong history and the right ledger is good enough; the two demands
+  joined always have a response.
+- **Limits.** The prepared part is chosen for the given `d`, so the bound is not a strategy for an unknown
+  disturbance: with `P = 1`, `T = 0`, both `^` and `v` meet it and no one prepared response closes both
+  (`one_response_two_demands`). One twist per step. Who chooses is not derived.
+- **Depends on.** P27. **Status.** Proved, elementary; *Internal*.
+
+### P50 · Every whole in a nest closes iff every level balances its own part
+- **Statement.** For systems nested to any depth, all wholes close iff each level's own history closes. In a
+  closed whole a part can be exchanged for another iff the two have one ledger.
+- **Anchors.** `every_whole_closes_iff_every_level`, `exchange_part_iff`, `outer_closed_part_open`
+  ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md) §7).
+- **Exceptions.** The outermost whole alone can close while a part does not.
+- **Limits.** Finite nesting without cycles; count balance only. A system that is part of several wholes is
+  not modelled.
+- **Depends on.** P01, P26. **Status.** Proved, elementary; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -731,6 +791,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C47** | **A mind needs intelligence, cooperation and inquiry** (Jim, 2026-12-27: "key missing pieces are intelligence, cooperation, ?"; the third piece is proposed here). *Intelligence keeps the distinctions that predict and can be checked; cooperation resolves what no member can; inquiry asks where the answer is not settled.* | Each has a failure the others do not repair, proved in its own model: perfect prediction by a collapsed latent (`collapse_predicts`, P40); every proper coalition blind to parity (`parity_coalition_blind`); consensus with no observation the same in every world (`unobserved_consensus_world_free`); prediction error alone gives no reason to ask (`settled_question_least`, P41) ([`JEPA_QLF.md`](JEPA_QLF.md) §4). | That these three are all that is missing, and that they describe real minds or AI. Gate: a learner with each piece removed in turn, criterion fixed first. An inquiry that arises from the network's own closures is open. | Conjecture. |
 | **C48** | **Big ideas are slow because of what they hold open** (Jim, 2026-12-27: "why big ideas are slow"). *In minds and societies the time to acceptance follows the depth an idea must hold open, not its length.* | The structure is P42 ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean); [`Big_Ideas.md`](Big_Ideas.md)). Retrospective context, not tests: novel papers are recognized late (Wang, Veugelers & Stephan 2017); delayed recognition is not exceptional (Ke et al. 2015); outsiders enter a field after a star dies (Azoulay et al. 2019). | An idea whose parts close along the way is not slow, however long (`closed_parts_within`). Gate: reorder at fixed length and content. In three small language models it **failed**, with the sign reversed ([`Conjecture_Tests.md`](Conjecture_Tests.md), L1). In 50 code reviewers the published result leans the predicted way and is not significant (Baum, Schneider & Bacchelli). Not run for societies. | Structure proved (P42); minds and societies conjecture, undetermined. Language models that can reread the whole text are an exception. |
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
+| **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

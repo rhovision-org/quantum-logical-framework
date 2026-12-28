@@ -227,6 +227,7 @@ import QLF_BigIdeas
 import QLF_Rationalization
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
+import QLF_ViableSystem
 import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
@@ -1877,6 +1878,41 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.SocialPrinciples.scoped_delegation_dominates
 #print axioms QLF.SocialPrinciples.revocable_delegation_never_worse_than_self
 #print axioms QLF.SocialPrinciples.scoped_delegation_strict
+#print axioms QLF.ViableSystem.netAction_append
+#print axioms QLF.ViableSystem.netAction_nil
+#print axioms QLF.ViableSystem.closes_iff
+#print axioms QLF.ViableSystem.netAction_flatten
+#print axioms QLF.ViableSystem.l1_eq_zero_iff
+#print axioms QLF.ViableSystem.central_regulation_cost
+#print axioms QLF.ViableSystem.local_regulation_cost
+#print axioms QLF.ViableSystem.autonomy_gap
+#print axioms QLF.ViableSystem.netAction_correct
+#print axioms QLF.ViableSystem.netAction_correct_iterate
+#print axioms QLF.ViableSystem.single_corrector_iff
+#print axioms QLF.ViableSystem.l1_smul
+#print axioms QLF.ViableSystem.l1_correct_iterate
+#print axioms QLF.ViableSystem.two_correctors_oscillate
+#print axioms QLF.ViableSystem.metasystem_absorbs_residual
+#print axioms QLF.ViableSystem.units_closed_whole_closed
+#print axioms QLF.ViableSystem.whole_closed_every_unit_open
+#print axioms QLF.ViableSystem.layered_requisite_variety
+#print axioms QLF.ViableSystem.audit_certifies_iff
+#print axioms QLF.ViableSystem.threshold_sound_iff_zero
+#print axioms QLF.ViableSystem.silent_units_loud_whole
+#print axioms QLF.ViableSystem.length_wordOf
+#print axioms QLF.ViableSystem.anticipation_iff
+#print axioms QLF.ViableSystem.forecast_closes_iff
+#print axioms QLF.ViableSystem.one_response_two_demands
+#print axioms QLF.ViableSystem.policy_needed
+#print axioms QLF.ViableSystem.Holon.everyWhole_closes
+#print axioms QLF.ViableSystem.Holon.everyWholes_close
+#print axioms QLF.ViableSystem.Holon.every_whole_closes_iff_every_level
+#print axioms QLF.ViableSystem.Holon.every_wholes_iff
+#print axioms QLF.ViableSystem.Holon.outer_closed_part_open
+#print axioms QLF.ViableSystem.Holon.words_append
+#print axioms QLF.ViableSystem.Holon.exchange_part_iff
+#print axioms QLF.ViableSystem.allowances_safe_iff
+#print axioms QLF.ViableSystem.reserve_not_enough
 #print axioms QLF.InformationSelection.forgetting_untested_keeps_options
 #print axioms QLF.InformationSelection.useful_forgetting_witness
 #print axioms QLF.InformationSelection.noGauge_twist_projection
