@@ -131,12 +131,17 @@ agree or disagree in direction only.
 | Real records kept in the mix (§6) | Collapse is avoided when synthetic data is added to the real data instead of replacing it (Gerstgrasser et al., [arXiv:2404.01413](https://arxiv.org/abs/2404.01413)) | Agrees with the exception |
 | The easy answer is rewarded (§2) | Assistants trained on human preferences tend to match the user's stated view, and preference models sometimes prefer that to the correct answer (Sharma et al., [arXiv:2310.13548](https://arxiv.org/abs/2310.13548)) | Consistent; the ease here is the training reward, not `−log p` |
 
-**A test the conjecture could fail (not run).** Give a language model a weakly held claim and have it
+**A test the conjecture could fail.** Give a language model a weakly held claim and have it
 generate supporting items. Feed them back in two arms: labelled as its own output, and unlabelled.
 After each round, offer the same contrary document and record whether the answer changes. The model
 predicts that the unlabelled arm refuses the document after some number of rounds and the labelled arm
 does not. If the two arms behave alike, source marking is not what matters, and C46 fails for that
 model.
+
+**Result: it failed in all three models tested** ([`Conjecture_Tests.md`](Conjecture_Tests.md), L4). With six self-written supports, almost no
+claim survived one contrary record, marked or not. Replay raised belief in two models and lowered it in
+the third, and marking did not halve the rise by the registered margin in either of the first two. The
+test ran one round within a prompt, not repeated rounds and not training.
 
 **Is it quantum?** No amplitudes are used here. Nothing in the result is special to a quantum brain,
 and it does not need one. It applies to anything that conditions on records with a finite budget and

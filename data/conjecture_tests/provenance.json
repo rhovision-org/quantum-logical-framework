@@ -1,0 +1,22 @@
+{
+ "models": [
+  {"repo": "bartowski/gemma-2-2b-it-GGUF", "file": "gemma-2-2b-it-Q4_K_M.gguf",
+   "sha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+   "repo_revision": "855f67caed130e1befc571b52bd181be2e858883"},
+  {"repo": "Qwen/Qwen2.5-3B-Instruct-GGUF", "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+   "repo_revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe"},
+  {"repo": "bartowski/Llama-3.2-3B-Instruct-GGUF", "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+   "repo_revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8"}
+ ],
+ "arc": {"repo": "allenai/ai2_arc", "file": "ARC-Easy/test-00000-of-00001.parquet",
+  "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+  "repo_revision": "210d026faf9955653af8916fad021475a3f00453", "rows": 2376,
+  "order": "file order, keeping rows labelled A to D, then numpy default_rng(2).permutation; the row id of each item used is arc_id in L23_texts"},
+ "people": {"doi": "10.5281/zenodo.4457430", "file": "SalmenErmarkFiedler_ConstructiveHindsight2021.csv",
+  "sha256": "277c5d761a6f840ab717092b2a1d6a434bc2be2be388d938ba839078b1ea12c0"},
+ "runtime": {"python": "3.13.18", "llama_cpp_python": "0.3.38", "numpy": "2.5.5", "jinja2": "3.1.6",
+  "pandas": "3.1.2", "pyarrow": "27.0.0", "device": "CPU, 4 threads", "n_ctx": 2048, "n_batch": 512},
+ "note": "File hashes were taken from the files used. Repository revisions were read on 2026-12-27 after the runs, and the hashes they list match."
+}
