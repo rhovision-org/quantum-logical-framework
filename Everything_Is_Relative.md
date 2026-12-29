@@ -81,10 +81,11 @@ and is open with interactions ([`Relativity_Principle.md`](Relativity_Principle.
 is exactly where the two come apart. Hypothesis R is a well-motivated conjecture, not yet a result.
 
 **What is now proved** ([`QLF_Aether`](lean/QLF_Aether.lean), [`Aether_QLF.md`](Aether_QLF.md) §4): the disagreement about ticks is exactly
-symmetric (`tick_disagreement_symmetric`), but a joint closure cannot always be counted by each body strictly in
-its own frame (`incommensurate_no_joint_closure`). So under R the pair must share a frame of its own,
-and zero free action picks it: exactly one frame sees the two bodies' spatial actions as equal and opposite
-(`zfa_picks_frame`, Jim's rule of 2026-12-29).
+symmetric (`tick_disagreement_symmetric`), and whole-number
+histories drawn each in its own frame can cancel along the motion iff the light-cone scale is rational
+(`own_frame_closure_iff_rational`). Jim's two rules of 2026-12-29 give R a candidate answer: zero free action
+picks the pair's frame (`zfa_picks_frame`), and what is counted is twists, not coordinates
+(`transport_closes_iff`). Joining that to the lattice census is open.
 
 ## 4. Time goes every way
 

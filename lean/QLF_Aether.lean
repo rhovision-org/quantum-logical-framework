@@ -25,7 +25,10 @@ axioms.
 * `incommensurate_no_joint_closure` — if `γ` is irrational and `u` rational, two histories drawn in
   their own frames close jointly only if each is already balanced on time and on the axis of motion.
   `half_light_example` is the case `γ = √2`, `u = 1`, speed `c/√2`.
-* `shared_frame_always_closes` — drawn in one shared frame, every history can be closed.
+* `own_frame_closure_iff_rational` — the exact condition (Aria's review of PR #460): such a closure
+  exists iff the light-cone scale `γ + u` is rational. `three_ticks_close` is a rational example and
+  `scales_multiply` the consistency rule around a loop.
+* `shared_frame_always_closes` — histories already written in one basis can be closed.
 
 **§4 Lorentz's contraction.**
 * `perp_time_unique`, `michelson_null_iff_contraction` — in a medium where light moves at `c`, the two
@@ -40,9 +43,20 @@ a frame where the action is equal and opposite. zfa picks the frame!"*).
   actions are equal and opposite; `pair_frame_covariant` — every observer agrees which.
 * `exchange_purely_spatial` — in it, a mass-preserving exchange has no time component.
 * `pairs_need_different_frames` — it belongs to the pair, not to the world.
+* `equal_pair_scale`, `pair_frame_can_block` — the choice of frame is continuous: whole-number
+  histories need not go over into it, so a discrete transport rule is still open.
 * `null_total_no_frame`, `full_closure_every_frame` — the two exceptions.
 
-§1, §4 and §5 are classical results (Lorentz, Einstein, Minkowski; §5 is the centre-of-momentum
+**§6 One twist, zero distance** (Jim, 2026-12-29: *"the only whole number twist is one! distance is
+zero on a light path!"*).
+* `light_path_zero_every_frame`, `light_step_scale` — a light path has zero interval in every frame, and
+  a boost changes only the size of its step.
+* `transport_count`, `transport_closes_iff`, `transport_loop` — counting steps instead of coordinates,
+  histories go over to any frame, keep closure, and compose around loops.
+* `one_light_step_not_elastic`, `light_step_each_way` — one light step cannot leave both masses
+  unchanged; one each way can, equal and opposite in the pair's frame.
+
+§1, §4, §5 and §6 are classical results (Lorentz, Einstein, Minkowski; §5 is the centre-of-momentum
 frame); §2 and §3 are about the substrate census. Nothing here treats interactions with amplitudes or loops.
 -/
 
@@ -242,6 +256,125 @@ theorem half_light_example :
   have := (incommensurate_no_joint_closure irrational_sqrt_two 1 wA [Twist.plus] h).1
   simp [step] at this
 
+/-! ### The exact condition
+
+Along the motion a boost is a single number, its light-cone scale `r = γ + u`: it multiplies `t + x`
+by `r` and `t − x` by `1/r`. The classification below is from Aria's review of PR #460. -/
+
+/-- `A` and `B` draw in frames related by the boost `(γ, u)` along the first spatial axis, and their
+    displacements cancel in `A`'s coordinates. -/
+def OwnFrameClosure (γ u : ℝ) (wA wB : List Twist) : Prop :=
+  ∀ i, (disp wA i : ℝ) + boostAlong 1 γ u (fun j => (disp wB j : ℝ)) i = 0
+
+/-- **A joint closure along the motion forces a rational scale.** -/
+theorem closure_forces_rational_scale {γ u : ℝ} (hγ : γ ^ 2 - u ^ 2 = 1) {wA wB : List Twist}
+    (h : OwnFrameClosure γ u wA wB) (hne : disp wB 0 ≠ 0 ∨ disp wB 1 ≠ 0) :
+    ∃ q : ℚ, (q : ℝ) = γ + u := by
+  have h0 := h 0
+  have h1 := h 1
+  simp only [boostAlong, ↓reduceIte, one_ne_zero] at h0 h1
+  by_cases hs : disp wB 0 + disp wB 1 = 0
+  · have hd : disp wB 0 - disp wB 1 ≠ 0 := by omega
+    have hdR : ((disp wB 0 : ℝ) - disp wB 1) ≠ 0 := by exact_mod_cast hd
+    have e : ((disp wA 0 : ℝ) - disp wA 1) + (γ - u) * ((disp wB 0 : ℝ) - disp wB 1) = 0 := by
+      linear_combination h0 - h1
+    have hp : (γ + u) * (γ - u) = 1 := by linear_combination hγ
+    have k : (γ + u) * ((disp wA 0 : ℝ) - disp wA 1) = -((disp wB 0 : ℝ) - disp wB 1) := by
+      linear_combination (γ + u) * e - ((disp wB 0 : ℝ) - disp wB 1) * hp
+    have ha : ((disp wA 0 : ℝ) - disp wA 1) ≠ 0 := by
+      intro hz
+      rw [hz, mul_zero] at k
+      exact hdR (by linarith)
+    refine ⟨-(disp wB 0 - disp wB 1) / (disp wA 0 - disp wA 1), ?_⟩
+    push_cast
+    rw [div_eq_iff ha]
+    linarith
+  · have hsR : ((disp wB 0 : ℝ) + disp wB 1) ≠ 0 := by exact_mod_cast hs
+    refine ⟨-(disp wA 0 + disp wA 1) / (disp wB 0 + disp wB 1), ?_⟩
+    push_cast
+    rw [div_eq_iff hsR]
+    linear_combination -h0 - h1
+
+theorem disp_append (v w : List Twist) (i : Fin 4) : disp (v ++ w) i = disp v i + disp w i := by
+  simp [disp]
+
+theorem disp_replicate (n : ℕ) (t : Twist) (i : Fin 4) :
+    disp (List.replicate n t) i = n * step t i := by
+  simp [disp]
+
+/-- **Every rational scale allows one.** For `r = p/q`, `2pq` ticks of `B` are closed by `p² + q²`
+    ticks and `p² − q²` spatial steps of `A`. -/
+theorem rational_scale_closes {p q : ℕ} (hp : 0 < p) (hq : 0 < q) {γ u : ℝ}
+    (hγ : γ ^ 2 - u ^ 2 = 1) (hr : γ + u = p / q) :
+    ∃ wA wB : List Twist, OwnFrameClosure γ u wA wB ∧ disp wB 0 ≠ 0 := by
+  have hpR : (p : ℝ) ≠ 0 := by positivity
+  have hqR : (q : ℝ) ≠ 0 := by positivity
+  have hm : γ - u = q / p := by
+    have h1 : (γ + u) * (γ - u) = 1 := by linear_combination hγ
+    rw [hr] at h1
+    field_simp at h1 ⊢
+    linarith
+  have hg : 2 * p * q * γ = p ^ 2 + q ^ 2 := by
+    have : γ = (p / q + q / p) / 2 := by linarith
+    rw [this]; field_simp
+  have hu : 2 * p * q * u = p ^ 2 - q ^ 2 := by
+    have : u = (p / q - q / p) / 2 := by linarith
+    rw [this]; field_simp
+  refine ⟨List.replicate (p ^ 2 + q ^ 2) .minus ++ (List.replicate (p ^ 2) .left ++
+    List.replicate (q ^ 2) .right), List.replicate (2 * p * q) .plus, ?_, ?_⟩
+  · intro i
+    simp only [disp_append, disp_replicate, boostAlong]
+    fin_cases i <;> simp [step]
+    · linarith
+    · linarith
+  · rw [disp_replicate]
+    simp [step]
+    omega
+
+/-- **The exact condition.** Two bodies drawing whole-number histories each in its own frame can
+    exchange action on time or along the motion iff the light-cone scale `r = γ + u` is rational. -/
+theorem own_frame_closure_iff_rational {γ u : ℝ} (hγ : γ ^ 2 - u ^ 2 = 1) (hpos : 0 < γ + u) :
+    (∃ wA wB : List Twist, OwnFrameClosure γ u wA wB ∧ (disp wB 0 ≠ 0 ∨ disp wB 1 ≠ 0)) ↔
+      ∃ r : ℚ, (r : ℝ) = γ + u := by
+  constructor
+  · rintro ⟨wA, wB, h, hne⟩
+    exact closure_forces_rational_scale hγ h hne
+  · rintro ⟨r, hr⟩
+    have hr0 : 0 < r := by
+      have : (0 : ℝ) < r := by rw [hr]; exact hpos
+      exact_mod_cast this
+    have hn : 0 < r.num := Rat.num_pos.mpr hr0
+    have hcast : γ + u = (r.num.toNat : ℝ) / (r.den : ℝ) := by
+      have h1 : ((r.num.toNat : ℤ) : ℝ) = (r.num : ℝ) := by rw [Int.toNat_of_nonneg hn.le]
+      rw [← hr, Rat.cast_def, ← h1, Int.cast_natCast]
+    obtain ⟨wA, wB, h, hne⟩ := rational_scale_closes (by omega) r.den_pos hγ hcast
+    exact ⟨wA, wB, h, Or.inl hne⟩
+
+/-- **A closing example at `4/5` of light speed** (`r = 3`): one open tick has no partner, three do. -/
+theorem three_ticks_close :
+    (∃ wA, OwnFrameClosure (5 / 3) (4 / 3) wA [.plus, .plus, .plus]) ∧
+      ¬ ∃ wA, OwnFrameClosure (5 / 3) (4 / 3) wA [.plus] := by
+  constructor
+  · refine ⟨[.minus, .minus, .minus, .minus, .minus, .left, .left, .left, .left], fun i => ?_⟩
+    fin_cases i <;> norm_num [boostAlong, step]
+  · rintro ⟨wA, h⟩
+    have h0 := h 0
+    simp [boostAlong, step] at h0
+    have : 3 * disp wA 0 + 5 = 0 := by
+      have : (3 * (disp wA 0 : ℝ) + 5) = 0 := by linarith
+      exact_mod_cast this
+    omega
+
+/-- **Scales multiply around a loop.** Boosting by `(γ, u)` and then `(γ', u')` along one axis is one
+    boost, whose scale is the product. Pair scales in a three-body loop are therefore not free, and
+    rational scales stay rational. -/
+theorem scales_multiply (γ u γ' u' : ℝ) (v : Fin 4 → ℝ) :
+    boostAlong 1 γ' u' (boostAlong 1 γ u v) = boostAlong 1 (γ' * γ + u' * u) (γ' * u + u' * γ) v ∧
+      (γ' * γ + u' * u) + (γ' * u + u' * γ) = (γ' + u') * (γ + u) := by
+  refine ⟨?_, by ring⟩
+  funext i
+  fin_cases i <;> simp [boostAlong] <;> ring
+
 theorem disp_conj (w : List Twist) (i : Fin 4) : disp (w.map Twist.conj) i = -disp w i := by
   induction w with
   | nil => simp
@@ -250,8 +383,8 @@ theorem disp_conj (w : List Twist) (i : Fin 4) : disp (w.map Twist.conj) i = -di
       have : step t.conj i = -step t i := by cases t <;> fin_cases i <;> simp [step, Twist.conj]
       rw [this]; ring
 
-/-- **In one shared frame every history can be closed**, by its conjugate, at no extra cost in
-    steps. -/
+/-- **Histories already written in one basis can always be closed**, by the conjugate, at no extra
+    cost in steps. This does not carry two own-frame histories into one basis. -/
 theorem shared_frame_always_closes (wB : List Twist) :
     ∃ wA : List Twist, wA.length = wB.length ∧ ∀ i, disp wA i + disp wB i = 0 :=
   ⟨wB.map Twist.conj, by simp, fun i => by rw [disp_conj]; ring⟩
@@ -420,10 +553,13 @@ theorem zfa_picks_frame {A B : ℝ × V} (hA : Timelike A) (hB : Timelike B) :
     have hcM : c = M := (sq_eq_sq₀ hcpos.le hM0.le).mp hc2
     rw [hu, hcM, smul_smul, inv_mul_cancel₀ hM0.ne', one_smul]
 
-/-- **Every observer agrees which frame it is.** A linear map that keeps the Minkowski product carries
-    the pair's frame to the pair's frame: nothing outside the pair is consulted. -/
+/-- **Every observer agrees which frame it is.** A linear map that keeps the Minkowski product and keeps
+    this time axis pointing to the future carries the pair's frame to the pair's frame. (Without the
+    second condition a time reversal would be allowed.) -/
 theorem pair_frame_covariant (Λ : (ℝ × V) →ₗ[ℝ] (ℝ × V)) (hΛ : ∀ P Q, mink (Λ P) (Λ Q) = mink P Q)
-    {u A B : ℝ × V} (h : EqualOpposite u A B) : EqualOpposite (Λ u) (Λ A) (Λ B) := by
+    {u A B : ℝ × V} (hf : IsFrame u) (hfut : 0 < (Λ u).1) (h : EqualOpposite u A B) :
+    IsFrame (Λ u) ∧ EqualOpposite (Λ u) (Λ A) (Λ B) := by
+  refine ⟨⟨by rw [hΛ]; exact hf.1, hfut⟩, ?_⟩
   rw [equalOpposite_iff] at h ⊢
   rw [← map_add, hΛ, ← map_smul, ← h]
 
@@ -485,9 +621,35 @@ theorem pairs_need_different_frames :
   rw [← a1, ← a2, ← b1, ← b2] at e
   norm_num at e
 
-/-- **The blocked speed has a pair frame.** At `c/√2`, where strict own-frame counting failed
-    (`half_light_example`), a body at rest and an equal moving one still have exactly one frame that
-    sees them equal and opposite. -/
+/-- **The pair frame of equal bodies sits at the square root of their scale.** If `g² − w² = 1`, the
+    frame `(g, w)` sees the body at rest and the equal body `(2g² − 1, 2gw)` as equal and opposite, and
+    their relative scale is `(g + w)²`. -/
+theorem equal_pair_scale {g w : ℝ} (h : g ^ 2 - w ^ 2 = 1) :
+    EqualOpposite ((g, w) : ℝ × ℝ) (1, 0) (2 * g ^ 2 - 1, 2 * g * w) ∧
+      (2 * g ^ 2 - 1) + 2 * g * w = (g + w) ^ 2 := by
+  refine ⟨?_, by linear_combination h⟩
+  rw [equalOpposite_iff]
+  have hc : mink (((1, 0) : ℝ × ℝ) + (2 * g ^ 2 - 1, 2 * g * w)) (g, w) = 2 * g := by
+    simp [mink]
+    linear_combination (2 * g) * h
+  rw [hc]
+  ext <;> simp <;> ring
+
+/-- **The pair frame can block whole-number histories.** A body at rest and an equal one at `4/5` of
+    light speed can close in their own frames (`three_ticks_close`), but their pair frame lies at scale
+    `√3`: no whole-number history open on time or along the motion goes over into it as a whole-number
+    history. Selecting the frame does not by itself draw the histories in it. -/
+theorem pair_frame_can_block {g w : ℝ} (h : g ^ 2 - w ^ 2 = 1) (hs : g + w = Real.sqrt 3) :
+    ¬ ∃ wA wB : List Twist, OwnFrameClosure g w wA wB ∧ (disp wB 0 ≠ 0 ∨ disp wB 1 ≠ 0) := by
+  rw [own_frame_closure_iff_rational h (by rw [hs]; positivity), hs]
+  rintro ⟨r, hr⟩
+  have : Irrational (Real.sqrt 3) := by
+    simpa using Nat.Prime.irrational_sqrt (by norm_num : Nat.Prime 3)
+  exact this ⟨r, hr⟩
+
+/-- **At `c/√2` the pair has a frame**: a body at rest and an equal moving one have exactly one frame
+    that sees them equal and opposite. Whole-number histories do not go over into it
+    (`own_frame_closure_iff_rational`: its scale squared is `√2 + 1`). -/
 theorem half_light_pair_frame :
     ∃! u : ℝ × ℝ, IsFrame u ∧ EqualOpposite u ((1, 0) : ℝ × ℝ) (Real.sqrt 2, 1) := by
   apply zfa_picks_frame
@@ -495,5 +657,95 @@ theorem half_light_pair_frame :
   · have : (1 : ℝ) < Real.sqrt 2 := by
       rw [Real.lt_sqrt (by norm_num)]; norm_num
     simpa [Timelike] using this
+
+-- ==========================================
+-- §6  One twist, and zero distance on a light path
+-- ==========================================
+
+/-- One tick with one step of space is a light step: its interval is zero. -/
+theorem tick_and_step_null : interval (disp [Twist.plus, Twist.right]) = 0 := by
+  simp [interval, step]
+
+/-- **A boost changes only the size of a light step.** The light step along the motion keeps its
+    direction and is multiplied by the scale `γ + u`, the Doppler factor. -/
+theorem light_step_scale (γ u : ℝ) :
+    boostAlong 1 γ u ![1, 1, 0, 0] = (γ + u) • ![1, 1, 0, 0] := by
+  funext i
+  fin_cases i <;> simp [boostAlong] <;> ring
+
+section OneTwist
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- **Distance is zero on a light path, in every frame.** For any number of steps along one light
+    direction the interval between the ends is zero, and a map that keeps the Minkowski product keeps
+    it zero. -/
+theorem light_path_zero_every_frame (Λ : (ℝ × V) →ₗ[ℝ] (ℝ × V))
+    (hΛ : ∀ P Q, mink (Λ P) (Λ Q) = mink P Q) {k : ℝ × V} (hk : mink k k = 0) (n : ℕ) :
+    mink ((n : ℝ) • k) ((n : ℝ) • k) = 0 ∧ mink (Λ ((n : ℝ) • k)) (Λ ((n : ℝ) • k)) = 0 := by
+  have h : mink ((n : ℝ) • k) ((n : ℝ) • k) = 0 := by
+    rw [mink_smul_left, mink_smul_right, hk]; ring
+  exact ⟨h, by rw [hΛ]; exact h⟩
+
+/-- Carry a history of steps to another frame: keep every step, one for one, and re-express each. The
+    whole number is the number of steps, not the coordinates. -/
+def transport (Λ : (ℝ × V) ≃ₗ[ℝ] (ℝ × V)) (w : List (ℝ × V)) : List (ℝ × V) := w.map Λ
+
+/-- One step stays one step. -/
+theorem transport_count (Λ : (ℝ × V) ≃ₗ[ℝ] (ℝ × V)) (w : List (ℝ × V)) :
+    (transport Λ w).length = w.length := by simp [transport]
+
+/-- A history closes in one frame iff it closes in the other. No rationality is needed. -/
+theorem transport_closes_iff (Λ : (ℝ × V) ≃ₗ[ℝ] (ℝ × V)) (w : List (ℝ × V)) :
+    (transport Λ w).sum = 0 ↔ w.sum = 0 := by
+  rw [transport, ← map_list_sum, map_eq_zero_iff _ Λ.injective]
+
+/-- Around a loop of frames, transports compose. -/
+theorem transport_loop (Λ₁ Λ₂ : (ℝ × V) ≃ₗ[ℝ] (ℝ × V)) (w : List (ℝ × V)) :
+    transport Λ₂ (transport Λ₁ w) = transport (Λ₁.trans Λ₂) w := by
+  simp [transport]
+
+/-- **One light step alone cannot leave both masses unchanged.** If a slower-than-light pair exchanges
+    a single light step and both keep their mass, the step is zero. -/
+theorem one_light_step_not_elastic {A B q : ℝ × V} (hA : Timelike A) (hB : Timelike B)
+    (hq : mink q q = 0) (mA : mink (A + q) (A + q) = mink A A)
+    (mB : mink (B - q) (B - q) = mink B B) : q = 0 := by
+  have hP := timelike_add hA hB
+  have h : mink (A + B) q = 0 := by
+    simp only [mink, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub, inner_add_left,
+      inner_add_right, inner_sub_left, inner_sub_right] at mA mB ⊢
+    rw [real_inner_comm A.2 q.2] at mA
+    rw [real_inner_comm B.2 q.2] at mB
+    linarith
+  rw [mink_self] at hq
+  have hn : ‖q.2‖ = |q.1| := by
+    rw [← abs_of_nonneg (norm_nonneg q.2)]
+    exact (sq_eq_sq_iff_abs_eq_abs _ _).mp (by linarith)
+  have hcs := abs_real_inner_le_norm (A + B).2 q.2
+  have he : (A + B).1 * q.1 = inner ℝ (A + B).2 q.2 := by
+    rw [mink] at h; linarith
+  rw [← he, abs_mul, hn] at hcs
+  have hpos : ‖(A + B).2‖ < |(A + B).1| := lt_of_lt_of_le hP (le_abs_self _)
+  have hz : |q.1| = 0 := by
+    by_contra hne
+    have : 0 < |q.1| := lt_of_le_of_ne (abs_nonneg _) (Ne.symm hne)
+    nlinarith
+  ext1
+  · simpa using hz
+  · rw [hz] at hn; simpa using hn
+
+/-- **One light step each way does.** In the pair's frame the bodies carry `(E, p)` and `(F, −p)`.
+    `A` sends the light step `(‖p‖, p)` and `B` sends `(‖p‖, −p)`. Each step is light, the two are
+    equal and opposite in space, both bodies turn back, and both keep their mass. -/
+theorem light_step_each_way (E F : ℝ) (p : V) :
+    mink ((‖p‖, p) : ℝ × V) (‖p‖, p) = 0 ∧ mink ((‖p‖, -p) : ℝ × V) (‖p‖, -p) = 0 ∧
+      ((E, p) : ℝ × V) - (‖p‖, p) + (‖p‖, -p) = (E, -p) ∧
+      ((F, -p) : ℝ × V) - (‖p‖, -p) + (‖p‖, p) = (F, p) ∧
+      mink ((E, -p) : ℝ × V) (E, -p) = mink ((E, p) : ℝ × V) (E, p) ∧
+      mink ((F, p) : ℝ × V) (F, p) = mink ((F, -p) : ℝ × V) (F, -p) := by
+  refine ⟨by simp [mink_self], by simp [mink_self], ?_, ?_, by simp [mink_self],
+    by simp [mink_self]⟩ <;> ext1 <;> simp
+
+end OneTwist
 
 end QLF.Aether

@@ -18,9 +18,10 @@ theorem by theorem, how it differs from Lorentz's aether, and what is still open
   that sense it supports him.
 - **Lorentz's aether** has a rest frame. A medium that looks the same to every inertial observer cannot
   have one (§3, `no_invariant_rest_frame`), and Jim's reading is that QLF's medium has none (§4).
-- **New here, proved in [`QLF_Aether`](lean/QLF_Aether.lean) with no QLF axioms:** two bodies in relative motion cannot in
-  general close jointly if each counts strictly in its own frame. They need a shared one, and **zero free
-  action picks it**: exactly one frame sees the pair's action as equal and opposite (§4).
+- **New here, proved in [`QLF_Aether`](lean/QLF_Aether.lean) with no QLF axioms:** the exact condition for two bodies in
+  relative motion to close when each keeps whole-number coordinates in its own frame, the one frame that
+  sees a pair's action as **equal and opposite**, and why counting **twists** instead of coordinates
+  avoids the obstruction (§4). Applying these to real interactions is still open.
 - **Relativity** is proved for free propagation in the large and is open with interactions
   ([`Relativity_Principle.md`](Relativity_Principle.md)).
 - **"Aether" is an interpretation here.** The theorems are about histories and hold whether or not the
@@ -56,8 +57,8 @@ for standards of space and time (measuring-rods and clocks)."* His requirements,
 | Measuring rods exist | Distance is the shortest delay needed to close: `distance_eq_delay` ([`QLF_Manifestation`](lean/QLF_Manifestation.lean)) | Proved; that this is metric distance is a bridge (B01 in [`Principles.md`](Principles.md)) |
 | Space and time intervals exist | The determinant of a `Form` is the Minkowski interval: `det_toMatrix_eq_interval` ([`QLF_Minkowski`](lean/QLF_Minkowski.lean)). The signed census has the same signature in its momentum symbol: `symbol_det` ([`QLF_LorentzSymbol`](lean/QLF_LorentzSymbol.lean)) | Proved. Reading the symbol's zeros as the law of light is an assumption |
 | No parts tracked through time | Closure keeps the ledger and loses the route: `closure_forgets_route` ([`QLF_Abstraction`](lean/QLF_Abstraction.lean)) | The theorem is proved. That it is Einstein's "no parts" is a reading |
-| No state of motion | A four-vector that looks the same after a boost along each axis is zero, so an invariant medium has no velocity: `no_invariant_rest_frame` ([`QLF_Aether`](lean/QLF_Aether.lean)) | Proved, classical |
-| The same laws in motion | An observer at constant velocity finds the same free law, up to a correction that falls as `(L_P/λ)²`: `diracWalk_boost_covariant` ([`QLF_BoostCovariance`](lean/QLF_BoostCovariance.lean)) | Proved for free propagation in the large; open with interactions |
+| No state of motion | A four-vector that looks the same after a boost along each axis is zero, so an invariant medium has no four-velocity (that the closure network is invariant at the smallest scale is not claimed; P51 says one census is not): `no_invariant_rest_frame` ([`QLF_Aether`](lean/QLF_Aether.lean)) | Proved, classical |
+| The same laws in motion | An observer at constant velocity finds the same free law, up to a residual in `cos E` that falls as `(L_P/λ)²` relative to the shell, while the wavelength stays long in both frames: `diracWalk_boost_covariant` ([`QLF_BoostCovariance`](lean/QLF_BoostCovariance.lean)) | Proved for free propagation in the large; open with interactions |
 | Its state is conditioned by matter | A ten-component metric perturbation on the lattice obeys the linearized Einstein equations: `einstein_from_clausius` ([`QLF_LatticeRaychaudhuri`](lean/QLF_LatticeRaychaudhuri.lean), [`GR_From_Delay.md`](GR_From_Delay.md)) | Proved from two premises, a Clausius law at each cell and conservation. The nonlinear theory is open |
 
 **How far this vindicates him.** Einstein's claim was that space has physical qualities and is not a
@@ -80,12 +81,13 @@ of closures is a way to fill that gap, because its clocks and lengths are closur
 | A length is a delay | `distance_eq_delay` | Proved; metric reading is B01 |
 | If light moves at `c` in the medium, arms with equal light delay contract by `√(1−v²)`, and a light clock slows by the same factor | `michelson_null_iff_contraction`, `light_clock_slows` ([`QLF_Aether`](lean/QLF_Aether.lean)) | Proved, classical |
 | Such rods and clocks read exactly the coordinates of a Lorentz boost | `lorentz_aether_is_boost` | Proved, classical |
-| One boost is enough to fix the metric: with the substrate's axis symmetry, a quadratic form that agrees on one boosted tick is Minkowski's | `one_boost_fixes_metric` | Proved |
+| One boost is enough to fix the metric: with the substrate's axis symmetry, a quadratic form that agrees on one boosted tick is Minkowski's | `one_boost_fixes_metric` | Proved, up to an overall factor that must be taken non-zero |
 | Real bodies hold their lengths by light delay | none | Open: needs interactions |
 | The full nonlinear field equations | none | Open; linearized under two premises |
 
-The first five rows turn rods and clocks from assumptions into consequences of delay. The last two are
-what remains before relativity is complete in this sense.
+The first five rows are conditional kinematics: *if* a body's lengths and ticks are light delays, its
+contraction and slowing follow. Stable rods and running clocks have not been built from closure dynamics.
+That bridge and the field equations are what remains before relativity is complete in this sense.
 
 ## 3. The Lorentz-aether argument, and where it stops
 
@@ -144,57 +146,75 @@ QLF's working reading is R, so **the QLF aether is Einstein's, not Lorentz's.** 
 not a theorem. What decides it is whose frame a joint closure counts in when the two bodies are in
 relative motion. [`QLF_Aether`](lean/QLF_Aether.lean) now proves four things about that question:
 
-1. **R is consistent and symmetric.** Each perspective reaches its own events in the same number of ways
+1. **The tick counts are symmetric.** Each perspective reaches its own events in the same number of ways
    (`own_frame_law`), and each needs exactly seven of its own steps for the other's tick
    (`tick_disagreement_symmetric`). Neither count singles out a frame.
 2. **The cost of a joint closure is symmetric too.** With the module's integer boost (`γ = 3`), closing one
    open tick across the relative motion takes exactly seven steps, whichever body supplies them
    (`joint_tick_cost`). At relative rest it takes one.
-3. **Strict own-frame counting blocks most joint closure at some speeds.** If `γ` is irrational and
-   `u = γv` is rational, two histories drawn each in its own frame cancel only if both are already
-   balanced on time and along the motion (`incommensurate_no_joint_closure`). At `v = c/√2`, for
-   example, a single open gauge twist on one body has no partner on the other (`half_light_example`).
-4. **A shared frame always works.** Drawn in one frame, every history can be closed, in the same number of
-   steps (`shared_frame_always_closes`).
+3. **Whole-number coordinates in each body's own frame close only at special speeds.** Write the boost as
+   one number, its light-cone scale `r = γ(1 + v)`, which is also the Doppler factor. The bodies can exchange
+   action on time or along the motion **iff `r` is rational** (`own_frame_closure_iff_rational`; the
+   classification is Aria's, from the review of PR #460). At `v = 4/5`, `r = 3`: one open tick has no
+   partner, three do (`three_ticks_close`). At `v = c/√2`, `r = √2 + 1`: nothing closes on those axes
+   (`half_light_example`). Across the motion, closure is always possible.
+4. **Scales multiply around a loop** (`scales_multiply`). If `A` to `B` is 2 and `B` to `C` is 3, then `A` to
+   `C` must be 6. Any rule for pairs has to pass this three-body test.
 
-So R needs one amendment. A gauge twist carries charge, and charges interact at any relative speed. If
-joint closure means exact cancellation, a joint closure therefore cannot be counted by each body strictly
-in its own frame: **the pair must close in one frame that it shares.** R survives if that frame belongs to
-the pair and changes from pair to pair; P is the case where every pair shares the same one. Theorem 3
-covers the stated speeds, not every speed.
+Charges interact at any relative speed, so exact cancellation of whole-number coordinates in two separate
+frames cannot be the general law of interaction. Two rules from Jim answer this, one for the frame and one
+for the count.
 
 ### Zero free action picks the frame
 
 Jim (2026-12-29): *"in every interaction there must be a frame where the action is equal and opposite. zfa
-picks the frame!"* That is the missing rule, and it is a theorem. Give each body an action vector, a time
-part and a space part. Then:
+picks the frame!"* Give each body an action vector, a time part and a space part. Then:
 
 | Statement | Theorem |
 |---|---|
 | Two bodies slower than light have **exactly one** frame in which their spatial actions are equal and opposite | `zfa_picks_frame` |
-| Every observer agrees which frame it is, so nothing outside the pair is consulted | `pair_frame_covariant` |
-| In that frame a mass-preserving exchange is purely spatial: what one gains and the other loses has no time part | `exchange_purely_spatial` |
-| One body with two partners can need two different frames, so the frame belongs to the pair and not to the world | `pairs_need_different_frames` |
-| It covers the blocked case: at `c/√2` the pair still has its one frame | `half_light_pair_frame` |
+| Every observer who keeps the same direction of time agrees which frame it is | `pair_frame_covariant` |
+| In that frame a mass-preserving exchange is purely spatial | `exchange_purely_spatial` |
+| One body with two partners can need two different frames, so the frame belongs to the pair | `pairs_need_different_frames` |
 
-This is the classical centre-of-momentum frame. What is new is its job: it supplies the shared frame that
-theorem 3 showed was needed, using only A01's own condition, equal and opposite. With it, Hypothesis R has a
-complete rule: **each perspective counts in its own frame, and a pair closes in the frame where its action
-balances.** No universal rest frame is used anywhere.
+This is the classical centre-of-momentum frame. A01's own condition, equal and opposite, selects it. Two
+exceptions: light running in parallel has no such frame (`null_total_no_frame`), and an action that cancels on
+every axis, time included, cancels in every frame and so picks none (`full_closure_every_frame`).
 
-Two exceptions mark the edge of the rule:
+**Picking the frame does not carry whole-number coordinates into it.** For equal bodies the pair's frame sits at
+the square root of their scale (`equal_pair_scale`). At `v = 4/5` that is `√3`, which is irrational, so
+histories that could close own-frame to own-frame do not go over into the pair's frame
+(`pair_frame_can_block`).
 
-- **Light running in parallel has no such frame** (`null_total_no_frame`). Two parallel rays never meet, so
-  this need not be an interaction.
-- **Full cancellation picks nothing.** If the total is zero on every axis, time included, it is zero in
-  every frame (`full_closure_every_frame`). What picks the frame is the balance of the *spatial* action of
-  two bodies that go on existing. A completed closure is the same for everyone, as
-  [`Everything_Is_Relative.md`](Everything_Is_Relative.md) §2 says.
+### The only whole number is one twist
 
-Three things remain. Reading a body's action vector as its energy and momentum is a bridge. How whole-number
-twist histories are drawn in the pair's frame, whose coordinates are generally not whole numbers, is not yet
-constructed. And P is not refuted: a universal lattice would also contain these pair frames. R simply no
-longer needs one.
+Jim (2026-12-29): *"the only whole number twist is one! distance is zero on a light path!"* The obstruction
+came from asking *coordinates* to be whole numbers in every frame. Count *twists* instead:
+
+| Statement | Theorem |
+|---|---|
+| A light path has zero interval in every frame, however many steps it has | `light_path_zero_every_frame` |
+| A boost along the motion leaves a light step's direction alone and changes only its size, by the Doppler factor `r` | `light_step_scale` |
+| Carried to any frame step by step, a history keeps its number of steps | `transport_count` |
+| It closes in one frame iff it closes in the other, at every speed | `transport_closes_iff` |
+| Around a loop of frames the transports compose, so the three-body test is passed | `transport_loop` |
+| One light step between two bodies cannot leave both masses unchanged | `one_light_step_not_elastic` |
+| One light step **each way** can. In the pair's frame the two steps are equal and opposite, and both bodies turn back with their masses unchanged | `light_step_each_way` |
+
+So one twist is one twist for everyone. What differs between observers is its size, as with the colour of
+light. An interaction that keeps both masses needs at least two light steps, one each way, which is equal and
+opposite action in its simplest form.
+
+**What this settles and what it does not.** With both rules, Hypothesis R has a candidate: a pair closes in the
+frame where its action balances, and what is counted there is twists. It is not yet a full theory:
+
+- The step-by-step transport is a relabelling. Keeping the count and the closure is built into it, so by
+  itself it predicts nothing new ([`Philosophy.md`](Philosophy.md) §3a rule 4).
+- Its steps are real vectors of any size. The census counts steps of fixed size `±1` on a lattice, and one
+  light step there is a tick *and* a step of space (`tick_and_step_null`). Joining the two is open.
+- The fold phase has not been carried between frames, and no amplitude is computed.
+- Reading action vectors as energy and momentum is a bridge.
+- P is not refuted: a universal lattice would contain these frames too.
 
 ## 5. An elastic aether? Comparing with Chantal Roth's model
 
@@ -226,22 +246,25 @@ local states: the substrate measure reaches `2√2` without signalling
 
 - **P51, the step frame fades with scale** (proved): the preferred step frame and its decay.
 - **P52, an invariant medium has no state of motion** (proved, classical).
-- **P53, joint closure in relative motion needs a shared frame** (proved for the stated speeds).
+- **P53, exact joint closure under relative boosts** (proved): possible along the motion iff the scale is
+  rational.
 - **P54, equal light delays contract a moving rod** (proved, classical).
-- **P55, zero free action picks the pair's frame** (proved, classical; Jim's rule).
+- **P55, zero free action picks the pair's frame** (proved, classical; Jim's rule). It selects the frame,
+  not a way to draw histories in it.
+- **P56, the whole number is the count of twists** (proved, classical; Jim's rule).
 - **C51, the closure network is the medium of fields** (reading): the claim that these theorems describe
   the aether.
 
-C51 is kept apart because Lean can check the other five and cannot check it. By
+C51 is kept apart because Lean can check the other six and cannot check it. By
 [`Philosophy.md`](Philosophy.md) §3a rule 4, a claim has physical content only when it changes a count of
 ways, and calling the network an aether changes none. C51 gains content when it predicts something: a
-field derived from closures, or a decision between P and R. All six are in
+field derived from closures, or a decision between P and R. All seven are in
 [`Principles.md`](Principles.md) and [`Principle_Ladder.md`](Principle_Ladder.md).
 
 ## 7. What is open
 
-1. **How twist histories are drawn in the pair's frame** that zero free action picks (§4), and whether nature
-   also has one universal lattice.
+1. **Joining the count of twists to the lattice census** (§4): the fold phase and amplitudes in the pair's
+   frame, and whether nature also has one universal lattice.
 2. **Interacting covariance**, loops above all. The two prescriptions tried so far gave no covariant loop.
 3. **That real bodies hold their lengths by light delay.** Given that, contraction is proved; a full
    Michelson–Morley derivation needs it.
