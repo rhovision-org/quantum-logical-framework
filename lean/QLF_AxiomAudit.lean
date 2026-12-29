@@ -2342,3 +2342,11 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.transport_loop
 #print axioms QLF.Aether.one_light_step_not_elastic
 #print axioms QLF.Aether.light_step_each_way
+#print axioms QLF.Aether.scale_eq_exp
+#print axioms QLF.Aether.exchange_iff_within_horizon
+#print axioms QLF.Aether.no_exchange_iff_rapidity
+#print axioms QLF.Aether.horizon_mutual
+#print axioms QLF.Aether.horizon_before_light_speed
+#print axioms QLF.Aether.relay_in_pair_frame
+#print axioms QLF.Aether.horizon_not_transitive
+#print axioms QLF.Aether.relays_bridge

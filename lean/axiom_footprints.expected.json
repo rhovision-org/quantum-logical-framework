@@ -143,6 +143,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.exchange_iff_within_horizon": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.exchange_purely_spatial": [
     "Classical.choice",
     "Quot.sound",
@@ -164,6 +169,21 @@
     "propext"
   ],
   "QLF.Aether.half_light_pair_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.horizon_before_light_speed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.horizon_mutual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.horizon_not_transitive": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -236,6 +256,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.no_exchange_iff_rapidity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.no_invariant_rest_frame": [
     "Classical.choice",
     "Quot.sound",
@@ -292,6 +317,21 @@
     "propext"
   ],
   "QLF.Aether.reach_pos_of_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.relay_in_pair_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.relays_bridge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.scale_eq_exp": [
     "Classical.choice",
     "Quot.sound",
     "propext"

@@ -1,4 +1,5 @@
 import QLF_LorentzSymbol
+import QLF_RelativisticRocket
 import Mathlib
 
 /-!
@@ -55,6 +56,14 @@ zero on a light path!"*).
   histories go over to any frame, keep closure, and compose around loops.
 * `one_light_step_not_elastic`, `light_step_each_way` — one light step cannot leave both masses
   unchanged; one each way can, equal and opposite in the pair's frame.
+
+**§7 The light-cone horizon** (Jim, 2026-12-29: *"consider the light cone horizon, we already have shown
+the earth disappears as we approach light speed"*).
+* `exchange_iff_within_horizon`, `no_exchange_iff_rapidity`, `horizon_mutual` — with a floor and a ceiling
+  on step size in ratio `N`, a pair can exchange a light step iff its scale is at most `N`.
+* `horizon_before_light_speed` — every finite horizon is crossed before light speed.
+* `relay_in_pair_frame`, `horizon_not_transitive`, `relays_bridge` — horizons belong to pairs, do not
+  chain, and are always bridged by finitely many relays.
 
 §1, §4, §5 and §6 are classical results (Lorentz, Einstein, Minkowski; §5 is the centre-of-momentum
 frame); §2 and §3 are about the substrate census. Nothing here treats interactions with amplitudes or loops.
@@ -747,5 +756,98 @@ theorem light_step_each_way (E F : ℝ) (p : V) :
     by simp [mink_self]⟩ <;> ext1 <;> simp
 
 end OneTwist
+
+-- ==========================================
+-- §7  The light-cone horizon
+-- ==========================================
+
+/-- An observer can tell steps of size `f` up to `N f` from nothing: a floor and a ceiling. -/
+def InBand (f N s : ℝ) : Prop := f ≤ s ∧ s ≤ N * f
+
+/-- Two observers with the same band, at light-cone scale `r`, can exchange a light step: some step is
+    in the sender's band and, shifted by `1/r`, in the receiver's. -/
+def CanExchange (f N r : ℝ) : Prop := ∃ s, InBand f N s ∧ InBand f N (s / r)
+
+/-- The light-cone scale is the Doppler factor `e^η` of the rapidity. -/
+theorem scale_eq_exp (η : ℝ) : Real.cosh η + Real.sinh η = Real.exp η := Real.cosh_add_sinh η
+
+/-- **The horizon of a pair.** Two bodies moving apart (`r ≥ 1`) can exchange a light step iff
+    `r ≤ N`. Past that, no step one can send is one the other can receive. -/
+theorem exchange_iff_within_horizon {f N r : ℝ} (hf : 0 < f) (hr : 1 ≤ r) :
+    CanExchange f N r ↔ r ≤ N := by
+  have hr0 : 0 < r := by linarith
+  constructor
+  · rintro ⟨s, ⟨-, h2⟩, ⟨h3, -⟩⟩
+    rw [le_div_iff₀ hr0] at h3
+    have : f * r ≤ f * N := by linarith [mul_comm N f]
+    exact le_of_mul_le_mul_left this hf
+  · intro h
+    have hN : 0 ≤ N * f := by nlinarith
+    refine ⟨N * f, ⟨by nlinarith, le_rfl⟩, ⟨?_, div_le_self hN hr⟩⟩
+    rw [le_div_iff₀ hr0]
+    nlinarith
+
+/-- The same condition in rapidity: the pair cannot exchange iff `log N < η`. This is the redshift
+    horizon of `QLF_RelativisticRocket.inertial_redshift_horizon`, at whose edge the last step is just
+    received. -/
+theorem no_exchange_iff_rapidity {f N η : ℝ} (hf : 0 < f) (hN : 0 < N) (hη : 0 ≤ η) :
+    ¬ CanExchange f N (Real.cosh η + Real.sinh η) ↔ Real.log N < η := by
+  rw [scale_eq_exp, exchange_iff_within_horizon hf (Real.one_le_exp hη), not_le,
+    Real.log_lt_iff_lt_exp hN]
+
+/-- **Horizons are mutual**: the pair can exchange at scale `r` iff it can at `1/r`. -/
+theorem horizon_mutual {f N r : ℝ} (hr : 0 < r) : CanExchange f N r ↔ CanExchange f N r⁻¹ := by
+  constructor
+  · rintro ⟨s, h1, h2⟩
+    exact ⟨s / r, h2, by rwa [div_inv_eq_mul, div_mul_cancel₀ _ hr.ne']⟩
+  · rintro ⟨s, h1, h2⟩
+    exact ⟨s / r⁻¹, h2, by rwa [div_inv_eq_mul, mul_div_cancel_right₀ _ hr.ne']⟩
+
+/-- **Every finite horizon is crossed before light speed.** The squared scale `(1 + v)/(1 − v)` passes
+    `N²` exactly when `v` passes `(N² − 1)/(N² + 1)`, which is below `1`. -/
+theorem horizon_before_light_speed {N v : ℝ} (hv : v < 1) :
+    (N ^ 2 < (1 + v) / (1 - v) ↔ (N ^ 2 - 1) / (N ^ 2 + 1) < v) ∧
+      (N ^ 2 - 1) / (N ^ 2 + 1) < 1 := by
+  have h1 : 0 < 1 - v := by linarith
+  have h2 : 0 < N ^ 2 + 1 := by positivity
+  refine ⟨?_, by rw [div_lt_one h2]; linarith⟩
+  rw [lt_div_iff₀ h1, div_lt_iff₀ h2]
+  constructor <;> intro h <;> linarith
+
+/-- **The pair's own frame reaches further.** Equal bodies at relative scale `s²` each sit at scale `s`
+    from their pair frame (`equal_pair_scale`). A relay there can exchange with both iff `s² ≤ N²`,
+    while the bodies can exchange directly only if `s² ≤ N`. -/
+theorem relay_in_pair_frame {f N s : ℝ} (hf : 0 < f) (hN : 0 ≤ N) (hs : 1 ≤ s) :
+    (CanExchange f N s ↔ s ^ 2 ≤ N ^ 2) ∧ (CanExchange f N (s ^ 2) ↔ s ^ 2 ≤ N) := by
+  refine ⟨?_, exchange_iff_within_horizon hf (one_le_pow₀ hs)⟩
+  rw [exchange_iff_within_horizon hf hs]
+  exact (pow_le_pow_iff_left₀ (by linarith) hN two_ne_zero).symm
+
+/-- **Being within the horizon is not transitive**: `A` reaches `B`, `B` reaches `C`, and `A` does not
+    reach `C`. Scales multiply, so horizons do not chain. -/
+theorem horizon_not_transitive {f N : ℝ} (hf : 0 < f) (hN : 1 < N) :
+    CanExchange f N N ∧ ¬ CanExchange f N (N * N) := by
+  refine ⟨(exchange_iff_within_horizon hf hN.le).mpr le_rfl, ?_⟩
+  rw [exchange_iff_within_horizon hf (by nlinarith)]
+  intro h
+  nlinarith
+
+/-- **Relays always bridge it.** For any finite scale `r ≥ 1` there is a chain of `n` equal hops, each
+    inside the horizon, whose scales multiply to `r`. No body slower than light is cut off from the
+    network, only from direct exchange. -/
+theorem relays_bridge {f N r : ℝ} (hf : 0 < f) (hN : 1 < N) (hr : 1 ≤ r) :
+    ∃ (n : ℕ) (h : ℝ), 0 < n ∧ h ^ n = r ∧ CanExchange f N h := by
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt r hN
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    simp at hn
+    linarith
+  have hr0 : 0 ≤ r := by linarith
+  have e : (r ^ ((n : ℝ)⁻¹)) ^ n = r := Real.rpow_inv_natCast_pow hr0 hn0
+  refine ⟨n, r ^ ((n : ℝ)⁻¹), Nat.pos_of_ne_zero hn0, e, ?_⟩
+  rw [exchange_iff_within_horizon hf (Real.one_le_rpow hr (by positivity))]
+  refine (pow_le_pow_iff_left₀ (Real.rpow_nonneg hr0 _) (by linarith) hn0).mp ?_
+  rw [e]
+  exact hn.le
 
 end QLF.Aether

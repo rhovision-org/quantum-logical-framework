@@ -162,8 +162,8 @@ relative motion. [`QLF_Aether`](lean/QLF_Aether.lean) now proves four things abo
    `C` must be 6. Any rule for pairs has to pass this three-body test.
 
 Charges interact at any relative speed, so exact cancellation of whole-number coordinates in two separate
-frames cannot be the general law of interaction. Two rules from Jim answer this, one for the frame and one
-for the count.
+frames cannot be the general law of interaction. Three ideas from Jim answer this: one for the frame, one for
+the count, and one for how far it reaches.
 
 ### Zero free action picks the frame
 
@@ -205,8 +205,37 @@ So one twist is one twist for everyone. What differs between observers is its si
 light. An interaction that keeps both masses needs at least two light steps, one each way, which is equal and
 opposite action in its simplest form.
 
-**What this settles and what it does not.** With both rules, Hypothesis R has a candidate: a pair closes in the
-frame where its action balances, and what is counted there is twists. It is not yet a full theory:
+### The light-cone horizon
+
+Jim (2026-12-29): *"consider the light cone horizon, we already have shown the earth disappears as we approach
+light speed."* That result is in [`Rocket_To_The_Horizon.md`](Rocket_To_The_Horizon.md) §4a and §5: if the
+usable frequencies run from a floor up to a ceiling `N` times higher, two bodies lose sight of each other once
+their relative rapidity reaches `ln N`. The factor there is the same `r` as above. So the steps in the previous
+section cannot be stretched forever, and one twist is one twist only for pairs still in range:
+
+| Statement | Theorem |
+|---|---|
+| Two bodies moving apart can exchange a light step **iff `r ≤ N`**. Past that, no step one can send is a step the other can receive | `exchange_iff_within_horizon` |
+| In rapidity, exchange ends past `ln N`, the rocket page's redshift horizon | `no_exchange_iff_rapidity` |
+| The horizon is mutual | `horizon_mutual` |
+| It is reached before light speed, at `v = (N² − 1)/(N² + 1)` | `horizon_before_light_speed` |
+| It does not chain: `A` can reach `B`, and `B` reach `C`, when `A` cannot reach `C` | `horizon_not_transitive` |
+| A third body in the pair's own frame can reach both out to `r = N²`, while they reach each other only to `r = N` | `relay_in_pair_frame` |
+| At any finite scale, enough relays connect the two | `relays_bridge` |
+
+So the Earth disappears from the ship's *direct* view and stays in the network. No body slower than light is cut
+off from the medium, only from some of its partners, and which partners depends on where you stand. That is a
+medium of overlapping horizons with no edge that everyone shares.
+
+Unlike the relabelling, this changes a count: a pair past its horizon has no direct light exchange at all. It
+does so only on two premises. The first is that `N` is finite; in special relativity alone the Earth fades and
+never vanishes. The second is that every body carries the **same** floor and ceiling in its own frame, as
+Hypothesis R would have it. The floor used on the rocket page, the cosmic background, has a rest frame of its
+own, so a body moving through it meets a different floor ahead and behind. With that page's
+`N ≈ 5×10³¹`, the horizon speed is short of light speed by about 1 part in 10⁶³.
+
+**What this settles and what it does not.** With these rules, Hypothesis R has a candidate: a pair within its
+horizon closes in the frame where its action balances, and what is counted there is twists. It is not yet a full theory:
 
 - The step-by-step transport is a relabelling. Keeping the count and the closure is built into it, so by
   itself it predicts nothing new ([`Philosophy.md`](Philosophy.md) §3a rule 4).
@@ -252,24 +281,27 @@ local states: the substrate measure reaches `2√2` without signalling
 - **P55, zero free action picks the pair's frame** (proved, classical; Jim's rule). It selects the frame,
   not a way to draw histories in it.
 - **P56, the whole number is the count of twists** (proved, classical; Jim's rule).
+- **P57, a finite band gives every pair a light-cone horizon** (proved, given the band; Jim's idea).
 - **C51, the closure network is the medium of fields** (reading): the claim that these theorems describe
   the aether.
 
-C51 is kept apart because Lean can check the other six and cannot check it. By
+C51 is kept apart because Lean can check the other seven and cannot check it. By
 [`Philosophy.md`](Philosophy.md) §3a rule 4, a claim has physical content only when it changes a count of
 ways, and calling the network an aether changes none. C51 gains content when it predicts something: a
-field derived from closures, or a decision between P and R. All seven are in
+field derived from closures, or a decision between P and R. All eight are in
 [`Principles.md`](Principles.md) and [`Principle_Ladder.md`](Principle_Ladder.md).
 
 ## 7. What is open
 
 1. **Joining the count of twists to the lattice census** (§4): the fold phase and amplitudes in the pair's
    frame, and whether nature also has one universal lattice.
-2. **Interacting covariance**, loops above all. The two prescriptions tried so far gave no covariant loop.
-3. **That real bodies hold their lengths by light delay.** Given that, contraction is proved; a full
+2. **The band itself** (§4): deriving a floor and a ceiling that every body carries in its own frame. The
+   Planck ceiling and the background floor are premises.
+3. **Interacting covariance**, loops above all. The two prescriptions tried so far gave no covariant loop.
+4. **That real bodies hold their lengths by light delay.** Given that, contraction is proved; a full
    Michelson–Morley derivation needs it.
-4. **The nonlinear Einstein equations**, the theory Einstein's sentence is about.
-5. **A map to the elastic model**, starting with charge (§5).
+5. **The nonlinear Einstein equations**, the theory Einstein's sentence is about.
+6. **A map to the elastic model**, starting with charge (§5).
 
 ## Sources
 
