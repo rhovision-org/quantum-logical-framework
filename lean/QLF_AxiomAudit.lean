@@ -2350,3 +2350,8 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.relay_in_pair_frame
 #print axioms QLF.Aether.horizon_not_transitive
 #print axioms QLF.Aether.relays_bridge
+#print axioms QLF.Aether.edge_single_step
+#print axioms QLF.Aether.off_axis_no_shift
+#print axioms QLF.Aether.relay_iff
+#print axioms QLF.Aether.unequal_pair_frame_relay_fails
+#print axioms QLF.Aether.hops_iff

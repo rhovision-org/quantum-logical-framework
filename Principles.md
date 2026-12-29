@@ -816,19 +816,23 @@ physical law by association.
 
 ### P57 · A finite band gives every pair a light-cone horizon
 - **Statement.** (Jim, 2026-12-29: "consider the light cone horizon, we already have shown the earth disappears
-  as we approach light speed.") If every body can send and receive light steps only between a floor and a
-  ceiling in ratio `N`, a pair at light-cone scale `r ≥ 1` can exchange a step iff `r ≤ N`. The horizon is
-  mutual, lies below light speed, and is not transitive; finitely many relays connect any two bodies.
-- **Anchors.** `exchange_iff_within_horizon`, `no_exchange_iff_rapidity`, `horizon_mutual`,
-  `horizon_before_light_speed`, `horizon_not_transitive`, `relay_in_pair_frame`, `relays_bridge`
-  ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4), extending
-  `inertial_redshift_horizon` ([`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean)).
+  as we approach light speed.") Let every body use light steps only between a floor `f > 0` and a ceiling `N·f`,
+  both included and the same in its own frame. Then a pair at light-cone scale `r ≥ 1` can exchange a step along
+  its line of motion iff `r ≤ N`; at `r = N` exactly one step size gets through. The horizon is mutual and its edge
+  lies below light speed. For `N > 1` it is not transitive, and finitely many hops in scale bridge any pair.
+- **Anchors.** `exchange_iff_within_horizon`, `edge_single_step`, `no_exchange_iff_rapidity`, `horizon_mutual`,
+  `horizon_before_light_speed`, `horizon_not_transitive`, `relay_iff`, `relay_in_pair_frame`, `hops_iff`,
+  `relays_bridge` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4), beside
+  `inertial_redshift_horizon` ([`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean)), which marks where
+  the limit is reached (`η ≥ ln N`), not where exchange ends (`η > ln N`).
 - **Exceptions.** With no floor or no ceiling there is no horizon: in special relativity alone signals fade and
-  never vanish.
-- **Limits.** The band, and its being the same in every body's own frame, are premises. The cosmic background has
-  a rest frame, so as a floor it is not the same for a moving body. Motion along one line; relays are assumed to
-  be available. Not the causal horizon of an accelerating ship (`earth_signal_reaches_iff`).
-- **Depends on.** P56 for the light step. **Status.** Proved, given the band; *Internal*.
+  never vanish. Off the line of motion some direction has no shift (`off_axis_no_shift`). With `N = 1` no hops
+  bridge anything. The pair frame of unequal masses can fail as a relay (`unequal_pair_frame_relay_fails`).
+- **Limits.** The band, and its being the same in every frame, are premises; the cosmic background has a rest
+  frame, so as a floor it is not the same for a moving body. The result is connectivity of velocity scales: it does
+  not supply relay bodies or show that their signals arrive. It is not a causal horizon, unlike
+  `earth_signal_reaches_iff`.
+- **Depends on.** P56 for the light step. **Status.** Proved in the stated model; *Internal*.
 
 ---
 

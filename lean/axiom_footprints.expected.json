@@ -133,6 +133,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.edge_single_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.equalOpposite_iff": [
     "Classical.choice",
     "Quot.sound",
@@ -169,6 +174,11 @@
     "propext"
   ],
   "QLF.Aether.half_light_pair_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.hops_iff": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -271,6 +281,11 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.off_axis_no_shift": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.one_boost_fixes_metric": [
     "Classical.choice",
     "Quot.sound",
@@ -317,6 +332,11 @@
     "propext"
   ],
   "QLF.Aether.reach_pos_of_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.relay_iff": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -385,6 +405,11 @@
     "propext"
   ],
   "QLF.Aether.unboost_eT": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.unequal_pair_frame_relay_fails": [
     "Classical.choice",
     "Quot.sound",
     "propext"

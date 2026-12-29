@@ -28,7 +28,7 @@ The hyperbolic worldline (`earthTime`, `earthDist`): `t = sinh(gτ)/g`, `x = (co
 * **Every perspective has a horizon** (`arrivalTime_hasDerivAt`, `mutual_redshift`,
   `inertial_redshift_horizon`): with a finite redshift limit `N`, Earth loses the ship at the same
   ship time `log N / g` at which the ship loses Earth, and any two inertial observers at relative
-  rapidity `η ≥ log N` are beyond each other's horizons. Horizons are relations between
+  rapidity `η ≥ log N` are at or past each other's redshift limits. Horizons are relations between
   perspectives.
 
 No axioms.
@@ -225,7 +225,7 @@ theorem mutual_redshift (g τ : ℝ) : (Real.exp (g * τ))⁻¹ = Real.exp (-(g 
 
 /-- **Inertial observers have horizons too**: two inertial observers at relative rapidity `η` see
     each other's frequencies multiplied by `e^{−η}` (the relativistic Doppler factor
-    `√((1−β)/(1+β))`), so each is past the other's redshift limit iff `log N ≤ η`. -/
+    `√((1−β)/(1+β))`), so each is at or past the other's redshift limit iff `log N ≤ η`. -/
 theorem inertial_redshift_horizon {N η : ℝ} (hN : 0 < N) :
     Real.exp (-η) ≤ 1 / N ↔ Real.log N ≤ η := by
   rw [show (1 : ℝ) / N = Real.exp (-Real.log N) by rw [Real.exp_neg, Real.exp_log hN, one_div],

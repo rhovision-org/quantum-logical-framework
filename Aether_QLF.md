@@ -209,33 +209,52 @@ opposite action in its simplest form.
 
 Jim (2026-12-29): *"consider the light cone horizon, we already have shown the earth disappears as we approach
 light speed."* That result is in [`Rocket_To_The_Horizon.md`](Rocket_To_The_Horizon.md) §4a and §5: if the
-usable frequencies run from a floor up to a ceiling `N` times higher, two bodies lose sight of each other once
-their relative rapidity reaches `ln N`. The factor there is the same `r` as above. So the steps in the previous
-section cannot be stretched forever, and one twist is one twist only for pairs still in range:
+usable frequencies run from a floor up to a ceiling `N` times higher, two bodies moving apart reach each other's
+redshift limit when their relative rapidity reaches `ln N`. The factor there is the same `r` as above. So a step
+cannot be stretched forever and still be used. P56 relabels a twist at any speed; exchanging one *directly* takes
+two bodies in range of each other.
+
+The model has these premises:
+
+- every body has the same finite band in its own frame, floor `f > 0` and ceiling `N·f`, both ends included;
+- the light runs along the line of motion.
 
 | Statement | Theorem |
 |---|---|
 | Two bodies moving apart can exchange a light step **iff `r ≤ N`**. Past that, no step one can send is a step the other can receive | `exchange_iff_within_horizon` |
-| In rapidity, exchange ends past `ln N`, the rocket page's redshift horizon | `no_exchange_iff_rapidity` |
+| At the edge, `r = N`, exactly one step size still gets through: sent at the ceiling, received at the floor | `edge_single_step` |
+| In rapidity, exchange is impossible for `η > ln N`. The rocket page's theorem marks where the limit is *reached*, `η ≥ ln N`; the two differ only at the edge | `no_exchange_iff_rapidity`, `inertial_redshift_horizon` |
 | The horizon is mutual | `horizon_mutual` |
-| It is reached before light speed, at `v = (N² − 1)/(N² + 1)` | `horizon_before_light_speed` |
-| It does not chain: `A` can reach `B`, and `B` reach `C`, when `A` cannot reach `C` | `horizon_not_transitive` |
-| A third body in the pair's own frame can reach both out to `r = N²`, while they reach each other only to `r = N` | `relay_in_pair_frame` |
-| At any finite scale, enough relays connect the two | `relays_bridge` |
+| Its edge is below light speed, at `v = (N² − 1)/(N² + 1)` | `horizon_before_light_speed` |
+| For `N > 1` it does not chain: `A` can reach `B`, and `B` reach `C`, when `A` cannot reach `C` | `horizon_not_transitive` |
 
-So the Earth disappears from the ship's *direct* view and stays in the network. No body slower than light is cut
-off from the medium, only from some of its partners, and which partners depends on where you stand. That is a
-medium of overlapping horizons with no edge that everyone shares.
+**Relays.** A body in between splits the scale `r` into `q` and `r/q`, and reaches both ends iff both parts are at
+most `N` (`relay_iff`). The best place is halfway in rapidity, at `√r`, which works out to `r = N²`. For two
+**equal** masses that is the pair's own frame (`relay_in_pair_frame`). For unequal masses it is not, and a relay
+in the pair's frame can fail where the halfway one succeeds (`unequal_pair_frame_relay_fails`, Aria's example).
+In general `n` equal hops reach `r` iff `r ≤ Nⁿ` (`hops_iff`), so when `N > 1` some finite number of hops bridges
+any speed below light (`relays_bridge`).
 
-Unlike the relabelling, this changes a count: a pair past its horizon has no direct light exchange at all. It
-does so only on two premises. The first is that `N` is finite; in special relativity alone the Earth fades and
-never vanishes. The second is that every body carries the **same** floor and ceiling in its own frame, as
-Hypothesis R would have it. The floor used on the rocket page, the cosmic background, has a rest frame of its
-own, so a body moving through it meets a different floor ahead and behind. With that page's
-`N ≈ 5×10³¹`, the horizon speed is short of light speed by about 1 part in 10⁶³.
+So the Earth can drop out of the ship's *direct* view along the line of flight while the two stay connected in
+scale through frames in between. This is connectivity of velocities only. It does not supply bodies in those
+frames, or show that their signals arrive in time. The reading for the aether is a medium of overlapping
+horizons with no edge that everyone shares.
 
-**What this settles and what it does not.** With these rules, Hypothesis R has a candidate: a pair within its
-horizon closes in the frame where its action balances, and what is counted there is twists. It is not yet a full theory:
+**Limits.**
+
+- With `N` infinite there is no horizon: in special relativity alone the Earth fades and never vanishes.
+- This is not a causal horizon. At any speed there is a direction off the line of motion in which light is not
+  shifted at all (`off_axis_no_shift`), and the band does not forbid exchange that way.
+- That the band is the **same** in every body's frame is what Hypothesis R would have. The floor used on the
+  rocket page, the cosmic background, has a rest frame of its own, so a body moving through it meets a different
+  floor ahead and behind.
+- With that page's `N ≈ 5×10³¹`, the edge is short of light speed by about 1 part in 10⁶³.
+
+Unlike the relabelling, the horizon changes a count, given those premises: past it, a pair has no direct
+exchange along its line of motion.
+
+**What this settles and what it does not.** With these rules, Hypothesis R has a candidate: a pair in range
+closes in the frame where its action balances, and what is counted there is twists. It is not yet a full theory:
 
 - The step-by-step transport is a relabelling. Keeping the count and the closure is built into it, so by
   itself it predicts nothing new ([`Philosophy.md`](Philosophy.md) §3a rule 4).
@@ -281,7 +300,8 @@ local states: the substrate measure reaches `2√2` without signalling
 - **P55, zero free action picks the pair's frame** (proved, classical; Jim's rule). It selects the frame,
   not a way to draw histories in it.
 - **P56, the whole number is the count of twists** (proved, classical; Jim's rule).
-- **P57, a finite band gives every pair a light-cone horizon** (proved, given the band; Jim's idea).
+- **P57, a finite band gives every pair a light-cone horizon** (proved for light
+  along the line of motion, given the band; Jim's idea).
 - **C51, the closure network is the medium of fields** (reading): the claim that these theorems describe
   the aether.
 
