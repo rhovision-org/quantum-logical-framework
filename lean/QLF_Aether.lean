@@ -34,8 +34,16 @@ axioms.
 * `lorentz_aether_is_boost` — contracted rods and slowed clocks, synchronized by light, read exactly
   the coordinates of a Lorentz boost: in this kinematics no measurement separates the two theories.
 
-These are classical results in §1 and §4 (Lorentz, Einstein, Minkowski); §2 and §3 are about the
-substrate census. Nothing here treats interactions with amplitudes or loops.
+**§5 Zero free action picks the pair's frame** (Jim, 2026-12-29: *"in every interaction there must be
+a frame where the action is equal and opposite. zfa picks the frame!"*).
+* `zfa_picks_frame` — two bodies slower than light have exactly one frame in which their spatial
+  actions are equal and opposite; `pair_frame_covariant` — every observer agrees which.
+* `exchange_purely_spatial` — in it, a mass-preserving exchange has no time component.
+* `pairs_need_different_frames` — it belongs to the pair, not to the world.
+* `null_total_no_frame`, `full_closure_every_frame` — the two exceptions.
+
+§1, §4 and §5 are classical results (Lorentz, Einstein, Minkowski; §5 is the centre-of-momentum
+frame); §2 and §3 are about the substrate census. Nothing here treats interactions with amplitudes or loops.
 -/
 
 namespace QLF.Aether
@@ -327,5 +335,165 @@ theorem lorentz_aether_is_boost {v s : ℝ} (hs : s ≠ 0) (hsv : s ^ 2 = 1 - v 
   rw [this, hsv]
   have hne : 1 - v ^ 2 ≠ 0 := by rw [← hsv]; exact pow_ne_zero 2 hs
   field_simp
+
+-- ==========================================
+-- §5  Zero free action picks the pair's frame
+-- ==========================================
+
+section PairFrame
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+
+/-- The Minkowski product of two action vectors `(time, space)`. -/
+def mink (P Q : ℝ × V) : ℝ := P.1 * Q.1 - inner ℝ P.2 Q.2
+
+theorem mink_self (P : ℝ × V) : mink P P = P.1 ^ 2 - ‖P.2‖ ^ 2 := by
+  rw [mink, real_inner_self_eq_norm_sq]; ring
+
+theorem mink_smul_right (P Q : ℝ × V) (c : ℝ) : mink P (c • Q) = c * mink P Q := by
+  simp only [mink, Prod.smul_fst, Prod.smul_snd, real_inner_smul_right, smul_eq_mul]; ring
+
+theorem mink_smul_left (P Q : ℝ × V) (c : ℝ) : mink (c • P) Q = c * mink P Q := by
+  simp only [mink, Prod.smul_fst, Prod.smul_snd, real_inner_smul_left, smul_eq_mul]; ring
+
+theorem mink_add_left (P Q R : ℝ × V) : mink (P + Q) R = mink P R + mink Q R := by
+  simp only [mink, Prod.fst_add, Prod.snd_add, inner_add_left]; ring
+
+/-- A frame: a unit vector pointing to the future, the time axis of an observer. -/
+def IsFrame (u : ℝ × V) : Prop := mink u u = 1 ∧ 0 < u.1
+
+/-- The action vector of a body slower than light. -/
+def Timelike (P : ℝ × V) : Prop := ‖P.2‖ < P.1
+
+/-- The spatial part of `P` as the frame `u` sees it. -/
+def spatialIn (u P : ℝ × V) : ℝ × V := P - mink P u • u
+
+theorem spatialIn_add (u P Q : ℝ × V) :
+    spatialIn u (P + Q) = spatialIn u P + spatialIn u Q := by
+  simp only [spatialIn, mink_add_left, add_smul]; abel
+
+/-- The frame `u` sees the spatial actions of `A` and `B` as equal and opposite. -/
+def EqualOpposite (u A B : ℝ × V) : Prop := spatialIn u A = -spatialIn u B
+
+theorem equalOpposite_iff (u A B : ℝ × V) :
+    EqualOpposite u A B ↔ A + B = mink (A + B) u • u := by
+  rw [EqualOpposite, ← add_eq_zero_iff_eq_neg, ← spatialIn_add, spatialIn, sub_eq_zero]
+
+omit [InnerProductSpace ℝ V] in
+theorem timelike_add {A B : ℝ × V} (hA : Timelike A) (hB : Timelike B) : Timelike (A + B) := by
+  unfold Timelike at *
+  exact lt_of_le_of_lt (norm_add_le _ _) (add_lt_add hA hB)
+
+/-- **Zero free action picks the frame.** For any two bodies slower than light there is exactly one
+    frame in which their spatial actions are equal and opposite. (Classically, the centre-of-momentum
+    frame.) -/
+theorem zfa_picks_frame {A B : ℝ × V} (hA : Timelike A) (hB : Timelike B) :
+    ∃! u : ℝ × V, IsFrame u ∧ EqualOpposite u A B := by
+  have hP := timelike_add hA hB
+  set P := A + B with hPdef
+  have h0 : 0 < P.1 := lt_of_le_of_lt (norm_nonneg _) hP
+  have hm : 0 < mink P P := by
+    rw [mink_self]
+    have := pow_lt_pow_left₀ hP (norm_nonneg _) two_ne_zero
+    linarith
+  set M := Real.sqrt (mink P P) with hM
+  have hM0 : 0 < M := Real.sqrt_pos.mpr hm
+  have hM2 : M ^ 2 = mink P P := Real.sq_sqrt hm.le
+  refine ⟨M⁻¹ • P, ⟨⟨?_, ?_⟩, ?_⟩, ?_⟩
+  · rw [mink_smul_left, mink_smul_right, ← hM2]; field_simp
+  · simpa using mul_pos (inv_pos.mpr hM0) h0
+  · rw [equalOpposite_iff, ← hPdef, mink_smul_right, ← hM2, smul_smul]
+    have : M⁻¹ * M ^ 2 * M⁻¹ = 1 := by field_simp
+    rw [this, one_smul]
+  · rintro u ⟨⟨hu1, hu0⟩, hu⟩
+    rw [equalOpposite_iff, ← hPdef] at hu
+    set c := mink P u with hc
+    have hc2 : c ^ 2 = M ^ 2 := by
+      rw [hM2]; conv_rhs => rw [hu]
+      rw [mink_smul_left, mink_smul_right, hu1]; ring
+    have hcpos : 0 < c := by
+      have h1 : P.1 = c * u.1 := by
+        have := congrArg Prod.fst hu
+        simpa using this
+      rw [h1] at h0
+      exact (pos_iff_pos_of_mul_pos h0).mpr hu0
+    have hcM : c = M := (sq_eq_sq₀ hcpos.le hM0.le).mp hc2
+    rw [hu, hcM, smul_smul, inv_mul_cancel₀ hM0.ne', one_smul]
+
+/-- **Every observer agrees which frame it is.** A linear map that keeps the Minkowski product carries
+    the pair's frame to the pair's frame: nothing outside the pair is consulted. -/
+theorem pair_frame_covariant (Λ : (ℝ × V) →ₗ[ℝ] (ℝ × V)) (hΛ : ∀ P Q, mink (Λ P) (Λ Q) = mink P Q)
+    {u A B : ℝ × V} (h : EqualOpposite u A B) : EqualOpposite (Λ u) (Λ A) (Λ B) := by
+  rw [equalOpposite_iff] at h ⊢
+  rw [← map_add, hΛ, ← map_smul, ← h]
+
+/-- **In the pair's frame the exchange is purely spatial.** If `A` gains `q`, `B` loses it, and both
+    keep their mass, then `q` has no time component in the frame that sees them equal and opposite. -/
+theorem exchange_purely_spatial {u A B q : ℝ × V} (hu : EqualOpposite u A B)
+    (hne : mink (A + B) u ≠ 0) (hA : mink (A + q) (A + q) = mink A A)
+    (hB : mink (B - q) (B - q) = mink B B) : mink q u = 0 := by
+  have h : mink (A + B) q = 0 := by
+    simp only [mink, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub, inner_add_left,
+      inner_add_right, inner_sub_left, inner_sub_right] at hA hB ⊢
+    rw [real_inner_comm A.2 q.2] at hA
+    rw [real_inner_comm B.2 q.2] at hB
+    linarith
+  rw [equalOpposite_iff] at hu
+  rw [hu, mink_smul_left] at h
+  have h2 := (mul_eq_zero.mp h).resolve_left hne
+  rw [mink, real_inner_comm, mul_comm] at h2
+  exact h2
+
+/-- **The exception: light running in parallel.** If the pair's total action is null and not zero, no
+    frame sees it as equal and opposite. -/
+theorem null_total_no_frame {A B : ℝ × V} (hn : mink (A + B) (A + B) = 0) (h0 : A + B ≠ 0) :
+    ¬ ∃ u : ℝ × V, IsFrame u ∧ EqualOpposite u A B := by
+  rintro ⟨u, ⟨hu1, -⟩, hu⟩
+  rw [equalOpposite_iff] at hu
+  have hc : mink (A + B) u = 0 := by
+    have h2 : mink (A + B) (A + B) = mink (A + B) u ^ 2 := by
+      conv_lhs => rw [hu]
+      rw [mink_smul_left, mink_smul_right, hu1]; ring
+    rw [hn] at h2
+    exact pow_eq_zero_iff two_ne_zero |>.mp h2.symm
+  rw [hc, zero_smul] at hu
+  exact h0 hu
+
+/-- **Full cancellation picks no frame**: a total action that is zero on every axis, time included, is
+    zero in every frame. -/
+theorem full_closure_every_frame {A B : ℝ × V} (h : A + B = 0) (u : ℝ × V) :
+    EqualOpposite u A B := by
+  rw [equalOpposite_iff, h]; simp [mink]
+
+end PairFrame
+
+/-- **Different pairs, different frames.** One body at rest and two partners moving opposite ways at
+    `4/5` of light speed: no single frame balances both pairs. So the frame belongs to the pair. -/
+theorem pairs_need_different_frames :
+    ¬ ∃ u : ℝ × ℝ, EqualOpposite u ((1, 0) : ℝ × ℝ) (5 / 3, 4 / 3) ∧
+      EqualOpposite u ((1, 0) : ℝ × ℝ) (5 / 3, -(4 / 3)) := by
+  rintro ⟨u, h1, h2⟩
+  rw [equalOpposite_iff] at h1 h2
+  set c := mink ((1, 0) + (5 / 3, 4 / 3) : ℝ × ℝ) u
+  set d := mink ((1, 0) + (5 / 3, -(4 / 3)) : ℝ × ℝ) u
+  have a1 := congrArg Prod.fst h1
+  have a2 := congrArg Prod.snd h1
+  have b1 := congrArg Prod.fst h2
+  have b2 := congrArg Prod.snd h2
+  simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul] at a1 a2 b1 b2
+  have e : (c * u.1) * (d * u.2) = (c * u.2) * (d * u.1) := by ring
+  rw [← a1, ← a2, ← b1, ← b2] at e
+  norm_num at e
+
+/-- **The blocked speed has a pair frame.** At `c/√2`, where strict own-frame counting failed
+    (`half_light_example`), a body at rest and an equal moving one still have exactly one frame that
+    sees them equal and opposite. -/
+theorem half_light_pair_frame :
+    ∃! u : ℝ × ℝ, IsFrame u ∧ EqualOpposite u ((1, 0) : ℝ × ℝ) (Real.sqrt 2, 1) := by
+  apply zfa_picks_frame
+  · simp [Timelike]
+  · have : (1 : ℝ) < Real.sqrt 2 := by
+      rw [Real.lt_sqrt (by norm_num)]; norm_num
+    simpa [Timelike] using this
 
 end QLF.Aether

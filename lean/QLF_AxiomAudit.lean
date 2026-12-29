@@ -2311,3 +2311,17 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.michelson_null_iff_contraction
 #print axioms QLF.Aether.light_clock_slows
 #print axioms QLF.Aether.lorentz_aether_is_boost
+#print axioms QLF.Aether.mink_self
+#print axioms QLF.Aether.mink_smul_right
+#print axioms QLF.Aether.mink_smul_left
+#print axioms QLF.Aether.mink_add_left
+#print axioms QLF.Aether.spatialIn_add
+#print axioms QLF.Aether.equalOpposite_iff
+#print axioms QLF.Aether.timelike_add
+#print axioms QLF.Aether.zfa_picks_frame
+#print axioms QLF.Aether.pair_frame_covariant
+#print axioms QLF.Aether.exchange_purely_spatial
+#print axioms QLF.Aether.null_total_no_frame
+#print axioms QLF.Aether.full_closure_every_frame
+#print axioms QLF.Aether.pairs_need_different_frames
+#print axioms QLF.Aether.half_light_pair_frame

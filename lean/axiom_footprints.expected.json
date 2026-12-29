@@ -122,12 +122,32 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.equalOpposite_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.exchange_purely_spatial": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.fixed_by_boost": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.full_closure_every_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.half_light_example": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.half_light_pair_frame": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -165,7 +185,32 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.mink_add_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.mink_self": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.mink_smul_left": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.mink_smul_right": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.no_invariant_rest_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.null_total_no_frame": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -176,6 +221,16 @@
     "propext"
   ],
   "QLF.Aether.own_frame_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.pair_frame_covariant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.pairs_need_different_frames": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -195,12 +250,27 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.spatialIn_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.tick_disagreement_symmetric": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
+  "QLF.Aether.timelike_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Aether.unboost_eT": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.zfa_picks_frame": [
     "Classical.choice",
     "Quot.sound",
     "propext"

@@ -19,8 +19,8 @@ theorem by theorem, how it differs from Lorentz's aether, and what is still open
 - **Lorentz's aether** has a rest frame. A medium that looks the same to every inertial observer cannot
   have one (§3, `no_invariant_rest_frame`), and Jim's reading is that QLF's medium has none (§4).
 - **New here, proved in [`QLF_Aether`](lean/QLF_Aether.lean) with no QLF axioms:** two bodies in relative motion cannot in
-  general close jointly if each counts strictly in its own frame. A joint closure needs one frame that
-  the pair shares (§4).
+  general close jointly if each counts strictly in its own frame. They need a shared one, and **zero free
+  action picks it**: exactly one frame sees the pair's action as equal and opposite (§4).
 - **Relativity** is proved for free propagation in the large and is open with interactions
   ([`Relativity_Principle.md`](Relativity_Principle.md)).
 - **"Aether" is an interpretation here.** The theorems are about histories and hold whether or not the
@@ -160,9 +160,41 @@ relative motion. [`QLF_Aether`](lean/QLF_Aether.lean) now proves four things abo
 So R needs one amendment. A gauge twist carries charge, and charges interact at any relative speed. If
 joint closure means exact cancellation, a joint closure therefore cannot be counted by each body strictly
 in its own frame: **the pair must close in one frame that it shares.** R survives if that frame belongs to
-the pair and changes from pair to pair; P is the case where every pair shares the same one. Which it is
-stays open, and so does the rule that would pick a pair's frame. Theorem 3 covers the stated speeds, not
-every speed.
+the pair and changes from pair to pair; P is the case where every pair shares the same one. Theorem 3
+covers the stated speeds, not every speed.
+
+### Zero free action picks the frame
+
+Jim (2026-12-29): *"in every interaction there must be a frame where the action is equal and opposite. zfa
+picks the frame!"* That is the missing rule, and it is a theorem. Give each body an action vector, a time
+part and a space part. Then:
+
+| Statement | Theorem |
+|---|---|
+| Two bodies slower than light have **exactly one** frame in which their spatial actions are equal and opposite | `zfa_picks_frame` |
+| Every observer agrees which frame it is, so nothing outside the pair is consulted | `pair_frame_covariant` |
+| In that frame a mass-preserving exchange is purely spatial: what one gains and the other loses has no time part | `exchange_purely_spatial` |
+| One body with two partners can need two different frames, so the frame belongs to the pair and not to the world | `pairs_need_different_frames` |
+| It covers the blocked case: at `c/√2` the pair still has its one frame | `half_light_pair_frame` |
+
+This is the classical centre-of-momentum frame. What is new is its job: it supplies the shared frame that
+theorem 3 showed was needed, using only A01's own condition, equal and opposite. With it, Hypothesis R has a
+complete rule: **each perspective counts in its own frame, and a pair closes in the frame where its action
+balances.** No universal rest frame is used anywhere.
+
+Two exceptions mark the edge of the rule:
+
+- **Light running in parallel has no such frame** (`null_total_no_frame`). Two parallel rays never meet, so
+  this need not be an interaction.
+- **Full cancellation picks nothing.** If the total is zero on every axis, time included, it is zero in
+  every frame (`full_closure_every_frame`). What picks the frame is the balance of the *spatial* action of
+  two bodies that go on existing. A completed closure is the same for everyone, as
+  [`Everything_Is_Relative.md`](Everything_Is_Relative.md) §2 says.
+
+Three things remain. Reading a body's action vector as its energy and momentum is a bridge. How whole-number
+twist histories are drawn in the pair's frame, whose coordinates are generally not whole numbers, is not yet
+constructed. And P is not refuted: a universal lattice would also contain these pair frames. R simply no
+longer needs one.
 
 ## 5. An elastic aether? Comparing with Chantal Roth's model
 
@@ -196,18 +228,20 @@ local states: the substrate measure reaches `2√2` without signalling
 - **P52, an invariant medium has no state of motion** (proved, classical).
 - **P53, joint closure in relative motion needs a shared frame** (proved for the stated speeds).
 - **P54, equal light delays contract a moving rod** (proved, classical).
+- **P55, zero free action picks the pair's frame** (proved, classical; Jim's rule).
 - **C51, the closure network is the medium of fields** (reading): the claim that these theorems describe
   the aether.
 
-C51 is kept apart because Lean can check the other four and cannot check it. By
+C51 is kept apart because Lean can check the other five and cannot check it. By
 [`Philosophy.md`](Philosophy.md) §3a rule 4, a claim has physical content only when it changes a count of
 ways, and calling the network an aether changes none. C51 gains content when it predicts something: a
-field derived from closures, or a decision between P and R. All five are in
+field derived from closures, or a decision between P and R. All six are in
 [`Principles.md`](Principles.md) and [`Principle_Ladder.md`](Principle_Ladder.md).
 
 ## 7. What is open
 
-1. **Which frame a pair shares** when it closes jointly (one for all, or one per pair, §4), and what picks it.
+1. **How twist histories are drawn in the pair's frame** that zero free action picks (§4), and whether nature
+   also has one universal lattice.
 2. **Interacting covariance**, loops above all. The two prescriptions tried so far gave no covariant loop.
 3. **That real bodies hold their lengths by light delay.** Given that, contraction is proved; a full
    Michelson–Morley derivation needs it.

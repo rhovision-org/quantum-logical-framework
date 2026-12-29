@@ -768,7 +768,7 @@ physical law by association.
 - **Exceptions.** The axes across the motion can still be shared; commensurate boosts allow closure, at a
   cost.
 - **Limits.** Joint closure is taken as exact cancellation of displacements, without amplitudes. Other
-  speeds are not covered. Which frame a pair shares is open.
+  speeds are not covered. The rule that picks the shared frame is P55.
 - **Depends on.** P01, P06. **Status.** Proved in the stated model; *Internal*.
 
 ### P54 · Equal light delays contract a moving rod
@@ -781,6 +781,20 @@ physical law by association.
 - **Limits.** Speeds below `c`, one direction of motion. That real bodies hold their lengths by light delay is
   not derived.
 - **Depends on.** P14 for length as delay. **Status.** Proved, classical (Lorentz, Einstein); *Internal*.
+
+### P55 · Zero free action picks the pair's frame
+- **Statement.** (Jim, 2026-12-29: "in every interaction there must be a frame where the action is equal and
+  opposite. zfa picks the frame!") Two bodies slower than light have exactly one frame in which their spatial
+  actions are equal and opposite. Every observer agrees which it is, a mass-preserving exchange is purely
+  spatial in it, and it belongs to the pair: no single frame serves every pair.
+- **Anchors.** `zfa_picks_frame`, `pair_frame_covariant`, `exchange_purely_spatial`,
+  `pairs_need_different_frames`, `half_light_pair_frame` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4).
+- **Exceptions.** Light running in parallel has no such frame (`null_total_no_frame`). A total that is zero on
+  every axis is zero in every frame and picks none (`full_closure_every_frame`).
+- **Limits.** Real action vectors for two bodies. Reading them as energy and momentum is a bridge, and drawing
+  integer twist histories in the pair's frame is not constructed. A universal lattice is not refuted.
+- **Depends on.** A01 for the condition; P53 for why a shared frame is needed. **Status.** Proved, classical
+  (the centre-of-momentum frame); *Internal*.
 
 ---
 
@@ -840,7 +854,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C48** | **Big ideas are slow because of what they hold open** (Jim, 2026-12-27: "why big ideas are slow"). *In minds and societies the time to acceptance follows the depth an idea must hold open, not its length.* | The structure is P42 ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean); [`Big_Ideas.md`](Big_Ideas.md)). Retrospective context, not tests: novel papers are recognized late (Wang, Veugelers & Stephan 2017); delayed recognition is not exceptional (Ke et al. 2015); outsiders enter a field after a star dies (Azoulay et al. 2019). | An idea whose parts close along the way is not slow, however long (`closed_parts_within`). Gate: reorder at fixed length and content. In three small language models it **failed**, with the sign reversed ([`Conjecture_Tests.md`](Conjecture_Tests.md), L1). In 50 code reviewers the published result leans the predicted way and is not significant (Baum, Schneider & Bacchelli). Not run for societies. | Structure proved (P42); minds and societies conjecture, undetermined. Language models that can reread the whole text are an exception. |
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
 | **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
-| **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P54 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that every pair closes in its own shared frame and not in one universal frame. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
+| **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P55 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that nature has no universal lattice besides the pair frames of P55. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a
