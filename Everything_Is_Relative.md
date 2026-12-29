@@ -80,6 +80,10 @@ should ever be singled out by experiment. Boost covariance is proved for free pr
 and is open with interactions ([`Relativity_Principle.md`](Relativity_Principle.md) stages 4–5), which
 is exactly where the two come apart. Hypothesis R is a well-motivated conjecture, not yet a result.
 
+**What is now proved** ([`QLF_Aether`](lean/QLF_Aether.lean), [`Aether_QLF.md`](Aether_QLF.md) §4): the disagreement about ticks is exactly
+symmetric (`tick_disagreement_symmetric`), but a joint closure cannot always be counted by each body strictly in
+its own frame (`incommensurate_no_joint_closure`). So under R the pair must share a frame of its own.
+
 ## 4. Time goes every way
 
 Time is relative in direction, not only in rate. Every one of the sixteen reversed readings of a closure

@@ -1078,6 +1078,9 @@ This result is **formal `F` for free propagation** and **`B-OPEN` for the physic
 
 ## 7. How this fits the rest
 
+- The aether reading of these results, Einstein's and Lorentz's, with James Ellias's (Inductica)
+  inductive argument for an aether, is in [`Aether_QLF.md`](Aether_QLF.md) (registry rows P51–P54, C51).
+
 - The state-space side of relativity was already proven: the interval is `det(Form)`
   ([`lean/QLF_Minkowski.lean`](lean/QLF_Minkowski.lean)), `SL(2,ℂ)` acts as the Lorentz group
   ([`lean/QLF_LorentzCover.lean`](lean/QLF_LorentzCover.lean)), and invariant mass is frame-independent

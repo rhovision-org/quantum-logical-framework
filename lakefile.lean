@@ -432,5 +432,6 @@ lean_lib QLF where
     `QLF_TargetRecovery, `QLF_DiscreteTwistor, `QLF_ZFAHedron, `QLF_VacuumHelicity, `QLF_InsightSynergy, `QLF_TwoSidedUncertainty, `QLF_BlindSpot,
     `QLF_LatentPrediction,
     `QLF_BigIdeas, `QLF_Rationalization,
-    `QLF_ViableSystem
+    `QLF_ViableSystem,
+    `QLF_Aether
   ]

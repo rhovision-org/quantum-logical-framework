@@ -107,6 +107,104 @@
   "QLF.AccessQuotient.singleton_action_injective": [
     "propext"
   ],
+  "QLF.Aether.disp_conj": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.disp_toBoosted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.disp_toUnboosted": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.fixed_by_boost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.half_light_example": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.incommensurate_no_joint_closure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.int_zero_of_irrational": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.joint_tick_cost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.l1_neg": [
+    "propext"
+  ],
+  "QLF.Aether.light_clock_slows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.lorentz_aether_is_boost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.michelson_null_iff_contraction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.no_invariant_rest_frame": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.one_boost_fixes_metric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.own_frame_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.perp_time_unique": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.reach_pos_of_word": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.shared_frame_always_closes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.tick_disagreement_symmetric": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.Aether.unboost_eT": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.Agency.abstract_optimal_iff_common_optimizer": [
     "Classical.choice"
   ],
