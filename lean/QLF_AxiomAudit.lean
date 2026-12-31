@@ -228,6 +228,7 @@ import QLF_Rationalization
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_ViableSystem
+import QLF_Aether
 import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
@@ -2290,3 +2291,67 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.TwoSidedUncertainty.closure_sharpens_count
 #print axioms QLF.TwoSidedUncertainty.closure_bridge_four
 #print axioms QLF.Uncertainty.binning_mean_square
+#print axioms QLF.Aether.fixed_by_boost
+#print axioms QLF.Aether.no_invariant_rest_frame
+#print axioms QLF.Aether.one_boost_fixes_metric
+#print axioms QLF.Aether.own_frame_law
+#print axioms QLF.Aether.unboost_eT
+#print axioms QLF.Aether.reach_pos_of_word
+#print axioms QLF.Aether.disp_toBoosted
+#print axioms QLF.Aether.disp_toUnboosted
+#print axioms QLF.Aether.tick_disagreement_symmetric
+#print axioms QLF.Aether.l1_neg
+#print axioms QLF.Aether.joint_tick_cost
+#print axioms QLF.Aether.int_zero_of_irrational
+#print axioms QLF.Aether.incommensurate_no_joint_closure
+#print axioms QLF.Aether.half_light_example
+#print axioms QLF.Aether.disp_conj
+#print axioms QLF.Aether.shared_frame_always_closes
+#print axioms QLF.Aether.perp_time_unique
+#print axioms QLF.Aether.michelson_null_iff_contraction
+#print axioms QLF.Aether.light_clock_slows
+#print axioms QLF.Aether.lorentz_aether_is_boost
+#print axioms QLF.Aether.mink_self
+#print axioms QLF.Aether.mink_smul_right
+#print axioms QLF.Aether.mink_smul_left
+#print axioms QLF.Aether.mink_add_left
+#print axioms QLF.Aether.spatialIn_add
+#print axioms QLF.Aether.equalOpposite_iff
+#print axioms QLF.Aether.timelike_add
+#print axioms QLF.Aether.zfa_picks_frame
+#print axioms QLF.Aether.pair_frame_covariant
+#print axioms QLF.Aether.exchange_purely_spatial
+#print axioms QLF.Aether.null_total_no_frame
+#print axioms QLF.Aether.full_closure_every_frame
+#print axioms QLF.Aether.pairs_need_different_frames
+#print axioms QLF.Aether.half_light_pair_frame
+#print axioms QLF.Aether.closure_forces_rational_scale
+#print axioms QLF.Aether.disp_append
+#print axioms QLF.Aether.disp_replicate
+#print axioms QLF.Aether.rational_scale_closes
+#print axioms QLF.Aether.own_frame_closure_iff_rational
+#print axioms QLF.Aether.three_ticks_close
+#print axioms QLF.Aether.scales_multiply
+#print axioms QLF.Aether.equal_pair_scale
+#print axioms QLF.Aether.pair_frame_can_block
+#print axioms QLF.Aether.tick_and_step_null
+#print axioms QLF.Aether.light_step_scale
+#print axioms QLF.Aether.light_path_zero_every_frame
+#print axioms QLF.Aether.transport_count
+#print axioms QLF.Aether.transport_closes_iff
+#print axioms QLF.Aether.transport_loop
+#print axioms QLF.Aether.one_light_step_not_elastic
+#print axioms QLF.Aether.light_step_each_way
+#print axioms QLF.Aether.scale_eq_exp
+#print axioms QLF.Aether.exchange_iff_within_horizon
+#print axioms QLF.Aether.no_exchange_iff_rapidity
+#print axioms QLF.Aether.horizon_mutual
+#print axioms QLF.Aether.horizon_before_light_speed
+#print axioms QLF.Aether.relay_in_pair_frame
+#print axioms QLF.Aether.horizon_not_transitive
+#print axioms QLF.Aether.relays_bridge
+#print axioms QLF.Aether.edge_single_step
+#print axioms QLF.Aether.off_axis_no_shift
+#print axioms QLF.Aether.relay_iff
+#print axioms QLF.Aether.unequal_pair_frame_relay_fails
+#print axioms QLF.Aether.hops_iff

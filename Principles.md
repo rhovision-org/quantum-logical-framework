@@ -734,6 +734,106 @@ physical law by association.
   not modelled.
 - **Depends on.** P01, P26. **Status.** Proved, elementary; *Internal*.
 
+### P51 · The step frame fades with scale
+- **Statement.** One step census, drawn in one set of twist axes, singles out the frame of those axes. The
+  lattice's cubic anisotropy falls as `4/(3L+1)`, and for a free Dirac-walk eigenmode and its
+  boosted image, `|cos E″ − cos E′| ≤ S²/4 + S′²/4`, where `S = E² + |k|² + m²` in Planck units is the mode's
+  size in each frame.
+- **Anchors.** `step_census_frame_dependent`, `anisotropy_ratio`, `anisotropy_vanishes`
+  ([`QLF_RelativityScale`](lean/QLF_RelativityScale.lean)); `shell_lorentz_invariant`,
+  `diracWalk_boost_covariant` ([`QLF_BoostCovariance`](lean/QLF_BoostCovariance.lean));
+  [`Aether_QLF.md`](Aether_QLF.md), [`Relativity_Principle.md`](Relativity_Principle.md).
+- **Exceptions.** Boosts that shorten the wavelength to the lattice scale. The anisotropy result is
+  Euclidean isotropy, not boost invariance (`boost_not_euclidean`).
+- **Limits.** Needs `S, S′ ≤ 1`. The bound is on `cos E`, so it does not choose between `E` and `−E`, and it is not
+  a uniform relative error in energy. Free propagation only; open with interactions, and the one-loop test run so far failed. That
+  the step frame is one lattice shared by all bodies is not proved ([`Everything_Is_Relative.md`](Everything_Is_Relative.md) §3).
+- **Status.** Proved for free propagation in the large; *Internal* (B12 is the physical row).
+
+### P52 · An invariant medium has no state of motion
+- **Statement.** A four-vector unchanged by a non-trivial boost along each spatial axis is zero. A quadratic
+  form with the substrate's axis symmetry that agrees on one boosted tick is a multiple of Minkowski's.
+- **Anchors.** `no_invariant_rest_frame`, `one_boost_fixes_metric` ([`QLF_Aether`](lean/QLF_Aether.lean);
+  [`Aether_QLF.md`](Aether_QLF.md) §2).
+- **Exceptions.** A medium that is not invariant can have a rest frame: the step census does (P51).
+- **Limits.** Exact boosts on real four-vectors; the substrate has them only in the large, so this does not say
+  the closure network is itself invariant. The quadratic form may be zero: a physical metric also needs it
+  non-zero, with a sign chosen.
+- **Depends on.** `quadratic_form_frame_invariant`. **Status.** Proved, classical; *Internal*.
+
+### P53 · Exact joint closure under relative boosts
+- **Statement.** Let two bodies draw whole-number histories, each in its own frame, related by a boost along
+  one axis with light-cone scale `r = γ + u`. They can cancel a non-zero action on time or along the motion
+  iff `r` is rational. Scales multiply around a loop of bodies.
+- **Anchors.** `own_frame_closure_iff_rational`, `three_ticks_close`, `half_light_example`, `scales_multiply`,
+  `tick_disagreement_symmetric`, `joint_tick_cost` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4). The
+  classification is Aria's (review of PR #460).
+- **Exceptions.** Actions across the motion can always cancel.
+- **Limits.** An obstruction for exact cancellation of whole-number coordinates in two separate frames. It does
+  not show that a shared frame is the only way out; P55 and P56 give one. `shared_frame_always_closes` is about
+  histories already written in one basis. No amplitudes.
+- **Depends on.** P01, P06. **Status.** Proved in the stated model; *Internal*.
+
+### P54 · Equal light delays contract a moving rod
+- **Statement.** Where light moves at `c`, an arm along the motion and an arm across it return light
+  together iff the first is shorter by `√(1−v²)`; a light clock slows by the same factor; and such rods and
+  clocks, synchronized by light, read the coordinates of a Lorentz boost.
+- **Anchors.** `perp_time_unique`, `michelson_null_iff_contraction`, `light_clock_slows`,
+  `lorentz_aether_is_boost` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §2–§3).
+- **Exceptions.** `unknown`.
+- **Limits.** Conditional kinematics: speeds below `c`, one direction of motion. Stable rods and dynamical clocks
+  are not constructed from closures.
+- **Depends on.** P14 for length as delay. **Status.** Proved, classical (Lorentz, Einstein); *Internal*.
+
+### P55 · Zero free action picks the pair's frame
+- **Statement.** (Jim, 2026-12-29: "in every interaction there must be a frame where the action is equal and
+  opposite. zfa picks the frame!") Two bodies slower than light have exactly one frame in which their spatial
+  actions are equal and opposite. Every observer with the same direction of time agrees which it is, a mass-preserving exchange is purely
+  spatial in it, and it belongs to the pair: no single frame serves every pair. This selects a frame; it
+  is not a rule for drawing discrete histories in it.
+- **Anchors.** `zfa_picks_frame`, `pair_frame_covariant`, `exchange_purely_spatial`,
+  `pairs_need_different_frames`, `half_light_pair_frame`, `equal_pair_scale` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4).
+- **Exceptions.** Light running in parallel has no such frame (`null_total_no_frame`). A total that is zero on
+  every axis is zero in every frame and picks none (`full_closure_every_frame`). Whole-number coordinates need
+  not go over into the frame (`pair_frame_can_block`).
+- **Limits.** Real action vectors for two bodies. Reading them as energy and momentum is a bridge. A universal lattice is not refuted.
+- **Depends on.** A01 for the condition; P53 for the obstruction it answers with P56. **Status.** Proved, classical
+  (the centre-of-momentum frame); *Internal*.
+
+### P56 · The whole number is the count of twists
+- **Statement.** (Jim, 2026-12-29: "the only whole number twist is one! distance is zero on a light path!") A
+  light path has zero interval in every frame, and a boost along it changes only the size of its step. A
+  history carried to another frame step by step keeps its number of steps and its closure, at every speed, and
+  the transports compose around loops. Two bodies that keep their masses cannot exchange a single light step;
+  one each way suffices.
+- **Anchors.** `light_path_zero_every_frame`, `light_step_scale`, `transport_count`, `transport_closes_iff`,
+  `transport_loop`, `one_light_step_not_elastic`, `light_step_each_way` ([`QLF_Aether`](lean/QLF_Aether.lean);
+  [`Aether_QLF.md`](Aether_QLF.md) §4).
+- **Exceptions.** A single light step can be exchanged if a mass changes, as when an atom absorbs light.
+- **Limits.** The transport is a relabelling, so its count and closure clauses are bookkeeping. Its steps are real
+  vectors, not the census's unit twists; joining the two, with fold phase and amplitudes, is open.
+- **Depends on.** P53 for the obstruction, P55 for the frame. **Status.** Proved, classical; *Internal*.
+
+### P57 · A finite band gives every pair a light-cone horizon
+- **Statement.** (Jim, 2026-12-29: "consider the light cone horizon, we already have shown the earth disappears
+  as we approach light speed.") Let every body use light steps only between a floor `f > 0` and a ceiling `N·f`,
+  both included and the same in its own frame. Then a pair at light-cone scale `r ≥ 1` can exchange a step along
+  its line of motion iff `r ≤ N`; at `r = N` exactly one step size gets through. The horizon is mutual and its edge
+  lies below light speed. For `N > 1` it is not transitive, and finitely many hops in scale bridge any pair.
+- **Anchors.** `exchange_iff_within_horizon`, `edge_single_step`, `no_exchange_iff_rapidity`, `horizon_mutual`,
+  `horizon_before_light_speed`, `horizon_not_transitive`, `relay_iff`, `relay_in_pair_frame`, `hops_iff`,
+  `relays_bridge` ([`QLF_Aether`](lean/QLF_Aether.lean); [`Aether_QLF.md`](Aether_QLF.md) §4), beside
+  `inertial_redshift_horizon` ([`QLF_RelativisticRocket`](lean/QLF_RelativisticRocket.lean)), which marks where
+  the limit is reached (`η ≥ ln N`), not where exchange ends (`η > ln N`).
+- **Exceptions.** With no floor or no ceiling there is no horizon: in special relativity alone signals fade and
+  never vanish. Off the line of motion some direction has no shift (`off_axis_no_shift`). With `N = 1` no hops
+  bridge anything. The pair frame of unequal masses can fail as a relay (`unequal_pair_frame_relay_fails`).
+- **Limits.** The band, and its being the same in every frame, are premises; the cosmic background has a rest
+  frame, so as a floor it is not the same for a moving body. The result is connectivity of velocity scales: it does
+  not supply relay bodies or show that their signals arrive. It is not a causal horizon, unlike
+  `earth_signal_reaches_iff`.
+- **Depends on.** P56 for the light step. **Status.** Proved in the stated model; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -792,6 +892,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C48** | **Big ideas are slow because of what they hold open** (Jim, 2026-12-27: "why big ideas are slow"). *In minds and societies the time to acceptance follows the depth an idea must hold open, not its length.* | The structure is P42 ([`QLF_BigIdeas`](lean/QLF_BigIdeas.lean); [`Big_Ideas.md`](Big_Ideas.md)). Retrospective context, not tests: novel papers are recognized late (Wang, Veugelers & Stephan 2017); delayed recognition is not exceptional (Ke et al. 2015); outsiders enter a field after a star dies (Azoulay et al. 2019). | An idea whose parts close along the way is not slow, however long (`closed_parts_within`). Gate: reorder at fixed length and content. In three small language models it **failed**, with the sign reversed ([`Conjecture_Tests.md`](Conjecture_Tests.md), L1). In 50 code reviewers the published result leans the predicted way and is not significant (Baum, Schneider & Bacchelli). Not run for societies. | Structure proved (P42); minds and societies conjecture, undetermined. Language models that can reread the whole text are an exception. |
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
 | **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
+| **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P57 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that nature has no universal lattice besides the pair frames of P55. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

@@ -80,6 +80,13 @@ should ever be singled out by experiment. Boost covariance is proved for free pr
 and is open with interactions ([`Relativity_Principle.md`](Relativity_Principle.md) stages 4–5), which
 is exactly where the two come apart. Hypothesis R is a well-motivated conjecture, not yet a result.
 
+**What is now proved** ([`QLF_Aether`](lean/QLF_Aether.lean), [`Aether_QLF.md`](Aether_QLF.md) §4): the disagreement about ticks is exactly
+symmetric (`tick_disagreement_symmetric`), and whole-number
+histories drawn each in its own frame can cancel along the motion iff the light-cone scale is rational
+(`own_frame_closure_iff_rational`). Jim's two rules of 2026-12-29 give R a candidate answer: zero free action
+picks the pair's frame (`zfa_picks_frame`), and what is counted is twists, not coordinates
+(`transport_closes_iff`). Joining that to the lattice census is open.
+
 ## 4. Time goes every way
 
 Time is relative in direction, not only in rate. Every one of the sixteen reversed readings of a closure

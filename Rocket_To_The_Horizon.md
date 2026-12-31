@@ -81,16 +81,23 @@ The free perspective has one too. The infaller's own horizon is always just belo
 ship's signals arrive redshifted by the same factor `e^{−gτ/c}` that the ship sees on Earth's
 (`arrivalTime_hasDerivAt`, `mutual_redshift`). So, with the redshift limit of §5, Earth loses the
 ship at exactly the ship time at which the ship loses Earth. Even two inertial observers see each
-other redshifted by `e^{−η}` at relative rapidity `η`, and each is past the other's horizon once
-`η ≥ ln N` (`inertial_redshift_horizon`). **Horizons are relations between perspectives, not
-properties of one observer** ([`Everything_Is_Relative.md`](Everything_Is_Relative.md)). What acceleration adds in special relativity is a sharp causal cutoff
+other redshifted by `e^{−η}` at relative rapidity `η`, and each reaches the other's redshift limit
+at `η = ln N` (`inertial_redshift_horizon`). At exactly `ln N` one signal still gets through, sent at the ceiling
+and received at the floor; past it none does (`edge_single_step`, `no_exchange_iff_rapidity` in
+[`QLF_Aether`](lean/QLF_Aether.lean)). **Horizons are relations between perspectives, not properties of one
+observer** ([`Everything_Is_Relative.md`](Everything_Is_Relative.md)).
+
+For `N > 1` they also do not chain: two bodies out of each other's range can both be in range of a third, and in
+scale some finite number of hops bridges any speed below light (`horizon_not_transitive`, `relays_bridge`), given
+bodies in those frames to do the relaying. This is for light along the line of motion, with the same band in every
+frame; see [`Aether_QLF.md`](Aether_QLF.md) §4. What acceleration adds in special relativity is a sharp causal cutoff
 (§4's `c/g`); the redshift horizon belongs to every pair.
 
 The converse also holds: **the ship's sky fills with things Earth cannot see.** Ahead, the ship's
 Doppler factor `e^{η}` compresses Earth's whole sky into a forward cone of half-angle about `1/γ`
 and blueshifts it. Behind, Earth's direction reddens into the background. With the redshift limit, a
-source receding from Earth at rapidity `η ≥ ln N` is past Earth's horizon for good
-(`inertial_redshift_horizon`), and a ship that has built up that rapidity in the same direction sees it
+source receding from Earth at rapidity `η > ln N` is past Earth's redshift horizon for good
+(`no_exchange_iff_rapidity`), and a ship that has built up that rapidity in the same direction sees it
 plainly. In special relativity alone, Earth would eventually see everything, only ever redder; it is
 the finite limit that makes the two skies permanently different.
 

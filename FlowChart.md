@@ -101,7 +101,7 @@ projection that no gauge twist can move ([`QLF_BaryonWinding`](lean/QLF_BaryonWi
 
 **Connectors:** *causal order* &rarr; Closure-reachability (pre-geometric causal s… &middot; *faithful 3-D render* &rarr; 3 spatial dimensions &middot; *logical latency* &rarr; Time = per-event Planck tick &middot; *synthesize* &rarr; Synthesized spacetime &middot; *RCA_0 floor* &rarr; No continuum / no Choice
 
-**Open:** [`README.md`](README.md) · [`SpaceTime.md`](SpaceTime.md) · [`TheContinuum.md`](TheContinuum.md)
+**Open:** [`README.md`](README.md) · [`SpaceTime.md`](SpaceTime.md) · [`TheContinuum.md`](TheContinuum.md) · [`Aether_QLF.md`](Aether_QLF.md)
 
 **Draft finite slice:** [`Spatial_Response_QLF.md`](Spatial_Response_QLF.md) — independent `ΔS`/`Δd`
 ledger; binding does not automatically imply contraction. Gravity, 3D metric and string tension are
