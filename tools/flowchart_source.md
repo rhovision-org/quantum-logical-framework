@@ -613,6 +613,7 @@ flowchart TD
   DIA --> BIG["Why big ideas are slow: a fixed listener receives a vanishing share of the ways a long idea closes (F); minds open"]
   DIA --> RAT["Rationalization: free support closes any conclusion; forgotten entropy is the room for a story (F); people and AI open"]
   LAT --> RAT
+  RAT --> EVE["Event entropy: what an event forgets sets its odds, macro averages settle, a memory of K classes generalizes (F); minds and societies open"]
   MTH --> VSM["Viable System Model: a centre needs a product of joint responses, autonomous units a sum; one shared imbalance, one full correction; every whole closes iff every level balances itself (F); organizations open"]
   MTH --> PAPER["Paper I v0.3 integrated draft"]
   PAPER --> GIST["Gist / verification/paper-i-v0.3/"]
@@ -650,7 +651,9 @@ Listeners in different frames agree about one history (`observers_agree`, `F`), 
 with its exact opposite (`dialectic`, `F`; [`QLF_BigIdeas`](lean/QLF_BigIdeas.lean)). Big ideas are slow because a
 listener of fixed capacity receives a vanishing share of the ways a long idea closes
 (`bounded_share_tendsto_zero`, `F`; [`Big_Ideas.md`](Big_Ideas.md)). Wrong conclusions close because support made
-to fit closes anything (`free_support_says_nothing`, `F`; [`Rationalization.md`](Rationalization.md)). That minds,
+to fit closes anything (`free_support_says_nothing`, `F`; [`Rationalization.md`](Rationalization.md)). What an event
+forgets sets its odds (`macro_odds`, `F`) and lets a memory of `K` classes meet new cases with error at most
+`K/(N+1)` (`memory_generalizes`, `F`; [`Event_Entropy.md`](Event_Entropy.md)). That minds,
 societies and language models follow these theorems is conjecture.
 Beer's Viable System Model reads as closure of ledgers: units that close their own need as many responses as
 the sum of their varieties, where a centre needs a product of joint responses (`autonomy_gap`, `F`), a shared imbalance closes with one full

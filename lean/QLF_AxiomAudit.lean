@@ -229,6 +229,7 @@ import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_ViableSystem
 import QLF_Aether
+import QLF_EventEntropy
 import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
@@ -2355,3 +2356,37 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.relay_iff
 #print axioms QLF.Aether.unequal_pair_frame_relay_fails
 #print axioms QLF.Aether.hops_iff
+
+#print axioms QLF.EventEntropy.fiberCard_pos
+#print axioms QLF.EventEntropy.told_add_forgotten
+#print axioms QLF.EventEntropy.macro_odds
+#print axioms QLF.EventEntropy.likelier_forgets_more
+#print axioms QLF.EventEntropy.event_entropy_grows
+#print axioms QLF.EventEntropy.independent_events_add
+#print axioms QLF.EventEntropy.charge_map_conj
+#print axioms QLF.EventEntropy.closure_ways_lower
+#print axioms QLF.EventEntropy.walkCount_even_pos
+#print axioms QLF.EventEntropy.closure_told_bounds
+#print axioms QLF.EventEntropy.closure_share_told_tendsto_zero
+#print axioms QLF.EventEntropy.runWeight_nonneg
+#print axioms QLF.EventEntropy.runWeight_sum
+#print axioms QLF.EventEntropy.macro_law
+#print axioms QLF.EventEntropy.macro_frequency
+#print axioms QLF.EventEntropy.copied_events_do_not_average
+#print axioms QLF.EventEntropy.handedness_eq_sum_step
+#print axioms QLF.EventEntropy.macro_balance
+#print axioms QLF.EventEntropy.eventWeight_nonneg
+#print axioms QLF.EventEntropy.eventWeight_le_one
+#print axioms QLF.EventEntropy.unseen_eq
+#print axioms QLF.EventEntropy.unseen_le
+#print axioms QLF.EventEntropy.rote_unseen_ge
+#print axioms QLF.EventEntropy.unseen_le_entropy
+#print axioms QLF.EventEntropy.memory_generalizes
+#print axioms QLF.EventEntropy.unseen_undetermined
+#print axioms QLF.EventEntropy.overgeneralizes
+#print axioms QLF.EventEntropy.pooled_memory
+#print axioms QLF.EventEntropy.copied_memory
+#print axioms QLF.EventEntropy.ledger_classes
+#print axioms QLF.EventEntropy.ledger_generalizes
+#print axioms QLF.EventEntropy.closure_is_ledger_question
+#print axioms QLF.EventEntropy.rote_histories

@@ -155,6 +155,7 @@ not write returns the verdict ([`AI.md`](AI.md)).
 
 ## See also
 
+- [`Event_Entropy.md`](Event_Entropy.md): the useful side of the same forgetting.
 - [`Big_Ideas.md`](Big_Ideas.md): why a true idea can be slow, where a false one is quick to patch.
 - [`Blind_Spots.md`](Blind_Spots.md), [`Forgetting_Merges_Perspectives.md`](Forgetting_Merges_Perspectives.md),
   [`JEPA_QLF.md`](JEPA_QLF.md), [`Social_Principles.md`](Social_Principles.md).
