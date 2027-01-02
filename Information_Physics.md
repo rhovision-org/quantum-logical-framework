@@ -109,6 +109,55 @@ one assumes nothing binary — it counts the histories that close in one pass, f
 
 ---
 
+## 0b. The principle: information theory is information physics (P68, C54)
+
+Jim (2027-01-02) asked: *"how is information theory information physics?"* Shannon's theory starts
+from a source, a channel and a probability measure, all given. The principle says that on the
+substrate the source is a set of histories, the channel is closure, and what is lost is the count of
+ways. The channel and the loss are derived. The measure is not.
+
+**The channel, derived.** Take a history `h` and ask what a later part of the same strand can
+register of it. All a continuation `c` can do is close with `h` or not, and fold to something. Call
+that whole table the *response* of `h`. Then, with no axioms ([`QLF_InformationPhysics`](lean/QLF_InformationPhysics.lean)):
+
+- **The response is the ledger and the fold**, nothing else (`response_eq_iff`), and a fixed ledger
+  leaves only two responses, opposite in sign (`same_ledger_fold`).
+- **Ledger plus one bit.** For any ensemble of histories, the future learns the entropy of their
+  ledger and at most `log 2` more (`ledger_le_channel`, `channel_le_ledger_add_bit`).
+- **After closure the capacity is exactly one bit** (`closed_channel_capacity`). It is reached by two
+  orders of one inventory, `^v><` and `^>v<` (`same_inventory_bit`). A series of closures on one
+  strand still passes at most one bit (`series_still_one_bit`).
+- **What is lost is the count of ways.** Of `N` equally likely closed ways, at least `log N − log 2`
+  is forgotten (`closure_forgets_ways`). Nothing is lost iff no two live histories share a response
+  (`lossless_iff`).
+
+This extends the renewal lemma `closure_renewal`
+([`QLF_ClosureRenewal`](lean/QLF_ClosureRenewal.lean)) from one closed history to any ensemble, open
+or closed. The entropy arithmetic is Shannon's; what QLF supplies is the channel.
+
+**Each identification, and how far it holds.**
+
+| Information theory | Physics on the substrate | Proved | Where it stops |
+|---|---|---|---|
+| Channel | Closure and fold of what follows | The theorems above | One strand, continuations appended after the history, no noise. A listener of finite capacity, or one interleaved with the history, can register depth and order as well (C15) |
+| Distinguishable unit | A closure | At most one bit per closed strand | It can be zero: the eight two-twist closures all give one response (`two_twist_closures_carry_nothing`). An open twist gives three bits (`open_twist_three_bits`). The atom of §1 is `log 2` relative to a fair two-valued prior |
+| Bit | An entanglement (Jim, 2026-12-07: *"every bit is an entanglement"*) | Every closure is a rearrangement of conjugate pairs (`closure_is_pairs`), and a bit of pure order needs two twists that do not commute (`order_bit_needs_noncommuting`) | If entanglement means a pair that does not factor, it is the spatial pairs only (`stronglyEntangled_iff_spatial`, [`QLF_EntanglementPrimacy`](lean/QLF_EntanglementPrimacy.lean)), and gauge twists alone can carry a bit (`gauge_bit`). The sentence stays a reading |
+| Entropy | The number of ways that close | At equal weights closing forgets `log C(2n,n)` of the one-axis route (`closed_idea_forgets`, [`QLF_Rationalization`](lean/QLF_Rationalization.lean)) | This is Boltzmann's form. Equality with a measured thermodynamic entropy needs a physical measure and energy map ([`Entropy.md`](Entropy.md) §4) |
+| Erasure cost | The route a closure forgets | ZFA closure is many-to-one (`closure_not_injective`), and merging memories costs their conditional entropy (`merge_cost`, P31) | The cost is in nats. Landauer's `k_B T ln 2` and Szilard's engine need a temperature and a protocol, which is an open bridge (§5, §5b) |
+| Energy of a bit | Action, one quantum per closure | `closureAction_eq_one` ([`QLF_ActionLocalization`](lean/QLF_ActionLocalization.lean)) | It follows from the reading *energy = 1/depth* (C41), so it restates that reading. Energy as what appears when a perspective cuts a closure is a reading too |
+| Probability | Census weight | A signed census measure equals the singlet's quantum probabilities on free pairs with spatial settings (`probT_eq_mu`, [`Substrate_Measure.md`](Substrate_Measure.md)) | Free pairs only, with named inputs: normalization, uniform marginals, pair birth, free settings. Interacting histories and more than two bodies are open |
+
+**The open gap is the measure.** The same two closures pass one bit when equally likely and none when
+one is certain (`information_needs_measure`), so counting ways does not fix the information until
+something says how the ways are weighted. Until the substrate supplies that weight in general, the
+identity "information theory is information physics" is a conjecture (C54) supported by P68.
+
+**What would count against it.** A later part of a closed strand that registers more than one bit of
+how it closed, with nothing outside the strand keeping a record; or a proof that no weighting of
+closures gives the quantum probabilities for interacting histories.
+
+---
+
 ## 1. The atom of information — one bit is one half-spin closure
 
 <p align="center"><img src="diagrams/half_spin_bit.svg" alt="A Hermitian pair t·t† folds to −I (360°), two pairs to +I (720°). A single-valued alphabet {+I} carries 0 bits (binary_kl 1 1 = 0); the two-valued spinor alphabet {+I,−I} carries 1 bit = log 2 (binary_kl 1 (1/2) = log 2), the MRE maximum" width="720"></p>
