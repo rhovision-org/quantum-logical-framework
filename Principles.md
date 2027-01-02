@@ -834,6 +834,26 @@ physical law by association.
   `earth_signal_reaches_iff`.
 - **Depends on.** P56 for the light step. **Status.** Proved in the stated model; *Internal*.
 
+### P58 · The closure channel
+- **Statement.** What a later part of a strand can register of a history is its ledger and its fold, and
+  nothing else. So for any ensemble of histories the future learns the entropy of the ledger and at most one
+  bit more. After closure the ledger is zero and the capacity is exactly one bit, however many closures follow
+  one another; of `N` equally likely closed ways at least `log N − log 2` is forgotten.
+- **Anchors.** `response_eq_iff`, `same_ledger_fold`, `ledger_le_channel`, `channel_le_ledger_add_bit`,
+  `closed_channel_le_one_bit`, `closed_channel_capacity`, `series_still_one_bit`, `closure_forgets_ways`,
+  `lossless_iff` ([`QLF_InformationPhysics`](lean/QLF_InformationPhysics.lean);
+  [`Information_Physics.md`](Information_Physics.md) §0b).
+- **Exceptions.** An open twist passes three bits (`open_twist_three_bits`). The eight two-twist closures pass
+  none (`two_twist_closures_carry_nothing`), so a closure is at most one bit, not always one. Gauge twists
+  alone can carry the bit (`gauge_bit`); a bit of pure order needs two twists that do not commute
+  (`order_bit_needs_noncommuting`).
+- **Limits.** One strand, continuations appended after the history, no noise, unlimited capacity. Finite or
+  interleaved listeners can register depth and order as well (C15). The probabilities are an input, and they
+  matter: the same closures pass one bit or none (`information_needs_measure`). Entropies are in nats; no
+  energy or temperature appears.
+- **Depends on.** A01; P02 for the sign; P26 and P28 for the entropy of a record. **Status.** Proved;
+  *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -893,6 +913,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
 | **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
 | **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P57 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that nature has no universal lattice besides the pair frames of P55. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
+| **C52** | **Information theory is information physics** (Jim, 2027-01-02: "how is information theory information physics?"). *Source, channel and loss are physical: histories are the source, closure is the channel, and the count of ways is what is lost. Information theory on the substrate is a description of closure, not a layer over it.* | The channel and the loss are derived: P58. Forgetting costs conditional entropy (P26, P31). Entropy of the route at equal weights is `log C(2n,n)` (`closed_idea_forgets`). A signed census measure equals the singlet probabilities on free pairs with spatial settings (`probT_eq_mu`, [`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean)). The identifications are audited one by one in [`Information_Physics.md`](Information_Physics.md) §0b. | The measure is open beyond free pairs, and there it has named inputs ([`Substrate_Measure.md`](Substrate_Measure.md) §1.5; B09). Nats to joules needs a temperature and a protocol ([`Entropy.md`](Entropy.md) §4). Noise is not derived. "Every bit is an entanglement" holds as pairing and is restricted as non-factorization (`gauge_bit`). Gate: derive the normalization of the census measure, or extend it to interacting histories. Kill condition: no weighting of closures gives the quantum probabilities there. | Conjecture supported by P58. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

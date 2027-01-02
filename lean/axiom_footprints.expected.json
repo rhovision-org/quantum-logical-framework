@@ -3863,6 +3863,116 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.InformationPhysics.channelInfo_of_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.channelInfo_of_injective": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.channel_le_ledger_add_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.closed_channel_capacity": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.closed_channel_le_one_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.closure_forgets_ways": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.condEntropy_le_log": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.entropy_of_constant": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.entropy_uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.gauge_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.information_needs_measure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.ledger_le_channel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.lossless_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.open_twist_three_bits": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.order_bit_needs_noncommuting": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.response_eq_iff": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.same_inventory_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.same_ledger_fold": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.series_still_one_bit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.sum_negMulLog_le_log_card": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.sum_pushforward": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.InformationPhysics.two_twist_closures_carry_nothing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.InformationSelection.advantage_eq": [
     "Classical.choice",
     "Quot.sound",

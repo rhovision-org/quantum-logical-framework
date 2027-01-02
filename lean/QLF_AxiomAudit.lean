@@ -229,6 +229,7 @@ import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_ViableSystem
 import QLF_Aether
+import QLF_InformationPhysics
 import QLF_InformationSelection
 import QLF_FrequencyGradient
 import QLF_RulerClock
@@ -2355,3 +2356,27 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.relay_iff
 #print axioms QLF.Aether.unequal_pair_frame_relay_fails
 #print axioms QLF.Aether.hops_iff
+
+/-! The channel from a history to its future (Principles P58, C52). -/
+#print axioms QLF.InformationPhysics.response_eq_iff
+#print axioms QLF.InformationPhysics.same_ledger_fold
+#print axioms QLF.InformationPhysics.sum_negMulLog_le_log_card
+#print axioms QLF.InformationPhysics.sum_pushforward
+#print axioms QLF.InformationPhysics.condEntropy_le_log
+#print axioms QLF.InformationPhysics.entropy_of_constant
+#print axioms QLF.InformationPhysics.entropy_uniform
+#print axioms QLF.InformationPhysics.ledger_le_channel
+#print axioms QLF.InformationPhysics.channel_le_ledger_add_bit
+#print axioms QLF.InformationPhysics.channelInfo_of_injective
+#print axioms QLF.InformationPhysics.channelInfo_of_constant
+#print axioms QLF.InformationPhysics.closed_channel_le_one_bit
+#print axioms QLF.InformationPhysics.series_still_one_bit
+#print axioms QLF.InformationPhysics.closure_forgets_ways
+#print axioms QLF.InformationPhysics.lossless_iff
+#print axioms QLF.InformationPhysics.same_inventory_bit
+#print axioms QLF.InformationPhysics.closed_channel_capacity
+#print axioms QLF.InformationPhysics.open_twist_three_bits
+#print axioms QLF.InformationPhysics.two_twist_closures_carry_nothing
+#print axioms QLF.InformationPhysics.gauge_bit
+#print axioms QLF.InformationPhysics.order_bit_needs_noncommuting
+#print axioms QLF.InformationPhysics.information_needs_measure
