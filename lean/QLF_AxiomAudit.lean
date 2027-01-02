@@ -2357,7 +2357,7 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.Aether.unequal_pair_frame_relay_fails
 #print axioms QLF.Aether.hops_iff
 
-/-! The channel from a history to its future (Principles P58, C52). -/
+/-! The channel from a history to its future (Principles P68, C54). -/
 #print axioms QLF.InformationPhysics.response_eq_iff
 #print axioms QLF.InformationPhysics.same_ledger_fold
 #print axioms QLF.InformationPhysics.sum_negMulLog_le_log_card

@@ -130,12 +130,12 @@ here the channel is derived, and the measure is the open gap. Write-up:
 
 | Principle | Stated on closures | What is proved | Domain and known exceptions | Status |
 |---|---|---|---|---|
-| P58 The closure channel | A future registers a history's ledger and fold, nothing else: the ledger's entropy plus at most one bit | `response_eq_iff`, `channel_le_ledger_add_bit` | One strand, appended continuations, no noise; finite or interleaved listeners can register depth and order (C15) | Proved |
-| P58 One bit after closure | The capacity of a closed strand is exactly `log 2`, for one closure or many in series | `closed_channel_capacity`, `series_still_one_bit` | An open twist passes three bits (`open_twist_three_bits`); the two-twist closures pass none (`two_twist_closures_carry_nothing`) | Proved |
-| P58 Loss is the count of ways | Of `N` equally likely closed ways at least `log N − log 2` is forgotten | `closure_forgets_ways`, `lossless_iff` | The cost is in nats; Landauer's joules need a temperature and a protocol ([`Entropy.md`](Entropy.md) §4) | Proved; thermodynamic bridge open |
+| P68 The closure channel | A future registers a history's ledger and fold, nothing else: the ledger's entropy plus at most one bit | `response_eq_iff`, `channel_le_ledger_add_bit` | One strand, appended continuations, no noise; finite or interleaved listeners can register depth and order (C15) | Proved |
+| P68 One bit after closure | The capacity of a closed strand is exactly `log 2`, for one closure or many in series | `closed_channel_capacity`, `series_still_one_bit` | An open twist passes three bits (`open_twist_three_bits`); the two-twist closures pass none (`two_twist_closures_carry_nothing`) | Proved |
+| P68 Loss is the count of ways | Of `N` equally likely closed ways at least `log N − log 2` is forgotten | `closure_forgets_ways`, `lossless_iff` | The cost is in nats; Landauer's joules need a temperature and a protocol ([`Entropy.md`](Entropy.md) §4) | Proved; thermodynamic bridge open |
 | Every bit is an entanglement | Every closure is made of conjugate pairs; order carries a bit only through non-commuting twists | `closure_is_pairs`, `order_bit_needs_noncommuting` | Only spatial pairs fail to factor (`stronglyEntangled_iff_spatial`), and gauge twists alone can carry a bit (`gauge_bit`) | Reading, restricted |
 | Census weight is probability | A signed census measure gives the quantum probabilities | `probT_eq_mu` ([`QLF_SubstrateMeasure`](lean/QLF_SubstrateMeasure.lean)) | Free pairs with spatial settings only, with named inputs ([`Substrate_Measure.md`](Substrate_Measure.md) §1.5); counting alone does not fix the information (`information_needs_measure`) | Proved on free pairs; otherwise open (B09) |
-| C52 Information theory is information physics | Source, channel and loss are histories, closure and the count of ways | P58, P26, P31 | The measure beyond free pairs, noise, and nats to joules | Conjecture supported by P58 |
+| C54 Information theory is information physics | Source, channel and loss are histories, closure and the count of ways | P68, P26, P31 | The measure beyond free pairs, noise, and nats to joules | Conjecture supported by P68 |
 
 ## 5. Capacity and time
 
@@ -316,7 +316,7 @@ about that domain's own objects, and is a **reading** otherwise.
 | Holography | C14 | `cutEntropy_le_area`, `local_area_law` | Closure detects but cannot correct single errors (`single_error_not_correctable`); area law needs locality | Restricted |
 | Relativity | P14, P51–P57, B12 | `symbol_det`, `diracWalk_boost_covariant`, `one_boost_fixes_metric` | Step census has a preferred frame (`step_census_frame_dependent`); isotropy is Euclidean (`boost_not_euclidean`) | Bridge open |
 | Entropy | P26d, C06, C30 | `chain_rule`, `record_partition` | Ledger conserved, route not | Proved; physical bridges open |
-| Information theory | P58, C52 | `closed_channel_capacity`, `channel_le_ledger_add_bit`, `closure_forgets_ways` | Two-twist closures carry nothing; the measure is an input (`information_needs_measure`) | Channel proved; measure open |
+| Information theory | P68, C54 | `closed_channel_capacity`, `channel_le_ledger_add_bit`, `closure_forgets_ways` | Two-twist closures carry nothing; the measure is an input (`information_needs_measure`) | Channel proved; measure open |
 | Game theory | C18 | `nash_iff_closure`, `welfare_game_potential` | Matching pennies | Proved for potential games |
 | Collective intelligence | Rung 8 | CC0–CC9 | Echo chamber; consensus without observation | Proved |
 | Social organization | P27, C34–C38 | `requisite_variety_cooperation`, `minimal_capable_coalition`, `replication_adds_no_information`, `synthesis_exceeds_fixed_alternatives` | Parity needs everyone; unsafe forgetting; clones add nothing | Proved in the model; reading for societies |

@@ -9,7 +9,7 @@ import QLF_KraftMeasure
 Part of the [Quantum Logical Framework (QLF)](../README.md). **ZFA** (Zero Free Action) is equal and
 opposite quantum logical action with zero free energy, the principle of QLF.
 
-Registry: [`Principles.md`](../Principles.md) P58 (the closure channel) and C52 (information theory
+Registry: [`Principles.md`](../Principles.md) P68 (the closure channel) and C54 (information theory
 is information physics); ladder rung 4a ([`Principle_Ladder.md`](../Principle_Ladder.md)); write-up
 [`Information_Physics.md`](../Information_Physics.md) §0b. No axiom.
 

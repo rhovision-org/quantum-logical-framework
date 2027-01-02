@@ -109,7 +109,7 @@ one assumes nothing binary — it counts the histories that close in one pass, f
 
 ---
 
-## 0b. The principle: information theory is information physics (P58, C52)
+## 0b. The principle: information theory is information physics (P68, C54)
 
 Jim (2027-01-02) asked: *"how is information theory information physics?"* Shannon's theory starts
 from a source, a channel and a probability measure, all given. The principle says that on the
@@ -150,7 +150,7 @@ or closed. The entropy arithmetic is Shannon's; what QLF supplies is the channel
 **The open gap is the measure.** The same two closures pass one bit when equally likely and none when
 one is certain (`information_needs_measure`), so counting ways does not fix the information until
 something says how the ways are weighted. Until the substrate supplies that weight in general, the
-identity "information theory is information physics" is a conjecture (C52) supported by P58.
+identity "information theory is information physics" is a conjecture (C54) supported by P68.
 
 **What would count against it.** A later part of a closed strand that registers more than one bit of
 how it closed, with nothing outside the strand keeping a record; or a proof that no weighting of
