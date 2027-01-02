@@ -228,6 +228,7 @@ import QLF_Rationalization
 import QLF_RequisiteVariety
 import QLF_SocialPrinciples
 import QLF_ViableSystem
+import QLF_ActiveInference
 import QLF_Aether
 import QLF_InformationSelection
 import QLF_FrequencyGradient
@@ -1914,6 +1915,49 @@ tensor quotient return. They are part of the 343-anchor baseline. -/
 #print axioms QLF.ViableSystem.Holon.exchange_part_iff
 #print axioms QLF.ViableSystem.allowances_safe_iff
 #print axioms QLF.ViableSystem.reserve_not_enough
+#print axioms QLF.ActiveInference.posterior_sum
+#print axioms QLF.ActiveInference.posterior_nonneg
+#print axioms QLF.ActiveInference.freeEnergy_eq
+#print axioms QLF.ActiveInference.freeEnergy_min
+#print axioms QLF.ActiveInference.evidence_restrict
+#print axioms QLF.ActiveInference.posterior_restrict
+#print axioms QLF.ActiveInference.closure_freeEnergy_min
+#print axioms QLF.ActiveInference.half_closes_log_two
+#print axioms QLF.ActiveInference.mem_completions
+#print axioms QLF.ActiveInference.ways_succ
+#print axioms QLF.ActiveInference.ways_pos_iff
+#print axioms QLF.ActiveInference.closureSurprise_eq
+#print axioms QLF.ActiveInference.uniform_freeEnergy_min
+#print axioms QLF.ActiveInference.surprise_le_iff
+#print axioms QLF.ActiveInference.evidence_stepModel
+#print axioms QLF.ActiveInference.posterior_stepModel
+#print axioms QLF.ActiveInference.step_posterior_unique
+#print axioms QLF.ActiveInference.stepShare_nonneg
+#print axioms QLF.ActiveInference.stepShare_sum
+#print axioms QLF.ActiveInference.pathProb_mul
+#print axioms QLF.ActiveInference.ways_zero
+#print axioms QLF.ActiveInference.pathProb_closed
+#print axioms QLF.ActiveInference.pathProb_open
+#print axioms QLF.ActiveInference.step_information_zero_iff
+#print axioms QLF.ActiveInference.last_step_forced
+#print axioms QLF.ActiveInference.oddsAt_eq_exp
+#print axioms QLF.ActiveInference.count_is_precision_one
+#print axioms QLF.ActiveInference.kl_eq_neg_entropy_sub
+#print axioms QLF.ActiveInference.efe_decomposition
+#print axioms QLF.ActiveInference.predicted_answer
+#print axioms QLF.ActiveInference.ambiguity_answer
+#print axioms QLF.ActiveInference.efe_deterministic
+#print axioms QLF.ActiveInference.flat_preference_asks
+#print axioms QLF.ActiveInference.inquiry_silenced_iff
+#print axioms QLF.ActiveInference.inquiry_threshold
+#print axioms QLF.ActiveInference.blanket_iff_refines_ledger
+#print axioms QLF.ActiveInference.ways_joint_ge
+#print axioms QLF.ActiveInference.ways_joint_gt_iff
+#print axioms QLF.ActiveInference.joint_surprise_le
+#print axioms QLF.ActiveInference.joint_surprise_lt_iff
+#print axioms QLF.ActiveInference.closable_only_together
+#print axioms QLF.ActiveInference.precise_error_zero_iff
+#print axioms QLF.ActiveInference.ignored_axis_hides_error
 #print axioms QLF.InformationSelection.forgetting_untested_keeps_options
 #print axioms QLF.InformationSelection.useful_forgetting_witness
 #print axioms QLF.InformationSelection.noGauge_twist_projection

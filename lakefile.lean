@@ -433,5 +433,6 @@ lean_lib QLF where
     `QLF_LatentPrediction,
     `QLF_BigIdeas, `QLF_Rationalization,
     `QLF_ViableSystem,
-    `QLF_Aether
+    `QLF_Aether,
+    `QLF_ActiveInference
   ]

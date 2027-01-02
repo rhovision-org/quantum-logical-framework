@@ -105,7 +105,8 @@ The last two anchors are in [`QLF_CooperativeClosure`](lean/QLF_CooperativeClosu
 
 This is the finite, noiseless counterpart of the **state-epistemic value** `h(Z | π) − C`, the one
 active-inference term that Arnez & Gomez-Villa find in no current JEPA world model. The two have the same
-form, the entropy of what will be seen. No identity between them is proved.
+form, the entropy of what will be seen. For finite, noiseless questions the information term of expected free energy
+is this value exactly (`efe_deterministic`, [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §4).
 
 **The pieces interlock.** Another's answer never lowers the value of asking (`joint_inquiry_ge`), and a
 copy of one's own adds nothing (`copied_answer_adds_nothing`). About the parity of two bits, either bit

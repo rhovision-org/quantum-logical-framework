@@ -613,6 +613,7 @@ flowchart TD
   DIA --> BIG["Why big ideas are slow: a fixed listener receives a vanishing share of the ways a long idea closes (F); minds open"]
   DIA --> RAT["Rationalization: free support closes any conclusion; forgotten entropy is the room for a story (F); people and AI open"]
   LAT --> RAT
+  LAT --> AIN["Active inference: free energy of an open history = surprise of its closing; next step weighted by ways to close; ledger = Markov blanket (F); minds open"]
   MTH --> VSM["Viable System Model: a centre needs a product of joint responses, autonomous units a sum; one shared imbalance, one full correction; every whole closes iff every level balances itself (F); organizations open"]
   MTH --> PAPER["Paper I v0.3 integrated draft"]
   PAPER --> GIST["Gist / verification/paper-i-v0.3/"]
@@ -646,6 +647,11 @@ Learned world models meet the framework here: hide part of a closed history, and
 the rest predicts and that can check a completion is its ledger (`predictable_and_checkable_iff_ledger`, `F`),
 while a question is worth the entropy of its answer (`inquiryValue_eq`, `F`;
 [`QLF_LatentPrediction`](lean/QLF_LatentPrediction.lean), [`JEPA_QLF.md`](JEPA_QLF.md)). What training finds is open.
+Active inference, as computational neuroscience models it, reads the same way: the least free energy of an open
+history is the surprise of its closing (`closure_freeEnergy_min`, `F`), the next step is weighted by the ways it
+leaves to close (`step_posterior_unique`, `F`), and the ledger is the Markov blanket between the parts of a closure
+(`blanket_iff_refines_ledger`, `F`; [`QLF_ActiveInference`](lean/QLF_ActiveInference.lean),
+[`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md)). That minds follow it is conjecture.
 Listeners in different frames agree about one history (`observers_agree`, `F`), and an open thesis closes only
 with its exact opposite (`dialectic`, `F`; [`QLF_BigIdeas`](lean/QLF_BigIdeas.lean)). Big ideas are slow because a
 listener of fixed capacity receives a vanishing share of the ways a long idea closes

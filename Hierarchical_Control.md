@@ -70,6 +70,12 @@ This derives [active_inference.md](active_inference.md)'s claim from the algebra
 
 ### 3.4 Caveat and status
 
+**What is proved since.** For finite models, [`QLF_ActiveInference`](lean/QLF_ActiveInference.lean) proves that the
+least free energy with closure as the datum is `−log p(C)`, that the next step's distribution is the share of
+closures through each twist (not the most even partition), and that the ledger is the Markov blanket between the
+parts of one closure. The signs and limits are in [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md). No chooser
+appears in any of them.
+
 The construction above is informal — a constructive argument from MRE.md plus the Markov-blanket / active-inference framework. The observer-level update and faithfulness criteria are separated in [`Strange_Loops.md`](Strange_Loops.md) §3B: active inference supplies a candidate `U`/policy rule, and self-knowledge is a candidate bisimulation `M ~_c S|_c`; the target is [`verification/strange-loop/self_knowledge_target.md`](verification/strange-loop/self_knowledge_target.md), `NOT_STARTED`. QKB (PR #216, open draft) is not a belief-update implementation. **The Lean formalization is open work**: an actual theorem `zfa_closure_minimizes_free_energy` would require formalizing both the possibility-tree probability space and Friston's KL functional inside Lean 4. The argument is presented here as a derivation in the same standard as the rest of QLF (MRE.md, SpectralGap.md): constructive, falsifiable, with the Lean-verified step flagged.
 
 ## 4. Why fast controls bottom-up and slow controls top-down
