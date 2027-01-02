@@ -834,6 +834,54 @@ physical law by association.
   `earth_signal_reaches_iff`.
 - **Depends on.** P56 for the light step. **Status.** Proved in the stated model; *Internal*.
 
+### P64 · What an event tells and what it forgets have one sum
+- **Statement.** If `W` of `M` equally likely histories give an event, it tells `log(M/W)` and forgets `log W`,
+  and the two sum to `log M` for every event. The odds of two events are `exp` of their entropy difference.
+  Further forgetting never lowers an event's entropy; independent events add. For the event "this history of
+  `2n` twists closes", what is told lies between `log((2n+1)(2n+2)/4)` and `4 log(2n+1)`, a vanishing share.
+- **Anchors.** `told_add_forgotten`, `macro_odds`, `event_entropy_grows`, `independent_events_add`,
+  `closure_told_bounds`, `closure_share_told_tendsto_zero` ([`QLF_EventEntropy`](lean/QLF_EventEntropy.lean);
+  [`Event_Entropy.md`](Event_Entropy.md) §1–§2).
+- **Exceptions.** An event with one way forgets nothing and tells everything.
+- **Limits.** Equal weights on histories. Counts only, no phases. Boltzmann's count is the source of the first part.
+- **Depends on.** P26; the closure count. **Status.** Proved; *Internal*.
+
+### P65 · Independent events make macro laws; copies do not
+- **Statement.** Over `n` independent events the average of any observable misses its mean by `ε` or more with
+  weight at most `variance/(nε²)`. So frequencies settle on event weights, and with equally likely twists the
+  action per step along each axis settles on zero.
+- **Anchors.** `macro_law`, `macro_frequency`, `macro_balance`, `copied_events_do_not_average`
+  ([`QLF_EventEntropy`](lean/QLF_EventEntropy.lean); [`Event_Entropy.md`](Event_Entropy.md) §3).
+- **Exceptions.** Copies of one event have frequency `0` or `1` at every size. Near balance is not closure: the
+  share of histories that balance exactly tends to zero (`returnWeight_le`).
+- **Limits.** Chebyshev's inequality. The weights and the independence are inputs.
+- **Depends on.** The uniform measure, for `macro_balance`. **Status.** Proved, classical; *Internal*.
+
+### P66 · Forgetting what does not matter generalizes
+- **Statement.** A memory with `K` classes meets an unseen class with chance at most `K/(N+1)` after `N`
+  independent experiences, for any weights, and one learner attains that error for every answer that depends
+  only on the class. With `M` equally likely histories kept whole, a new one was met before with chance at most
+  `N/M`. If every event has entropy `S`, `K = M e^(−S)`. The ledger has at most `(2L+1)⁴` classes at length `L`.
+- **Anchors.** `unseen_le`, `memory_generalizes`, `rote_unseen_ge`, `unseen_undetermined`, `unseen_le_entropy`,
+  `ledger_generalizes`, `closure_is_ledger_question`, `rote_histories`
+  ([`QLF_EventEntropy`](lean/QLF_EventEntropy.lean); [`Event_Entropy.md`](Event_Entropy.md) §4).
+- **Exceptions.** Merging two events with different answers costs at least the smaller of their weights, at any
+  amount of experience (`overgeneralizes`).
+- **Limits.** The new event is drawn like the old ones. The abstraction is supplied, not found. The missing-mass
+  bound is classical (Good 1953; Berend & Kontorovich, `K/(eN)`).
+- **Depends on.** P26, P28, P64. **Status.** Proved, elementary; *Internal*.
+
+### P67 · Independent experience pools in a common abstraction
+- **Statement.** `m` members with `N` independent experiences each, shared in one abstraction with `K` classes,
+  meet an unseen class with chance at most `K/(mN+1)`. Members holding the same experiences have met exactly the
+  classes one of them has.
+- **Anchors.** `pooled_memory`, `copied_memory` ([`QLF_EventEntropy`](lean/QLF_EventEntropy.lean);
+  [`Event_Entropy.md`](Event_Entropy.md) §5).
+- **Exceptions.** Members who forget differently can hold different classes
+  (`idiosyncratic_forgetting_separates`). A group shares any error its abstraction contains (`overgeneralizes`).
+- **Limits.** Everything is shared at no cost and reported truthfully.
+- **Depends on.** P31, P66. **Status.** Proved, a corollary of P66; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -893,6 +941,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
 | **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
 | **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P57 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that nature has no universal lattice besides the pair frames of P55. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
+| **C53** | **Minds and societies generalize by keeping event classes and losing routes** (Jim, 2027-01-02: "event entropy and memory generalization and probability the macro level"). *Their reach on new cases grows with the entropy forgotten, as long as the answer does not depend on it.* | The structure is P64–P67 ([`QLF_EventEntropy`](lean/QLF_EventEntropy.lean); [`Event_Entropy.md`](Event_Entropy.md)). Retrospective context, not tests: forgetting as regularization (Richards & Frankland 2017); consolidation only where it helps generalization, a model (Sun et al. 2023); social influence undermining the wisdom of crowds (Lorenz et al. 2011). | That minds hold such classes, and how they find them. Gate: at equal examples, error on new items follows the number of classes the rule depends on; kill condition: the number of distinct items predicts error better. Not run. | Structure proved; people, models and societies conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

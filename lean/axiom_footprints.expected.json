@@ -3337,6 +3337,165 @@
     "Quot.sound",
     "propext"
   ],
+  "QLF.EventEntropy.charge_map_conj": [
+    "propext"
+  ],
+  "QLF.EventEntropy.closure_is_ledger_question": [
+    "propext"
+  ],
+  "QLF.EventEntropy.closure_share_told_tendsto_zero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.closure_told_bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.closure_ways_lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.copied_events_do_not_average": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.copied_memory": [
+    "propext"
+  ],
+  "QLF.EventEntropy.eventWeight_le_one": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.eventWeight_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.event_entropy_grows": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.fiberCard_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.handedness_eq_sum_step": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.independent_events_add": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.ledger_classes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.ledger_generalizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.likelier_forgets_more": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.macro_balance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.macro_frequency": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.macro_law": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.macro_odds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.memory_generalizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.overgeneralizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.pooled_memory": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.rote_histories": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.rote_unseen_ge": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.runWeight_nonneg": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.runWeight_sum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.told_add_forgotten": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.unseen_eq": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.unseen_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.unseen_le_entropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.unseen_undetermined": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "QLF.EventEntropy.walkCount_even_pos": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "QLF.FieldEnergy.J_sq_le": [
     "Classical.choice",
     "Quot.sound",

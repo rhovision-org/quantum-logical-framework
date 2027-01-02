@@ -111,6 +111,7 @@ interaction; the logical complexity inside them is far larger.
 | Learned world models: the latent that can be predicted and checked is the ledger, and a question is worth the entropy of its answer | [JEPA_QLF.md](JEPA_QLF.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 | Why big ideas are slow: a fixed listener can receive a vanishing share of the ways a long idea closes, unless its parts close along the way | [Big_Ideas.md](Big_Ideas.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 | Why rationalization closes wrong conclusions: free support closes anything, and what was forgotten is the room for a story | [Rationalization.md](Rationalization.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
+| Event entropy: what an event forgets sets its odds, makes macro averages settle, and lets a memory reach cases it has not met | [Event_Entropy.md](Event_Entropy.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 | Tests of the conjectures about minds and AI (C46, C48, C49): criteria fixed first, mostly failed so far | [Conjecture_Tests.md](Conjecture_Tests.md) | [Master map](FlowChart.md#master-map--the-substrate-and-its-twelve-domains) |
 
 ### 4a. The cooperative-construction spine
