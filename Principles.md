@@ -834,6 +834,68 @@ physical law by association.
   `earth_signal_reaches_iff`.
 - **Depends on.** P56 for the light step. **Status.** Proved in the stated model; *Internal*.
 
+### P58 · The free energy of an open history is the surprise of its closing
+- **Statement.** With "the history closes" as the datum, variational free energy is at least `−log p(C)`, with
+  equality exactly at the prior conditioned on closure. Under equally likely continuations the minimum is
+  `n log 8 − log W`, so at a fixed horizon less surprise means more ways to close.
+- **Anchors.** `freeEnergy_min`, `closure_freeEnergy_min`, `uniform_freeEnergy_min`, `surprise_le_iff`,
+  `half_closes_log_two` ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean);
+  [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §2).
+- **Exceptions.** A history that cannot close within the horizon has no finite value. The minimum is `log 2` only
+  when half the prior closes.
+- **Limits.** The inequality is standard variational inference; QLF supplies the datum and the count. Finite
+  sets; the prior is an input (#318); no phases.
+- **Depends on.** C18's conditioning step. **Status.** Proved; *Internal*.
+
+### P59 · The next step is weighted by the ways it leaves to close
+- **Statement.** Free energy over the next twist has one minimizer, the share of completions through each twist.
+  Followed to the end it visits every completion equally often and no other history. In fitted models this is
+  policy precision one.
+- **Anchors.** `step_posterior_unique`, `pathProb_closed`, `pathProb_open`, `count_is_precision_one`
+  ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean); [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §3).
+- **Exceptions.** Where two live twists leave equally many ways, every precision gives the same odds.
+- **Limits.** This is the finite Doob transform, known as KL control (Todorov 2009). The horizon is fixed and the
+  prior uniform. That no chooser exists in nature is a reading; the theorem needs none.
+- **Depends on.** P58. **Status.** Proved; *Internal*. Minds are C52.
+
+### P60 · A forced step informs no one
+- **Statement.** Seeing the next twist is worth nothing iff at most one twist can still close.
+- **Anchors.** `step_information_zero_iff`, `last_step_forced`
+  ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean); [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §3).
+- **Exceptions.** `unknown`.
+- **Limits.** The value is P41's, for an observer who already knows the open history and the horizon.
+- **Depends on.** P41, P59. **Status.** Proved, elementary; *Internal*.
+
+### P61 · Preference silences a question at a definite price
+- **Statement.** Expected free energy is minus information gain minus expected log preference. For one look at an
+  observation that is even beforehand, looking costs more than staying with the preferred sight iff the odds of
+  the preference exceed `exp(2 · information gain)`: four to one for a noiseless bit. With no preference the most
+  informative question has the least expected free energy.
+- **Anchors.** `efe_decomposition`, `efe_deterministic`, `flat_preference_asks`, `inquiry_threshold`,
+  `inquiry_silenced_iff` ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean); [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §4).
+- **Exceptions.** An answer that is used later is worth more than this threshold says.
+- **Limits.** The decomposition is standard. Binary observation, one step, preference supplied.
+- **Depends on.** P41. **Status.** Proved; *Internal*.
+
+### P62 · The ledger is the Markov blanket between the parts of a closure
+- **Statement.** Given a statistic of the inside part, inside and outside are independent iff the statistic
+  refines the ledger.
+- **Anchors.** `blanket_iff_refines_ledger` ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean);
+  [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §5).
+- **Exceptions.** Parts that no outside part can complete are excluded by hypothesis, and so are zero weights.
+- **Limits.** Pearl's blanket for two parts of one closure, product prior, no phases. The dynamical blanket of the
+  free energy principle is not addressed.
+- **Depends on.** P28. **Status.** Proved; *Internal*.
+
+### P63 · Closing together is never more surprising than closing apart
+- **Statement.** Two open histories close jointly in at least as many ways as the product of their separate ways,
+  so the joint surprise is at most the sum. It is strictly less iff some joint completion leaves a part open.
+- **Anchors.** `ways_joint_ge`, `joint_surprise_le`, `joint_surprise_lt_iff`, `closable_only_together`
+  ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean); [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §6).
+- **Exceptions.** Equality occurs: `^` and `^` with one twist left each save nothing.
+- **Limits.** A count of ways, not a promise that the members find one. That groups of people work so is a reading.
+- **Depends on.** P58. **Status.** Proved; *Internal*.
+
 ---
 
 ## C. Candidate principles
@@ -859,7 +921,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C15** | **History carries memory that the instantaneous state loses.** | Two histories with the same events, hence the same inventory and net action, have different latencies (`census_cannot_determine_first_passage`, [`QLF_ClosureDepthTime`](lean/QLF_ClosureDepthTime.lean)). So inventory and net action are not a sufficient state for latency. | The pruning system on full histories is deterministic; the memory lives in the *projection*. Readings for memory, consciousness or QuantumOS are conjecture. | Proved for the projection. |
 | **C16** | **Intelligence is the capacity to synthesize new closures.** Intelligence is a taxonomy of facets, each adding breadth (Jim, 2026-11-29: *"we prove what we can, the verdict will always be subjective"*). | Facets proved on their own: memory with its route limit, abstraction (P26), pattern recognition, problem solving (C29), learning (`mre_update_unique`), consistency, strategy (C18), cooperation, creativity (C07) ([`Principle_Ladder.md`](Principle_Ladder.md) §9). | Operational definition is awaiting comparator ([`Claim_Status.md`](Claim_Status.md), strange-loop section; [`QLF_as_Intelligence.md`](QLF_as_Intelligence.md)). | Conjecture. |
 | **C17** | **Agency is the capacity to change the multiplicity of accessible closures.** | A witness under the runtime successor rule (no twist followed by its conjugate): `^+^` and `^^+` carry the same twists, yet have one and two completions (`organization_changes_closure_multiplicity`), and the better operation reverses with the context (`context_reverses_advantage`). Choosing per context never does worse than a fixed operation (`adaptive_closure_advantage`, elementary) and does strictly better on the witness, 4 against 3 (`fixed_operation_suboptimal`), a count of completions, not a probability and not phase-sensitive. A policy that sees only an abstraction is optimal everywhere iff each class has a common best operation (`abstract_optimal_iff_common_optimizer`), which holds when the response descends (`agency_preserved_by_abstraction`) ([`QLF_Agency`](lean/QLF_Agency.lean)). The reading is [`Philosophy.md`](Philosophy.md) §3c; laser cooling is the worked example ([`Mpemba.md`](Mpemba.md)). | Without the successor rule both orders have three completions (`unrestricted_no_advantage`), so the effect lives in the rule, whose physical derivation is open. Forgetting an action-relevant distinction loses agency (`forgetting_context_loses_agency`). The policy is supplied from outside; an endogenous controller is open, and so is a phase-sensitive version. | Partial: proved for one successor rule. |
-| **C18** | **Active inference is the selection of jointly closing relations.** | For games: Nash equilibrium is closure (`nash_iff_closure`); a game has a free-action functional iff it is a potential game (`free_action_iff_four_cycle`); paying everyone the total makes welfare the potential (`welfare_game_potential`) ([`QLF_PotentialGames`](lean/QLF_PotentialGames.lean), [`Game_Theory_QLF.md`](Game_Theory_QLF.md)). | Matching pennies has no free-action functional. Active inference beyond potential games is open. A history fixes its completion's net action (`closure_infers_complement`), and conditioning a normalized prior, positive on the closure-compatible set with `p(C) > 0`, on that set is the unique minimum-relative-entropy revision, worth `−log p(C)` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean): `closure_conditioning_minimizes_kl`, `closure_information_gain`). Experiments as queries: `r` answers `q` iff `A(r) = −A(q)` (`query_answer_iff_closure`), the answers are one abstraction class (`query_answers_form_abstraction`), further records refine (`query_refinement_distinguishes_models`), answers compose (`query_composition`), one way only: a combined history can close without each pair closing, and composition preserves neither the successor rule nor phases. Certainty gives no information; the prior is an input (#318); this is not Friston's variational free energy, which needs a generative model; there is one closure network (Jim, 2026-11-30), so experiments are parts of it; open are a faithful apparatus encoding and a query arising from the network's own closures. | Partial. |
+| **C18** | **Active inference is the selection of jointly closing relations.** | For games: Nash equilibrium is closure (`nash_iff_closure`); a game has a free-action functional iff it is a potential game (`free_action_iff_four_cycle`); paying everyone the total makes welfare the potential (`welfare_game_potential`) ([`QLF_PotentialGames`](lean/QLF_PotentialGames.lean), [`Game_Theory_QLF.md`](Game_Theory_QLF.md)). | Matching pennies has no free-action functional. Active inference beyond potential games is open. A history fixes its completion's net action (`closure_infers_complement`), and conditioning a normalized prior, positive on the closure-compatible set with `p(C) > 0`, on that set is the unique minimum-relative-entropy revision, worth `−log p(C)` ([`QLF_ClosureInference`](lean/QLF_ClosureInference.lean): `closure_conditioning_minimizes_kl`, `closure_information_gain`). Experiments as queries: `r` answers `q` iff `A(r) = −A(q)` (`query_answer_iff_closure`), the answers are one abstraction class (`query_answers_form_abstraction`), further records refine (`query_refinement_distinguishes_models`), answers compose (`query_composition`), one way only: a combined history can close without each pair closing, and composition preserves neither the successor rule nor phases. Certainty gives no information; the prior is an input (#318); with closure as the datum this revision is the exact minimum of variational free energy for any finite generative model (P58), the next step is weighted by its ways to close (P59), and expected free energy contains the value of inquiry (P61); there is one closure network (Jim, 2026-11-30), so experiments are parts of it; open are a faithful apparatus encoding and a query arising from the network's own closures. | Partial. |
 | **C19** | **Emergence proceeds by cancellation, preservation and lifting.** | Ingredients: inserting a closed part acts as a phase (P05); the ledger is conserved (P08). | The triple is a reading ([`Philosophy.md`](Philosophy.md) §9), not a theorem. | Reading with partial anchors. |
 | **C20** | **Order arises without an external organizer.** | Imbalance persists under local events (P08). A registered lattice test found that the conserved ledger segregates a patternless population into domains (grade N, [`Morphogenesis.md`](Morphogenesis.md)). | A pattern-forming scale (Turing) is open. | Conjecture. |
 | **C21** | **Closure networks resist perturbation.** | None. | A resilience measure and a theorem about it. | Conjecture. |
@@ -893,6 +955,7 @@ Each row says what is already proved, what is not, and the gate.
 | **C49** | **Rationalization closes wrong conclusions because the support is free and the route is forgotten** (Jim, 2026-12-27: "why rationalization closes wrong conclusions in people and llms and the fuzzy realm of the quantum"; it relates to memory and entropy). *In people and language models, a conclusion comes first and a support is made to fit it.* | The structure is P44 and P45 ([`QLF_Rationalization`](lean/QLF_Rationalization.lean); [`Rationalization.md`](Rationalization.md)). Retrospective agreements: reasons given for a choice never made (Johansson et al. 2005); explanations that omit the feature that drove the answer (Turpin et al. 2023); same answer argued for opposite questions (Arcuschin et al., arXiv:2503.08679). | A late reason can be true, and completion is also discovery. The last study reports rates down to 0.04 %, so the failure is not universal. No amplitudes are claimed for people or models. Gate, run on three small language models ([`Conjecture_Tests.md`](Conjecture_Tests.md)): records first **failed in all three** with the sign reversed (L2); showing the facts beside a wrong answer, in a constructed transcript, helped in one (L3). In people, a claimed memory of the route gave no protection from hindsight (P1, failed; 9 people in that group). | Structure proved (P44, P45); people and AI conjecture, not supported by the tests so far. |
 | **C50** | **Organizations stay viable because these functions are present at every level** (Beer 1972, 1979, 1985; mapped at Jim's request, 2026-12-27: "Map. Prove."). *Autonomous operations, coordination, control with audit, anticipation, policy and an unfiltered alarm, repeated at each recursion level, are necessary and sufficient for viability.* | Each function repairs a failure that occurs without it in the model: P46–P50 ([`QLF_ViableSystem`](lean/QLF_ViableSystem.lean); [`Viable_System_QLF.md`](Viable_System_QLF.md)). | That the list is complete, that real organizations fail in these ways, and Beer's axioms of management and law of cohesion, which equate varieties. Gate, not run: in a running holon's signed log, compare reversals of shared settings before and after one writer is named, criterion frozen first. | Structure proved (P46–P50); organizations conjecture. |
 | **C51** | **The closure network is the medium of fields** (Jim, 2026-12-29: "qlf already shows the nature of that aether"). *Every field and wave is a rendering of twist histories and their closures; the medium is Einstein's ether of 1920, with physical qualities and no state of motion, not Lorentz's, with a rest frame.* | The medium's clocks, delays, light speed on the walk and Minkowski signature are theorems, and an invariant medium has no velocity: P14, P51–P57 ([`Aether_QLF.md`](Aether_QLF.md)). | That fields are nothing but closures, and that nature has no universal lattice besides the pair frames of P55. Lorentz's aether and special relativity make the same predictions (`lorentz_aether_is_boost` for lengths and times), so observation does not establish the reading. Gate: derive a field, such as Maxwell's, as a function of closures; kill condition: two histories with the same closures and different fields. | Reading. |
+| **C52** | **A mind's next step is weighted by the ways it can close** (from Jim, 2026-11-30: "There is never a choice. Active inference is foundational"). *Where routes to a goal differ only in number, each next step is taken in proportion to the routes it leaves open: policy precision one.* | The structure is P58–P60 ([`QLF_ActiveInference`](lean/QLF_ActiveInference.lean); [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §10). The equations are fitted to people by Smith and colleagues (2020, 2022, 2023) with precision as a free value. | That minds do this. Fitted precisions are no test: their scale comes from fitted preferences and the count was not part of the tasks. Gate, proposed and not run: a task with equal-value routes and known counts; kill condition, a group 95 % interval for the fitted power that excludes 1. | Structure proved (P58–P60); minds conjecture. |
 
 **The overarching candidate.** *The synthesis of reality resolves imbalance while keeping the
 distinctions that can take part in higher closures, so organized complexity is unbounded.* This is a

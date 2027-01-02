@@ -86,6 +86,13 @@ of one imbalance oscillate for ever, and no partial audit of reports that sum to
 viable for these reasons is C50, a conjecture. See [`Viable_System_QLF.md`](Viable_System_QLF.md) and
 [`QLF_ViableSystem`](lean/QLF_ViableSystem.lean).
 
+## Closing together (P62, P63)
+
+Two open histories close jointly in at least as many ways as apart, and strictly more exactly when some joint
+completion leaves a part open. What each needs to know of the other is its ledger and nothing else. That groups of
+people gain in this way is a reading. See [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §6 and
+[`QLF_ActiveInference`](lean/QLF_ActiveInference.lean).
+
 ## How they fit together
 
 The five rows are one fact seen from five sides. Equal and opposite action makes every obligation a

@@ -338,7 +338,8 @@ These are information gains, not dynamics. The match with QLF's per-closure decr
 uniform prior, full resolution), and the decrement corresponds to the move *away* from resolution.
 Read the KL probabilistically only for `0 < p < 1`: Lean's `log 0 = 0` and totalized division do not
 represent the infinite divergence of a delta on an impossible outcome. Nothing here excludes numerical
-matches in other generative models; CC5 stays an open bridge for them.
+matches in other generative models. For finite ones the exact statement is P58: the least free energy is the
+surprise of closing ([`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §2).
 
 ### 5c. CC7: first closure relative to a schedule
 
@@ -403,7 +404,7 @@ certificate restates an external verdict", proved: such a certificate carries on
 |---|---|---|
 | Constructive closure | Partly addressed | The Need → Offer → Commitment step is closure selection: choose offers so that an obligation closes. [`QLF_ClosureSelection`](lean/QLF_ClosureSelection.lean) `selection_closes_iff` decides it in polynomial time in what is written ([Framing.md](Framing.md) §4a), for conservation of written counts only. Fulfilment and acknowledgement are outside the substrate and stay empirical. |
 | CC4 beyond needs and offers | Open bridge | An encoding of an order-sensitive semantics would need an order-sensitive closure. Pauli closure is order sensitive in general, but count balance already entails it (`count_balanced_pauli_closed`), so ZFA closure cannot supply it. A different mechanism, or a different domain, is needed. |
-| CC5 for other models | Open bridge | Any generative model other than one uniform bit. |
+| CC5 for other models | Finite models addressed | For any finite generative model with closure as the datum, the least free energy is the surprise of closing, `−log p(C)` (`closure_freeEnergy_min`, P58; [`Active_Inference_Neuroscience.md`](Active_Inference_Neuroscience.md) §2). Continuous and dynamical models stay open. |
 | CC6 contradiction policy | Open | How a cooperative listener handles conflicting offers. CC1's `extend` silently ignores them. |
 
 Related: [Diversity_Composition_QLF.md](Diversity_Composition_QLF.md) (D8a, cross-type composition)
